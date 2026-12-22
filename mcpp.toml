@@ -18,6 +18,13 @@ platforms   = ["linux", "macos", "windows"]
 [targets.mwrap]
 kind = "lib"
 
+# GNU's warning switches: cl.exe reads -Wno-… as its own /W and stops.
+[target.'cfg(not(compiler = "msvc"))'.build]
+flags = [
+    { glob = "modules/godot_cpp/src/**", cxxflags = ["-Wno-expose-global-module-tu-local"] },
+    { glob = "modules/acl/src/**", cxxflags = ["-Wno-missing-template-arg-list-after-template-kw", "-Wno-deprecated-declarations"] },
+]
+
 [dev-dependencies]
 # The core package's own test (tests/version_test.cpp), and every test of the collection, are mtest's.
 mcpplibs.mtest = "0.11.6"
@@ -117,7 +124,7 @@ imgui-docking = { implies = ["imgui"] }
 imgui-viewports = { implies = ["imgui"] }
 imgui-docking-full = { implies = ["imgui-docking", "imgui-viewports", "imgui"] }
 accesskit = { sources = ["modules/accesskit/src/*.cppm"] }
-godot_cpp = { sources = ["modules/godot_cpp/src/**/*.cppm"], flags = [{ glob = "modules/godot_cpp/src/**", cxxflags = ["-Wno-expose-global-module-tu-local"] }] }
+godot_cpp = { sources = ["modules/godot_cpp/src/**/*.cppm"] }
 libc = { sources = ["modules/libc/src/*.cppm"] }
 abseil = { sources = ["modules/abseil/src/*.cppm"] }
 sqlite3 = { sources = ["modules/sqlite3/src/*.cppm"] }
@@ -132,7 +139,7 @@ cgltf       = { sources = ["modules/cgltf/src/*.cppm"] }
 meshoptimizer = { sources = ["modules/meshoptimizer/src/*.cppm"], flags = [{ glob = "modules/meshoptimizer/src/**", cxxflags = ["-ffp-contract=off", "-fno-fast-math"] }] }
 manifold = { sources = ["modules/manifold/src/*.cppm"], flags = [{ glob = "modules/manifold/src/**", cxxflags = ["-DMANIFOLD_PAR=-1", "-ffp-contract=off"] }] }
 basis_universal = { sources = ["modules/basis_universal/src/*.cppm"], flags = [{ glob = "modules/basis_universal/src/**", cxxflags = ["-ffp-contract=off", "-DBASISD_SUPPORT_ASTC_HIGHER_OPAQUE_QUALITY=1"] }] }
-acl = { sources = ["modules/acl/src/*.cppm"], flags = [{ glob = "modules/acl/src/**", cxxflags = ["-DRTM_NO_INTRINSICS", "-DACL_NO_INTRINSICS", "-ffp-contract=off", "-fno-fast-math", "-Wno-missing-template-arg-list-after-template-kw", "-Wno-deprecated-declarations"] }] }
+acl = { sources = ["modules/acl/src/*.cppm"], flags = [{ glob = "modules/acl/src/**", cxxflags = ["-DRTM_NO_INTRINSICS", "-DACL_NO_INTRINSICS", "-ffp-contract=off", "-fno-fast-math"] }] }
 recastnavigation = { sources = ["modules/recastnavigation/src/*.cppm"] }
 recastnavigation-crowd = { sources = ["modules/recastnavigation/src/crowd/*.cppm"], implies = ["recastnavigation"], forward = ["compat.recastnavigation/crowd"] }
 recastnavigation-tilecache = { sources = ["modules/recastnavigation/src/tilecache/*.cppm"], implies = ["recastnavigation"], forward = ["compat.recastnavigation/tilecache"] }

@@ -5,6 +5,9 @@ version = "0.0.0"
 
 [build]
 # The repository's [build] cxxflags reached its tests too.
+
+# GNU's warning switches: cl.exe reads -Wno-… as its own /W and stops.
+[target.'cfg(not(compiler = "msvc"))'.build]
 cxxflags = ["-Wno-expose-global-module-tu-local"]
 
 [dependencies]

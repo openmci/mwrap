@@ -101,6 +101,8 @@ package = {
         -- exactly these two for EMSCRIPTEN). A program running it needs a
         -- browser or node with wasm SIMD (every current one).
         target_cfg = {
+            -- mcpp does not pass c_standard to cl.exe (mcpp#695): _Alignas is C11.
+            ["cfg(compiler = \"msvc\")"] = { cflags = { "/std:c17" } },
             ["cfg(os = \"emscripten\")"] = {
                 cflags = { "-msimd128", "-msse2" },
             },

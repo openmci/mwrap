@@ -144,6 +144,8 @@ package = {
         -- `ld.lld: unable to find library -lpthread`). `-pthread` would not do: Emscripten reads
         -- the linux block too, and there it turns threads on.
         target_cfg = {
+            -- mcpp does not pass c_standard to cl.exe (mcpp#695), and its <stdatomic.h> is behind a switch of its own.
+            ["cfg(compiler = \"msvc\")"] = { cflags = { "/std:c11", "/experimental:c11atomics" } },
             ["cfg(all(linux, not(env = \"android\")))"] = { ldflags = { "-lpthread" } },
         },
         -- libSystem carries libm and pthreads: nothing to add on macOS.

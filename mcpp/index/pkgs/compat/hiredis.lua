@@ -116,7 +116,7 @@ package = {
         windows = {
             -- Upstream CMake adds these on WIN32 (same pattern as compat.c-ares).
             cflags  = { "-D_CRT_SECURE_NO_WARNINGS", "-DWIN32_LEAN_AND_MEAN" },
-            ldflags = { "-lws2_32", "-lcrypt32" },   -- propagated to consumers
+            runtime = { libraries = { "ws2_32", "crypt32" } },   -- propagated to consumers
         },
     },
 }

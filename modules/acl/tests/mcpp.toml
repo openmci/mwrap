@@ -5,7 +5,11 @@ version = "0.0.0"
 
 [build]
 # The repository's [build] cxxflags, which reached its tests too.
-cxxflags = ["-DRTM_NO_INTRINSICS", "-DACL_NO_INTRINSICS", "-ffp-contract=off", "-fno-fast-math", "-Wno-missing-template-arg-list-after-template-kw", "-Wno-deprecated-declarations"]
+cxxflags = ["-DRTM_NO_INTRINSICS", "-DACL_NO_INTRINSICS", "-ffp-contract=off", "-fno-fast-math"]
+
+# GNU's warning switches: cl.exe reads -Wno-… as its own /W and stops.
+[target.'cfg(not(compiler = "msvc"))'.build]
+cxxflags = ["-Wno-missing-template-arg-list-after-template-kw", "-Wno-deprecated-declarations"]
 
 [dependencies]
 mcpplibs.mwrap = { path = "../../..", features = ["acl"] }

@@ -6,7 +6,11 @@ name    = "acl-compat-tests"
 version = "0.0.0"
 
 [build]
-cxxflags = ["-ffp-contract=off", "-fno-fast-math", "-Wno-missing-template-arg-list-after-template-kw", "-Wno-deprecated-declarations"]
+cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
+
+# GNU's warning switches: cl.exe reads -Wno-… as its own /W and stops.
+[target.'cfg(not(compiler = "msvc"))'.build]
+cxxflags = ["-Wno-missing-template-arg-list-after-template-kw", "-Wno-deprecated-declarations"]
 
 [dependencies]
 compat.acl = { version = "2.1.0", patches = ["../../patches/0001-move-deprecated-attribute.patch"], patch_root = "acl-2.1.0" }

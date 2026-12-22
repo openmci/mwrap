@@ -53,7 +53,7 @@ package = {
         deps          = { },
         linux   = { cflags = { "-DHAVE_ARPA_INET_H", "-DHAVE_NETINET_IN_H" } },
         macosx  = { cflags = { "-DHAVE_ARPA_INET_H", "-DHAVE_NETINET_IN_H" } },
-        windows = { cflags = { "-DHAVE_WINSOCK2_H" }, ldflags = { "-lws2_32" } },
+        windows = { cflags = { "-DHAVE_WINSOCK2_H" }, runtime = { libraries = { "ws2_32" } } },
         generated_files = {
             ["mcpp_generated/include/wslay/wslay.h"] = [==[
 /* compat.wslay: <wslay/wslay.h> for every target (see the descriptor). */

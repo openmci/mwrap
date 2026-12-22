@@ -1500,7 +1500,7 @@ package = {
             -- precisely so the library can be built without running c-ares'
             -- configure/CMake, which is the same thing this package needs.
             cflags  = { "-DNOMINMAX", "-D_CRT_SECURE_NO_DEPRECATE", "-D_CRT_NONSTDC_NO_DEPRECATE", "-D_WIN32_WINNT=0x0600" },
-            ldflags = { "-lws2_32", "-liphlpapi" },
+            runtime = { libraries = { "ws2_32", "iphlpapi" } },
         },
     },
 }
