@@ -20,6 +20,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
+      legs: ${{ steps.plan.outputs.legs }}
     steps:
       - uses: actions/checkout@v4
       - id: plan
@@ -33,7 +34,28 @@ jobs:
           legs = tuple((*line.split(), 3) for line in names(".msvc/runners"))
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
               out.write("matrix=" + json.dumps({"include": plan(names(".msvc/libraries"), legs)}) + "\n")
+              out.write("legs=" + json.dumps({"include": [{"os": os_, "toolchain": tc} for os_, tc, _ in legs]}) + "\n")
           PY
+
+  core:
+    name: core (${{ matrix.os }}, ${{ matrix.toolchain }})
+    needs: select
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.select.outputs.legs) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-xlings
+        with:
+          toolchain: ${{ matrix.toolchain != 'msvc@system' && matrix.toolchain || '' }}
+      - if: matrix.toolchain == 'msvc@system'
+        run: mcpp toolchain default msvc@system
+      - run: mcpp build --strict && mcpp test --strict
 
   libraries:
     name: ${{ matrix.label }} (${{ matrix.os }}, ${{ matrix.toolchain }})
