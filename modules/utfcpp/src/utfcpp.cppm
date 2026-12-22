@@ -1,6 +1,10 @@
 // mcpplibs.mwrap.utfcpp — UTF8-CPP 5.0.0, portable UTF-8 / UTF-16 / UTF-32 conversions and
 // validation, as a C++23 module. Exports `utf8` and `utf8::unchecked`; no macro header is needed.
 module;
+// utf8cpp reads __cplusplus, which cl.exe leaves at 199711L without /Zc:__cplusplus: its C++20 names would be missing.
+#if defined(_MSVC_LANG) && !defined(UTF_CPP_CPLUSPLUS)
+#define UTF_CPP_CPLUSPLUS _MSVC_LANG
+#endif
 #include <utf8.h>
 
 export module mcpplibs.mwrap.utfcpp;

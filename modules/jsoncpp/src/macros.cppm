@@ -7,7 +7,11 @@ module;
 
 namespace mwrap_jsoncpp_capture {
 inline constexpr auto value_JSON_USE_EXCEPTION = (JSON_USE_EXCEPTION);
+// json/config.h defines it for GCC and Clang only.
+#if defined(JSON_USE_INT64_DOUBLE_CONVERSION)
+#define MWRAP_JSONCPP_INT64_DOUBLE_CONVERSION
 inline constexpr auto value_JSON_USE_INT64_DOUBLE_CONVERSION = (JSON_USE_INT64_DOUBLE_CONVERSION);
+#endif
 inline constexpr auto value_JSON_USE_NULLREF = (JSON_USE_NULLREF);
 inline constexpr auto value_JSONCPP_USE_SECURE_MEMORY = (JSONCPP_USE_SECURE_MEMORY);
 inline constexpr auto value_JSONCPP_VERSION_HEXA = (JSONCPP_VERSION_HEXA);
@@ -31,7 +35,9 @@ export module mcpplibs.mwrap.jsoncpp.macros;
 
 export namespace mcpplibs::mwrap::jsoncpp::macros {
 inline constexpr auto JSON_USE_EXCEPTION = mwrap_jsoncpp_capture::value_JSON_USE_EXCEPTION;
+#if defined(MWRAP_JSONCPP_INT64_DOUBLE_CONVERSION)
 inline constexpr auto JSON_USE_INT64_DOUBLE_CONVERSION = mwrap_jsoncpp_capture::value_JSON_USE_INT64_DOUBLE_CONVERSION;
+#endif
 inline constexpr auto JSON_USE_NULLREF = mwrap_jsoncpp_capture::value_JSON_USE_NULLREF;
 inline constexpr auto JSONCPP_USE_SECURE_MEMORY = mwrap_jsoncpp_capture::value_JSONCPP_USE_SECURE_MEMORY;
 inline constexpr auto JSONCPP_VERSION_HEXA = mwrap_jsoncpp_capture::value_JSONCPP_VERSION_HEXA;

@@ -51,12 +51,20 @@ using ::absl::ShouldPrependLogPrefix;
 using ::absl::StderrThreshold;
 }  // namespace absl
 
-export namespace absl::log_internal {
+export namespace absl {
+ABSL_NAMESPACE_BEGIN
+namespace log_internal {
 // operators of public types declared in an implementation namespace, for argument-dependent lookup (1)
 using ::absl::log_internal::operator<<;
-}  // namespace absl::log_internal
+}  // namespace log_internal
+ABSL_NAMESPACE_END
+}  // namespace absl
 
-export namespace absl::log_internal::detect_specialization {
+export namespace absl {
+ABSL_NAMESPACE_BEGIN
+namespace log_internal::detect_specialization {
 // operators of public types declared in an implementation namespace, for argument-dependent lookup (1)
 using ::absl::log_internal::detect_specialization::operator<<;
-}  // namespace absl::log_internal::detect_specialization
+}  // namespace log_internal::detect_specialization
+ABSL_NAMESPACE_END
+}  // namespace absl

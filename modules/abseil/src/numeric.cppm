@@ -66,7 +66,9 @@ using ::absl::rotl;
 using ::absl::rotr;
 }  // namespace absl
 
-export namespace absl::big_endian {
+export namespace absl {
+ABSL_NAMESPACE_BEGIN
+namespace big_endian {
 // functions and operators (15)
 using ::absl::big_endian::FromHost;
 using ::absl::big_endian::FromHost16;
@@ -83,9 +85,13 @@ using ::absl::big_endian::ToHost;
 using ::absl::big_endian::ToHost16;
 using ::absl::big_endian::ToHost32;
 using ::absl::big_endian::ToHost64;
-}  // namespace absl::big_endian
+}  // namespace big_endian
+ABSL_NAMESPACE_END
+}  // namespace absl
 
-export namespace absl::little_endian {
+export namespace absl {
+ABSL_NAMESPACE_BEGIN
+namespace little_endian {
 // functions and operators (15)
 using ::absl::little_endian::FromHost;
 using ::absl::little_endian::FromHost16;
@@ -102,4 +108,6 @@ using ::absl::little_endian::ToHost;
 using ::absl::little_endian::ToHost16;
 using ::absl::little_endian::ToHost32;
 using ::absl::little_endian::ToHost64;
-}  // namespace absl::little_endian
+}  // namespace little_endian
+ABSL_NAMESPACE_END
+}  // namespace absl

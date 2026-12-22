@@ -137,12 +137,18 @@ using ::absl::operator>;
 using ::absl::operator>=;
 }  // namespace absl
 
-export namespace absl::time_internal {
+export namespace absl {
+ABSL_NAMESPACE_BEGIN
+namespace time_internal {
 // operators of public types declared in an implementation namespace, for argument-dependent lookup (1)
 using ::absl::time_internal::operator<<;
-}  // namespace absl::time_internal
+}  // namespace time_internal
+ABSL_NAMESPACE_END
+}  // namespace absl
 
-export namespace absl::time_internal::cctz::detail {
+export namespace absl {
+ABSL_NAMESPACE_BEGIN
+namespace time_internal::cctz::detail {
 // operators of public types declared in an implementation namespace, for argument-dependent lookup (8)
 using ::absl::time_internal::cctz::detail::operator!=;
 using ::absl::time_internal::cctz::detail::operator-;
@@ -152,4 +158,6 @@ using ::absl::time_internal::cctz::detail::operator<=;
 using ::absl::time_internal::cctz::detail::operator==;
 using ::absl::time_internal::cctz::detail::operator>;
 using ::absl::time_internal::cctz::detail::operator>=;
-}  // namespace absl::time_internal::cctz::detail
+}  // namespace time_internal::cctz::detail
+ABSL_NAMESPACE_END
+}  // namespace absl

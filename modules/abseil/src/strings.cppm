@@ -198,8 +198,12 @@ using ::absl::operator|=;
 using ::absl::operator~;
 }  // namespace absl
 
-export namespace absl::str_format_internal {
+export namespace absl {
+ABSL_NAMESPACE_BEGIN
+namespace str_format_internal {
 // operators of public types declared in an implementation namespace, for argument-dependent lookup (2)
 using ::absl::str_format_internal::operator<<;
 using ::absl::str_format_internal::operator|;
-}  // namespace absl::str_format_internal
+}  // namespace str_format_internal
+ABSL_NAMESPACE_END
+}  // namespace absl

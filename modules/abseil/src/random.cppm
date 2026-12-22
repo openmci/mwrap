@@ -64,8 +64,12 @@ using ::absl::operator<<;
 using ::absl::operator>>;
 }  // namespace absl
 
-export namespace absl::random_internal {
+export namespace absl {
+ABSL_NAMESPACE_BEGIN
+namespace random_internal {
 // operators of public types declared in an implementation namespace, for argument-dependent lookup (2)
 using ::absl::random_internal::operator!=;
 using ::absl::random_internal::operator==;
-}  // namespace absl::random_internal
+}  // namespace random_internal
+ABSL_NAMESPACE_END
+}  // namespace absl

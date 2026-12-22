@@ -1,31 +1,5 @@
-# The 30 libraries that failed with msvc@system on Windows ARM64 (mcpplibs/mwrap run 51044407948).
+# What the second batch of fixes touches.
 abseil
-accesskit
-acl
-basis_universal
-box2d
-concurrentqueue
-ffmpeg
 glaze
-godot_cpp
-hiredis
-imgui
 jsoncpp
-libsodium
-llamacpp
-manifold
-mbedtls
-noise_c
-opencv
-opus
-pocketfft
-pocketpy
-protobuf
-quickjs_ng
-sheenbidi
-simdjson
-slint
-spdlog
 utfcpp
-wslay
-wuffs
