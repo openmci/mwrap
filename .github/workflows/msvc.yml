@@ -1,0 +1,55 @@
+# openmci/mwrap only: the libraries named in .msvc/libraries, built and tested with msvc@system on the runners named in
+# .msvc/runners. A temporary pull request into msvc-base carries a probe or a fix and runs this.
+name: MSVC
+
+on:
+  pull_request:
+    branches: [msvc-base]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: msvc-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  select:
+    name: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          sys.path.insert(0, "tools")
+          from ci_shards import plan
+          def names(path):
+              return [n for n in (line.split("#")[0].strip() for line in open(path, encoding="utf-8")) if n]
+          legs = tuple((runner, "msvc@system", 3) for runner in names(".msvc/runners"))
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write("matrix=" + json.dumps({"include": plan(names(".msvc/libraries"), legs)}) + "\n")
+          PY
+
+  libraries:
+    name: ${{ matrix.label }} (${{ matrix.os }})
+    needs: select
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.select.outputs.matrix) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-xlings
+      - run: mcpp toolchain default msvc@system && mcpp toolchain list
+      - env:
+          MODULES: ${{ matrix.modules }}
+        run: python3 tools/test_module.py --clean --timeout 30 $MODULES
