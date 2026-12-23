@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-223 libraries in 23 categories: 210 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+224 libraries in 23 categories: 211 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -482,7 +482,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Parsing and data formats · 17</summary>
+<summary>Parsing and data formats · 18</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -498,6 +498,7 @@ flowchart LR
 | libxml2 | `libxml2` | XML and HTML parsing, the tree, SAX and reader APIs, XPath, XInclude, C14N and schema validation | [`import mcpplibs.mwrap.libxml2;`](modules/libxml2/src/libxml2.cppm) | [2.15.4](https://gitlab.gnome.org/GNOME/libxml2) |
 | libyaml | `libyaml` | C library for parsing and emitting YAML 1.1 event streams and document trees | [`import mcpplibs.mwrap.libyaml;`](modules/libyaml/src/libyaml.cppm) | [0.2.7](https://github.com/yaml/libyaml) |
 | MD4C | `md4c` | CommonMark and GFM Markdown parsing | [`import mcpplibs.mwrap.md4c;`](modules/md4c/src/md4c.cppm) | [0.5.3](https://github.com/mity/md4c) |
+| PEGTL | `pegtl` | Parsing expression grammars as C++ types: rules, actions, controls, error messages, parse trees | [`import mcpplibs.mwrap.pegtl;`](modules/pegtl/src/pegtl.cppm) | [4.0.2](https://github.com/taocpp/PEGTL) |
 | pugixml | `pugixml` | XML: a DOM parser and writer with XPath 1.0 | [`import mcpplibs.mwrap.pugixml;`](modules/pugixml/src/pugixml.cppm) | [1.16](https://github.com/zeux/pugixml) |
 | simdjson | `simdjson` | SIMD-accelerated C++ JSON parser with DOM and on-demand APIs | [`import mcpplibs.mwrap.simdjson;`](modules/simdjson/src/simdjson.cppm) | [5.3.0](https://github.com/simdjson/simdjson) |
 | uriparser | `uriparser` | uriparser, strict URI parsing, resolution, normalization and query handling after RFC 3986 | [`import mcpplibs.mwrap.uriparser;`](modules/uriparser/src/uriparser.cppm) | [1.0.3](https://uriparser.github.io/) |

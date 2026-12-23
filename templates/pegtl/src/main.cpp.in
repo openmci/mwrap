@@ -1,0 +1,37 @@
+// {{project.name}}: a grammar for "1 + 2 + 39" through import mcpplibs.mwrap.pegtl.
+import std;
+import mcpplibs.mwrap.pegtl;
+
+namespace pegtl = tao::pegtl;
+
+namespace {
+struct number : pegtl::plus<pegtl::digit> {};
+struct plus : pegtl::pad<pegtl::one<'+'>, pegtl::space> {};
+struct sum : pegtl::seq<pegtl::list_must<number, plus>, pegtl::eof> {};
+
+template <class Rule>
+struct action : pegtl::nothing<Rule> {};
+
+template <>
+struct action<number> {
+    template <class Input>
+    static void apply(const Input& in, int& total) {
+        total += std::stoi(in.string());
+    }
+};
+}  // namespace
+
+int main() {
+    int total = 0;
+    pegtl::view_input good("1 + 2 + 39");
+    if (!pegtl::parse<sum, action>(good, total)) return 1;
+    std::println("the sum is {}", total);
+    try {
+        pegtl::text_view_input bad("1 + two");
+        int ignored = 0;
+        pegtl::parse<sum, action>(bad, ignored);
+    } catch (const pegtl::parse_error_base& e) {
+        std::println("error: {}", e.what());
+    }
+    return total == 42 ? 0 : 1;
+}

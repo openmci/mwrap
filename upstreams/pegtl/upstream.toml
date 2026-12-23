@@ -1,0 +1,17 @@
+# Where modules/pegtl comes from. tools/check_repo.py checks the documents below.
+name     = "PEGTL"
+version  = "4.0.2"
+license  = "BSL-1.0"
+source   = "https://github.com/taocpp/PEGTL/archive/refs/tags/4.0.2.tar.gz"
+sha256   = "0fe55b672cbeaa4dc047b7658f0a5d6aae0d94a5ee25727d25df43f148fc8709"
+provider = "compat.pegtl@4.0.2"
+
+[[document]]
+path   = "pegtl/LICENSE_1_0.txt"
+source = "https://github.com/taocpp/PEGTL/blob/4.0.2/LICENSE_1_0.txt"
+sha256 = "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+
+[[document]]
+path   = "pegtl/README.md"
+source = "https://github.com/taocpp/PEGTL/blob/4.0.2/README.md"
+sha256 = "2c11ef1c40457d4424b89322a283ec4f1170e63b2eacde463267cd01cb4e11e7"

@@ -1,0 +1,3 @@
+[template]
+description  = "Parsing with import mcpplibs.mwrap.pegtl: a sum of numbers, with an action and an error position"
+post_message = "Run `mcpp run`."

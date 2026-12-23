@@ -1,0 +1,125 @@
+PEGTL 4.0.2: two faults that stop its headers from compiling, both needed by the module.
+
+1. file_input and read_input (so <tao/pegtl.hpp> itself) read a file through resize_uninitialized.hpp, which names a
+   private member of std::vector that libc++ 23 no longer has (a compile error), and which calls functions of an
+   anonymous namespace from templates (an importer cannot instantiate that). Backported from upstream's main:
+   std::string::resize_and_overwrite, and no inclusion of that header.
+2. extra/raw_string.hpp declares internal::remove_first_state as a variadic rule, while control/remove_first_state.hpp
+   (which extra/parse_tree.hpp includes) declares internal::remove_first_state as a class template of one control: a
+   unit cannot include both, and the module includes both. The rule of raw_string, an internal name, is renamed.
+
+--- a/include/tao/pegtl/extra/internal/remove_first_state.hpp
++++ b/include/tao/pegtl/extra/internal/remove_first_state.hpp
+@@ -20,19 +20,19 @@
+    namespace internal
+    {
+       template< typename... Rules >
+-      struct remove_first_state
+-         : remove_first_state< seq< Rules... > >
++      struct raw_string_remove_first_state
++         : raw_string_remove_first_state< seq< Rules... > >
+       {};
+ 
+       template<>
+-      struct remove_first_state<>
++      struct raw_string_remove_first_state<>
+          : success
+       {};
+ 
+       template< typename Rule >
+-      struct remove_first_state< Rule >
++      struct raw_string_remove_first_state< Rule >
+       {
+-         using rule_t = remove_first_state;
++         using rule_t = raw_string_remove_first_state;
+          using subs_t = type_list< Rule >;
+ 
+          template< apply_mode A,
+@@ -49,17 +49,17 @@
+       };
+ 
+       template< typename... Rules >
+-      inline constexpr bool enable_control< remove_first_state< Rules... > > = false;
++      inline constexpr bool enable_control< raw_string_remove_first_state< Rules... > > = false;
+ 
+    }  // namespace internal
+ 
+    // template< typename... Rules >
+-   // struct remove_first_state
+-   //    : internal::remove_first_state< Rules... >
++   // struct raw_string_remove_first_state
++   //    : internal::raw_string_remove_first_state< Rules... >
+    // {};
+ 
+    template< typename Name, typename... Rules >
+-   struct analyze_traits< Name, internal::remove_first_state< Rules... > >
++   struct analyze_traits< Name, internal::raw_string_remove_first_state< Rules... > >
+       : analyze_seq_traits< Rules... >
+    {};
+ 
+--- a/include/tao/pegtl/extra/raw_string.hpp
++++ b/include/tao/pegtl/extra/raw_string.hpp
+@@ -17,7 +17,7 @@
+ {
+    template< char Open, char Marker, char Close, typename... Contents >
+    struct raw_string
+-      : internal::raw_string< Open, Marker, Close, internal::until< internal::at_raw_string_close< Marker, Close >, internal::remove_first_state< Contents... > > >
++      : internal::raw_string< Open, Marker, Close, internal::until< internal::at_raw_string_close< Marker, Close >, internal::raw_string_remove_first_state< Contents... > > >
+    {
+       // struct content;
+    };
+--- a/include/tao/pegtl/internal/read_file_stdio.hpp
++++ b/include/tao/pegtl/internal/read_file_stdio.hpp
+@@ -6,19 +6,14 @@
+ #define TAO_PEGTL_INTERNAL_READ_FILE_STDIO_HPP
+ 
+ #include <cstdio>
++#include <exception>
+ #include <filesystem>
+ #include <memory>
+ #include <string>
+ #include <utility>
+ 
+-#if !defined( __cpp_exceptions )
+-#include <exception>
+-#endif
+-
+ #include "../config.hpp"
+ 
+-#include "resize_uninitialized.hpp"
+-
+ namespace TAO_PEGTL_NAMESPACE::internal
+ {
+    [[nodiscard]] inline std::FILE* read_file_open( const std::filesystem::path& path )
+@@ -124,8 +119,29 @@
+       {
+          std::string nrv;
+          if( const std::size_t s = size(); s > 0 ) {
+-            resize_uninitialized( nrv, s );
+-            read_impl( nrv.data(), nrv.size() );
++#if defined( __cpp_exceptions )
++            std::exception_ptr ep;
++
++            nrv.resize_and_overwrite( s, [ this, &ep ]( char* buffer, const std::size_t length ) -> std::size_t {
++               try {
++                  read_impl( buffer, length );
++                  return length;
++               }
++               catch( ... ) {
++                  ep = std::current_exception();
++                  return 0;
++               }
++            } );
++
++            if( ep ) {
++               std::rethrow_exception( ep );
++            }
++#else
++            nrv.resize_and_overwrite( s, [ this ]( char* buffer, const std::size_t length ) {
++               read_impl( buffer, length );
++               return length;
++            } );
++#endif
+          }
+          return nrv;
+       }

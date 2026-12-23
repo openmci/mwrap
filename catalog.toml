@@ -2678,3 +2678,14 @@ category              = "ui"
 kind                  = "builtin"
 upstream              = "4.13.4"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "pegtl"
+title                 = "PEGTL"
+summary               = "Parsing expression grammars as C++ types: rules, actions, controls, error messages, parse trees"
+summary_zh            = "用 C++ 类型写解析表达式文法（PEG）：规则、动作、控制、错误信息、解析树"
+homepage              = "https://github.com/taocpp/PEGTL"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "4.0.2"
+associate-maintainers = ["Sunrisepeak"]
