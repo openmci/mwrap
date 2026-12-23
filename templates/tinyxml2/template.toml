@@ -1,0 +1,3 @@
+[template]
+description  = "TinyXML-2 with import mcpplibs.mwrap.tinyxml2: parse, change and print a document"
+post_message = "Run `mcpp run`."

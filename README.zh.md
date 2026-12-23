@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 212 个库，23 个分类：内置 199 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 213 个库，23 个分类：内置 200 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -460,7 +460,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>解析与数据格式 · 17</summary>
+<summary>解析与数据格式 · 18</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -478,6 +478,7 @@ flowchart LR
 | MD4C | `md4c` | CommonMark 与 GFM Markdown 解析 | [`import mcpplibs.mwrap.md4c;`](modules/md4c/src/md4c.cppm) | [0.5.3](https://github.com/mity/md4c) |
 | pugixml | `pugixml` | XML：DOM 的解析与写出，带 XPath 1.0 | [`import mcpplibs.mwrap.pugixml;`](modules/pugixml/src/pugixml.cppm) | [1.16](https://github.com/zeux/pugixml) |
 | simdjson | `simdjson` | SIMD 加速的高性能 C++ JSON 解析库，提供 DOM 与 On-Demand API | [`import mcpplibs.mwrap.simdjson;`](modules/simdjson/src/simdjson.cppm) | [5.3.0](https://github.com/simdjson/simdjson) |
+| TinyXML-2 | `tinyxml2` | 小型 DOM 风格的 XML 解析与输出库 | [`import mcpplibs.mwrap.tinyxml2;`](modules/tinyxml2/src/tinyxml2.cppm) | [11.0.0](https://github.com/leethomason/tinyxml2) |
 | uriparser | `uriparser` | uriparser：严格按 RFC 3986 解析、解析相对引用、规范化 URI 与处理查询串 | [`import mcpplibs.mwrap.uriparser;`](modules/uriparser/src/uriparser.cppm) | [1.0.3](https://uriparser.github.io/) |
 | yaml-cpp | `yaml_cpp` | C++ YAML 1.2 解析、生成与事件流 API 库 | [`import mcpplibs.mwrap.yaml_cpp;`](modules/yaml_cpp/src/yaml_cpp.cppm) | [0.9.0](https://github.com/jbeder/yaml-cpp) |
 | yyjson | `yyjson` | 高性能 ANSI C JSON 解析与写出库，支持 JSON Pointer 与 Merge Patch | [`import mcpplibs.mwrap.yyjson;`](modules/yyjson/src/yyjson.cppm) | [0.13.0](https://github.com/ibireme/yyjson) |

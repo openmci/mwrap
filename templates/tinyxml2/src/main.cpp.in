@@ -1,0 +1,20 @@
+// {{project.name}}: TinyXML-2 through import mcpplibs.mwrap.tinyxml2.
+#include <iostream>
+import mcpplibs.mwrap.tinyxml2;
+
+int main() {
+    tinyxml2::XMLDocument document;
+    if (document.Parse("<shelf><book price='12'>C</book><book price='30'>C++</book></shelf>") != tinyxml2::XML_SUCCESS) {
+        std::cerr << document.ErrorStr() << '\n';
+        return 1;
+    }
+    int total = 0;
+    for (tinyxml2::XMLElement* book = document.RootElement()->FirstChildElement("book"); book;
+         book = book->NextSiblingElement("book"))
+        total += book->IntAttribute("price");
+    document.RootElement()->SetAttribute("total", total);
+    tinyxml2::XMLPrinter printer;
+    document.Print(&printer);
+    std::cout << printer.CStr();
+    return total == 42 ? 0 : 1;
+}

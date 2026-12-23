@@ -1,0 +1,18 @@
+# compat.tinyxml2 by itself, through its header.
+[package]
+name    = "tinyxml2-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.tinyxml2 = "11.0.0"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+# The sources are beside this manifest; a directory with a manifest of its own is another project.
+discover = ["*.cpp"]
+
+# compat comes from this repository (docs/collection.md, "compat descriptors"), not from the published index.
+[indices]
+compat = { path = "../../../../mcpp/index" }

@@ -1,0 +1,14 @@
+# The export audit (tools/surface.py check tinyxml2).
+# The global constants tinyxml2.h declares `static const` are declared again in mcpplibs::mwrap::tinyxml2.
+headers  = ["tinyxml2-11.0.0/tinyxml2.h"]
+include  = ["tinyxml2-11.0.0"]
+prefixes = ["TINYXML2_", "TIXML"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["tinyxml2", ""]
+exclude-namespaces = []
+
+[skip]
+TINYXML2_LIB = "the export/visibility attribute of upstream's DLL build, not an interface"
+TIXMLASSERT = "the library's internal assertion, a build switch (define it before the header to replace it)"
+"tinyxml2::CreateUnlinkedNode" = "a private member template of XMLDocument; the audit reads its out-of-class definition"
