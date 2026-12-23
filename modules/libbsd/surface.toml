@@ -1,0 +1,23 @@
+# The export audit (tools/surface.py check libbsd).
+# libbsd's headers <bsd/...> and libmd's <md5.h>, which <bsd/md5.h> includes (`also`). <bsd/bsd.h> only includes
+# the others. On glibc some of these names are glibc's (arc4random, strlcpy, ...); the module exports them as
+# declared by whichever header declares them.
+headers  = ["libbsd-0.12.2/include/bsd/stdlib.h", "libbsd-0.12.2/include/bsd/string.h", "libbsd-0.12.2/include/bsd/stdio.h", "libbsd-0.12.2/include/bsd/unistd.h", "libbsd-0.12.2/include/bsd/wchar.h", "libbsd-0.12.2/include/bsd/err.h", "libbsd-0.12.2/include/bsd/getopt.h", "libbsd-0.12.2/include/bsd/grp.h", "libbsd-0.12.2/include/bsd/pwd.h", "libbsd-0.12.2/include/bsd/inttypes.h", "libbsd-0.12.2/include/bsd/libutil.h", "libbsd-0.12.2/include/bsd/nlist.h", "libbsd-0.12.2/include/bsd/readpassphrase.h", "libbsd-0.12.2/include/bsd/stringlist.h", "libbsd-0.12.2/include/bsd/timeconv.h", "libbsd-0.12.2/include/bsd/vis.h", "libbsd-0.12.2/include/bsd/md5.h", "libbsd-0.12.2/include/bsd/bitstring.h", "libbsd-0.12.2/include/bsd/netinet/ip_icmp.h", "libbsd-0.12.2/include/bsd/sys/bitstring.h", "libbsd-0.12.2/include/bsd/sys/cdefs.h", "libbsd-0.12.2/include/bsd/sys/endian.h", "libbsd-0.12.2/include/bsd/sys/param.h", "libbsd-0.12.2/include/bsd/sys/poll.h", "libbsd-0.12.2/include/bsd/sys/queue.h", "libbsd-0.12.2/include/bsd/sys/time.h", "libbsd-0.12.2/include/bsd/sys/tree.h", "../fc0f1eb6b6766470326f2c014693809190e67dba84274a6fbae9d4912d066706/libmd-1.3.0/include/md5.h"]
+include  = ["libbsd-0.12.2/include", "../fc0f1eb6b6766470326f2c014693809190e67dba84274a6fbae9d4912d066706/libmd-1.3.0/include"]
+prefixes = [""]
+defines  = ["LIBBSD_OPENBSD_VIS"]
+also     = [{ source = "https://libbsd.freedesktop.org/releases/libmd-1.3.0.tar.xz", sha256 = "fc0f1eb6b6766470326f2c014693809190e67dba84274a6fbae9d4912d066706" }]
+
+[skip]
+be16dec = "static inline (internal linkage); adapted as mcpplibs::mwrap::libbsd::be16dec"
+be16enc = "static inline (internal linkage); adapted as mcpplibs::mwrap::libbsd::be16enc"
+be32dec = "static inline (internal linkage); adapted as mcpplibs::mwrap::libbsd::be32dec"
+be32enc = "static inline (internal linkage); adapted as mcpplibs::mwrap::libbsd::be32enc"
+be64dec = "static inline (internal linkage); adapted as mcpplibs::mwrap::libbsd::be64dec"
+be64enc = "static inline (internal linkage); adapted as mcpplibs::mwrap::libbsd::be64enc"
+le16dec = "static inline (internal linkage); adapted as mcpplibs::mwrap::libbsd::le16dec"
+le16enc = "static inline (internal linkage); adapted as mcpplibs::mwrap::libbsd::le16enc"
+le32dec = "static inline (internal linkage); adapted as mcpplibs::mwrap::libbsd::le32dec"
+le32enc = "static inline (internal linkage); adapted as mcpplibs::mwrap::libbsd::le32enc"
+le64dec = "static inline (internal linkage); adapted as mcpplibs::mwrap::libbsd::le64dec"
+le64enc = "static inline (internal linkage); adapted as mcpplibs::mwrap::libbsd::le64enc"

@@ -1,0 +1,17 @@
+# compat.libbsd alone (with compat.libmd): what the descriptors build, linked and called, with no module.
+[package]
+name    = "libbsd-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.libbsd = "0.12.2"
+compat.libmd  = "1.3.0"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

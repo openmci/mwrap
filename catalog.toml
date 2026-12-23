@@ -2480,3 +2480,14 @@ category              = "ui"
 kind                  = "builtin"
 upstream              = "1.17.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libbsd"
+title                 = "libbsd"
+summary               = "The functions of the BSD C libraries for Linux: strlcpy, arc4random, getprogname, vis, humanize_number, queue and tree macros"
+summary_zh            = "面向 Linux 的 BSD C 库函数：strlcpy、arc4random、getprogname、vis、humanize_number、队列与树宏"
+homepage              = "https://libbsd.freedesktop.org"
+category              = "base"
+kind                  = "builtin"
+upstream              = "0.12.2"
+associate-maintainers = ["Sunrisepeak"]

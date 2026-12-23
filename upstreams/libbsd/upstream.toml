@@ -1,0 +1,17 @@
+# Where modules/libbsd comes from. tools/check_repo.py checks the documents below.
+name     = "libbsd"
+version  = "0.12.2"
+license  = "BSD-3-Clause AND BSD-2-Clause AND ISC AND MIT"
+source   = "https://libbsd.freedesktop.org/releases/libbsd-0.12.2.tar.xz"
+sha256   = "b88cc9163d0c652aaf39a99991d974ddba1c3a9711db8f1b5838af2a14731014"
+provider = "compat.libbsd@0.12.2"
+
+[[document]]
+path   = "libbsd/COPYING"
+source = "https://gitlab.freedesktop.org/libbsd/libbsd/-/raw/0.12.2/COPYING"
+sha256 = "978426553ab7b9cfb4503d98e578a77b8c3142c099100aa9791fd21be5a95f97"
+
+[[document]]
+path   = "libbsd/README"
+source = "https://gitlab.freedesktop.org/libbsd/libbsd/-/raw/0.12.2/README"
+sha256 = "a09e19251ce4c69d3fd4b5887aeaa46ee4723c43d7e99c54843891f9ab0832e3"

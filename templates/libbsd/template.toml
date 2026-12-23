@@ -1,0 +1,3 @@
+[template]
+description  = "libbsd with import mcpplibs.mwrap.libbsd: strlcpy, a random number and sizes for people"
+post_message = "Run `mcpp run`. Linux only."

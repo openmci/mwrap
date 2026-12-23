@@ -1,0 +1,14 @@
+#include <cstdio>
+
+import mcpplibs.mwrap.libbsd;
+
+using namespace mcpplibs::mwrap::libbsd::macros;
+
+int main() {
+    char name[16];
+    strlcpy(name, "libbsd through a module", sizeof name);
+    char size[8];
+    humanize_number(size, sizeof size, 123456789, "B", HN_AUTOSCALE, HN_DECIMAL);
+    std::printf("%s: %s, a roll of a die: %u\n", name, size, arc4random_uniform(6) + 1);
+    return 0;
+}
