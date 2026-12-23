@@ -1,0 +1,17 @@
+# Where modules/vk_bootstrap comes from. tools/check_repo.py checks the documents below.
+name     = "vk-bootstrap"
+version  = "1.4.357"
+license  = "MIT"
+source   = "https://github.com/charles-lunarg/vk-bootstrap/archive/refs/tags/v1.4.357.tar.gz"
+sha256   = "a2067ce34a27af8cce382d8a6b3e57ed88da7b63d9b7fc1f5a25286d60cd5b03"
+provider = "compat.vk-bootstrap@1.4.357"
+
+[[document]]
+path   = "vk_bootstrap/LICENSE.txt"
+source = "https://github.com/charles-lunarg/vk-bootstrap/blob/v1.4.357/LICENSE.txt"
+sha256 = "a95bc112b705a53d1ebd5f8121c4e36bb49770b1ee583cdeec312b4c3809b26e"
+
+[[document]]
+path   = "vk_bootstrap/README.md"
+source = "https://github.com/charles-lunarg/vk-bootstrap/blob/v1.4.357/README.md"
+sha256 = "a7220386c7beea40846b8b9521971dff87dd4efb17a9daf2b5db2ca9b3ce77ae"

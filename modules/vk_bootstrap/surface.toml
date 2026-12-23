@@ -1,0 +1,12 @@
+# The export audit (tools/surface.py check vk_bootstrap).
+# The Vulkan types in these headers are compat.vulkan-headers' (`also`); vkb::detail is the library's own.
+headers  = ["vk-bootstrap-1.4.357/src/VkBootstrap.h", "vk-bootstrap-1.4.357/src/VkBootstrapDispatch.h", "vk-bootstrap-1.4.357/src/VkBootstrapFeatureChain.h"]
+include  = ["vk-bootstrap-1.4.357/src", "../e87dce08116151f6b6d7de6b6faf41498e87e6cf848ff16fa3bd5402190ad4a3/Vulkan-Headers-vulkan-sdk-1.4.357.0/include"]
+prefixes = ["VKB_"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["vkb"]
+exclude-namespaces = ["vkb::detail"]
+also = [{ source = "https://github.com/KhronosGroup/Vulkan-Headers/archive/refs/tags/vulkan-sdk-1.4.357.0.tar.gz", sha256 = "e87dce08116151f6b6d7de6b6faf41498e87e6cf848ff16fa3bd5402190ad4a3" }]
+
+[skip]

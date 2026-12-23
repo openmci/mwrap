@@ -353,6 +353,7 @@ yoga        = { sources = ["modules/yoga/src/*.cppm"] }
 snappy      = { sources = ["modules/snappy/src/*.cppm"] }
 ada         = { sources = ["modules/ada/src/*.cppm"] }
 simdutf     = { sources = ["modules/simdutf/src/*.cppm"] }
+vk_bootstrap = { sources = ["modules/vk_bootstrap/src/*.cppm"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
 # from a member), and replaces the default.
@@ -1046,6 +1047,10 @@ compat.ada = { version = "4.1.1", patches = ["modules/ada/patches/0001-inline-li
 
 [feature-deps.simdutf]
 compat.simdutf = { version = "9.6.0", patches = ["modules/simdutf/patches/0001-external-linkage-for-modules.patch"], patch_root = "simdutf-9.6.0" }
+
+[feature-deps.vk_bootstrap]
+compat.vk-bootstrap = "1.4.357"
+compat.vulkan-headers = "1.4.357.0"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

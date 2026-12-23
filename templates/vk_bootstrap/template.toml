@@ -1,0 +1,3 @@
+[template]
+description  = "vk-bootstrap with import mcpplibs.mwrap.vk_bootstrap: a Vulkan instance and device"
+post_message = "Run `mcpp run`. It needs a Vulkan loader and driver to choose a device, and says so where there is none."

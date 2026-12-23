@@ -2623,3 +2623,14 @@ category              = "text"
 kind                  = "builtin"
 upstream              = "9.6.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "vk_bootstrap"
+title                 = "vk-bootstrap"
+summary               = "Vulkan instance, device, queue and swapchain setup without the boilerplate"
+summary_zh            = "省去样板代码的 Vulkan 实例、设备、队列与交换链初始化"
+homepage              = "https://github.com/charles-lunarg/vk-bootstrap"
+category              = "graphics"
+kind                  = "builtin"
+upstream              = "1.4.357"
+associate-maintainers = ["Sunrisepeak"]

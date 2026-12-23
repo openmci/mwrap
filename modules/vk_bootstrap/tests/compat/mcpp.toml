@@ -1,0 +1,19 @@
+# compat.vk-bootstrap by itself, through its headers.
+[package]
+name    = "vk_bootstrap-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.vk-bootstrap = "1.4.357"
+compat.vulkan-headers = "1.4.357.0"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+# The sources are beside this manifest; a directory with a manifest of its own is another project.
+discover = ["*.cpp"]
+
+# compat comes from this repository (docs/collection.md, "compat descriptors"), not from the published index.
+[indices]
+compat = { path = "../../../../mcpp/index" }

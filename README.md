@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-218 libraries in 23 categories: 205 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+219 libraries in 23 categories: 206 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -181,7 +181,7 @@ flowchart LR
 | zlib | `zlib` | Deflate compression and gzip/zlib streams | [`import mcpplibs.mwrap.zlib;`](modules/zlib/src/zlib.cppm) | [1.4](https://github.com/madler/zlib) |
 
 <details>
-<summary>3D graphics and GPU · 9</summary>
+<summary>3D graphics and GPU · 10</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -193,6 +193,7 @@ flowchart LR
 | raylib | `raylib` | A simple library to learn videogame programming: windows, 2D and 3D drawing, audio and input | [`import mcpplibs.mwrap.raylib;`](modules/raylib/src/raylib.cppm) | [6.2](https://www.raylib.com) |
 | SPIRV-Reflect | `spirv_reflect` | Khronos reflection library for SPIR-V shader modules, descriptor sets and push constants | [`import mcpplibs.mwrap.spirv_reflect;`](modules/spirv_reflect/src/spirv_reflect.cppm) | [1.4.357.0](https://github.com/KhronosGroup/SPIRV-Reflect) |
 | tinyobjloader | `tinyobjloader` | Tiny single-header C++ Wavefront .obj and .mtl loader | [`import mcpplibs.mwrap.tinyobjloader;`](modules/tinyobjloader/src/tinyobjloader.cppm) | [2.0.1](https://github.com/tinyobjloader/tinyobjloader) |
+| vk-bootstrap | `vk_bootstrap` | Vulkan instance, device, queue and swapchain setup without the boilerplate | [`import mcpplibs.mwrap.vk_bootstrap;`](modules/vk_bootstrap/src/vk_bootstrap.cppm) | [1.4.357](https://github.com/charles-lunarg/vk-bootstrap) |
 | volk | `volk` | A meta-loader for Vulkan: the functions loaded at run time, without linking the loader | [`import mcpplibs.mwrap.volk;`](modules/volk/src/volk.cppm) | [1.4.357.0](https://github.com/zeux/volk) |
 
 </details>

@@ -1,0 +1,24 @@
+// {{project.name}}: vk-bootstrap through import mcpplibs.mwrap.vk_bootstrap.
+#include <vulkan/vulkan_core.h>
+
+#include <iostream>
+#include <string>
+#include <system_error>
+import mcpplibs.mwrap.vk_bootstrap;
+
+int main() {
+    auto instance = vkb::InstanceBuilder{}.set_app_name("{{project.name}}").require_api_version(1, 1).set_headless().build();
+    if (!instance) {
+        std::cout << "no Vulkan here: " << instance.error().message() << '\n';
+        return 0;
+    }
+    auto physical = vkb::PhysicalDeviceSelector{*instance}.select();
+    if (!physical) {
+        std::cout << "no suitable device: " << physical.error().message() << '\n';
+    } else if (auto device = vkb::DeviceBuilder{*physical}.build()) {
+        std::cout << "device: " << physical->name << '\n';
+        vkb::destroy_device(*device);
+    }
+    vkb::destroy_instance(*instance);
+    return 0;
+}
