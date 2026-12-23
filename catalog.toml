@@ -2491,3 +2491,14 @@ category              = "parsing"
 kind                  = "builtin"
 upstream              = "1.1.45"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "nats_c"
+title                 = "nats.c"
+summary               = "The C client of the NATS messaging system, JetStream included"
+summary_zh            = "NATS 消息系统的官方 C 客户端，含 JetStream"
+homepage              = "https://github.com/nats-io/nats.c"
+category              = "net"
+kind                  = "builtin"
+upstream              = "3.15.0"
+associate-maintainers = ["Sunrisepeak"]

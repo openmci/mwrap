@@ -1,0 +1,10 @@
+# The export audit (tools/surface.py check nats_c).
+# Every name of the three installed headers is audited. The libuv and libevent adapter headers are
+# not part of compat.nats-c.
+headers  = ["nats.c-3.15.0/src/nats.h", "nats.c-3.15.0/src/status.h", "nats.c-3.15.0/src/version.h"]
+include  = ["nats.c-3.15.0/src"]
+prefixes = [""]
+defines  = ["NATS_STATIC"]
+
+[skip]
+microError_Code = "declared in <nats/nats.h>, defined nowhere in nats.c"

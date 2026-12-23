@@ -1,0 +1,17 @@
+# Where modules/nats_c comes from. tools/check_repo.py checks the documents below.
+name     = "nats.c"
+version  = "3.15.0"
+license  = "Apache-2.0"
+source   = "https://github.com/nats-io/nats.c/archive/refs/tags/v3.15.0.tar.gz"
+sha256   = "aed133ecf121b0ec454c9d28d34edab41898f56a67dacce09a1a645e84c0edfe"
+provider = "compat.nats-c@3.15.0"
+
+[[document]]
+path   = "nats_c/LICENSE"
+source = "https://github.com/nats-io/nats.c/blob/v3.15.0/LICENSE"
+sha256 = "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+
+[[document]]
+path   = "nats_c/README.md"
+source = "https://github.com/nats-io/nats.c/blob/v3.15.0/README.md"
+sha256 = "509dd2aed372ed403694f15dc2f8fff7ee40440f8cc865870e09276504c22da9"

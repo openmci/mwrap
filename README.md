@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-206 libraries in 23 categories: 193 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+207 libraries in 23 categories: 194 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -432,7 +432,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Networking · 27</summary>
+<summary>Networking · 28</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -454,6 +454,7 @@ flowchart LR
 | libwebsockets | `libwebsockets` | HTTP/1.1, HTTP/2 and WebSocket clients and servers; TLS as a sub-feature | [`import mcpplibs.mwrap.libwebsockets;`](modules/libwebsockets/src/libwebsockets.cppm) | [5.1.0](https://libwebsockets.org) |
 | llhttp | `llhttp` | HTTP/1.1 parser of Node.js: requests, responses, chunked bodies, upgrades, through callbacks | [`import mcpplibs.mwrap.llhttp;`](modules/llhttp/src/llhttp.cppm) | [9.5.0](https://github.com/nodejs/llhttp) |
 | MiniUPnPc | `miniupnpc` | UPnP client for a home router: find the gateway, read its external address, add port mappings | [`import mcpplibs.mwrap.miniupnpc;`](modules/miniupnpc/src/miniupnpc.cppm) | [2.3.5](https://miniupnp.tuxfamily.org) |
+| nats.c | `nats_c` | The C client of the NATS messaging system, JetStream included | [`import mcpplibs.mwrap.nats_c;`](modules/nats_c/src/nats_c.cppm) | [3.15.0](https://github.com/nats-io/nats.c) |
 | nghttp2 | `nghttp2` | HTTP/2 framing, session state machine and HPACK header compression library in C | [`import mcpplibs.mwrap.nghttp2;`](modules/nghttp2/src/nghttp2.cppm) | [1.71.0](https://github.com/nghttp2/nghttp2) |
 | nghttp3 | `nghttp3` | HTTP/3 and QPACK (RFC 9114, RFC 9204) over any QUIC transport | [`import mcpplibs.mwrap.nghttp3;`](modules/nghttp3/src/nghttp3.cppm) | [1.19.0](https://nghttp2.org/nghttp3/) |
 | ngtcp2 | `ngtcp2` | The QUIC transport protocol (RFC 9000), with a TLS helper over OpenSSL | [`import mcpplibs.mwrap.ngtcp2;`](modules/ngtcp2/src/ngtcp2.cppm) | [1.26.0](https://github.com/ngtcp2/ngtcp2) |

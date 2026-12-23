@@ -1,0 +1,3 @@
+[template]
+description  = "nats.c with import mcpplibs.mwrap.nats_c: build a message and try a connection"
+post_message = "Run `mcpp run`; it reports whether a NATS server answers on localhost:4222."

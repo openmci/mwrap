@@ -1,0 +1,31 @@
+// {{project.name}}: nats.c through import mcpplibs.mwrap.nats_c.
+#include <cstdio>
+import mcpplibs.mwrap.nats_c;
+
+namespace macros = mcpplibs::mwrap::nats_c::macros;
+
+int main() {
+    std::printf("nats.c %s\n", nats_GetVersion());
+
+    // A connection opens the library itself; a message used without one needs this first.
+    if (nats_Open(-1) != NATS_OK) return 1;
+
+    natsMsg* message = nullptr;
+    if (natsMsg_Create(&message, "greetings", nullptr, "hello", 5) != NATS_OK) return 1;
+    natsMsgHeader_Set(message, "Sender", "{{project.name}}");
+
+    natsConnection* connection = nullptr;
+    const natsStatus status = natsConnection_ConnectTo(&connection, macros::NATS_DEFAULT_URL);
+    if (status == NATS_OK) {
+        natsConnection_PublishMsg(connection, message);
+        natsConnection_Flush(connection);
+        std::puts("published to the server");
+    } else {
+        std::printf("no server on %s: %s\n", macros::NATS_DEFAULT_URL, natsStatus_GetText(status));
+    }
+
+    natsConnection_Destroy(connection);
+    natsMsg_Destroy(message);
+    nats_Close();
+    return 0;
+}
