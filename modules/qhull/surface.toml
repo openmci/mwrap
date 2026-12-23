@@ -1,0 +1,25 @@
+# The export audit (tools/surface.py check qhull).
+# The headers of the reentrant library, libqhull_r. They share no prefix, so every name they declare or define
+# is audited (prefixes = [""]).
+headers  = ["qhull-8.0.2/src/libqhull_r/libqhull_r.h", "qhull-8.0.2/src/libqhull_r/geom_r.h", "qhull-8.0.2/src/libqhull_r/io_r.h", "qhull-8.0.2/src/libqhull_r/mem_r.h", "qhull-8.0.2/src/libqhull_r/merge_r.h", "qhull-8.0.2/src/libqhull_r/poly_r.h", "qhull-8.0.2/src/libqhull_r/qhull_ra.h", "qhull-8.0.2/src/libqhull_r/qset_r.h", "qhull-8.0.2/src/libqhull_r/random_r.h", "qhull-8.0.2/src/libqhull_r/stat_r.h", "qhull-8.0.2/src/libqhull_r/user_r.h"]
+include  = ["qhull-8.0.2/src"]
+prefixes = [""]
+
+[skip]
+DEFcountT = "the guard of a forward declaration repeated in several headers"
+DEFqhT = "the guard of a forward declaration repeated in several headers"
+DEFqhstatT = "the guard of a forward declaration repeated in several headers"
+DEFsetT = "the guard of a forward declaration repeated in several headers"
+qhDEFgeom = "the include guard of a header"
+qhDEFio = "the include guard of a header"
+qhDEFlibqhull = "the include guard of a header"
+qhDEFmem = "the include guard of a header"
+qhDEFmerge = "the include guard of a header"
+qhDEFpoly = "the include guard of a header"
+qhDEFqhulla = "the include guard of a header"
+qhDEFrandom = "the include guard of a header"
+qhDEFset = "the include guard of a header"
+qhDEFstat = "the include guard of a header"
+qhDEFuser = "the include guard of a header"
+qh_initbuffers = "declared by a header of libqhull_r and defined by no source of it"
+qh_undo_newfacets = "declared by a header of libqhull_r and defined by no source of it"

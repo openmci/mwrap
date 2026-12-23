@@ -2469,3 +2469,14 @@ category              = "graphics"
 kind                  = "builtin"
 upstream              = "0.25.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "qhull"
+title                 = "Qhull"
+summary               = "Convex hulls, Delaunay triangulations, Voronoi diagrams and halfspace intersections"
+summary_zh            = "凸包、Delaunay 三角剖分、Voronoi 图与半空间交"
+homepage              = "http://www.qhull.org/"
+category              = "geometry"
+kind                  = "builtin"
+upstream              = "2020.2"
+associate-maintainers = ["Sunrisepeak"]

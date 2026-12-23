@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-204 libraries in 23 categories: 191 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+205 libraries in 23 categories: 192 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -313,7 +313,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Geometry, physics and animation · 10</summary>
+<summary>Geometry, physics and animation · 11</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -325,6 +325,7 @@ flowchart LR
 | Manifold | `manifold` | Robust mesh Boolean operations | [`import mcpplibs.mwrap.manifold;`](modules/manifold/src/manifold.cppm) | [3.5.5](https://github.com/elalish/manifold) |
 | meshoptimizer | `meshoptimizer` | Mesh optimization for GPU rendering | [`import mcpplibs.mwrap.meshoptimizer;`](modules/meshoptimizer/src/meshoptimizer.cppm) | [1.3](https://github.com/zeux/meshoptimizer) |
 | nanoflann | `nanoflann` | k-d trees for nearest-neighbour and radius search in any number of dimensions, header only | [`import mcpplibs.mwrap.nanoflann;`](modules/nanoflann/src/nanoflann.cppm) | [2.1.1](https://github.com/jlblancoc/nanoflann) |
+| Qhull | `qhull` | Convex hulls, Delaunay triangulations, Voronoi diagrams and halfspace intersections | [`import mcpplibs.mwrap.qhull;`](modules/qhull/src/qhull.cppm) | [2020.2](http://www.qhull.org/) |
 | Recast & Detour | `recastnavigation` | Navigation meshes and pathfinding | [`import mcpplibs.mwrap.recastnavigation;`](modules/recastnavigation/src/recastnavigation.cppm) | [1.6.0](https://github.com/recastnavigation/recastnavigation) |
 | TinyGLTF | `tinygltf` | C11 glTF 2.0 loader and writer with arena allocation and strict validation | [`import mcpplibs.mwrap.tinygltf;`](modules/tinygltf/src/tinygltf.cppm) | [3.1.0](https://github.com/syoyo/tinygltf) |
 

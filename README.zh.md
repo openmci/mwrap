@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 204 个库，23 个分类：内置 191 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 205 个库，23 个分类：内置 192 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -301,7 +301,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>几何、物理与动画 · 10</summary>
+<summary>几何、物理与动画 · 11</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -313,6 +313,7 @@ flowchart LR
 | Manifold | `manifold` | 稳健的网格布尔运算 | [`import mcpplibs.mwrap.manifold;`](modules/manifold/src/manifold.cppm) | [3.5.5](https://github.com/elalish/manifold) |
 | meshoptimizer | `meshoptimizer` | 面向 GPU 渲染的网格优化 | [`import mcpplibs.mwrap.meshoptimizer;`](modules/meshoptimizer/src/meshoptimizer.cppm) | [1.3](https://github.com/zeux/meshoptimizer) |
 | nanoflann | `nanoflann` | k-d 树：任意维度的最近邻与半径搜索，只有头文件 | [`import mcpplibs.mwrap.nanoflann;`](modules/nanoflann/src/nanoflann.cppm) | [2.1.1](https://github.com/jlblancoc/nanoflann) |
+| Qhull | `qhull` | 凸包、Delaunay 三角剖分、Voronoi 图与半空间交 | [`import mcpplibs.mwrap.qhull;`](modules/qhull/src/qhull.cppm) | [2020.2](http://www.qhull.org/) |
 | Recast & Detour | `recastnavigation` | 导航网格与寻路 | [`import mcpplibs.mwrap.recastnavigation;`](modules/recastnavigation/src/recastnavigation.cppm) | [1.6.0](https://github.com/recastnavigation/recastnavigation) |
 | TinyGLTF | `tinygltf` | 纯 C11 实现的 glTF 2.0 读写库，支持内存池分配与严格校验 | [`import mcpplibs.mwrap.tinygltf;`](modules/tinygltf/src/tinygltf.cppm) | [3.1.0](https://github.com/syoyo/tinygltf) |
 

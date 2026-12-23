@@ -1,0 +1,17 @@
+# Where modules/qhull comes from. tools/check_repo.py checks the documents below.
+name     = "Qhull"
+version  = "2020.2"
+license  = "Qhull"
+source   = "https://github.com/qhull/qhull/archive/refs/tags/v8.0.2.tar.gz"
+sha256   = "8774e9a12c70b0180b95d6b0b563c5aa4bea8d5960c15e18ae3b6d2521d64f8b"
+provider = "compat.qhull@2020.2"
+
+[[document]]
+path   = "qhull/COPYING.txt"
+source = "https://github.com/qhull/qhull/blob/v8.0.2/COPYING.txt"
+sha256 = "106d55c931fd6a84822e5345d900273d059f1c27310d02567ccb313c5d18c55d"
+
+[[document]]
+path   = "qhull/README.txt"
+source = "https://github.com/qhull/qhull/blob/v8.0.2/README.txt"
+sha256 = "202424d3ba8c2059603716ce4e0155962ba3d2da0439b394acfbe0334e7a1874"

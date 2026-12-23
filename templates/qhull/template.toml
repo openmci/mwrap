@@ -1,0 +1,3 @@
+[template]
+description  = "Qhull with import mcpplibs.mwrap.qhull: the convex hull of a cube"
+post_message = "Run `mcpp run`."

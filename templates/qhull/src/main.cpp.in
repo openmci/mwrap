@@ -1,0 +1,32 @@
+// {{project.name}}: Qhull through import mcpplibs.mwrap.qhull.
+#include <cstdio>
+#include <mwrap/qhull/macros.hpp>
+import mcpplibs.mwrap.qhull;
+
+using mcpplibs::mwrap::qhull::macros::coordT;
+
+int main() {
+    coordT points[9 * 3];
+    for (int i = 0; i < 8; ++i)
+        for (int axis = 0; axis < 3; ++axis) points[i * 3 + axis] = (i >> axis & 1) ? 1.0 : -1.0;
+    points[24] = points[25] = points[26] = 0.0;  // inside: not a vertex of the hull
+
+    qhT state{};
+    qhT* qh = &state;
+    qh_zero(qh, stderr);
+    QHULL_LIB_CHECK
+    char options[] = "qhull s";
+    if (qh_new_qhull(qh, 3, 9, points, 0, options, nullptr, stderr) != 0) return 1;
+    qh_getarea(qh, qh->facet_list);
+    std::printf("%d faces, %d vertices, area %.1f, volume %.1f\n", qh->num_facets, qh->num_vertices,
+                qh->totarea, qh->totvol);
+
+    facetT* facet;
+    FORALLfacets
+        std::printf("  normal (%g, %g, %g)\n", facet->normal[0], facet->normal[1], facet->normal[2]);
+
+    qh_freeqhull(qh, 0);
+    int current = 0, total = 0;
+    qh_memfreeshort(qh, &current, &total);
+    return total == 0 ? 0 : 1;
+}
