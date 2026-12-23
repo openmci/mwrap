@@ -2502,3 +2502,14 @@ category              = "crypto"
 kind                  = "builtin"
 upstream              = "0.7.2"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "sqlitecpp"
+title                 = "SQLiteCpp"
+summary               = "SQLiteC++, RAII C++ classes over SQLite: databases, statements, transactions"
+summary_zh            = "SQLiteC++：SQLite 的 RAII 风格 C++ 封装（数据库、语句、事务）"
+homepage              = "https://github.com/SRombauts/SQLiteCpp"
+category              = "database"
+kind                  = "builtin"
+upstream              = "3.3.3"
+associate-maintainers = ["Sunrisepeak"]

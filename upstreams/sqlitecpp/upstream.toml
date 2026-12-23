@@ -1,0 +1,17 @@
+# Where modules/sqlitecpp comes from. tools/check_repo.py checks the documents below.
+name     = "SQLiteCpp"
+version  = "3.3.3"
+license  = "MIT"
+source   = "https://github.com/SRombauts/SQLiteCpp/archive/refs/tags/3.3.3.tar.gz"
+sha256   = "33bd4372d83bc43117928ee842be64d05e7807f511b5195f85d30015cad9cac6"
+provider = "compat.sqlitecpp@3.3.3"
+
+[[document]]
+path   = "sqlitecpp/LICENSE.txt"
+source = "https://github.com/SRombauts/SQLiteCpp/blob/3.3.3/LICENSE.txt"
+sha256 = "a16149966042207bfc968dd1081403d43a37a6264fe31c7b1a7960dbb0e716b9"
+
+[[document]]
+path   = "sqlitecpp/README.md"
+source = "https://github.com/SRombauts/SQLiteCpp/blob/3.3.3/README.md"
+sha256 = "dce97c3678ea89f0534f79e5546f4be806a4bbb5db24dcd5e4b1fe21c55c6fce"

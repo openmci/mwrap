@@ -1,0 +1,3 @@
+[template]
+description  = "SQLite with import mcpplibs.mwrap.sqlitecpp: a table, a transaction and a query"
+post_message = "Run `mcpp run`, or `mcpp run -- <database file>`."

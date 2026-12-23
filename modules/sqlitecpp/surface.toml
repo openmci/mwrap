@@ -1,0 +1,14 @@
+# The export audit (tools/surface.py check sqlitecpp).
+# SQLITECPP_ASSERT stays a macro, in <mwrap/sqlitecpp/macros.hpp>.
+headers  = ["SQLiteCpp-3.3.3/include/SQLiteCpp/SQLiteCpp.h", "SQLiteCpp-3.3.3/include/SQLiteCpp/Assertion.h", "SQLiteCpp-3.3.3/include/SQLiteCpp/Backup.h", "SQLiteCpp-3.3.3/include/SQLiteCpp/Column.h", "SQLiteCpp-3.3.3/include/SQLiteCpp/Database.h", "SQLiteCpp-3.3.3/include/SQLiteCpp/Exception.h", "SQLiteCpp-3.3.3/include/SQLiteCpp/ExecuteMany.h", "SQLiteCpp-3.3.3/include/SQLiteCpp/Savepoint.h", "SQLiteCpp-3.3.3/include/SQLiteCpp/Statement.h", "SQLiteCpp-3.3.3/include/SQLiteCpp/Transaction.h", "SQLiteCpp-3.3.3/include/SQLiteCpp/VariadicBind.h", "SQLiteCpp-3.3.3/include/SQLiteCpp/Utils.h"]
+include  = ["SQLiteCpp-3.3.3/include"]
+prefixes = ["SQLITECPP_"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["SQLite"]
+exclude-namespaces = []
+
+[skip]
+SQLITECPP_API = "the spelling of a compiler attribute or of dllexport, used in the headers' declarations, not an interface"
+SQLITECPP_PURE_FUNC = "the spelling of a compiler attribute or of dllexport, used in the headers' declarations, not an interface"
+"SQLite::getColumns" = "the out-of-class definition of the member template Statement::getColumns, not a name of the namespace (tools/surface.py reads the definition as one)"

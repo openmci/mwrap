@@ -1,0 +1,26 @@
+// {{project.name}}: SQLite through import mcpplibs.mwrap.sqlitecpp.
+import std;
+import mcpplibs.mwrap.sqlitecpp;
+
+int main(int argc, char** argv) try {
+    SQLite::Database db(argc > 1 ? argv[1] : ":memory:", SQLite::OPEN_READWRITE | SQLite::OPEN_CREATE);
+    db.exec("CREATE TABLE IF NOT EXISTS score (name TEXT PRIMARY KEY, points INTEGER)");
+
+    SQLite::Transaction transaction(db);
+    SQLite::Statement insert(db, "INSERT OR REPLACE INTO score VALUES (?, ?)");
+    for (const auto& [name, points] : {std::pair{"ada", 97}, {"linus", 82}, {"grace", 91}}) {
+        insert.bind(1, name);
+        insert.bind(2, points);
+        insert.exec();
+        insert.reset();
+    }
+    transaction.commit();
+
+    SQLite::Statement query(db, "SELECT name, points FROM score ORDER BY points DESC");
+    while (query.executeStep())
+        std::println("{:<6} {}", query.getColumn(0).getString(), query.getColumn(1).getInt());
+    return 0;
+} catch (const SQLite::Exception& error) {
+    std::println(std::cerr, "sqlite: {}", error.what());
+    return 1;
+}
