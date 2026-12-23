@@ -5,16 +5,14 @@
 -- FreeType font importer.
 --
 -- Shape A (C-source compat, C++ flavour) plus generated forwarding headers.
--- The user writes `#include <msdfgen/msdfgen.h>` and
--- `#include <msdfgen/msdfgen-ext.h>`.
 --
--- WHY THE msdfgen/ PREFIX IS GENERATED.
--- Upstream keeps `msdfgen.h` and `msdfgen-ext.h` at the repository ROOT, but
--- every packaging of msdfgen (vcpkg, xmake-repo, distro packages) installs them
--- under `include/msdfgen/`, and that is what consumers' source actually says.
--- Building in place gives the root layout, so `mcpp_generated/msdfgen/*.h`
--- restores the conventional spelling. The raw `<msdfgen.h>` spelling keeps
--- working too -- the wrap directory is on the include path either way.
+-- WHAT A CONSUMER SEES.
+-- Upstream installs msdfgen.h, msdfgen-ext.h, core/, ext/ and
+-- msdfgen/msdfgen-config.h into include/msdfgen, and msdfgen.h and
+-- msdfgen-ext.h again one level up. The repository root holds more than that
+-- (main.cpp, include/resource.h), so it is not on the include path:
+-- `mcpp_generated/public` holds one forwarding header for each public one.
+-- Both `#include <msdfgen.h>` and `#include <msdfgen/msdfgen.h>` work.
 --
 -- WHICH SOURCES, AND WHY NOT ALL OF ext/.
 -- `core/` is dependency-free and always built. Of the four ext/ units only
@@ -54,6 +52,8 @@ package = {
                     CN     = "https://gitcode.com/mcpp-res/msdfgen/releases/download/1.13/msdfgen-1.13.tar.gz",
                 },
                 sha256 = "93cd1ad8918c1a78c5c96e82d4f4c77f0eb86c2e7e8579a0967e54196c4b7167",
+                -- 1: consumers get the public headers only (mcpp_generated/public).
+                revision = 1,
             },
         },
         macosx = { ref = "linux" },
@@ -63,7 +63,7 @@ package = {
     mcpp = {
         language     = "c++23",
         import_std   = false,
-        include_dirs = { "*", "mcpp_generated" },
+        include_dirs = { "mcpp_generated/public" },
         -- Shape E as well as A: msdfgen reaches its OWN config header through
         -- the same prefix (`core/base.h:7` does
         -- `#include <msdfgen/msdfgen-config.h>`), and CMake generates that file
@@ -87,7 +87,7 @@ package = {
         -- expression's continuation lines as new keys
         -- ("malformed mcpp segment near key 'ifndef'").
         generated_files = {
-            ["mcpp_generated/msdfgen/msdfgen-config.h"] = [==[
+            ["mcpp_generated/public/msdfgen/msdfgen-config.h"] = [==[
 #pragma once
 
 #define MSDFGEN_PUBLIC
@@ -103,19 +103,53 @@ package = {
 #define MSDFGEN_DISABLE_SVG
 #define MSDFGEN_DISABLE_PNG
 ]==],
-            -- The conventional install spelling. Upstream's own install does
-            -- exactly this (CMakeLists.txt:285-289 writes a global msdfgen.h
-            -- that forwards to msdfgen/msdfgen.h); here the direction is
-            -- reversed because the build happens in the source tree, where the
-            -- root header is the real one.
-            ["mcpp_generated/msdfgen/msdfgen.h"] = [==[
-#pragma once
-#include <msdfgen.h>
-]==],
-            ["mcpp_generated/msdfgen/msdfgen-ext.h"] = [==[
-#pragma once
-#include <msdfgen-ext.h>
-]==],
+            ["mcpp_generated/public/msdfgen.h"] = "#pragma once\n#include \"../../msdfgen-1.13/msdfgen.h\"\n",
+            ["mcpp_generated/public/msdfgen-ext.h"] = "#pragma once\n#include \"../../msdfgen-1.13/msdfgen-ext.h\"\n",
+            ["mcpp_generated/public/core/Bitmap.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/Bitmap.h\"\n",
+            ["mcpp_generated/public/core/Bitmap.hpp"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/Bitmap.hpp\"\n",
+            ["mcpp_generated/public/core/BitmapRef.hpp"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/BitmapRef.hpp\"\n",
+            ["mcpp_generated/public/core/Contour.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/Contour.h\"\n",
+            ["mcpp_generated/public/core/DistanceMapping.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/DistanceMapping.h\"\n",
+            ["mcpp_generated/public/core/EdgeColor.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/EdgeColor.h\"\n",
+            ["mcpp_generated/public/core/EdgeHolder.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/EdgeHolder.h\"\n",
+            ["mcpp_generated/public/core/MSDFErrorCorrection.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/MSDFErrorCorrection.h\"\n",
+            ["mcpp_generated/public/core/Projection.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/Projection.h\"\n",
+            ["mcpp_generated/public/core/Range.hpp"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/Range.hpp\"\n",
+            ["mcpp_generated/public/core/SDFTransformation.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/SDFTransformation.h\"\n",
+            ["mcpp_generated/public/core/Scanline.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/Scanline.h\"\n",
+            ["mcpp_generated/public/core/Shape.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/Shape.h\"\n",
+            ["mcpp_generated/public/core/ShapeDistanceFinder.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/ShapeDistanceFinder.h\"\n",
+            ["mcpp_generated/public/core/ShapeDistanceFinder.hpp"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/ShapeDistanceFinder.hpp\"\n",
+            ["mcpp_generated/public/core/SignedDistance.hpp"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/SignedDistance.hpp\"\n",
+            ["mcpp_generated/public/core/Vector2.hpp"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/Vector2.hpp\"\n",
+            ["mcpp_generated/public/core/YAxisOrientation.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/YAxisOrientation.h\"\n",
+            ["mcpp_generated/public/core/arithmetics.hpp"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/arithmetics.hpp\"\n",
+            ["mcpp_generated/public/core/base.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/base.h\"\n",
+            ["mcpp_generated/public/core/bitmap-interpolation.hpp"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/bitmap-interpolation.hpp\"\n",
+            ["mcpp_generated/public/core/contour-combiners.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/contour-combiners.h\"\n",
+            ["mcpp_generated/public/core/convergent-curve-ordering.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/convergent-curve-ordering.h\"\n",
+            ["mcpp_generated/public/core/edge-coloring.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/edge-coloring.h\"\n",
+            ["mcpp_generated/public/core/edge-segments.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/edge-segments.h\"\n",
+            ["mcpp_generated/public/core/edge-selectors.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/edge-selectors.h\"\n",
+            ["mcpp_generated/public/core/equation-solver.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/equation-solver.h\"\n",
+            ["mcpp_generated/public/core/export-svg.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/export-svg.h\"\n",
+            ["mcpp_generated/public/core/generator-config.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/generator-config.h\"\n",
+            ["mcpp_generated/public/core/msdf-error-correction.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/msdf-error-correction.h\"\n",
+            ["mcpp_generated/public/core/pixel-conversion.hpp"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/pixel-conversion.hpp\"\n",
+            ["mcpp_generated/public/core/rasterization.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/rasterization.h\"\n",
+            ["mcpp_generated/public/core/render-sdf.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/render-sdf.h\"\n",
+            ["mcpp_generated/public/core/save-bmp.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/save-bmp.h\"\n",
+            ["mcpp_generated/public/core/save-fl32.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/save-fl32.h\"\n",
+            ["mcpp_generated/public/core/save-rgba.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/save-rgba.h\"\n",
+            ["mcpp_generated/public/core/save-tiff.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/save-tiff.h\"\n",
+            ["mcpp_generated/public/core/sdf-error-estimation.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/sdf-error-estimation.h\"\n",
+            ["mcpp_generated/public/core/shape-description.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/core/shape-description.h\"\n",
+            ["mcpp_generated/public/ext/import-font.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/ext/import-font.h\"\n",
+            ["mcpp_generated/public/ext/import-svg.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/ext/import-svg.h\"\n",
+            ["mcpp_generated/public/ext/resolve-shape-geometry.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/ext/resolve-shape-geometry.h\"\n",
+            ["mcpp_generated/public/ext/save-png.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/ext/save-png.h\"\n",
+            ["mcpp_generated/public/msdfgen/msdfgen.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/msdfgen.h\"\n",
+            ["mcpp_generated/public/msdfgen/msdfgen-ext.h"] = "#pragma once\n#include \"../../../msdfgen-1.13/msdfgen-ext.h\"\n",
         },
         sources = {
             "*/core/*.cpp",
