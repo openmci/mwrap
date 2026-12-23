@@ -1,0 +1,3 @@
+[template]
+description  = "reproc with import mcpplibs.mwrap.reproc: run a command and read its output"
+post_message = "Run `mcpp run`."

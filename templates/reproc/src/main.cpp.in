@@ -1,0 +1,22 @@
+// {{project.name}}: a child process through import mcpplibs.mwrap.reproc.
+#include <cstdio>
+import mcpplibs.mwrap.reproc;
+
+int main() {
+#ifdef _WIN32
+    const char* argv[] = {"cmd", "/c", "echo hello from a child process", nullptr};
+#else
+    const char* argv[] = {"echo", "hello from a child process", nullptr};
+#endif
+    char* output = nullptr;
+    reproc_options options{};
+    options.deadline = 10000;
+    const int status = reproc_run_ex(argv, options, reproc_sink_string(&output), reproc_sink_string(&output));
+    if (status < 0) {
+        std::printf("error: %s\n", reproc_strerror(status));
+        return 1;
+    }
+    std::printf("exit status %d, output: %s", status, output ? output : "");
+    reproc_free(output);
+    return 0;
+}

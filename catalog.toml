@@ -2546,3 +2546,14 @@ category              = "parsing"
 kind                  = "builtin"
 upstream              = "1.8.3"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "reproc"
+title                 = "reproc"
+summary               = "Start child processes, feed them input, read their output, wait for them and stop them"
+summary_zh            = "启动子进程、写入输入、读取输出、等待与终止子进程"
+homepage              = "https://github.com/DaanDeMeyer/reproc"
+category              = "system"
+kind                  = "builtin"
+upstream              = "14.2.8"
+associate-maintainers = ["Sunrisepeak"]

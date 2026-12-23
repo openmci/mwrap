@@ -1,0 +1,17 @@
+# Where modules/reproc comes from. tools/check_repo.py checks the documents below.
+name     = "reproc"
+version  = "14.2.8"
+license  = "MIT"
+source   = "https://github.com/DaanDeMeyer/reproc/archive/refs/tags/14.2.8.tar.gz"
+sha256   = "27c3b452bfc419a2deda23969aa10c77909c4ff9e71c549eb65d09ae6aa7aa32"
+provider = "compat.reproc@14.2.8"
+
+[[document]]
+path   = "reproc/LICENSE"
+source = "https://github.com/DaanDeMeyer/reproc/blob/14.2.8/LICENSE"
+sha256 = "8f91afbe266bebac2cf1b220e0e67ace4cb9a97d2b21940abef20eb6691cfa91"
+
+[[document]]
+path   = "reproc/README.md"
+source = "https://github.com/DaanDeMeyer/reproc/blob/14.2.8/README.md"
+sha256 = "69a8bbd434359c9b9eda7c192d7dbe46a32395055d34cbb18b31ca6bc61bc9d4"

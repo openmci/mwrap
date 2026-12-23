@@ -1,0 +1,6 @@
+# The export audit (tools/surface.py check reproc).
+headers  = ["reproc-14.2.8/reproc/include/reproc/reproc.h", "reproc-14.2.8/reproc/include/reproc/drain.h", "reproc-14.2.8/reproc/include/reproc/run.h"]
+include  = ["reproc-14.2.8/reproc/include"]
+prefixes = ["reproc_", "REPROC_"]
+
+[skip]
