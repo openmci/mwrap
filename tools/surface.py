@@ -35,6 +35,10 @@ target/upstreams/ and checked against the recorded SHA-256. For a library whose 
 is another package (a certified third party), `upstream` in surface.toml names the archive
 directly: upstream = { source = "...", sha256 = "..." }.
 
+Where a library's public headers are partly another package's (Xlib's <X11/X.h> is xorgproto's), `also` names that
+package's archive as well: also = [{ source = "...", sha256 = "..." }]. It is fetched and checked the same way, and
+`headers` and `include` reach its files as `../<sha256>/<path inside it>`.
+
 The headers are read through the C preprocessor ($CC, or cc): declarations come from `cc -E`
 (only the lines of the listed headers), macros from `cc -E -dD`. A name is
 
@@ -128,7 +132,10 @@ def archive_of(lib: str, config: dict) -> Path:
         record = load_toml(ROOT / "upstreams" / lib / "upstream.toml")
     if not record.get("sha256"):
         raise SystemExit(f"{lib}: the upstream record names no archive sha256 to read the headers from")
-    return fetch(record["source"], record["sha256"])
+    directory = fetch(record["source"], record["sha256"])
+    for more in config.get("also", []):  # beside it, so that `../<sha256>/` leads from one to the other
+        fetch(more["source"], more["sha256"])
+    return directory
 
 
 # ---------------------------------------------------------------------------- the headers
