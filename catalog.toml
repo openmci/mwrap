@@ -2568,3 +2568,14 @@ category              = "text"
 kind                  = "builtin"
 upstream              = "1.7.6"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "benchmark"
+title                 = "Google Benchmark"
+summary               = "Microbenchmarks: registration macros, fixtures, counters, complexity fitting and reporters"
+summary_zh            = "微基准测试：注册宏、夹具、计数器、复杂度拟合与报告器"
+homepage              = "https://github.com/google/benchmark"
+category              = "devtools"
+kind                  = "builtin"
+upstream              = "1.10.0"
+associate-maintainers = ["Sunrisepeak"]

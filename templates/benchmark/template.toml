@@ -1,0 +1,3 @@
+[template]
+description  = "A microbenchmark with import mcpplibs.mwrap.benchmark: two ways to build a string, compared"
+post_message = "Run `mcpp run --profile release`."

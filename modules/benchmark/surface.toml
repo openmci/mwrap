@@ -1,0 +1,33 @@
+# The export audit (tools/surface.py check benchmark).
+# Every header of include/benchmark: namespace benchmark, with what benchmark::internal holds that the
+# registration macros expand to or a public signature names. Read as a static build.
+headers  = ["benchmark-1.10.0/include/benchmark/benchmark.h", "benchmark-1.10.0/include/benchmark/benchmark_api.h", "benchmark-1.10.0/include/benchmark/counter.h", "benchmark-1.10.0/include/benchmark/export.h", "benchmark-1.10.0/include/benchmark/macros.h", "benchmark-1.10.0/include/benchmark/managers.h", "benchmark-1.10.0/include/benchmark/registration.h", "benchmark-1.10.0/include/benchmark/reporter.h", "benchmark-1.10.0/include/benchmark/state.h", "benchmark-1.10.0/include/benchmark/statistics.h", "benchmark-1.10.0/include/benchmark/sysinfo.h", "benchmark-1.10.0/include/benchmark/types.h", "benchmark-1.10.0/include/benchmark/utils.h"]
+include  = ["benchmark-1.10.0/include"]
+prefixes = ["BENCHMARK_"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["benchmark"]
+exclude-namespaces = []
+defines  = ["BENCHMARK_STATIC_DEFINE"]
+extra    = ["benchmark::internal::make_unique"]
+
+[skip]
+BENCHMARK_DEPRECATED = "a declaration annotation of export.h, for the library's own headers"
+BENCHMARK_DEPRECATED_EXPORT = "a declaration annotation of export.h, for the library's own headers"
+BENCHMARK_DEPRECATED_NO_EXPORT = "a declaration annotation of export.h, for the library's own headers"
+BENCHMARK_DONOTOPTIMIZE_CONST_REF_DEPRECATED_MSG = "a message that utils.h defines and undefines again"
+"benchmark::StateIterator" = "State::StateIterator, a member class defined outside its class, which the audit reads as a namespace member"
+"benchmark::internal::::std::make_unique" = "surface.py's spelling of `using ::std::make_unique;`; exported as benchmark::internal::make_unique"
+"benchmark::internal::BenchmarkFamilies" = "a private class of the library, only forward-declared in the headers"
+"benchmark::internal::BenchmarkInstance" = "a private class of the library, only forward-declared in the headers"
+"benchmark::internal::Finish" = "of the library's own runner; no macro or public signature asks a program to name it"
+"benchmark::internal::GetGlobalContext" = "of the library's own runner; no macro or public signature asks a program to name it"
+"benchmark::internal::Increment" = "of the library's own runner; no macro or public signature asks a program to name it"
+"benchmark::internal::InitializeStreams" = "what a static object of each including unit calls; the module unit has it"
+"benchmark::internal::IsValidAsmOutput" = "of the library's own runner; no macro or public signature asks a program to name it"
+"benchmark::internal::PerfCountersMeasurement" = "a private class of the library, only forward-declared in the headers"
+"benchmark::internal::SameNames" = "of the library's own runner; no macro or public signature asks a program to name it"
+"benchmark::internal::ThreadManager" = "a private class of the library, only forward-declared in the headers"
+"benchmark::internal::ThreadTimer" = "a private class of the library, only forward-declared in the headers"
+"benchmark::internal::UseCharPointer" = "what DoNotOptimize calls where there is no inline assembly; reached through it"
+"benchmark::kDefaultMinTimeStr" = "internal-linkage constant re-declared in mcpplibs::mwrap::benchmark"

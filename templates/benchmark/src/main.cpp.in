@@ -1,0 +1,25 @@
+// {{project.name}}: Google Benchmark through import mcpplibs.mwrap.benchmark. The registration macros come from
+// the header, before the imports.
+#include <mwrap/benchmark/macros.hpp>
+
+import std;
+import mcpplibs.mwrap.benchmark;
+
+static void BM_append(benchmark::State& state) {
+    for (auto _ : state) {
+        std::string text;
+        for (std::int64_t i = 0; i < state.range(0); ++i) text += 'x';
+        benchmark::DoNotOptimize(text);
+    }
+}
+BENCHMARK(BM_append)->Arg(64)->Arg(1024)->MinTime(0.02);
+
+static void BM_fill(benchmark::State& state) {
+    for (auto _ : state) {
+        std::string text(static_cast<std::size_t>(state.range(0)), 'x');
+        benchmark::DoNotOptimize(text);
+    }
+}
+BENCHMARK(BM_fill)->Arg(64)->Arg(1024)->MinTime(0.02);
+
+BENCHMARK_MAIN();

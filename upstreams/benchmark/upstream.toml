@@ -1,0 +1,17 @@
+# Where modules/benchmark comes from. tools/check_repo.py checks the documents below.
+name     = "Google Benchmark"
+version  = "1.10.0"
+license  = "Apache-2.0"
+source   = "https://github.com/google/benchmark/archive/refs/tags/v1.10.0.tar.gz"
+sha256   = "acc5c7c0fbed855c4aaa2d7c3c36fb82b0c15c28f4e151e3f679c2fc0aa404af"
+provider = "compat.benchmark@1.10.0"
+
+[[document]]
+path   = "benchmark/LICENSE"
+source = "https://github.com/google/benchmark/blob/v1.10.0/LICENSE"
+sha256 = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+
+[[document]]
+path   = "benchmark/README.md"
+source = "https://github.com/google/benchmark/blob/v1.10.0/README.md"
+sha256 = "b6f45a8909df4e7a8e01760917253c317387ab2c65b82b53ec561b88f2589adc"
