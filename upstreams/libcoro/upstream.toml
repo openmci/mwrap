@@ -1,0 +1,17 @@
+# Where modules/libcoro comes from. tools/check_repo.py checks the documents below.
+name     = "libcoro"
+version  = "0.16.0"
+license  = "Apache-2.0"
+source   = "https://github.com/jbaldwin/libcoro/archive/refs/tags/v0.16.0.tar.gz"
+sha256   = "895ca24e6c73b994423fc187c86c635f5c2f20a1def2886b7397c40236f4c33b"
+provider = "compat.libcoro@0.16.0"
+
+[[document]]
+path   = "libcoro/LICENSE"
+source = "https://github.com/jbaldwin/libcoro/blob/v0.16.0/LICENSE"
+sha256 = "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+
+[[document]]
+path   = "libcoro/README.md"
+source = "https://github.com/jbaldwin/libcoro/blob/v0.16.0/README.md"
+sha256 = "2637c429d9316a7bf7b4404f3b73a90627dfa52b0e74706b0cf3aae19481bf5b"

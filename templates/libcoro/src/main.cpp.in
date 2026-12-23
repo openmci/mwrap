@@ -1,0 +1,21 @@
+// {{project.name}}: coroutines through import mcpplibs.mwrap.libcoro.
+import std;
+import mcpplibs.mwrap.libcoro;
+
+coro::generator<int> numbers(int last) {
+    for (int i = 1; i <= last; ++i) co_yield i;
+}
+
+coro::task<long long> square(coro::thread_pool& pool, int value) {
+    co_await pool.schedule();
+    co_return 1LL * value * value;
+}
+
+int main() {
+    auto pool = coro::thread_pool::make_unique(coro::thread_pool::options{.thread_count = 4});
+    std::vector<coro::task<long long>> tasks;
+    for (int value : numbers(100)) tasks.push_back(square(*pool, value));
+    long long sum = 0;
+    for (auto& done : coro::sync_wait(coro::when_all(std::move(tasks)))) sum += done.return_value();
+    std::println("sum of the first 100 squares, on {} threads: {}", pool->thread_count(), sum);
+}

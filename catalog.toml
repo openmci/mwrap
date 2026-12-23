@@ -2524,3 +2524,14 @@ category              = "database"
 kind                  = "builtin"
 upstream              = "4.1.4"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libcoro"
+title                 = "libcoro"
+summary               = "libcoro, C++20 coroutine tasks, generators, a thread pool and awaitable synchronisation"
+summary_zh            = "libcoro：C++20 协程库（task、generator、线程池与可等待的同步原语）"
+homepage              = "https://github.com/jbaldwin/libcoro"
+category              = "base"
+kind                  = "builtin"
+upstream              = "0.16.0"
+associate-maintainers = ["Sunrisepeak"]

@@ -1,0 +1,3 @@
+[template]
+description  = "Coroutines with import mcpplibs.mwrap.libcoro: tasks on a thread pool and a generator"
+post_message = "Run `mcpp run`."

@@ -1,0 +1,79 @@
+--- a/include/coro/concepts/awaitable.hpp
++++ b/include/coro/concepts/awaitable.hpp
+@@ -73,7 +73,7 @@
+ };
+ 
+ template<awaitable awaitable>
+-static auto get_awaiter(awaitable&& value)
++auto get_awaiter(awaitable&& value)
+ {
+     if constexpr (member_co_await_awaitable<awaitable>)
+     {
+--- a/include/coro/sync_wait.hpp
++++ b/include/coro/sync_wait.hpp
+@@ -294,10 +294,10 @@
+ template<
+     concepts::awaitable awaitable_type,
+     typename return_type = concepts::awaitable_traits<awaitable_type>::awaiter_return_type>
+-static auto make_sync_wait_task(awaitable_type&& a) -> sync_wait_task<return_type> __ATTRIBUTE__(used);
++auto make_sync_wait_task(awaitable_type&& a) -> sync_wait_task<return_type> __ATTRIBUTE__(used);
+ 
+ template<concepts::awaitable awaitable_type, typename return_type>
+-static auto make_sync_wait_task(awaitable_type&& a) -> sync_wait_task<return_type>
++auto make_sync_wait_task(awaitable_type&& a) -> sync_wait_task<return_type>
+ {
+     if constexpr (std::is_void_v<return_type>)
+     {
+--- a/include/coro/when_all.hpp
++++ b/include/coro/when_all.hpp
+@@ -476,10 +476,10 @@
+ template<
+     concepts::awaitable awaitable,
+     typename return_type = typename concepts::awaitable_traits<awaitable&&>::awaiter_return_type>
+-static auto make_when_all_task(awaitable a) -> when_all_task<return_type> __ATTRIBUTE__(used);
++auto make_when_all_task(awaitable a) -> when_all_task<return_type> __ATTRIBUTE__(used);
+ 
+ template<concepts::awaitable awaitable, typename return_type>
+-static auto make_when_all_task(awaitable a) -> when_all_task<return_type>
++auto make_when_all_task(awaitable a) -> when_all_task<return_type>
+ {
+     if constexpr (std::is_void_v<return_type>)
+     {
+--- a/include/coro/when_any.hpp
++++ b/include/coro/when_any.hpp
+@@ -80,7 +80,7 @@
+ }
+ 
+ template<concepts::awaitable awaitable>
+-static auto make_when_any_task_return_void(awaitable a, std::atomic<bool>& first_completed, coro::event& notify)
++auto make_when_any_task_return_void(awaitable a, std::atomic<bool>& first_completed, coro::event& notify)
+     -> coro::task<void>
+ {
+     co_await static_cast<awaitable&&>(a);
+@@ -93,7 +93,7 @@
+ }
+ 
+ template<concepts::awaitable awaitable, typename return_type>
+-static auto make_when_any_task(
++auto make_when_any_task(
+     awaitable a, std::atomic<bool>& first_completed, coro::event& notify, std::optional<return_type>& return_value)
+     -> coro::task<void>
+ {
+@@ -111,7 +111,7 @@
+ }
+ 
+ template<std::ranges::range range_type, concepts::awaitable awaitable_type = std::ranges::range_value_t<range_type>>
+-static auto make_when_any_controller_task_return_void(range_type awaitables, coro::event& notify)
++auto make_when_any_controller_task_return_void(range_type awaitables, coro::event& notify)
+     -> coro::detail::task_self_deleting
+ {
+     std::atomic<bool>             first_completed{false};
+@@ -136,7 +136,7 @@
+     concepts::awaitable awaitable_type = std::ranges::range_value_t<range_type>,
+     typename return_type               = typename concepts::awaitable_traits<awaitable_type>::awaiter_return_type,
+     typename return_type_base          = std::remove_reference_t<return_type>>
+-static auto make_when_any_controller_task(
++auto make_when_any_controller_task(
+     range_type awaitables, coro::event& notify, std::optional<return_type_base>& return_value)
+     -> coro::detail::task_self_deleting
+ {

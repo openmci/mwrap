@@ -27,6 +27,7 @@ adopted = [
     "jwt-cpp",
     "khrplatform",
     "libarchive",
+    "libcoro",
     "libdrm",
     "libevent",
     "libffi",
