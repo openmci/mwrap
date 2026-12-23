@@ -1,0 +1,12 @@
+# Where modules/tinyfiledialogs comes from. tools/check_repo.py checks the documents below.
+name     = "tinyfiledialogs"
+version  = "3.22.2"
+license  = "Zlib"
+source   = "https://github.com/xlings-res/tinyfiledialogs/releases/download/3.22.2/tinyfiledialogs-3.22.2.tar.gz"
+sha256   = "f7050049157e38c9f0a82fa903a65cbb6cf0c3497bf54c09cac8ea78bbca82bf"
+provider = "compat.tinyfiledialogs@3.22.2"
+
+[[document]]
+path   = "tinyfiledialogs/tinyfiledialogs.h"
+source = "https://sourceforge.net/p/tinyfiledialogs/code/ci/406ec28ea03ab6afb0cbbf0aefa132277a212633/tree/tinyfiledialogs.h?format=raw"
+sha256 = "3d906f43209c858fa41852a8d2e1424547ad5939993b923be82ead5d7b7dd2ac"

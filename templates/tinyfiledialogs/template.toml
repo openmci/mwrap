@@ -1,0 +1,3 @@
+[template]
+description  = "Which dialog this system would show, and a text input dialog, with import mcpplibs.mwrap.tinyfiledialogs"
+post_message = "Run `mcpp run`; `mcpp run -- --show` opens a dialog."

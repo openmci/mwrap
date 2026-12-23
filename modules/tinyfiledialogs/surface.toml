@@ -1,0 +1,21 @@
+# The export audit (tools/surface.py check tinyfiledialogs).
+headers  = ["tinyfiledialogs-3.22.2/tinyfiledialogs.h"]
+include  = ["tinyfiledialogs-3.22.2"]
+prefixes = ["tinyfd"]
+# The Windows-only section of the header: the audit reads the header as Linux does.
+extra = [
+    "tinyfd_winUtf8",
+    "tinyfd_utf8toMbcs",
+    "tinyfd_utf16toMbcs",
+    "tinyfd_mbcsTo16",
+    "tinyfd_mbcsTo8",
+    "tinyfd_utf8to16",
+    "tinyfd_utf16to8",
+    "tinyfd_notifyPopupW",
+    "tinyfd_messageBoxW",
+    "tinyfd_inputBoxW",
+    "tinyfd_saveFileDialogW",
+    "tinyfd_openFileDialogW",
+    "tinyfd_selectFolderDialogW",
+    "tinyfd_colorChooserW",
+]

@@ -2634,3 +2634,14 @@ category              = "base"
 kind                  = "builtin"
 upstream              = "0.16.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "tinyfiledialogs"
+title                 = "tinyfiledialogs"
+summary               = "Native message, input, file and colour dialogs from one C file"
+summary_zh            = "一个 C 文件实现的原生消息框、输入框、文件与颜色选择对话框"
+homepage              = "https://sourceforge.net/projects/tinyfiledialogs/"
+category              = "ui"
+kind                  = "builtin"
+upstream              = "3.22.2"
+associate-maintainers = ["Sunrisepeak"]
