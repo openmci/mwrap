@@ -33,9 +33,11 @@ package = {
         c_standard           = "c11",
         license_files        = { "*/LICENSE" },
         -- config.h is for the sources alone.
-        include_dirs         = { "*/lib", "mcpp_generated/include", "mcpp_generated/config" },
-        private_include_dirs = { "mcpp_generated/config" },
+        -- Consumers see the public headers alone (mcpp_generated/public); the other directories are the build's own.
+        include_dirs         = { "mcpp_generated/public", "*/lib", "mcpp_generated/include", "mcpp_generated/config" },
+        private_include_dirs = { "*/lib", "mcpp_generated/config" },
         generated_files      = {
+            ["mcpp_generated/public/zip.h"] = '#include "../../libzip-1.12.1/lib/zip.h"\n',
             ["mcpp_generated/include/zipconf.h"] = [==[
 #ifndef _HAD_ZIPCONF_H
 #define _HAD_ZIPCONF_H

@@ -32,9 +32,13 @@ package = {
         import_std    = false,
         c_standard    = "c11",
         license_files = { "*/COPYING" },
-        include_dirs  = { "*/src", "*/vendor", "mcpp_generated", "mcpp_generated/include" },
+        -- Consumers see the public headers alone (mcpp_generated/public); the other directories are the build's own.
+        include_dirs         = { "mcpp_generated/public", "*/src", "*/vendor", "mcpp_generated", "mcpp_generated/include" },
+        private_include_dirs = { "*/src", "*/vendor", "mcpp_generated", "mcpp_generated/include" },
         cflags        = { "-include", "mcpp_jq_config.h", "-DMCPP_BUILDING_JQ" },
         generated_files = {
+            ["mcpp_generated/public/jq.h"] = '#include "../../jq-1.8.2/src/jq.h"\n',
+            ["mcpp_generated/public/jv.h"] = '#include "../../jq-1.8.2/src/jv.h"\n',
             ["mcpp_generated/include/mcpp_jq_config.h"] = [==[
 #ifndef MCPP_JQ_CONFIG_H
 #define MCPP_JQ_CONFIG_H

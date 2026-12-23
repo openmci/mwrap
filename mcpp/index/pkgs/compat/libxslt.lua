@@ -31,9 +31,36 @@ package = {
         c_standard           = "c11",
         license_files        = { "*/Copyright" },
         -- config.h, and libxslt's own directory (win32config.h), are for the sources alone.
-        include_dirs         = { "mcpp_generated/config", "*/libxslt", "mcpp_generated/include", "*" },
-        private_include_dirs = { "mcpp_generated/config", "*/libxslt" },
+        -- Consumers see the public headers alone (mcpp_generated/public); the other directories are the build's own.
+        include_dirs         = { "mcpp_generated/public", "mcpp_generated/config", "*/libxslt", "mcpp_generated/include", "*" },
+        private_include_dirs = { "mcpp_generated/config", "*/libxslt", "*" },
         generated_files      = {
+            ["mcpp_generated/public/libexslt/exslt.h"] = '#include "../../../libxslt-1.1.45/libexslt/exslt.h"\n',
+            ["mcpp_generated/public/libexslt/exsltexports.h"] = '#include "../../../libxslt-1.1.45/libexslt/exsltexports.h"\n',
+            ["mcpp_generated/public/libxslt/attributes.h"] = '#include "../../../libxslt-1.1.45/libxslt/attributes.h"\n',
+            ["mcpp_generated/public/libxslt/documents.h"] = '#include "../../../libxslt-1.1.45/libxslt/documents.h"\n',
+            ["mcpp_generated/public/libxslt/extensions.h"] = '#include "../../../libxslt-1.1.45/libxslt/extensions.h"\n',
+            ["mcpp_generated/public/libxslt/extra.h"] = '#include "../../../libxslt-1.1.45/libxslt/extra.h"\n',
+            ["mcpp_generated/public/libxslt/functions.h"] = '#include "../../../libxslt-1.1.45/libxslt/functions.h"\n',
+            ["mcpp_generated/public/libxslt/imports.h"] = '#include "../../../libxslt-1.1.45/libxslt/imports.h"\n',
+            ["mcpp_generated/public/libxslt/keys.h"] = '#include "../../../libxslt-1.1.45/libxslt/keys.h"\n',
+            ["mcpp_generated/public/libxslt/namespaces.h"] = '#include "../../../libxslt-1.1.45/libxslt/namespaces.h"\n',
+            ["mcpp_generated/public/libxslt/numbersInternals.h"] = '#include "../../../libxslt-1.1.45/libxslt/numbersInternals.h"\n',
+            ["mcpp_generated/public/libxslt/pattern.h"] = '#include "../../../libxslt-1.1.45/libxslt/pattern.h"\n',
+            ["mcpp_generated/public/libxslt/preproc.h"] = '#include "../../../libxslt-1.1.45/libxslt/preproc.h"\n',
+            ["mcpp_generated/public/libxslt/security.h"] = '#include "../../../libxslt-1.1.45/libxslt/security.h"\n',
+            ["mcpp_generated/public/libxslt/templates.h"] = '#include "../../../libxslt-1.1.45/libxslt/templates.h"\n',
+            ["mcpp_generated/public/libxslt/transform.h"] = '#include "../../../libxslt-1.1.45/libxslt/transform.h"\n',
+            ["mcpp_generated/public/libxslt/transformInternals.h"] = '#include "../../../libxslt-1.1.45/libxslt/transformInternals.h"\n',
+            ["mcpp_generated/public/libxslt/trio.h"] = '#include "../../../libxslt-1.1.45/libxslt/trio.h"\n',
+            ["mcpp_generated/public/libxslt/triodef.h"] = '#include "../../../libxslt-1.1.45/libxslt/triodef.h"\n',
+            ["mcpp_generated/public/libxslt/variables.h"] = '#include "../../../libxslt-1.1.45/libxslt/variables.h"\n',
+            ["mcpp_generated/public/libxslt/win32config.h"] = '#include "../../../libxslt-1.1.45/libxslt/win32config.h"\n',
+            ["mcpp_generated/public/libxslt/xslt.h"] = '#include "../../../libxslt-1.1.45/libxslt/xslt.h"\n',
+            ["mcpp_generated/public/libxslt/xsltInternals.h"] = '#include "../../../libxslt-1.1.45/libxslt/xsltInternals.h"\n',
+            ["mcpp_generated/public/libxslt/xsltexports.h"] = '#include "../../../libxslt-1.1.45/libxslt/xsltexports.h"\n',
+            ["mcpp_generated/public/libxslt/xsltlocale.h"] = '#include "../../../libxslt-1.1.45/libxslt/xsltlocale.h"\n',
+            ["mcpp_generated/public/libxslt/xsltutils.h"] = '#include "../../../libxslt-1.1.45/libxslt/xsltutils.h"\n',
             ["mcpp_generated/include/libxslt/xsltconfig.h"] = [==[
 /*
  * Summary: compile-time version information for the XSLT engine
