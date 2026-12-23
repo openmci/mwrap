@@ -1,0 +1,11 @@
+# The export audit (tools/surface.py check earcut).
+# mapbox::detail (the Earcut and Refiner classes) is not the interface.
+headers  = ["earcut.hpp-3.2.5/include/mapbox/earcut.hpp"]
+include  = ["earcut.hpp-3.2.5/include"]
+prefixes = ["EARCUT_"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["mapbox"]
+exclude-namespaces = ["mapbox::detail"]
+
+[skip]

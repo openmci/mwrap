@@ -1,0 +1,3 @@
+[template]
+description  = "Polygon triangulation with import mcpplibs.mwrap.earcut: a square with a hole"
+post_message = "Run `mcpp run`."

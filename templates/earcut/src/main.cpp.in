@@ -1,0 +1,20 @@
+// {{project.name}}: triangulate a square with a hole through import mcpplibs.mwrap.earcut.
+import std;
+import mcpplibs.mwrap.earcut;
+
+int main() {
+    using Point = std::array<double, 2>;
+    const std::vector<std::vector<Point>> polygon{
+        {{0, 0}, {10, 0}, {10, 10}, {0, 10}},
+        {{2, 2}, {2, 8}, {8, 8}, {8, 2}},
+    };
+    std::vector<Point> points;
+    for (const auto& ring : polygon) points.insert(points.end(), ring.begin(), ring.end());
+    const auto indices = mapbox::earcut(polygon);
+    for (std::size_t i = 0; i < indices.size(); i += 3) {
+        const Point &a = points[indices[i]], &b = points[indices[i + 1]], &c = points[indices[i + 2]];
+        std::println("({}, {}) ({}, {}) ({}, {})", a[0], a[1], b[0], b[1], c[0], c[1]);
+    }
+    std::println("{} triangles", indices.size() / 3);
+    return indices.size() == 24 ? 0 : 1;
+}

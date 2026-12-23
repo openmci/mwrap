@@ -1,0 +1,16 @@
+# compat.earcut by itself, through its header.
+[package]
+name    = "earcut-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.earcut = "3.2.5"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

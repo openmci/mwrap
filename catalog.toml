@@ -2645,3 +2645,14 @@ category              = "base"
 kind                  = "builtin"
 upstream              = "0.1.3"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "earcut"
+title                 = "earcut.hpp"
+summary               = "Fast ear-clipping triangulation of polygons with holes, in one C++ header"
+summary_zh            = "单头文件的 C++ 多边形（含孔洞）耳切三角剖分"
+homepage              = "https://github.com/mapbox/earcut.hpp"
+category              = "geometry"
+kind                  = "builtin"
+upstream              = "3.2.5"
+associate-maintainers = ["Sunrisepeak"]
