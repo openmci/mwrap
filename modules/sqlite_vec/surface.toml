@@ -1,0 +1,8 @@
+# The export audit (tools/surface.py check sqlite_vec).
+# sqlite-vec.h is generated from upstream's template; audit/sqlite-vec.h is the one compat.sqlite_vec writes
+# (its generated_files), which the build uses, and audit/sqlite3.h stands in for SQLite's header.
+headers  = ["../../../modules/sqlite_vec/audit/sqlite-vec.h"]
+include  = ["../../../modules/sqlite_vec/audit"]
+prefixes = ["sqlite3_vec", "SQLITE_VEC"]
+
+[skip]

@@ -1,0 +1,22 @@
+# Where modules/sqlite_vec comes from. tools/check_repo.py checks the documents below.
+name     = "sqlite-vec"
+version  = "0.1.9"
+license  = "MIT OR Apache-2.0"
+source   = "https://github.com/asg017/sqlite-vec/archive/refs/tags/v0.1.9.tar.gz"
+sha256   = "9823e737d9934dcbe85dff75d3fca81018a9beee803d70fa77b16faab5d61dc9"
+provider = "compat.sqlite_vec@0.1.9"
+
+[[document]]
+path   = "sqlite_vec/LICENSE-MIT"
+source = "https://github.com/asg017/sqlite-vec/blob/v0.1.9/LICENSE-MIT"
+sha256 = "6ce72bbe12d975bd5286e5ab0a064c069693300c47bccbc57bec18485f1621ea"
+
+[[document]]
+path   = "sqlite_vec/LICENSE-APACHE"
+source = "https://github.com/asg017/sqlite-vec/blob/v0.1.9/LICENSE-APACHE"
+sha256 = "a38070a94d4afd9cd710e3ce67bd1de78097cfe1784c1f0109ac95d3c196bfdc"
+
+[[document]]
+path   = "sqlite_vec/README.md"
+source = "https://github.com/asg017/sqlite-vec/blob/v0.1.9/README.md"
+sha256 = "9116ef6e0b78eb0caf5c6bb6419ccf4f8c6523967eef2045928c33dc66053d64"

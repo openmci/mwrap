@@ -1,0 +1,3 @@
+[template]
+description  = "sqlite-vec with import mcpplibs.mwrap.sqlite_vec: a nearest-neighbour query"
+post_message = "Run `mcpp run`."

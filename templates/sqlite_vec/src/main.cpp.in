@@ -1,0 +1,23 @@
+// {{project.name}}: vector search in SQLite through import mcpplibs.mwrap.sqlite_vec.
+#include <cstdio>
+import mcpplibs.mwrap.sqlite_vec;
+
+int main() {
+    sqlite3* db = nullptr;
+    if (sqlite3_open(":memory:", &db) != 0 || sqlite3_vec_init(db, nullptr, nullptr) != 0) return 1;
+    sqlite3_exec(db,
+                 "create virtual table items using vec0(embedding float[2]);"
+                 "insert into items(rowid, embedding) values (1,'[1,1]'), (2,'[4,4]'), (3,'[9,9]')",
+                 nullptr, nullptr, nullptr);
+    sqlite3_stmt* query = nullptr;
+    sqlite3_prepare_v2(db, "select rowid, distance from items where embedding match '[5,5]' and k = 2 order by distance",
+                       -1, &query, nullptr);
+    int found = 0;
+    while (sqlite3_step(query) == 100 /* SQLITE_ROW */) {
+        std::printf("item %d at distance %g\n", sqlite3_column_int(query, 0), sqlite3_column_double(query, 1));
+        ++found;
+    }
+    sqlite3_finalize(query);
+    sqlite3_close(db);
+    return found == 2 ? 0 : 1;
+}

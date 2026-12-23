@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 204 个库，23 个分类：内置 191 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 205 个库，23 个分类：内置 192 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -283,7 +283,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>数据库 · 10</summary>
+<summary>数据库 · 11</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -296,6 +296,7 @@ flowchart LR
 | MariaDB Connector/C | `mariadb_connector_c` | MariaDB 与 MySQL 服务器的 C 客户端库：查询、预处理语句、TLS、压缩 | [`import mcpplibs.mwrap.mariadb_connector_c;`](modules/mariadb_connector_c/src/mariadb_connector_c.cppm) | [3.4.11](https://mariadb.com/kb/en/mariadb-connector-c/) |
 | mongo-c-driver | `mongo_c_driver` | MongoDB C 驱动与 libbson：文档、客户端、连接池与变更流；TLS 作为子特性 | [`import mcpplibs.mwrap.mongo_c_driver;`](modules/mongo_c_driver/src/mongo_c_driver.cppm) | [2.6.1](https://www.mongodb.com/docs/languages/c/c-driver/current/) |
 | SQLite | `sqlite3` | 嵌入式 SQL 数据库引擎 | [`import mcpplibs.mwrap.sqlite3;`](modules/sqlite3/src/sqlite3.cppm) | [3.45.3](https://sqlite.org/) |
+| sqlite-vec | `sqlite_vec` | SQLite 里的向量检索：vec0 虚拟表与向量函数 | [`import mcpplibs.mwrap.sqlite_vec;`](modules/sqlite_vec/src/sqlite_vec.cppm) | [0.1.9](https://alexgarcia.xyz/sqlite-vec/) |
 | unixODBC | `unixodbc` | Linux 上的 ODBC 驱动管理器：ODBC 3 接口、数据源与驱动配置 | [`import mcpplibs.mwrap.unixodbc;`](modules/unixodbc/src/unixodbc.cppm) | [2.3.14](https://www.unixodbc.org) |
 
 </details>

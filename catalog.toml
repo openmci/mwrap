@@ -2469,3 +2469,14 @@ category              = "compression"
 kind                  = "builtin"
 upstream              = "1.27"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "sqlite_vec"
+title                 = "sqlite-vec"
+summary               = "Vector search inside SQLite: the vec0 virtual table and vector functions"
+summary_zh            = "SQLite 里的向量检索：vec0 虚拟表与向量函数"
+homepage              = "https://alexgarcia.xyz/sqlite-vec/"
+category              = "database"
+kind                  = "builtin"
+upstream              = "0.1.9"
+associate-maintainers = ["Sunrisepeak"]

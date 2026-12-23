@@ -1,0 +1,16 @@
+# compat.sqlite_vec by itself, through its headers.
+[package]
+name    = "sqlite_vec-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.sqlite_vec = { version = "0.1.9", patches = ["../../patches/0001-popcount-takes-64-bits-on-msvc-arm64.patch"], patch_root = "sqlite-vec-0.1.9" }
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }
