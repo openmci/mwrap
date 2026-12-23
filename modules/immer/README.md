@@ -35,6 +35,8 @@ const auto three = t.persistent();
   do not change the module's templates.
 - **Not built with `cl.exe` on ARM64** (C3861 and C3313 in `immer/detail/rbts` when the containers are instantiated),
   and left out of the umbrella there.
+- **On Windows, a standard header goes before immer's** where the headers are included directly: without one,
+  `immer/config.hpp` takes exceptions to be off. The module has it.
 - **The dev and release profiles differ** in debug checks (`IMMER_TAGGED_NODE`), as with the headers.
 
 Tests: [tests/](tests) (`python3 tools/test_module.py immer`): each container and its updates, the differences of two

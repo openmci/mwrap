@@ -33,6 +33,8 @@ phmap::btree_set<int> ordered{3, 1, 2};
   do not change the module's templates.
 - **`phmap::phmap_uint128`** exists where the headers use the compiler's `__int128` (not with clang or cl.exe on
   Windows, not on 32-bit ARM).
+- **With clang on Windows, headers included directly abort where they would throw** (upstream asks for
+  `__EXCEPTIONS`); the module throws.
 - **Not in the module:** `parallel_hashmap/meminfo.h` (process memory sizes, for the benchmarks).
 
 Tests: [tests/](tests) (`python3 tools/test_module.py parallel_hashmap`): each container, a hash of the program's own,

@@ -2,6 +2,9 @@
 // names in mcpplibs::mwrap::immer::macros (a named module cannot export a macro). The other macros are the headers'
 // own spellings (surface.toml).
 module;
+// <immer/config.hpp> asks MSVC's library for _HAS_EXCEPTIONS, which is defined once a standard header has been
+// read: without one before it, immer takes exceptions to be off and ends the program where it would throw.
+#include <exception>
 #include <immer/config.hpp>
 #include <immer/algorithm.hpp>
 #include <immer/array.hpp>

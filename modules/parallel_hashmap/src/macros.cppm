@@ -2,6 +2,11 @@
 // module was built, under their original names in mcpplibs::mwrap::parallel_hashmap::macros (a named module cannot
 // export a macro). The other macros are attribute and annotation spellings (surface.toml).
 module;
+#if defined(__clang__) && defined(_MSC_VER) && defined(__cpp_exceptions) && !defined(__EXCEPTIONS)
+// phmap_config.h asks clang for __EXCEPTIONS, which clang does not define for the MSVC ABI: without it phmap
+// aborts where it would throw.
+#define __EXCEPTIONS 1
+#endif
 #include <parallel_hashmap/phmap_fwd_decl.h>
 #include <parallel_hashmap/phmap_base.h>
 #include <parallel_hashmap/phmap_utils.h>

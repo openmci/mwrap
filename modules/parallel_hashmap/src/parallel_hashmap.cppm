@@ -3,6 +3,11 @@
 // tools/surface.py derives it (phmap::priv and the *_internal namespaces left out); the version and feature macros are
 // in the .macros module, re-exported here.
 module;
+#if defined(__clang__) && defined(_MSC_VER) && defined(__cpp_exceptions) && !defined(__EXCEPTIONS)
+// phmap_config.h asks clang for __EXCEPTIONS, which clang does not define for the MSVC ABI: without it phmap
+// aborts where it would throw.
+#define __EXCEPTIONS 1
+#endif
 #include <parallel_hashmap/phmap_fwd_decl.h>
 #include <parallel_hashmap/phmap_base.h>
 #include <parallel_hashmap/phmap_utils.h>
@@ -131,7 +136,9 @@ using ::phmap::operator==;
 using ::phmap::operator>;
 using ::phmap::operator>=;
 using ::phmap::swap;
+#if PHMAP_HAS_UMUL128
 using ::phmap::umul128;
+#endif
 }
 
 export namespace phmap::big_endian {

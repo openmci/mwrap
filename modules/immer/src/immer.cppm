@@ -4,6 +4,9 @@
 // with internal linkage are declared again in mcpplibs::mwrap::immer, and the build's settings are in the .macros
 // module, re-exported here.
 module;
+// <immer/config.hpp> asks MSVC's library for _HAS_EXCEPTIONS, which is defined once a standard header has been
+// read: without one before it, immer takes exceptions to be off and ends the program where it would throw.
+#include <exception>
 #include <immer/config.hpp>
 #include <immer/algorithm.hpp>
 #include <immer/array.hpp>
