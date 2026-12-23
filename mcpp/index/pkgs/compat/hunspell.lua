@@ -29,8 +29,10 @@ package = {
         language = "c++23",
         import_std = false,
         license_files = { "*/COPYING", "*/COPYING.LESSER", "*/COPYING.MPL", "*/license.hunspell", "*/license.myspell" },
-        -- <hunspell.hxx>, as upstream's pkg-config gives it, and <hunspell/hunspell.hxx>.
-        include_dirs = { "*/src/hunspell", "*/src" },
+        -- Consumers get the headers upstream installs, and no internal one: a forwarding header each, as
+        -- <hunspell.hxx> (upstream's pkg-config path) and as <hunspell/hunspell.hxx>.
+        include_dirs = { "mcpp_generated/public", "*/src/hunspell" },
+        private_include_dirs = { "*/src/hunspell" },
         sources = { "*/src/hunspell/*.cxx" },
         cxxflags = { "-DHUNSPELL_STATIC", "-DBUILDING_LIBHUNSPELL" },
         -- HUNSPELL_STATIC is the consumer's too: without it hunvisapi.h declares every entry point
@@ -38,6 +40,20 @@ package = {
         features = {
             ["default"] = { implies = { "static" } },
             ["static"]  = { defines = { "HUNSPELL_STATIC" } },
+        },
+        generated_files = {
+            ["mcpp_generated/public/atypes.hxx"] = '#include "../../hunspell-1.7.6/src/hunspell/atypes.hxx"\n',
+            ["mcpp_generated/public/hunspell.h"] = '#include "../../hunspell-1.7.6/src/hunspell/hunspell.h"\n',
+            ["mcpp_generated/public/hunspell.hxx"] = '#include "../../hunspell-1.7.6/src/hunspell/hunspell.hxx"\n',
+            ["mcpp_generated/public/hunversion.h"] = '#include "../../hunspell-1.7.6/src/hunspell/hunversion.h"\n',
+            ["mcpp_generated/public/hunvisapi.h"] = '#include "../../hunspell-1.7.6/src/hunspell/hunvisapi.h"\n',
+            ["mcpp_generated/public/w_char.hxx"] = '#include "../../hunspell-1.7.6/src/hunspell/w_char.hxx"\n',
+            ["mcpp_generated/public/hunspell/atypes.hxx"] = '#include "../../../hunspell-1.7.6/src/hunspell/atypes.hxx"\n',
+            ["mcpp_generated/public/hunspell/hunspell.h"] = '#include "../../../hunspell-1.7.6/src/hunspell/hunspell.h"\n',
+            ["mcpp_generated/public/hunspell/hunspell.hxx"] = '#include "../../../hunspell-1.7.6/src/hunspell/hunspell.hxx"\n',
+            ["mcpp_generated/public/hunspell/hunversion.h"] = '#include "../../../hunspell-1.7.6/src/hunspell/hunversion.h"\n',
+            ["mcpp_generated/public/hunspell/hunvisapi.h"] = '#include "../../../hunspell-1.7.6/src/hunspell/hunvisapi.h"\n',
+            ["mcpp_generated/public/hunspell/w_char.hxx"] = '#include "../../../hunspell-1.7.6/src/hunspell/w_char.hxx"\n',
         },
         targets = { ["hunspell"] = { kind = "lib" } },
         deps = {},
