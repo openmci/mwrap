@@ -1,0 +1,18 @@
+// {{project.name}}: a QR code of the first argument, printed, rendered to pixels and decoded again.
+import std;
+import mcpplibs.mwrap.zxing_cpp;
+
+int main(int argc, char** argv) try {
+    const auto barcode = ZXing::CreateBarcodeFromText(argc > 1 ? argv[1] : "hello from mwrap",
+                                                      ZXing::BarcodeFormat::QRCode);
+    std::println("{}", ZXing::WriteBarcodeToUtf8(barcode));
+    const auto image = ZXing::WriteBarcodeToImage(barcode, ZXing::WriterOptions().scale(4));
+    const auto read = ZXing::ReadBarcode(image);
+    if (!read.isValid()) return 1;
+    std::println("read back from {}x{} pixels: {} ({})", image.width(), image.height(), read.text(),
+                 ZXing::ToString(read.format()));
+    return 0;
+} catch (const std::exception& error) {
+    std::println(std::cerr, "{}", error.what());
+    return 1;
+}
