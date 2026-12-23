@@ -2524,3 +2524,14 @@ category              = "image"
 kind                  = "builtin"
 upstream              = "2.5.4"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "base64"
+title                 = "base64"
+summary               = "Base64 encoding and decoding with SIMD codecs chosen at run time"
+summary_zh            = "base64 编解码，运行时选择 SIMD 实现"
+homepage              = "https://github.com/aklomp/base64"
+category              = "text"
+kind                  = "builtin"
+upstream              = "0.6.0"
+associate-maintainers = ["Sunrisepeak"]

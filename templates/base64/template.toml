@@ -1,0 +1,3 @@
+[template]
+description  = "base64 with import mcpplibs.mwrap.base64: encode a text and decode it"
+post_message = "Run `mcpp run -- "some text"`."

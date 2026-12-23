@@ -1,0 +1,19 @@
+// {{project.name}}: base64 through import mcpplibs.mwrap.base64.
+#include <iostream>
+#include <string>
+import mcpplibs.mwrap.base64;
+
+int main(int argc, char** argv) {
+    const std::string text = argc > 1 ? argv[1] : "hello, base64";
+    std::string coded((text.size() + 2) / 3 * 4, '\0');
+    std::size_t size = 0;
+    base64_encode(text.data(), text.size(), coded.data(), &size, 0);
+
+    std::string back(text.size() + 3, '\0');
+    std::size_t back_size = 0;
+    if (base64_decode(coded.data(), size, back.data(), &back_size, 0) != 1) return 1;
+    back.resize(back_size);
+
+    std::cout << coded << '\n' << back << '\n';
+    return back == text ? 0 : 1;
+}

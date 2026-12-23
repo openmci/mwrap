@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-209 libraries in 23 categories: 196 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+210 libraries in 23 categories: 197 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -541,10 +541,11 @@ flowchart LR
 </details>
 
 <details>
-<summary>Text, fonts and encodings · 15</summary>
+<summary>Text, fonts and encodings · 16</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
+| base64 | `base64` | Base64 encoding and decoding with SIMD codecs chosen at run time | [`import mcpplibs.mwrap.base64;`](modules/base64/src/base64.cppm) | [0.6.0](https://github.com/aklomp/base64) |
 | FreeType | `freetype` | Font loading and glyph rasterization | [`import mcpplibs.mwrap.freetype;`](modules/freetype/src/freetype.cppm) | [2.13.3](https://gitlab.freedesktop.org/freetype/freetype) |
 | GNU FriBidi | `fribidi` | The Unicode bidirectional algorithm | [`import mcpplibs.mwrap.fribidi;`](modules/fribidi/src/fribidi.cppm) | [1.0.16](https://github.com/fribidi/fribidi) |
 | GNU libiconv | `libiconv` | Conversion between character encodings: the iconv of GNU, on every platform | [`import mcpplibs.mwrap.libiconv;`](modules/libiconv/src/libiconv.cppm) | [1.19.1](https://www.gnu.org/software/libiconv/) |

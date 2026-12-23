@@ -1,0 +1,11 @@
+# The export audit (tools/surface.py check base64).
+headers  = ["base64-0.6.0/include/libbase64.h"]
+include  = ["base64-0.6.0/include"]
+prefixes = ["base64_", "BASE64_"]
+
+[skip]
+BASE64_EXPORT = "the visibility and linkage attributes of the declarations"
+BASE64_NO_EXPORT = "the visibility and linkage attributes of the declarations"
+BASE64_SYMBOL_EXPORT = "the visibility and linkage attributes of the declarations"
+BASE64_SYMBOL_IMPORT = "the visibility and linkage attributes of the declarations"
+BASE64_SYMBOL_PRIVATE = "the visibility and linkage attributes of the declarations"
