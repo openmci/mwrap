@@ -2535,3 +2535,14 @@ category              = "text"
 kind                  = "builtin"
 upstream              = "0.6.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libconfig"
+title                 = "libconfig"
+summary               = "Reading, editing and writing structured configuration files"
+summary_zh            = "结构化配置文件的读取、修改与写出"
+homepage              = "https://hyperrealm.github.io/libconfig/"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "1.8.3"
+associate-maintainers = ["Sunrisepeak"]

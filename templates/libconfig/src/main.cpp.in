@@ -1,0 +1,20 @@
+// {{project.name}}: a configuration through import mcpplibs.mwrap.libconfig.
+#include <cstdio>
+import mcpplibs.mwrap.libconfig;
+
+int main() {
+    config_t config;
+    config_init(&config);
+    if (!config_read_string(&config, "server: { host = \"localhost\"; port = 8080; };")) return 1;
+
+    const char* host = "";
+    int port = 0;
+    config_lookup_string(&config, "server.host", &host);
+    config_lookup_int(&config, "server.port", &port);
+    std::printf("%s:%d\n", host, port);
+
+    config_setting_set_int(config_lookup(&config, "server.port"), port + 1);
+    config_write(&config, stdout);
+    config_destroy(&config);
+    return 0;
+}

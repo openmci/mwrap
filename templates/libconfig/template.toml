@@ -1,0 +1,3 @@
+[template]
+description  = "libconfig with import mcpplibs.mwrap.libconfig: read settings and print the configuration"
+post_message = "Run `mcpp run`."

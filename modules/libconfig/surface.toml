@@ -1,0 +1,7 @@
+# The export audit (tools/surface.py check libconfig).
+headers  = ["libconfig-1.8.3/lib/libconfig.h"]
+include  = ["libconfig-1.8.3/lib"]
+prefixes = ["config_", "CONFIG_", "LIBCONFIG_"]
+
+[skip]
+config_set_default_format = "declared as a function and defined by no source: the header's macro of the same name is the implementation, an inline function in .macros here"

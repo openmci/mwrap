@@ -1,0 +1,17 @@
+# Where modules/libconfig comes from. tools/check_repo.py checks the documents below.
+name     = "libconfig"
+version  = "1.8.3"
+license  = "LGPL-2.1-or-later"
+source   = "https://github.com/hyperrealm/libconfig/archive/refs/tags/v1.8.3.tar.gz"
+sha256   = "683f723d647befcdb36e1a4a61a83ae8c89dc7959ca872a7407b6c8152104162"
+provider = "compat.libconfig@1.8.3"
+
+[[document]]
+path   = "libconfig/COPYING.LIB"
+source = "https://github.com/hyperrealm/libconfig/blob/v1.8.3/COPYING.LIB"
+sha256 = "cbbad55f94feadb16061c4f782910bac254460a44f1c8abd2b91452eff085f55"
+
+[[document]]
+path   = "libconfig/README.md"
+source = "https://github.com/hyperrealm/libconfig/blob/v1.8.3/README.md"
+sha256 = "52af59ec88117cabc5ba91b3cc2ef31cc7beb9892ded4f1343a168cbd58e33be"

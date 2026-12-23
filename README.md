@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-210 libraries in 23 categories: 197 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+211 libraries in 23 categories: 198 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -472,7 +472,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Parsing and data formats · 16</summary>
+<summary>Parsing and data formats · 17</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -481,6 +481,7 @@ flowchart LR
 | gumbo-parser | `gumbo` | Pure-C99 HTML5 parsing library (Google gumbo-parser, archived at 0.10.1) | [`import mcpplibs.mwrap.gumbo;`](modules/gumbo/src/gumbo.cppm) | [0.10.1](https://github.com/google/gumbo-parser) |
 | inih | `inih` | inih, the small INI file parser: it calls a handler for every name and value of a file, a FILE or a string | [`import mcpplibs.mwrap.inih;`](modules/inih/src/inih.cppm) | [63](https://github.com/benhoyt/inih) |
 | JsonCpp | `jsoncpp` | Classic C++ JSON parser, DOM value model and writer | [`import mcpplibs.mwrap.jsoncpp;`](modules/jsoncpp/src/jsoncpp.cppm) | [1.9.8](https://github.com/open-source-parsers/jsoncpp) |
+| libconfig | `libconfig` | Reading, editing and writing structured configuration files | [`import mcpplibs.mwrap.libconfig;`](modules/libconfig/src/libconfig.cppm) | [1.8.3](https://hyperrealm.github.io/libconfig/) |
 | libelf | `libelf` | ELF files: read, build and change objects, executables, archives and their sections and symbols (elfutils' libelf, Linux) | [`import mcpplibs.mwrap.libelf;`](modules/libelf/src/libelf.cppm) | [0.197](https://sourceware.org/elfutils/) |
 | libHaru | `libharu` | Writing PDF files: text, vector graphics, images, fonts, annotations, outlines and encryption | [`import mcpplibs.mwrap.libharu;`](modules/libharu/src/libharu.cppm) | [2.4.6](http://libharu.org/) |
 | libpg_query | `libpg_query` | The PostgreSQL parser: parse trees, normalization, fingerprints, splitting and deparsing of SQL | [`import mcpplibs.mwrap.libpg_query;`](modules/libpg_query/src/libpg_query.cppm) | [18.1.0](https://github.com/pganalyze/libpg_query) |

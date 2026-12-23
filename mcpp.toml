@@ -345,6 +345,7 @@ volk        = { sources = ["modules/volk/src/*.cppm"] }
 enet        = { sources = ["modules/enet/src/*.cppm"] }
 openjpeg    = { sources = ["modules/openjpeg/src/*.cppm"] }
 base64      = { sources = ["modules/base64/src/*.cppm"] }
+libconfig   = { sources = ["modules/libconfig/src/*.cppm"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
 # from a member), and replaces the default.
@@ -1014,6 +1015,9 @@ compat.openjpeg = "2.5.4"
 
 [feature-deps.base64]
 compat.base64 = "0.6.0"
+
+[feature-deps.libconfig]
+compat.libconfig = "1.8.3"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the
