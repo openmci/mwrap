@@ -147,9 +147,10 @@ UTest zip_errors{"errors name their cause", tag{"api"}, [] {
     expect(eq(std::string_view{zip_libzip_version()}, std::string_view{"1.12.1"}));
     int code = 0;
     expect(zip_open("no/such/archive.zip", macros::ZIP_RDONLY, &code) == nullptr);
-    expect(eq(code, macros::ZIP_ER_NOENT));
+    // ZIP_ER_NOENT; libzip's Windows source says ZIP_ER_READ instead, with the system's error beside it.
+    expect(code == macros::ZIP_ER_NOENT || code == macros::ZIP_ER_READ);
     zip_error_t error;
-    zip_error_init_with_code(&error, code);
+    zip_error_init_with_code(&error, macros::ZIP_ER_NOENT);
     expect(eq(std::string_view{zip_error_strerror(&error)}, std::string_view{"No such file"}));
     zip_error_fini(&error);
 

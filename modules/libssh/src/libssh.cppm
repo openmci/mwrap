@@ -790,7 +790,9 @@ export using ::ssh_threads_get_pthread;
 export using ::ssh_threads_set_callbacks;
 export using ::ssh_try_publickey_from_file;
 export using ::ssh_userauth_agent;
+#ifndef _WIN32  // <libssh/legacy.h> declares it outside Windows only
 export using ::ssh_userauth_agent_pubkey;
+#endif
 export using ::ssh_userauth_autopubkey;
 export using ::ssh_userauth_gssapi;
 export using ::ssh_userauth_gssapi_keyex;
