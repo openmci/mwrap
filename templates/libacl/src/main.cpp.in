@@ -1,0 +1,24 @@
+#include <cstdio>
+
+import mcpplibs.mwrap.libacl;
+
+using namespace mcpplibs::mwrap::libacl::macros;
+
+int main() {
+    acl_t acl = acl_from_mode(0640);
+    acl_entry_t entry = nullptr;
+    acl_create_entry(&acl, &entry);
+    acl_set_tag_type(entry, ACL_USER);
+    const unsigned int user = 1000;
+    acl_set_qualifier(entry, &user);
+    acl_permset_t permissions = nullptr;
+    acl_get_permset(entry, &permissions);
+    acl_add_perm(permissions, ACL_READ);
+    acl_calc_mask(&acl);
+    char* text = acl_to_any_text(acl, nullptr, '\n', TEXT_NUMERIC_IDS);
+    std::printf("%s\n", text);
+    acl_free(text);
+    const int valid = acl_valid(acl);
+    acl_free(acl);
+    return valid;
+}

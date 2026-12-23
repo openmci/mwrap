@@ -1,0 +1,17 @@
+# compat.libacl alone (with compat.libattr): what the descriptors build, linked and called, with no module.
+[package]
+name    = "libacl-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.libacl  = "2.4.0"
+compat.libattr = "2.6.0"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

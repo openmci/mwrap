@@ -1,0 +1,3 @@
+[template]
+description  = "libacl with import mcpplibs.mwrap.libacl: an access control list from text"
+post_message = "Run `mcpp run`. Linux only."

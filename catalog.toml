@@ -2491,3 +2491,14 @@ category              = "base"
 kind                  = "builtin"
 upstream              = "0.12.2"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libacl"
+title                 = "libacl"
+summary               = "POSIX.1e access control lists for Linux files: read, edit, check and write the ACL of a file"
+summary_zh            = "Linux 文件的 POSIX.1e 访问控制列表：读取、编辑、检查与写入文件的 ACL"
+homepage              = "https://savannah.nongnu.org/projects/acl"
+category              = "base"
+kind                  = "builtin"
+upstream              = "2.4.0"
+associate-maintainers = ["Sunrisepeak"]

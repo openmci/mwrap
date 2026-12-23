@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 206 个库，23 个分类：内置 193 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 207 个库，23 个分类：内置 194 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -207,7 +207,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>基础库与运行时 · 11</summary>
+<summary>基础库与运行时 · 12</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -215,6 +215,7 @@ flowchart LR
 | Boost | [`boost`](modules/boost/README.md) | 经同行评审的可移植 C++ 库 | [`import mcpplibs.mwrap.boost;`](https://github.com/mcpplibs/boost-m) | [1.92.0](https://www.boost.org/) |
 | C standard library | `libc` | 目标平台提供的 ISO C17 标准库 | [`import mcpplibs.mwrap.libc;`](modules/libc/src/libc.cppm) | [ISO C17](https://www.iso.org/standard/74528.html) |
 | HIDAPI | `hidapi` | 跨平台 USB / 蓝牙 HID 设备通信 C 库 | [`import mcpplibs.mwrap.hidapi;`](modules/hidapi/src/hidapi.cppm) | [0.16.0](https://github.com/libusb/hidapi) |
+| libacl | `libacl` | Linux 文件的 POSIX.1e 访问控制列表：读取、编辑、检查与写入文件的 ACL | [`import mcpplibs.mwrap.libacl;`](modules/libacl/src/libacl.cppm) | [2.4.0](https://savannah.nongnu.org/projects/acl) |
 | libbsd | `libbsd` | 面向 Linux 的 BSD C 库函数：strlcpy、arc4random、getprogname、vis、humanize_number、队列与树宏 | [`import mcpplibs.mwrap.libbsd;`](modules/libbsd/src/libbsd.cppm) | [0.12.2](https://libbsd.freedesktop.org) |
 | libcap | `libcap` | Linux capabilities（POSIX.1e）：读取、修改与打印进程和文件的权限集合（仅 Linux） | [`import mcpplibs.mwrap.libcap;`](modules/libcap/src/libcap.cppm) | [2.78](https://sites.google.com/site/fullycapable/) |
 | libgpiod | `libgpiod` | 通过 Linux 字符设备访问 GPIO：申请、读取、驱动与监视引脚（仅 Linux） | [`import mcpplibs.mwrap.libgpiod;`](modules/libgpiod/src/libgpiod.cppm) | [2.3.2](https://git.kernel.org/pub/scm/libs/libgpiod/libgpiod.git/about/) |

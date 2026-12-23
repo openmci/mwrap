@@ -27,6 +27,7 @@ _MTEST_GRAPH = "glfw requires kernel-abi windows, and mtest's graph is openkal"
 # there is refused when the dependency is resolved. NOT_ON holds them for those two platforms (below the table), and the
 # umbrella is built without them there (tools/umbrella_features.py).
 LINUX_ONLY = {
+    "libacl": "compat.libacl is a Linux package (its index entry has no macosx or windows)",
     "libbsd": "compat.libbsd is a Linux package (its index entry has no macosx or windows)",
     "xcb": "compat.xcb is a Linux package (its index entry has no macosx or windows)",
     "libx11": "compat.x11 is a Linux package (its index entry has no macosx or windows)",

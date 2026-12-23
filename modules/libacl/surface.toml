@@ -1,0 +1,11 @@
+# The export audit (tools/surface.py check libacl).
+# <sys/acl.h> (include/acl.h in the archive), <acl/libacl.h> (include/libacl.h) and struct error_context of
+# libattr's <attr/error_context.h> (`also`), which perm_copy_file takes. EXPORT is the source tree's word for
+# extern: the installed headers have extern, as compat.libacl's do.
+headers  = ["acl-2.4.0/include/acl.h", "acl-2.4.0/include/libacl.h", "../6c8a2148a7b85043b68492bce43316b0e2e214fc4e628c7ede078e76e216330b/attr-2.6.0/include/error_context.h"]
+include  = ["../../../modules/libacl/audit", "acl-2.4.0/include", "../6c8a2148a7b85043b68492bce43316b0e2e214fc4e628c7ede078e76e216330b/attr-2.6.0/include"]
+prefixes = [""]
+defines  = ["EXPORT=extern"]
+also     = [{ source = "https://download.savannah.gnu.org/releases/attr/attr-2.6.0.tar.xz", sha256 = "6c8a2148a7b85043b68492bce43316b0e2e214fc4e628c7ede078e76e216330b" }]
+
+[skip]
