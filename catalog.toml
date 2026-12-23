@@ -2579,3 +2579,14 @@ category              = "devtools"
 kind                  = "builtin"
 upstream              = "1.10.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "date"
+title                 = "date (Howard Hinnant)"
+summary               = "Calendar dates, time zones, leap seconds and date formatting over std::chrono"
+summary_zh            = "基于 std::chrono 的日历日期、时区、闰秒与日期格式化"
+homepage              = "https://github.com/HowardHinnant/date"
+category              = "base"
+kind                  = "builtin"
+upstream              = "3.0.6"
+associate-maintainers = ["Sunrisepeak"]

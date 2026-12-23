@@ -349,6 +349,7 @@ libconfig   = { sources = ["modules/libconfig/src/*.cppm"] }
 reproc      = { sources = ["modules/reproc/src/*.cppm"] }
 hunspell    = { sources = ["modules/hunspell/src/*.cppm"] }
 benchmark   = { sources = ["modules/benchmark/src/*.cppm"] }
+date        = { sources = ["modules/date/src/*.cppm"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
 # from a member), and replaces the default.
@@ -1030,6 +1031,9 @@ compat.hunspell = "1.7.6"
 
 [feature-deps.benchmark]
 compat.benchmark = "1.10.0"
+
+[feature-deps.date]
+compat.date = { version = "3.0.6", patches = ["modules/date/patches/0001-inline-linkage-for-modules.patch"], patch_root = "date-3.0.6" }
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

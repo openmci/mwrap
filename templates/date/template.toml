@@ -1,0 +1,3 @@
+[template]
+description  = "Calendar dates and time zones with import mcpplibs.mwrap.date"
+post_message = "Run `mcpp run`."

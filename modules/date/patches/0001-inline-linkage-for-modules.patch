@@ -1,0 +1,362 @@
+Give the namespace-scope constants of date's headers external linkage.
+
+`CONSTDATA` is `constexpr const`, so date::jan, date::last, date::Monday and the rest have internal linkage: a module
+cannot export them, and GCC refuses an importer of a header whose inline functions use such a constant
+(solar_hijri::internal). Declared `inline`, they are one entity in every unit.
+
+detail::decimal_format_seconds defines its operator<< as a friend inside the class template. A GCC 16 unit that
+imports the module and both formats a time and streams an hh_mm_ss emits that function twice ("symbol is already
+defined" from the assembler), so it is declared outside the class; `print` is public already.
+
+--- a/include/date/date.h
++++ b/include/date/date.h
+@@ -2001,53 +2001,53 @@
+ }
+ #endif  // !defined(_MSC_VER) || (_MSC_VER >= 1900)
+ 
+-CONSTDATA date::last_spec last{};
+-
+-CONSTDATA date::month jan{1};
+-CONSTDATA date::month feb{2};
+-CONSTDATA date::month mar{3};
+-CONSTDATA date::month apr{4};
+-CONSTDATA date::month may{5};
+-CONSTDATA date::month jun{6};
+-CONSTDATA date::month jul{7};
+-CONSTDATA date::month aug{8};
+-CONSTDATA date::month sep{9};
+-CONSTDATA date::month oct{10};
+-CONSTDATA date::month nov{11};
+-CONSTDATA date::month dec{12};
+-
+-CONSTDATA date::weekday sun{0u};
+-CONSTDATA date::weekday mon{1u};
+-CONSTDATA date::weekday tue{2u};
+-CONSTDATA date::weekday wed{3u};
+-CONSTDATA date::weekday thu{4u};
+-CONSTDATA date::weekday fri{5u};
+-CONSTDATA date::weekday sat{6u};
++inline CONSTDATA date::last_spec last{};
++
++inline CONSTDATA date::month jan{1};
++inline CONSTDATA date::month feb{2};
++inline CONSTDATA date::month mar{3};
++inline CONSTDATA date::month apr{4};
++inline CONSTDATA date::month may{5};
++inline CONSTDATA date::month jun{6};
++inline CONSTDATA date::month jul{7};
++inline CONSTDATA date::month aug{8};
++inline CONSTDATA date::month sep{9};
++inline CONSTDATA date::month oct{10};
++inline CONSTDATA date::month nov{11};
++inline CONSTDATA date::month dec{12};
++
++inline CONSTDATA date::weekday sun{0u};
++inline CONSTDATA date::weekday mon{1u};
++inline CONSTDATA date::weekday tue{2u};
++inline CONSTDATA date::weekday wed{3u};
++inline CONSTDATA date::weekday thu{4u};
++inline CONSTDATA date::weekday fri{5u};
++inline CONSTDATA date::weekday sat{6u};
+ 
+ #if !defined(_MSC_VER) || (_MSC_VER >= 1900)
+ }  // inline namespace literals
+ #endif
+ 
+-CONSTDATA date::month January{1};
+-CONSTDATA date::month February{2};
+-CONSTDATA date::month March{3};
+-CONSTDATA date::month April{4};
+-CONSTDATA date::month May{5};
+-CONSTDATA date::month June{6};
+-CONSTDATA date::month July{7};
+-CONSTDATA date::month August{8};
+-CONSTDATA date::month September{9};
+-CONSTDATA date::month October{10};
+-CONSTDATA date::month November{11};
+-CONSTDATA date::month December{12};
+-
+-CONSTDATA date::weekday Monday{1};
+-CONSTDATA date::weekday Tuesday{2};
+-CONSTDATA date::weekday Wednesday{3};
+-CONSTDATA date::weekday Thursday{4};
+-CONSTDATA date::weekday Friday{5};
+-CONSTDATA date::weekday Saturday{6};
+-CONSTDATA date::weekday Sunday{7};
++inline CONSTDATA date::month January{1};
++inline CONSTDATA date::month February{2};
++inline CONSTDATA date::month March{3};
++inline CONSTDATA date::month April{4};
++inline CONSTDATA date::month May{5};
++inline CONSTDATA date::month June{6};
++inline CONSTDATA date::month July{7};
++inline CONSTDATA date::month August{8};
++inline CONSTDATA date::month September{9};
++inline CONSTDATA date::month October{10};
++inline CONSTDATA date::month November{11};
++inline CONSTDATA date::month December{12};
++
++inline CONSTDATA date::weekday Monday{1};
++inline CONSTDATA date::weekday Tuesday{2};
++inline CONSTDATA date::weekday Wednesday{3};
++inline CONSTDATA date::weekday Thursday{4};
++inline CONSTDATA date::weekday Friday{5};
++inline CONSTDATA date::weekday Saturday{6};
++inline CONSTDATA date::weekday Sunday{7};
+ 
+ // weekday_indexed
+ 
+@@ -3999,14 +3999,6 @@
+     CONSTCD11 bool in_conventional_range() const NOEXCEPT
+     {
+         return sub_s_ < std::chrono::seconds{1} && s_ < std::chrono::minutes{1};
+-    }
+-
+-    template <class CharT, class Traits>
+-    friend
+-    std::basic_ostream<CharT, Traits>&
+-    operator<<(std::basic_ostream<CharT, Traits>& os, const decimal_format_seconds& x)
+-    {
+-        return x.print(os, std::chrono::treat_as_floating_point<rep>{});
+     }
+ 
+     template <class CharT, class Traits>
+@@ -4047,6 +4039,16 @@
+     }
+ };
+ 
++// Not a friend defined in the class: GCC 16 emits such a template twice in a unit that imports the module.
++template <class CharT, class Traits, class Duration>
++inline
++std::basic_ostream<CharT, Traits>&
++operator<<(std::basic_ostream<CharT, Traits>& os, const decimal_format_seconds<Duration>& x)
++{
++    using rep = typename std::common_type<Duration, std::chrono::seconds>::type::rep;
++    return x.print(os, std::chrono::treat_as_floating_point<rep>{});
++}
++
+ template <class Rep, class Period>
+ inline
+ CONSTCD11
+@@ -4792,7 +4794,7 @@
+ 
+ // to_stream
+ 
+-CONSTDATA year nanyear{-32768};
++inline CONSTDATA year nanyear{-32768};
+ 
+ template <class Duration>
+ struct fields
+--- a/include/date/iso_week.h
++++ b/include/date/iso_week.h
+@@ -762,15 +762,15 @@
+ 
+ #endif  // !defined(_MSC_VER) || (_MSC_VER >= 1900)
+ 
+-CONSTDATA iso_week::last_week last{};
+-
+-CONSTDATA iso_week::weekday sun{7u};
+-CONSTDATA iso_week::weekday mon{1u};
+-CONSTDATA iso_week::weekday tue{2u};
+-CONSTDATA iso_week::weekday wed{3u};
+-CONSTDATA iso_week::weekday thu{4u};
+-CONSTDATA iso_week::weekday fri{5u};
+-CONSTDATA iso_week::weekday sat{6u};
++inline CONSTDATA iso_week::last_week last{};
++
++inline CONSTDATA iso_week::weekday sun{7u};
++inline CONSTDATA iso_week::weekday mon{1u};
++inline CONSTDATA iso_week::weekday tue{2u};
++inline CONSTDATA iso_week::weekday wed{3u};
++inline CONSTDATA iso_week::weekday thu{4u};
++inline CONSTDATA iso_week::weekday fri{5u};
++inline CONSTDATA iso_week::weekday sat{6u};
+ 
+ #if !defined(_MSC_VER) || (_MSC_VER >= 1900)
+ }  // inline namespace literals
+--- a/include/date/julian.h
++++ b/include/date/julian.h
+@@ -1347,28 +1347,28 @@
+ }
+ #endif  // !defined(_MSC_VER) || (_MSC_VER >= 1900)
+ 
+-CONSTDATA julian::last_spec last{};
+-
+-CONSTDATA julian::month jan{1};
+-CONSTDATA julian::month feb{2};
+-CONSTDATA julian::month mar{3};
+-CONSTDATA julian::month apr{4};
+-CONSTDATA julian::month may{5};
+-CONSTDATA julian::month jun{6};
+-CONSTDATA julian::month jul{7};
+-CONSTDATA julian::month aug{8};
+-CONSTDATA julian::month sep{9};
+-CONSTDATA julian::month oct{10};
+-CONSTDATA julian::month nov{11};
+-CONSTDATA julian::month dec{12};
+-
+-CONSTDATA julian::weekday sun{0u};
+-CONSTDATA julian::weekday mon{1u};
+-CONSTDATA julian::weekday tue{2u};
+-CONSTDATA julian::weekday wed{3u};
+-CONSTDATA julian::weekday thu{4u};
+-CONSTDATA julian::weekday fri{5u};
+-CONSTDATA julian::weekday sat{6u};
++inline CONSTDATA julian::last_spec last{};
++
++inline CONSTDATA julian::month jan{1};
++inline CONSTDATA julian::month feb{2};
++inline CONSTDATA julian::month mar{3};
++inline CONSTDATA julian::month apr{4};
++inline CONSTDATA julian::month may{5};
++inline CONSTDATA julian::month jun{6};
++inline CONSTDATA julian::month jul{7};
++inline CONSTDATA julian::month aug{8};
++inline CONSTDATA julian::month sep{9};
++inline CONSTDATA julian::month oct{10};
++inline CONSTDATA julian::month nov{11};
++inline CONSTDATA julian::month dec{12};
++
++inline CONSTDATA julian::weekday sun{0u};
++inline CONSTDATA julian::weekday mon{1u};
++inline CONSTDATA julian::weekday tue{2u};
++inline CONSTDATA julian::weekday wed{3u};
++inline CONSTDATA julian::weekday thu{4u};
++inline CONSTDATA julian::weekday fri{5u};
++inline CONSTDATA julian::weekday sat{6u};
+ 
+ #if !defined(_MSC_VER) || (_MSC_VER >= 1900)
+ }  // inline namespace literals
+--- a/include/date/islamic.h
++++ b/include/date/islamic.h
+@@ -1353,7 +1353,7 @@
+ }
+ #endif  // !defined(_MSC_VER) || (_MSC_VER >= 1900)
+ 
+-CONSTDATA islamic::last_spec last{};
++inline CONSTDATA islamic::last_spec last{};
+ 
+ #if !defined(_MSC_VER) || (_MSC_VER >= 1900)
+ }  // inline namespace literals
+--- a/include/date/solar_hijri.h
++++ b/include/date/solar_hijri.h
+@@ -39,16 +39,16 @@
+ 
+ namespace internal
+ {
+-static const auto epoch = static_cast<unsigned>(2121446);
+-static const auto days_in_era = static_cast<unsigned>(1029983);
+-static const auto years_in_era = static_cast<unsigned>(2820);
+-static const auto unix_time_shift = static_cast<unsigned>(2440588);
+-auto const years_in_first_cycle = static_cast<unsigned>(29);
+-auto const years_in_other_cycles = static_cast<int>(33);
+-auto const years_in_period = static_cast<int>(128);        // 29   + 3*33
+-auto const days_in_first_cycle = static_cast<unsigned>(10592);  // 28/4 + 29*365
+-auto const days_in_other_cycles = static_cast<unsigned>(12053); // 32/4 + 33*365
+-auto const days_in_period = static_cast<unsigned>(46751);       // days_in_first_cycle + 3*days_in_other_cycles;
++inline constexpr auto epoch = static_cast<unsigned>(2121446);
++inline constexpr auto days_in_era = static_cast<unsigned>(1029983);
++inline constexpr auto years_in_era = static_cast<unsigned>(2820);
++inline constexpr auto unix_time_shift = static_cast<unsigned>(2440588);
++inline constexpr auto years_in_first_cycle = static_cast<unsigned>(29);
++inline constexpr auto years_in_other_cycles = static_cast<int>(33);
++inline constexpr auto years_in_period = static_cast<int>(128);        // 29   + 3*33
++inline constexpr auto days_in_first_cycle = static_cast<unsigned>(10592);  // 28/4 + 29*365
++inline constexpr auto days_in_other_cycles = static_cast<unsigned>(12053); // 32/4 + 33*365
++inline constexpr auto days_in_period = static_cast<unsigned>(46751);       // days_in_first_cycle + 3*days_in_other_cycles;
+ }
+ 
+ // durations
+@@ -1378,49 +1378,49 @@
+ }
+ #endif  // !defined(_MSC_VER) || (_MSC_VER >= 1900)
+ 
+-CONSTDATA solar_hijri::last_spec last{};
+-
+-CONSTDATA solar_hijri::month far            {1};
+-CONSTDATA solar_hijri::month ord            {2};
+-CONSTDATA solar_hijri::month kho            {3};
+-CONSTDATA solar_hijri::month tir            {4};
+-CONSTDATA solar_hijri::month mor            {5};
+-CONSTDATA solar_hijri::month sha            {6};
+-CONSTDATA solar_hijri::month meh            {7};
+-CONSTDATA solar_hijri::month aba            {8};
+-CONSTDATA solar_hijri::month aza            {9};
+-CONSTDATA solar_hijri::month dey            {10};
+-CONSTDATA solar_hijri::month bah            {11};
+-CONSTDATA solar_hijri::month esf            {12};
+-
+-CONSTDATA solar_hijri::month Farvardin      {1};
+-CONSTDATA solar_hijri::month Ordibehesht    {2};
+-CONSTDATA solar_hijri::month Khordad        {3};
+-CONSTDATA solar_hijri::month Tir            {4};
+-CONSTDATA solar_hijri::month Mordad         {5};
+-CONSTDATA solar_hijri::month Shahrivar      {6};
+-CONSTDATA solar_hijri::month Mehr           {7};
+-CONSTDATA solar_hijri::month Aban           {8};
+-CONSTDATA solar_hijri::month Azar           {9};
+-CONSTDATA solar_hijri::month Dey            {10};
+-CONSTDATA solar_hijri::month Bahman         {11};
+-CONSTDATA solar_hijri::month Esfand         {12};
+-
+-CONSTDATA solar_hijri::weekday yek          {0u};
+-CONSTDATA solar_hijri::weekday dos          {1u};
+-CONSTDATA solar_hijri::weekday ses          {2u};
+-CONSTDATA solar_hijri::weekday cha          {3u};
+-CONSTDATA solar_hijri::weekday pan          {4u};
+-CONSTDATA solar_hijri::weekday adi          {5u};
+-CONSTDATA solar_hijri::weekday shn          {6u};
+-
+-CONSTDATA solar_hijri::weekday Yekshanbe    {0u};
+-CONSTDATA solar_hijri::weekday Doshanbe     {1u};
+-CONSTDATA solar_hijri::weekday Seshanbe     {2u};
+-CONSTDATA solar_hijri::weekday Chaharshanbe {3u};
+-CONSTDATA solar_hijri::weekday Panjshanbe   {4u};
+-CONSTDATA solar_hijri::weekday Adine        {5u};
+-CONSTDATA solar_hijri::weekday Shanbe       {6u};
++inline CONSTDATA solar_hijri::last_spec last{};
++
++inline CONSTDATA solar_hijri::month far            {1};
++inline CONSTDATA solar_hijri::month ord            {2};
++inline CONSTDATA solar_hijri::month kho            {3};
++inline CONSTDATA solar_hijri::month tir            {4};
++inline CONSTDATA solar_hijri::month mor            {5};
++inline CONSTDATA solar_hijri::month sha            {6};
++inline CONSTDATA solar_hijri::month meh            {7};
++inline CONSTDATA solar_hijri::month aba            {8};
++inline CONSTDATA solar_hijri::month aza            {9};
++inline CONSTDATA solar_hijri::month dey            {10};
++inline CONSTDATA solar_hijri::month bah            {11};
++inline CONSTDATA solar_hijri::month esf            {12};
++
++inline CONSTDATA solar_hijri::month Farvardin      {1};
++inline CONSTDATA solar_hijri::month Ordibehesht    {2};
++inline CONSTDATA solar_hijri::month Khordad        {3};
++inline CONSTDATA solar_hijri::month Tir            {4};
++inline CONSTDATA solar_hijri::month Mordad         {5};
++inline CONSTDATA solar_hijri::month Shahrivar      {6};
++inline CONSTDATA solar_hijri::month Mehr           {7};
++inline CONSTDATA solar_hijri::month Aban           {8};
++inline CONSTDATA solar_hijri::month Azar           {9};
++inline CONSTDATA solar_hijri::month Dey            {10};
++inline CONSTDATA solar_hijri::month Bahman         {11};
++inline CONSTDATA solar_hijri::month Esfand         {12};
++
++inline CONSTDATA solar_hijri::weekday yek          {0u};
++inline CONSTDATA solar_hijri::weekday dos          {1u};
++inline CONSTDATA solar_hijri::weekday ses          {2u};
++inline CONSTDATA solar_hijri::weekday cha          {3u};
++inline CONSTDATA solar_hijri::weekday pan          {4u};
++inline CONSTDATA solar_hijri::weekday adi          {5u};
++inline CONSTDATA solar_hijri::weekday shn          {6u};
++
++inline CONSTDATA solar_hijri::weekday Yekshanbe    {0u};
++inline CONSTDATA solar_hijri::weekday Doshanbe     {1u};
++inline CONSTDATA solar_hijri::weekday Seshanbe     {2u};
++inline CONSTDATA solar_hijri::weekday Chaharshanbe {3u};
++inline CONSTDATA solar_hijri::weekday Panjshanbe   {4u};
++inline CONSTDATA solar_hijri::weekday Adine        {5u};
++inline CONSTDATA solar_hijri::weekday Shanbe       {6u};
+ 
+ #if !defined(_MSC_VER) || (_MSC_VER >= 1900)
+ }  // inline namespace literals

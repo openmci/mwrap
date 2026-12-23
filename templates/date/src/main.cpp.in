@@ -1,0 +1,21 @@
+// {{project.name}}: dates through import mcpplibs.mwrap.date.
+import std;
+import mcpplibs.mwrap.date;
+
+using namespace date::literals;
+using namespace std::chrono_literals;
+
+int main() {
+    const date::sys_days today = date::floor<date::days>(std::chrono::system_clock::now());
+    const date::year_month_day calendar{today};
+    const date::sys_days new_year = (calendar.year() + date::years{1}) / date::jan / 1;
+    std::println("today is {}, {} days before the new year", date::format("%A %F", today),
+                 (new_year - today).count());
+
+    // A POSIX rule string needs no time zone database.
+    const Posix::time_zone central{"CET-1CEST,M3.5.0,M10.5.0/3"};
+    const date::zoned_time<std::chrono::seconds, Posix::time_zone> meeting{
+        central, date::sys_seconds{date::sys_days{2026_y / date::jul / 1} + 13h}};
+    std::println("13:00 UTC on 1 July 2026 is {}", date::format("%R %Z", meeting));
+    return date::format("%R", meeting) == "15:00" ? 0 : 1;
+}

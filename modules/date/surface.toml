@@ -1,0 +1,38 @@
+# The export audit (tools/surface.py check date).
+# date.h, tz.h, ptz.h and the other calendars (iso_week, julian, islamic, solar_hijri), read as
+# compat.date builds them on Linux and macOS (USE_OS_TZDB=1, no remote API, Posix::time_zone over
+# date's types). What Windows's text database adds is exported under `#if !USE_OS_TZDB` (extra).
+# chrono_io.h only includes date.h; ios.h is for iOS; tz_private.h is private.
+headers  = ["date-3.0.6/include/date/date.h", "date-3.0.6/include/date/tz.h", "date-3.0.6/include/date/iso_week.h", "date-3.0.6/include/date/julian.h", "date-3.0.6/include/date/islamic.h", "date-3.0.6/include/date/solar_hijri.h", "date-3.0.6/include/date/ptz.h"]
+include  = ["date-3.0.6/include"]
+prefixes = ["DATE_"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["date", "iso_week", "julian", "islamic", "solar_hijri", "Posix"]
+exclude-namespaces = ["date::detail", "date::clock_cast_detail", "date::ctc_detail", "Posix::detail", "solar_hijri::internal"]
+defines  = ["USE_OS_TZDB=1", "HAS_REMOTE_API=0", "HAS_CHRONO_20=0"]
+extra    = ["date::abs", "date::ceil", "date::floor", "date::round", "date::link", "date::reload_tzdb", "date::set_install", "date::time_zone_link"]
+
+[skip]
+"Posix::get_info" = "a member of a class, defined outside it, which the audit reads as a namespace member"
+"Posix::to_local" = "a member of a class, defined outside it, which the audit reads as a namespace member"
+"Posix::to_sys" = "a member of a class, defined outside it, which the audit reads as a namespace member"
+"date::<deduction guide for zoned_time>" = "a deduction guide, not a name: it comes with the class template"
+"date::check" = "a member of a class, defined outside it, which the audit reads as a namespace member"
+"date::const_iterator" = "a member of a class, defined outside it, which the audit reads as a namespace member"
+"date::from_local" = "a member of a class, defined outside it, which the audit reads as a namespace member"
+"date::from_sys" = "a member of a class, defined outside it, which the audit reads as a namespace member"
+"date::from_utc" = "a member of a class, defined outside it, which the audit reads as a namespace member"
+"date::get_info" = "a member of a class, defined outside it, which the audit reads as a namespace member"
+"date::make_msg" = "a member of a class, defined outside it, which the audit reads as a namespace member"
+"date::operator+=" = "a member of a class, defined outside it, which the audit reads as a namespace member"
+"date::operator-=" = "a member of a class, defined outside it, which the audit reads as a namespace member"
+"date::std::chrono::abs" = "surface.py's spelling of `using std::chrono::...;`; exported as date::abs, ceil, floor, round"
+"date::std::chrono::ceil" = "surface.py's spelling of `using std::chrono::...;`; exported as date::abs, ceil, floor, round"
+"date::std::chrono::floor" = "surface.py's spelling of `using std::chrono::...;`; exported as date::abs, ceil, floor, round"
+"date::std::chrono::round" = "surface.py's spelling of `using std::chrono::...;`; exported as date::abs, ceil, floor, round"
+"date::to_local" = "a member of a class, defined outside it, which the audit reads as a namespace member"
+"date::to_sys" = "a member of a class, defined outside it, which the audit reads as a namespace member"
+"date::to_sys_impl" = "a member of a class, defined outside it, which the audit reads as a namespace member"
+"date::to_utc" = "a member of a class, defined outside it, which the audit reads as a namespace member"
+"date::zoned_time<Duration, TimeZonePtr>" = "a deduction guide of zoned_time, not a name"

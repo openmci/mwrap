@@ -1,0 +1,17 @@
+# Where modules/date comes from. tools/check_repo.py checks the documents below.
+name     = "date (Howard Hinnant)"
+version  = "3.0.6"
+license  = "MIT"
+source   = "https://github.com/HowardHinnant/date/archive/refs/tags/v3.0.6.tar.gz"
+sha256   = "19f393877190e346ecbded5df4bbbb9bbfcc5aa57008becafeaacf5ea32d210b"
+provider = "compat.date@3.0.6"
+
+[[document]]
+path   = "date/LICENSE.txt"
+source = "https://github.com/HowardHinnant/date/blob/v3.0.6/LICENSE.txt"
+sha256 = "c90f6c00fb961170560299cbda28ca2d45804913aa8b2a9f36dbb8e0028d6930"
+
+[[document]]
+path   = "date/README.md"
+source = "https://github.com/HowardHinnant/date/blob/v3.0.6/README.md"
+sha256 = "fc76ec8a98915e42281b1f65521e0b0a00f23da3180d9ce46679bbe66dd1f7c4"
