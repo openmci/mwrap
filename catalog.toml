@@ -2491,3 +2491,14 @@ category              = "math"
 kind                  = "builtin"
 upstream              = "4.0.1"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "osqp"
+title                 = "OSQP"
+summary               = "A solver for convex quadratic programs by operator splitting (OSQP)"
+summary_zh            = "基于算子分裂的凸二次规划求解器（OSQP）"
+homepage              = "https://osqp.org/"
+category              = "math"
+kind                  = "builtin"
+upstream              = "1.0.0"
+associate-maintainers = ["Sunrisepeak"]

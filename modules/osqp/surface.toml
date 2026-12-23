@@ -1,0 +1,8 @@
+# The export audit (tools/surface.py check osqp).
+# osqp_configure.h is made from osqp_configure.h.in by upstream's cmake; audit/ holds the one compat.osqp writes.
+# The headers have no single prefix (OSQP..., osqp_..., _OSQP...), so every name they declare or define is audited.
+headers  = ["osqp-1.0.0/include/public/osqp.h", "osqp-1.0.0/include/public/osqp_api_constants.h", "osqp-1.0.0/include/public/osqp_api_functions.h", "osqp-1.0.0/include/public/osqp_api_types.h", "osqp-1.0.0/include/public/osqp_export_define.h"]
+include  = ["osqp-1.0.0/include/public", "../../../modules/osqp/audit"]
+prefixes = [""]
+
+[skip]

@@ -1,0 +1,3 @@
+[template]
+description  = "OSQP with import mcpplibs.mwrap.osqp: a small constrained least squares problem"
+post_message = "Run `mcpp run`."

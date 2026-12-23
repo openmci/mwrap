@@ -1,0 +1,22 @@
+# Where modules/osqp comes from. tools/check_repo.py checks the documents below.
+name     = "OSQP"
+version  = "1.0.0"
+license  = "Apache-2.0"
+source   = "https://github.com/osqp/osqp/archive/refs/tags/v1.0.0.tar.gz"
+sha256   = "dd6a1c2e7e921485697d5e7cdeeb043c712526c395b3700601f51d472a7d8e48"
+provider = "compat.osqp@1.0.0"
+
+[[document]]
+path   = "osqp/LICENSE"
+source = "https://github.com/osqp/osqp/blob/v1.0.0/LICENSE"
+sha256 = "ae5e69b1fea4c316b80e4bc2cb49ac82c0e9b34785415e128e00c975bd10f687"
+
+[[document]]
+path   = "osqp/NOTICE"
+source = "https://github.com/osqp/osqp/blob/v1.0.0/NOTICE"
+sha256 = "3fdcb6e49c21d6aee32e1b09c7a9f7890511cdef83abe141915036f1f49f8dd6"
+
+[[document]]
+path   = "osqp/README.md"
+source = "https://github.com/osqp/osqp/blob/v1.0.0/README.md"
+sha256 = "4dfa72b960cae35434a28f213655787c16dafdba8e301b21090a56ad7eaacc9a"

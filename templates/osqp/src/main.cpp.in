@@ -1,0 +1,38 @@
+// {{project.name}}: OSQP through import mcpplibs.mwrap.osqp.
+// Three non-negative weights that add up to 1 and come closest to (0.9, 0.5, -0.2).
+#include <iostream>
+import mcpplibs.mwrap.osqp;
+
+int main() {
+    // P = identity, q = -target.
+    OSQPFloat p_x[3]{1, 1, 1};
+    OSQPInt p_i[3]{0, 1, 2};
+    OSQPInt p_p[4]{0, 1, 2, 3};
+    OSQPFloat q[3]{-0.9, -0.5, 0.2};
+    // Rows of A: the sum, then each weight.
+    OSQPFloat a_x[6]{1, 1, 1, 1, 1, 1};
+    OSQPInt a_i[6]{0, 1, 0, 2, 0, 3};
+    OSQPInt a_p[4]{0, 2, 4, 6};
+    OSQPFloat l[4]{1, 0, 0, 0};
+    OSQPFloat u[4]{1, 1, 1, 1};
+
+    OSQPCscMatrix* P = OSQPCscMatrix_new(3, 3, 3, p_x, p_i, p_p);
+    OSQPCscMatrix* A = OSQPCscMatrix_new(4, 3, 6, a_x, a_i, a_p);
+    OSQPSettings* settings = OSQPSettings_new();
+    osqp_set_default_settings(settings);
+    settings->verbose = 0;
+    settings->polishing = 1;
+
+    OSQPSolver* solver = nullptr;
+    if (osqp_setup(&solver, P, q, A, l, u, 4, 3, settings) != 0) return 1;
+    osqp_solve(solver);
+    std::cout << solver->info->status << ":";
+    for (int i = 0; i < 3; ++i) std::cout << ' ' << solver->solution->x[i];
+    std::cout << '\n';
+
+    osqp_cleanup(solver);
+    OSQPSettings_free(settings);
+    OSQPCscMatrix_free(P);
+    OSQPCscMatrix_free(A);
+    return 0;
+}

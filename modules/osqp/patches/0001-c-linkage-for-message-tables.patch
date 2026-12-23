@@ -1,0 +1,34 @@
+OSQP 1.0.0: the two message tables of osqp_api_constants.h are C objects, so they are declared with C linkage for
+C++, as the functions of osqp_api_functions.h are. Without it a C++ program refers to a mangled name with the
+Microsoft ABI and does not link. The C sources are compiled as before.
+
+--- a/include/public/osqp_api_constants.h
++++ b/include/public/osqp_api_constants.h
+@@ -38,7 +38,13 @@
+     OSQP_SIGINT,                /* interrupted by user */
+     OSQP_UNSOLVED               /* Unsolved; only setup function has been called */
+ };
++#ifdef __cplusplus
++extern "C" {
++#endif
+ extern const char * OSQP_STATUS_MESSAGE[];
++#ifdef __cplusplus
++}
++#endif
+ 
+ /******************
+ * Polish Status  *
+@@ -86,7 +92,13 @@
+     OSQP_FUNC_NOT_IMPLEMENTED,      /**< Function not implemented in this library */
+     OSQP_LAST_ERROR_PLACE,          /* This must always be the last item in the enum */
+ };
++#ifdef __cplusplus
++extern "C" {
++#endif
+ extern const char * OSQP_ERROR_MESSAGE[];
++#ifdef __cplusplus
++}
++#endif
+ 
+ 
+ /**********************************
