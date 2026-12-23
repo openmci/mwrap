@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 207 个库，23 个分类：内置 194 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 208 个库，23 个分类：内置 195 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -423,13 +423,14 @@ flowchart LR
 </details>
 
 <details>
-<summary>网络 · 27</summary>
+<summary>网络 · 28</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
 | c-ares | `c_ares` | 异步 DNS 解析库:查询、DNS 报文的解析与构造、getaddrinfo | [`import mcpplibs.mwrap.c_ares;`](modules/c_ares/src/c_ares.cppm) | [1.34.9](https://github.com/c-ares/c-ares) |
 | CivetWeb | `civetweb` | 可嵌入的 HTTP 服务端与客户端（含 WebSocket），给程序内置网页接口 | [`import mcpplibs.mwrap.civetweb;`](modules/civetweb/src/civetweb.cppm) | [1.16](https://github.com/civetweb/civetweb) |
 | Eclipse Paho MQTT C | `paho_mqtt_c` | MQTT 3.1、3.1.1 与 5 客户端（异步或经典接口），支持 TLS 与 WebSocket | [`import mcpplibs.mwrap.paho_mqtt_c;`](modules/paho_mqtt_c/src/paho_mqtt_c.cppm) | [1.3.17](https://github.com/eclipse-paho/paho.mqtt.c) |
+| ENet | `enet` | UDP 之上的可靠与不可靠数据包传输，面向游戏等实时程序 | [`import mcpplibs.mwrap.enet;`](modules/enet/src/enet.cppm) | [1.3.18](http://enet.bespin.org) |
 | KCP | `kcp` | KCP 可靠传输协议：跑在 UDP 之上，用带宽换更低的延迟 | [`import mcpplibs.mwrap.kcp;`](modules/kcp/src/kcp.cppm) | [2.1.1](https://github.com/skywind3000/kcp) |
 | libcoap | `libcoap` | CoAP（RFC 7252）客户端与服务端：资源、观察、分块传输、OSCORE、TCP 与 WebSocket | [`import mcpplibs.mwrap.libcoap;`](modules/libcoap/src/libcoap.cppm) | [4.3.5b](https://libcoap.net) |
 | libcurl | `curl` | HTTP、HTTPS、FTP 等 URL 协议的数据传输 | [`import mcpplibs.mwrap.curl;`](modules/curl/src/curl.cppm) | [8.21.0](https://curl.se/libcurl/) |

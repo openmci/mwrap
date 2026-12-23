@@ -1,0 +1,9 @@
+# The export audit (tools/surface.py check enet).
+# win32.h declares the same names as unix.h, with Windows' socket types.
+headers  = ["enet-1.3.18/include/enet/enet.h", "enet-1.3.18/include/enet/callbacks.h", "enet-1.3.18/include/enet/list.h", "enet-1.3.18/include/enet/protocol.h", "enet-1.3.18/include/enet/time.h", "enet-1.3.18/include/enet/types.h", "enet-1.3.18/include/enet/unix.h", "enet-1.3.18/include/enet/utility.h"]
+include  = ["enet-1.3.18/include"]
+prefixes = ["enet", "ENet", "_ENet", "ENET_"]
+
+[skip]
+ENET_API = "the linkage of the declarations (extern or a dllexport), not a value"
+ENET_PACKED = "the packing attribute of the protocol structures, used by their declarations"

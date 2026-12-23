@@ -1,0 +1,3 @@
+[template]
+description  = "ENet with import mcpplibs.mwrap.enet: send a message over the loopback interface"
+post_message = "Run `mcpp run`."

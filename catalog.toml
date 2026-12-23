@@ -2502,3 +2502,14 @@ category              = "graphics"
 kind                  = "builtin"
 upstream              = "1.4.357.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "enet"
+title                 = "ENet"
+summary               = "Reliable, ordered and unordered packets over UDP, for games and other real-time programs"
+summary_zh            = "UDP 之上的可靠与不可靠数据包传输，面向游戏等实时程序"
+homepage              = "http://enet.bespin.org"
+category              = "net"
+kind                  = "builtin"
+upstream              = "1.3.18"
+associate-maintainers = ["Sunrisepeak"]

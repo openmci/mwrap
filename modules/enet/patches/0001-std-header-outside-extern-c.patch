@@ -1,0 +1,18 @@
+--- a/include/enet/enet.h
++++ b/include/enet/enet.h
+@@ -5,13 +5,13 @@
+ #ifndef __ENET_ENET_H__
+ #define __ENET_ENET_H__
+ 
++#include <stdlib.h>
++
+ #ifdef __cplusplus
+ extern "C"
+ {
+ #endif
+ 
+-#include <stdlib.h>
+-
+ #ifdef _WIN32
+ #include "enet/win32.h"
+ #else

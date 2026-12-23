@@ -1,0 +1,32 @@
+// {{project.name}}: a server and a client on 127.0.0.1 through import mcpplibs.mwrap.enet.
+#include <cstdio>
+import mcpplibs.mwrap.enet;
+
+int main() {
+    if (enet_initialize() != 0) return 1;
+    ENetAddress address{};
+    enet_address_set_host_ip(&address, "127.0.0.1");
+    address.port = 0;
+    ENetHost* server = enet_host_create(&address, 1, 1, 0, 0);
+    ENetHost* client = enet_host_create(nullptr, 1, 1, 0, 0);
+    if (!server || !client) return 1;
+    address.port = server->address.port;
+    ENetPeer* peer = enet_host_connect(client, &address, 1, 0);
+    if (!peer) return 1;
+
+    bool received = false;
+    for (int i = 0; i < 500 && !received; ++i) {
+        ENetEvent event;
+        if (enet_host_service(client, &event, 5) > 0 && event.type == ENET_EVENT_TYPE_CONNECT)
+            enet_peer_send(peer, 0, enet_packet_create("hello over ENet", 16, ENET_PACKET_FLAG_RELIABLE));
+        if (enet_host_service(server, &event, 5) > 0 && event.type == ENET_EVENT_TYPE_RECEIVE) {
+            std::printf("the server received: %s\n", reinterpret_cast<const char*>(event.packet->data));
+            enet_packet_destroy(event.packet);
+            received = true;
+        }
+    }
+    enet_host_destroy(client);
+    enet_host_destroy(server);
+    enet_deinitialize();
+    return received ? 0 : 1;
+}

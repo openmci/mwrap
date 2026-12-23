@@ -1,0 +1,16 @@
+# compat.enet by itself, through its headers.
+[package]
+name    = "enet-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.enet = { version = "1.3.18", patches = ["../../patches/0001-std-header-outside-extern-c.patch"], patch_root = "enet-1.3.18" }
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }
