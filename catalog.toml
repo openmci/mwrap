@@ -2502,3 +2502,14 @@ category              = "base"
 kind                  = "builtin"
 upstream              = "0.9.1"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "parallel_hashmap"
+title                 = "parallel-hashmap"
+summary               = "hash maps and sets (flat, node, parallel) and B-tree containers, drop-in for std::unordered_map and std::map"
+summary_zh            = "哈希表与哈希集合（flat、node、并行分片）以及 B 树容器，可替换 std::unordered_map 与 std::map"
+homepage              = "https://github.com/greg7mdp/parallel-hashmap"
+category              = "base"
+kind                  = "builtin"
+upstream              = "2.1.0"
+associate-maintainers = ["Sunrisepeak"]

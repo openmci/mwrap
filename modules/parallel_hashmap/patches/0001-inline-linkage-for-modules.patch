@@ -1,0 +1,143 @@
+mwrap: the throwing helpers of phmap_base.h and the sampling stubs of phmap.h are `static inline` (internal
+linkage), and the containers' templates call them. Those templates are instantiated in the importer of the module,
+and cl.exe cannot compile such a call there (C2129), so each is `inline` with external linkage. No behaviour changes.
+
+--- a/parallel_hashmap/phmap.h
++++ b/parallel_hashmap/phmap.h
+@@ -663,12 +663,12 @@
+ 
+ inline void RecordRehashSlow(HashtablezInfo*, size_t ) {}
+ 
+-static inline void RecordInsertSlow(HashtablezInfo* , size_t, size_t ) {}
++inline void RecordInsertSlow(HashtablezInfo* , size_t, size_t ) {}
+ 
+-static inline void RecordEraseSlow(HashtablezInfo*) {}
++inline void RecordEraseSlow(HashtablezInfo*) {}
+ 
+-static inline HashtablezInfo* SampleSlow(int64_t*) { return nullptr; }
+-static inline void UnsampleSlow(HashtablezInfo* ) {}
++inline HashtablezInfo* SampleSlow(int64_t*) { return nullptr; }
++inline void UnsampleSlow(HashtablezInfo* ) {}
+ 
+ class HashtablezInfoHandle 
+ {
+@@ -681,7 +681,7 @@
+                             HashtablezInfoHandle& ) noexcept {}
+ };
+ 
+-static inline HashtablezInfoHandle Sample() { return HashtablezInfoHandle(); }
++inline HashtablezInfoHandle Sample() { return HashtablezInfoHandle(); }
+ 
+ class HashtablezSampler 
+ {
+@@ -696,9 +696,9 @@
+     int64_t Iterate(const std::function<void(const HashtablezInfo& stack)>& ) { return 0; }
+ };
+ 
+-static inline void SetHashtablezEnabled(bool ) {}
+-static inline void SetHashtablezSampleParameter(int32_t ) {}
+-static inline void SetHashtablezMaxSamples(int32_t ) {}
++inline void SetHashtablezEnabled(bool ) {}
++inline void SetHashtablezSampleParameter(int32_t ) {}
++inline void SetHashtablezMaxSamples(int32_t ) {}
+ 
+ 
+ namespace memory_internal {
+--- a/parallel_hashmap/phmap_base.h
++++ b/parallel_hashmap/phmap_base.h
+@@ -672,75 +672,75 @@
+ #endif
+ }  // namespace
+ 
+-static inline void ThrowStdLogicError(const std::string& what_arg) {
++inline void ThrowStdLogicError(const std::string& what_arg) {
+   PHMAP_THROW_IMPL_MSG(std::logic_error, what_arg);
+ }
+-static inline void ThrowStdLogicError(const char* what_arg) {
++inline void ThrowStdLogicError(const char* what_arg) {
+   PHMAP_THROW_IMPL_MSG(std::logic_error, what_arg);
+ }
+-static inline void ThrowStdInvalidArgument(const std::string& what_arg) {
++inline void ThrowStdInvalidArgument(const std::string& what_arg) {
+   PHMAP_THROW_IMPL_MSG(std::invalid_argument, what_arg);
+ }
+-static inline void ThrowStdInvalidArgument(const char* what_arg) {
++inline void ThrowStdInvalidArgument(const char* what_arg) {
+   PHMAP_THROW_IMPL_MSG(std::invalid_argument, what_arg);
+ }
+ 
+-static inline void ThrowStdDomainError(const std::string& what_arg) {
++inline void ThrowStdDomainError(const std::string& what_arg) {
+   PHMAP_THROW_IMPL_MSG(std::domain_error, what_arg);
+ }
+-static inline void ThrowStdDomainError(const char* what_arg) {
++inline void ThrowStdDomainError(const char* what_arg) {
+   PHMAP_THROW_IMPL_MSG(std::domain_error, what_arg);
+ }
+ 
+-static inline void ThrowStdLengthError(const std::string& what_arg) {
++inline void ThrowStdLengthError(const std::string& what_arg) {
+   PHMAP_THROW_IMPL_MSG(std::length_error, what_arg);
+ }
+-static inline void ThrowStdLengthError(const char* what_arg) {
++inline void ThrowStdLengthError(const char* what_arg) {
+   PHMAP_THROW_IMPL_MSG(std::length_error, what_arg);
+ }
+ 
+-static inline void ThrowStdOutOfRange(const std::string& what_arg) {
++inline void ThrowStdOutOfRange(const std::string& what_arg) {
+   PHMAP_THROW_IMPL_MSG(std::out_of_range, what_arg);
+ }
+-static inline void ThrowStdOutOfRange(const char* what_arg) {
++inline void ThrowStdOutOfRange(const char* what_arg) {
+   PHMAP_THROW_IMPL_MSG(std::out_of_range, what_arg);
+ }
+ 
+-static inline void ThrowStdRuntimeError(const std::string& what_arg) {
++inline void ThrowStdRuntimeError(const std::string& what_arg) {
+   PHMAP_THROW_IMPL_MSG(std::runtime_error, what_arg);
+ }
+-static inline void ThrowStdRuntimeError(const char* what_arg) {
++inline void ThrowStdRuntimeError(const char* what_arg) {
+   PHMAP_THROW_IMPL_MSG(std::runtime_error, what_arg);
+ }
+ 
+-static inline void ThrowStdRangeError(const std::string& what_arg) {
++inline void ThrowStdRangeError(const std::string& what_arg) {
+   PHMAP_THROW_IMPL_MSG(std::range_error, what_arg);
+ }
+-static inline void ThrowStdRangeError(const char* what_arg) {
++inline void ThrowStdRangeError(const char* what_arg) {
+   PHMAP_THROW_IMPL_MSG(std::range_error, what_arg);
+ }
+ 
+-static inline void ThrowStdOverflowError(const std::string& what_arg) {
++inline void ThrowStdOverflowError(const std::string& what_arg) {
+   PHMAP_THROW_IMPL_MSG(std::overflow_error, what_arg);
+ }
+     
+-static inline void ThrowStdOverflowError(const char* what_arg) {
++inline void ThrowStdOverflowError(const char* what_arg) {
+   PHMAP_THROW_IMPL_MSG(std::overflow_error, what_arg);
+ }
+ 
+-static inline void ThrowStdUnderflowError(const std::string& what_arg) {
++inline void ThrowStdUnderflowError(const std::string& what_arg) {
+   PHMAP_THROW_IMPL_MSG(std::underflow_error, what_arg);
+ }
+     
+-static inline void ThrowStdUnderflowError(const char* what_arg) {
++inline void ThrowStdUnderflowError(const char* what_arg) {
+   PHMAP_THROW_IMPL_MSG(std::underflow_error, what_arg);
+ }
+     
+-static inline void ThrowStdBadFunctionCall() {
++inline void ThrowStdBadFunctionCall() {
+   PHMAP_THROW_IMPL(std::bad_function_call);
+ }
+     
+-static inline void ThrowStdBadAlloc() {
++inline void ThrowStdBadAlloc() {
+   PHMAP_THROW_IMPL(std::bad_alloc);
+ }
+ 

@@ -1,0 +1,29 @@
+// {{project.name}}: word counts with parallel-hashmap through import mcpplibs.mwrap.parallel_hashmap.
+import std;
+import mcpplibs.mwrap.parallel_hashmap;
+
+int main(int argc, char** argv) {
+    std::vector<std::string> words(argv + 1, argv + argc);
+    if (words.empty()) words = {"the", "quick", "fox", "jumps", "over", "the", "lazy", "dog", "the", "end"};
+
+    // One lock per submap: threads that touch different submaps do not wait for each other.
+    using Counts = phmap::parallel_flat_hash_map<std::string, int, phmap::Hash<std::string>, phmap::EqualTo<std::string>,
+                                                 std::allocator<std::pair<const std::string, int>>, 4, std::mutex>;
+    Counts counts;
+    {
+        std::vector<std::jthread> threads;
+        const std::size_t step = 2;
+        for (std::size_t from = 0; from < step; ++from)
+            threads.emplace_back([&, from] {
+                for (std::size_t i = from; i < words.size(); i += step)
+                    counts.lazy_emplace_l(words[i], [](Counts::value_type& v) { ++v.second; },
+                                          [&](const Counts::constructor& make) { make(words[i], 1); });
+            });
+    }
+
+    // A B-tree map prints them in order.
+    phmap::btree_map<std::string, int> ordered;
+    counts.for_each([&](const Counts::value_type& v) { ordered.insert(v); });
+    for (const auto& [word, count] : ordered) std::println("{:8} {}", word, count);
+    return 0;
+}

@@ -1,0 +1,3 @@
+[template]
+description  = "Fast hash maps with import mcpplibs.mwrap.parallel_hashmap: count words on every core"
+post_message = "Run `mcpp run`, or `mcpp run -- <word> ...` to count words of your own."
