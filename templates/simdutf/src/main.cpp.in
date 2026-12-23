@@ -1,0 +1,16 @@
+// {{project.name}}: simdutf through import mcpplibs.mwrap.simdutf.
+#include <iostream>
+#include <string>
+import mcpplibs.mwrap.simdutf;
+
+int main() {
+    const std::string text = "Unicode: \xe2\x82\xac and \xc3\xa9";
+    if (!simdutf::validate_utf8(text.data(), text.size())) return 1;
+    std::u16string wide(simdutf::utf16_length_from_utf8(text.data(), text.size()), u'\0');
+    simdutf::convert_utf8_to_utf16(text.data(), text.size(), wide.data());
+    std::string encoded(simdutf::base64_length_from_binary(text.size()), '\0');
+    simdutf::binary_to_base64(text.data(), text.size(), encoded.data());
+    std::cout << text.size() << " bytes, " << wide.size() << " UTF-16 units, base64 " << encoded << '\n'
+              << "kernel: " << simdutf::get_active_implementation()->name() << '\n';
+    return wide.size() == 16 ? 0 : 1;
+}

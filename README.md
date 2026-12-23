@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-217 libraries in 23 categories: 204 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+218 libraries in 23 categories: 205 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -548,7 +548,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Text, fonts and encodings · 16</summary>
+<summary>Text, fonts and encodings · 17</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -565,6 +565,7 @@ flowchart LR
 | PCRE2 | `pcre2` | 8-bit Perl-compatible regular expressions with Unicode properties (libpcre2-8, JIT off) | [`import mcpplibs.mwrap.pcre2;`](modules/pcre2/src/pcre2.cppm) | [10.44](https://github.com/PCRE2Project/pcre2) |
 | RE2 | `re2` | Fast, safe, thread-friendly linear-time regular expression C++ library | [`import mcpplibs.mwrap.re2;`](modules/re2/src/re2.cppm) | [2022-04-01](https://github.com/google/re2) |
 | SheenBidi | `sheenbidi` | A fast Unicode bidirectional algorithm | [`import mcpplibs.mwrap.sheenbidi;`](modules/sheenbidi/src/sheenbidi.cppm) | [3.0.0](https://github.com/Tehreer/SheenBidi) |
+| simdutf | `simdutf` | SIMD Unicode validation and transcoding (UTF-8, UTF-16, UTF-32, Latin-1) and base64 | [`import mcpplibs.mwrap.simdutf;`](modules/simdutf/src/simdutf.cppm) | [9.6.0](https://github.com/simdutf/simdutf) |
 | uchardet | `uchardet` | Universal charset detection library with C API (MPL-1.1 / GPL-2.0-or-later / LGPL-2.1-or-later) | [`import mcpplibs.mwrap.uchardet;`](modules/uchardet/src/uchardet.cppm) | [0.0.8](https://gitlab.freedesktop.org/uchardet/uchardet) |
 | UTF8-CPP | `utfcpp` | Header-only C++ library for portable UTF-8, UTF-16 and UTF-32 validation and conversion | [`import mcpplibs.mwrap.utfcpp;`](modules/utfcpp/src/utfcpp.cppm) | [5.0.0](https://github.com/nemtrif/utfcpp) |
 | utf8proc | `utf8proc` | Unicode normalization, case folding and graphemes for UTF-8 | [`import mcpplibs.mwrap.utf8proc;`](modules/utf8proc/src/utf8proc.cppm) | [2.10.0](https://github.com/JuliaStrings/utf8proc) |

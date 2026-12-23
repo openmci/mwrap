@@ -1,0 +1,50 @@
+# The export audit (tools/surface.py check simdutf).
+# simdutf.h (C++) and simdutf_c.h (the C interface). Upstream says simdutf::detail is not public; internal,
+# scalar, tables and literals::detail hold the implementation the public functions use.
+headers  = ["simdutf-9.6.0/include/simdutf.h", "simdutf-9.6.0/include/simdutf_c.h", "simdutf-9.6.0/include/simdutf/common_defs.h", "simdutf-9.6.0/include/simdutf/compiler_check.h", "simdutf-9.6.0/include/simdutf/encoding_types.h", "simdutf-9.6.0/include/simdutf/error.h", "simdutf-9.6.0/include/simdutf/implementation.h", "simdutf-9.6.0/include/simdutf/base64_implementation.h", "simdutf-9.6.0/include/simdutf/portability.h", "simdutf-9.6.0/include/simdutf/simdutf_version.h"]
+include  = ["simdutf-9.6.0/include"]
+prefixes = ["SIMDUTF_", "simdutf_"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["simdutf", ""]
+exclude-namespaces = ["simdutf::detail", "simdutf::internal", "simdutf::scalar", "simdutf::tables", "simdutf::literals::detail"]
+
+[skip]
+SIMDUTF_BASE64_ENCODE_QUANTUM = "internal to the scalar base64 encoder (they name its locals)"
+SIMDUTF_BASE64_ENCODE_TAIL1 = "internal to the scalar base64 encoder (they name its locals)"
+SIMDUTF_BASE64_ENCODE_TAIL2 = "internal to the scalar base64 encoder (they name its locals)"
+SIMDUTF_CPLUSPLUS = "the headers' detection of the language level (__cplusplus)"
+SIMDUTF_CPLUSPLUS11 = "the headers' detection of the language level (__cplusplus)"
+SIMDUTF_CPLUSPLUS14 = "the headers' detection of the language level (__cplusplus)"
+SIMDUTF_CPLUSPLUS17 = "the headers' detection of the language level (__cplusplus)"
+SIMDUTF_CPLUSPLUS20 = "the headers' detection of the language level (__cplusplus)"
+SIMDUTF_CPLUSPLUS23 = "the headers' detection of the language level (__cplusplus)"
+SIMDUTF_DEPRECATED = "a compiler spelling (attribute, pragma, target region, warning switch) used in the headers' own code"
+SIMDUTF_DISABLE_DEPRECATED_WARNING = "a compiler spelling (attribute, pragma, target region, warning switch) used in the headers' own code"
+SIMDUTF_DISABLE_GCC_WARNING = "a compiler spelling (attribute, pragma, target region, warning switch) used in the headers' own code"
+SIMDUTF_DISABLE_STRICT_OVERFLOW_WARNING = "a compiler spelling (attribute, pragma, target region, warning switch) used in the headers' own code"
+SIMDUTF_DISABLE_UNUSED_WARNING = "a compiler spelling (attribute, pragma, target region, warning switch) used in the headers' own code"
+SIMDUTF_MAYBE_UNUSED_AVAILABLE = "a compiler spelling (attribute, pragma, target region, warning switch) used in the headers' own code"
+SIMDUTF_NEED_TRAILING_ZEROES = "a compiler spelling (attribute, pragma, target region, warning switch) used in the headers' own code"
+SIMDUTF_POP_DISABLE_WARNINGS = "a compiler spelling (attribute, pragma, target region, warning switch) used in the headers' own code"
+SIMDUTF_PRAGMA = "a compiler spelling (attribute, pragma, target region, warning switch) used in the headers' own code"
+SIMDUTF_PUSH_DISABLE_ALL_WARNINGS = "a compiler spelling (attribute, pragma, target region, warning switch) used in the headers' own code"
+SIMDUTF_PUSH_DISABLE_WARNINGS = "a compiler spelling (attribute, pragma, target region, warning switch) used in the headers' own code"
+SIMDUTF_STRINGIFY = "a compiler spelling (attribute, pragma, target region, warning switch) used in the headers' own code"
+SIMDUTF_STRINGIFY_IMPLEMENTATION_ = "a compiler spelling (attribute, pragma, target region, warning switch) used in the headers' own code"
+SIMDUTF_TARGET_REGION = "a compiler spelling (attribute, pragma, target region, warning switch) used in the headers' own code"
+SIMDUTF_UNTARGET_REGION = "a compiler spelling (attribute, pragma, target region, warning switch) used in the headers' own code"
+simdutf_always_inline = "a compiler spelling (attribute, pragma, target region, warning switch) used in the headers' own code"
+simdutf_constexpr23 = "a compiler spelling (attribute, pragma, target region, warning switch) used in the headers' own code"
+simdutf_indeterminate = "a compiler spelling (attribute, pragma, target region, warning switch) used in the headers' own code"
+simdutf_likely = "a compiler spelling (attribute, pragma, target region, warning switch) used in the headers' own code"
+simdutf_log = "the library's own logging and portability helpers"
+simdutf_log_assert = "the library's own logging and portability helpers"
+simdutf_maybe_unused = "a compiler spelling (attribute, pragma, target region, warning switch) used in the headers' own code"
+simdutf_never_inline = "a compiler spelling (attribute, pragma, target region, warning switch) used in the headers' own code"
+simdutf_really_inline = "a compiler spelling (attribute, pragma, target region, warning switch) used in the headers' own code"
+simdutf_strcasecmp = "the library's own logging and portability helpers"
+simdutf_strncasecmp = "the library's own logging and portability helpers"
+simdutf_unlikely = "a compiler spelling (attribute, pragma, target region, warning switch) used in the headers' own code"
+simdutf_unused = "a compiler spelling (attribute, pragma, target region, warning switch) used in the headers' own code"
+simdutf_warn_unused = "a compiler spelling (attribute, pragma, target region, warning switch) used in the headers' own code"

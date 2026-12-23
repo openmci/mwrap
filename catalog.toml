@@ -2612,3 +2612,14 @@ category              = "parsing"
 kind                  = "builtin"
 upstream              = "4.1.1"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "simdutf"
+title                 = "simdutf"
+summary               = "SIMD Unicode validation and transcoding (UTF-8, UTF-16, UTF-32, Latin-1) and base64"
+summary_zh            = "SIMD 加速的 Unicode 校验与转码（UTF-8/16/32、Latin-1）及 base64"
+homepage              = "https://github.com/simdutf/simdutf"
+category              = "text"
+kind                  = "builtin"
+upstream              = "9.6.0"
+associate-maintainers = ["Sunrisepeak"]

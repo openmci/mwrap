@@ -1,0 +1,3 @@
+[template]
+description  = "simdutf with import mcpplibs.mwrap.simdutf: validate, transcode and base64"
+post_message = "Run `mcpp run`."
