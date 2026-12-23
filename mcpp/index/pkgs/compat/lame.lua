@@ -214,6 +214,17 @@ typedef float ieee754_float32_t;
             "*/libmp3lame/vector/neon_choose_table.c",
         },
         targets              = { mp3lame = { kind = "lib" } },
+        target_cfg           = {
+            -- lame_intrin.h names each routine's instruction set only under __GNUC__, which clang does not define for
+            -- the MSVC ABI. cl.exe takes the intrinsics without a flag.
+            ['cfg(all(windows, arch = "x86_64", not(compiler = "msvc")))'] = {
+                flags = {
+                    { glob = "*/libmp3lame/vector/avx2_*.c", cflags = { "-mavx2" } },
+                    { glob = "*/libmp3lame/vector/avx512_*.c",
+                      cflags = { "-mavx512f", "-mavx512vl", "-mavx512bw", "-mavx512dq" } },
+                },
+            },
+        },
         linux                = {
             cflags  = { "-D_GNU_SOURCE" },
             ldflags = { "-lm" },
