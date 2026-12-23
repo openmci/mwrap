@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-207 libraries in 23 categories: 194 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+208 libraries in 23 categories: 195 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -197,7 +197,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Audio and video · 14</summary>
+<summary>Audio and video · 15</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -214,6 +214,7 @@ flowchart LR
 | libvpx | `libvpx` | VP8 and VP9 video coding | [`import mcpplibs.mwrap.libvpx;`](modules/libvpx/src/libvpx.cppm) | [1.17.0](https://github.com/webmproject/libvpx) |
 | miniaudio | `miniaudio` | Audio playback, capture and decoding in one library | [`import mcpplibs.mwrap.miniaudio;`](modules/miniaudio/src/miniaudio.cppm) | [0.11.25](https://github.com/mackron/miniaudio) |
 | Opus | `opus` | The Opus speech and audio codec | [`import mcpplibs.mwrap.opus;`](modules/opus/src/opus.cppm) | [1.6.1](https://github.com/xiph/opus) |
+| PortAudio | `portaudio` | Cross-platform audio input and output: streams with callbacks or blocking reads and writes | [`import mcpplibs.mwrap.portaudio;`](modules/portaudio/src/portaudio.cppm) | [19.7.0](https://www.portaudio.com) |
 | SpeexDSP | `speexdsp` | Speech processing: resampling, echo cancellation, noise suppression and a jitter buffer | [`import mcpplibs.mwrap.speexdsp;`](modules/speexdsp/src/speexdsp.cppm) | [1.2.1](https://www.speex.org/) |
 
 </details>

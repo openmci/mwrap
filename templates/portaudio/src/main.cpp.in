@@ -1,0 +1,20 @@
+#include <cstdio>
+
+import mcpplibs.mwrap.portaudio;
+
+using namespace mcpplibs::mwrap::portaudio::macros;
+
+int main() {
+    std::printf("%s\n", Pa_GetVersionText());
+    if (const PaError error = Pa_Initialize(); error != paNoError) {
+        std::printf("%s\n", Pa_GetErrorText(error));
+        return 1;
+    }
+    for (PaDeviceIndex i = 0; i < Pa_GetDeviceCount(); ++i) {
+        const PaDeviceInfo* device = Pa_GetDeviceInfo(i);
+        std::printf("%d: %s (%d in, %d out)\n", i, device->name, device->maxInputChannels,
+                    device->maxOutputChannels);
+    }
+    Pa_Terminate();
+    return 0;
+}

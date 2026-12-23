@@ -2502,3 +2502,14 @@ category              = "base"
 kind                  = "builtin"
 upstream              = "2.4.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "portaudio"
+title                 = "PortAudio"
+summary               = "Cross-platform audio input and output: streams with callbacks or blocking reads and writes"
+summary_zh            = "跨平台音频输入输出：回调或阻塞读写的音频流"
+homepage              = "https://www.portaudio.com"
+category              = "media"
+kind                  = "builtin"
+upstream              = "19.7.0"
+associate-maintainers = ["Sunrisepeak"]

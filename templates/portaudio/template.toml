@@ -1,0 +1,3 @@
+[template]
+description  = "PortAudio with import mcpplibs.mwrap.portaudio: the version and the audio devices"
+post_message = "Run `mcpp run`."
