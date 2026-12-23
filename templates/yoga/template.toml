@@ -1,0 +1,3 @@
+[template]
+description  = "Yoga with import mcpplibs.mwrap.yoga: a row of three boxes"
+post_message = "Run `mcpp run`."

@@ -1,0 +1,21 @@
+# The export audit (tools/surface.py check yoga).
+# Yoga's C interface, and the C++ operators its headers define on YGValue and YGErrata. YGUndefined is a
+# `constexpr` of the header (internal linkage): it is declared again in mcpplibs::mwrap::yoga.
+headers  = ["yoga-3.2.1/yoga/Yoga.h", "yoga-3.2.1/yoga/YGConfig.h", "yoga-3.2.1/yoga/YGEnums.h", "yoga-3.2.1/yoga/YGMacros.h", "yoga-3.2.1/yoga/YGNode.h", "yoga-3.2.1/yoga/YGNodeLayout.h", "yoga-3.2.1/yoga/YGNodeStyle.h", "yoga-3.2.1/yoga/YGPixelGrid.h", "yoga-3.2.1/yoga/YGValue.h"]
+include  = ["yoga-3.2.1"]
+prefixes = ["YG_"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = [""]
+exclude-namespaces = []
+
+[skip]
+YGUndefined = "internal-linkage constant re-declared in mcpplibs::mwrap::yoga"
+YG_DEFINE_ENUM_FLAG_OPERATORS = "declares the headers' own enumerations and their operators; not for a program to use"
+YG_DEPRECATED = "a spelling used in declarations (export attribute, deprecation, extern 'C'), not an interface"
+YG_ENUM_BEGIN = "declares the headers' own enumerations and their operators; not for a program to use"
+YG_ENUM_DECL = "declares the headers' own enumerations and their operators; not for a program to use"
+YG_ENUM_END = "declares the headers' own enumerations and their operators; not for a program to use"
+YG_EXPORT = "a spelling used in declarations (export attribute, deprecation, extern 'C'), not an interface"
+YG_EXTERN_C_BEGIN = "a spelling used in declarations (export attribute, deprecation, extern 'C'), not an interface"
+YG_EXTERN_C_END = "a spelling used in declarations (export attribute, deprecation, extern 'C'), not an interface"

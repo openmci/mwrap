@@ -2579,3 +2579,14 @@ category              = "memory"
 kind                  = "builtin"
 upstream              = "1.12"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "yoga"
+title                 = "Yoga"
+summary               = "A flexbox layout engine: sizes and positions for a tree of boxes"
+summary_zh            = "Flexbox 布局引擎：为盒子树计算尺寸与位置"
+homepage              = "https://www.yogalayout.dev"
+category              = "ui"
+kind                  = "builtin"
+upstream              = "3.2.1"
+associate-maintainers = ["Sunrisepeak"]

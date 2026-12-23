@@ -1,0 +1,17 @@
+# Where modules/yoga comes from. tools/check_repo.py checks the documents below.
+name     = "Yoga"
+version  = "3.2.1"
+license  = "MIT"
+source   = "https://github.com/facebook/yoga/archive/refs/tags/v3.2.1.tar.gz"
+sha256   = "86b399ac31fd820d8ffa823c3fae31bb690b6fc45301b2a8a966c09b5a088b55"
+provider = "compat.yoga@3.2.1"
+
+[[document]]
+path   = "yoga/LICENSE"
+source = "https://github.com/facebook/yoga/blob/v3.2.1/LICENSE"
+sha256 = "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+
+[[document]]
+path   = "yoga/README.md"
+source = "https://github.com/facebook/yoga/blob/v3.2.1/README.md"
+sha256 = "c0731ba36a71578bf6d27f4a18d3e88782bbc6502782f026283c7ef8211220a8"

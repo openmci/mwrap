@@ -1,0 +1,27 @@
+// {{project.name}}: Yoga through import mcpplibs.mwrap.yoga.
+#include <iostream>
+import mcpplibs.mwrap.yoga;
+
+using mcpplibs::mwrap::yoga::YGUndefined;
+
+int main() {
+    const YGNodeRef row = YGNodeNew();
+    YGNodeStyleSetFlexDirection(row, YGFlexDirectionRow);
+    YGNodeStyleSetWidth(row, 400);
+    YGNodeStyleSetHeight(row, 50);
+    for (int i = 0; i < 3; ++i) {
+        const YGNodeRef item = YGNodeNew();
+        YGNodeStyleSetFlexGrow(item, i == 1 ? 2.0f : 1.0f);
+        YGNodeInsertChild(row, item, static_cast<std::size_t>(i));
+    }
+    YGNodeCalculateLayout(row, YGUndefined, YGUndefined, YGDirectionLTR);
+    float total = 0;
+    for (std::size_t i = 0; i < YGNodeGetChildCount(row); ++i) {
+        const YGNodeRef item = YGNodeGetChild(row, i);
+        std::cout << "item " << i << ": left " << YGNodeLayoutGetLeft(item) << ", width "
+                  << YGNodeLayoutGetWidth(item) << '\n';
+        total += YGNodeLayoutGetWidth(item);
+    }
+    YGNodeFreeRecursive(row);
+    return total == 400 ? 0 : 1;
+}
