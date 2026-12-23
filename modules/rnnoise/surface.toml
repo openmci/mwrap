@@ -1,0 +1,7 @@
+# The export audit (tools/surface.py check rnnoise).
+headers  = ["rnnoise-0.2/include/rnnoise.h"]
+include  = ["rnnoise-0.2/include"]
+prefixes = ["rnnoise_", "RNNOISE_", "DenoiseState", "RNNModel"]
+
+[skip]
+RNNOISE_H = "the include guard of rnnoise.h"

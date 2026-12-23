@@ -1,0 +1,3 @@
+[template]
+description  = "RNNoise with import mcpplibs.mwrap.rnnoise: denoise a raw 48 kHz 16-bit mono file"
+post_message = "Run `mcpp run -- in.raw out.raw` (48 kHz, 16-bit, mono)."

@@ -345,6 +345,7 @@ osqp        = { sources = ["modules/osqp/src/*.cppm"] }
 nlopt       = { sources = ["modules/nlopt/src/*.cppm"] }
 lame        = { sources = ["modules/lame/src/*.cppm"] }
 cfitsio     = { sources = ["modules/cfitsio/src/*.cppm"] }
+rnnoise     = { sources = ["modules/rnnoise/src/*.cppm"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
 # from a member), and replaces the default.
@@ -1012,6 +1013,9 @@ compat.lame = "4.1"
 
 [feature-deps.cfitsio]
 compat.cfitsio = "4.8.0"
+
+[feature-deps.rnnoise]
+compat.rnnoise = { version = "0.2", patches = ["modules/rnnoise/patches/0001-initialize-file-of-a-buffer-model.patch"], patch_root = "rnnoise-0.2" }
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

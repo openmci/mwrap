@@ -1,0 +1,22 @@
+# Where modules/rnnoise comes from. tools/check_repo.py checks the documents below.
+name     = "RNNoise"
+version  = "0.2"
+license  = "BSD-3-Clause"
+source   = "https://github.com/xiph/rnnoise/releases/download/v0.2/rnnoise-0.2.tar.gz"
+sha256   = "90fce4b00b9ff24c08dbfe31b82ffd43bae383d85c5535676d28b0a2b11c0d37"
+provider = "compat.rnnoise@0.2"
+
+[[document]]
+path   = "rnnoise/COPYING"
+source = "https://github.com/xiph/rnnoise/blob/v0.2/COPYING"
+sha256 = "45d37ca1cdb278c088e1aa85e0e65ca3a534ed86a28dcc96ca16810248a61d35"
+
+[[document]]
+path   = "rnnoise/AUTHORS"
+source = "https://github.com/xiph/rnnoise/blob/v0.2/AUTHORS"
+sha256 = "348b0956050157b718a11e1464633619b709b19b45172f336cef2205aa0cec63"
+
+[[document]]
+path   = "rnnoise/README"
+source = "https://github.com/xiph/rnnoise/blob/v0.2/README"
+sha256 = "b55ef1c31a1eca2a6139b870b40385a36c28cf9e3eb584ac7fbf57808c9c469a"

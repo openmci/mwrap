@@ -1,0 +1,33 @@
+// {{project.name}}: RNNoise through import mcpplibs.mwrap.rnnoise.
+// Reads 48 kHz 16-bit mono samples from the first file and writes the denoised samples to the second.
+#include <cstdint>
+#include <fstream>
+#include <iostream>
+#include <vector>
+import mcpplibs.mwrap.rnnoise;
+
+int main(int argc, char** argv) {
+    if (argc != 3) {
+        std::cout << "usage: " << argv[0] << " in.raw out.raw\n";
+        return 0;
+    }
+    std::ifstream input(argv[1], std::ios::binary);
+    std::ofstream output(argv[2], std::ios::binary);
+    if (!input || !output) return 1;
+
+    DenoiseState* state = rnnoise_create(nullptr);
+    const int size = rnnoise_get_frame_size();
+    std::vector<std::int16_t> raw(size);
+    std::vector<float> frame(size);
+    while (input.read(reinterpret_cast<char*>(raw.data()), size * 2)) {
+        for (int i = 0; i < size; ++i) frame[i] = raw[i];
+        rnnoise_process_frame(state, frame.data(), frame.data());
+        for (int i = 0; i < size; ++i) {
+            const float x = frame[i] < -32768 ? -32768 : frame[i] > 32767 ? 32767 : frame[i];
+            raw[i] = static_cast<std::int16_t>(x);
+        }
+        output.write(reinterpret_cast<const char*>(raw.data()), size * 2);
+    }
+    rnnoise_destroy(state);
+    return 0;
+}

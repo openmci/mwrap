@@ -2535,3 +2535,14 @@ category              = "data"
 kind                  = "builtin"
 upstream              = "4.8.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "rnnoise"
+title                 = "RNNoise"
+summary               = "Noise suppression for speech with a small recurrent neural network (RNNoise)"
+summary_zh            = "基于小型循环神经网络的语音降噪（RNNoise）"
+homepage              = "https://gitlab.xiph.org/xiph/rnnoise"
+category              = "media"
+kind                  = "builtin"
+upstream              = "0.2"
+associate-maintainers = ["Sunrisepeak"]
