@@ -1,0 +1,30 @@
+// {{project.name}}: Hunspell through import mcpplibs.mwrap.hunspell. A real program loads the .aff and .dic
+// files of its language; this one writes a dictionary of three words so that it runs on its own.
+#include <cstdio>
+#include <string>
+import mcpplibs.mwrap.hunspell;
+
+namespace {
+void write(const char* path, const char* text) {
+    if (std::FILE* file = std::fopen(path, "w")) {
+        std::fputs(text, file);
+        std::fclose(file);
+    }
+}
+}  // namespace
+
+int main() {
+    write("words.aff", "SET UTF-8\nSFX S Y 1\nSFX S 0 s .\n");
+    write("words.dic", "3\nmodule/S\nimport/S\nexport/S\n");
+    bool known = false;
+    {
+        Hunspell speller("words.aff", "words.dic");
+        known = speller.spell(std::string("modules"));
+        std::printf("modules: %s\n", known ? "correct" : "unknown");
+        for (const std::string& word : speller.suggest("imprt"))
+            std::printf("imprt -> %s\n", word.c_str());
+    }
+    std::remove("words.aff");
+    std::remove("words.dic");
+    return known ? 0 : 1;
+}

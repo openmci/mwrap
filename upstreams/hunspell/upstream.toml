@@ -1,0 +1,37 @@
+# Where modules/hunspell comes from. tools/check_repo.py checks the documents below.
+name     = "Hunspell"
+version  = "1.7.6"
+license  = "MPL-1.1 OR GPL-2.0-or-later OR LGPL-2.1-or-later"
+source   = "https://github.com/hunspell/hunspell/releases/download/v1.7.6/hunspell-1.7.6.tar.gz"
+sha256   = "9c650ace31d4d8cc1da925a9507c3de1d50f1a54857af2f72429f517d5d53467"
+provider = "compat.hunspell@1.7.6"
+
+[[document]]
+path   = "hunspell/COPYING"
+source = "https://github.com/hunspell/hunspell/blob/v1.7.6/COPYING"
+sha256 = "640d90f6ee401241ff62834d0d1b33f83049e99b8bfdfa04ed1b0a1635dde3e7"
+
+[[document]]
+path   = "hunspell/COPYING.LESSER"
+source = "https://github.com/hunspell/hunspell/blob/v1.7.6/COPYING.LESSER"
+sha256 = "7c6699c75f87b52bdc542db26d6b1b92892577cda46e20eceb79e2790a1c291b"
+
+[[document]]
+path   = "hunspell/COPYING.MPL"
+source = "https://github.com/hunspell/hunspell/blob/v1.7.6/COPYING.MPL"
+sha256 = "53692a2ed6c6a2c6ec9b32dd0b820dfae91e0a1fcdf625ca9ed0bdf8705fcc4f"
+
+[[document]]
+path   = "hunspell/license.hunspell"
+source = "https://github.com/hunspell/hunspell/blob/v1.7.6/license.hunspell"
+sha256 = "3f7ddd07c296edbfe0a47c7bcc82038ad347a2c4f672345b24f95c624db68513"
+
+[[document]]
+path   = "hunspell/license.myspell"
+source = "https://github.com/hunspell/hunspell/blob/v1.7.6/license.myspell"
+sha256 = "dcda061adeed22b26f276c01ec374f930789ae0d684e5aa8f8be309dd680ff20"
+
+[[document]]
+path   = "hunspell/README.md"
+source = "https://github.com/hunspell/hunspell/blob/v1.7.6/README.md"
+sha256 = "8f7ae85366dd3485dbfb3a6499bd1eee874c9bef5670123df7db852803f48874"

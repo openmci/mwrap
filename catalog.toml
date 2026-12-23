@@ -2557,3 +2557,14 @@ category              = "system"
 kind                  = "builtin"
 upstream              = "14.2.8"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "hunspell"
+title                 = "Hunspell"
+summary               = "Spell checking and morphological analysis over Hunspell dictionaries"
+summary_zh            = "基于 Hunspell 词典的拼写检查与词形分析"
+homepage              = "https://github.com/hunspell/hunspell"
+category              = "text"
+kind                  = "builtin"
+upstream              = "1.7.6"
+associate-maintainers = ["Sunrisepeak"]

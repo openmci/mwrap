@@ -1,0 +1,15 @@
+# The export audit (tools/surface.py check hunspell).
+# hunspell.hxx (the C++ class) and hunspell.h (the C interface), with atypes.hxx and w_char.hxx that
+# they include: every global name of those headers. Read as a static build (HUNSPELL_STATIC).
+# The unprefixed macros of atypes.hxx (affix, compound and time-limit constants) are the library's internals.
+headers  = ["hunspell-1.7.6/src/hunspell/hunspell.hxx", "hunspell-1.7.6/src/hunspell/hunspell.h", "hunspell-1.7.6/src/hunspell/w_char.hxx", "hunspell-1.7.6/src/hunspell/atypes.hxx"]
+include  = ["hunspell-1.7.6/src/hunspell"]
+prefixes = ["HUNSPELL_", "SPELL_", "MAXSUGGESTION", "MAXWORDLEN", "MAXSHARPS", "MAXBREAKDEPTH"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = [""]
+exclude-namespaces = []
+defines  = ["HUNSPELL_STATIC"]
+
+[skip]
+HunspellImpl = "the private implementation class, only forward-declared for a member pointer of Hunspell"

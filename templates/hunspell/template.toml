@@ -1,0 +1,3 @@
+[template]
+description  = "Spell checking with import mcpplibs.mwrap.hunspell, over a dictionary the program writes"
+post_message = "Run `mcpp run`."
