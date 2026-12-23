@@ -1,0 +1,3 @@
+[template]
+description  = "Xlib with import mcpplibs.mwrap.libx11: open a window and close it on a key press"
+post_message = "Run `mcpp run` under an X server (DISPLAY set); without one it says so and ends. It closes after ten seconds. Linux only."

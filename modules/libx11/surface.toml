@@ -1,0 +1,44 @@
+# The export audit (tools/surface.py check libx11).
+# The public headers of libX11, and the headers of xorgproto they are made of (X.h, Xatom.h, keysym.h, XKB.h,
+# XKBstr.h), read from that archive (`also`). Left out: Xlibint.h, Xregion.h and ImUtil.h, the interface of
+# extension libraries and of Xlib's own sources. audit/ holds what configure writes and libxcb's one type.
+# `extra`: names the audit cannot see: declared in a statement that a `#pragma` precedes, the first of several
+# names of one typedef (XrmQuark, XOC, XkbKbdDpyStateRec), and the two functions that return a function pointer
+# (XSynchronize, XSetAfterFunction), which it reads as a function named `int`.
+headers  = ["libX11-1.8.13/include/X11/Xlib.h", "libX11-1.8.13/include/X11/Xutil.h", "libX11-1.8.13/include/X11/Xresource.h", "libX11-1.8.13/include/X11/XKBlib.h", "libX11-1.8.13/include/X11/extensions/XKBgeom.h", "libX11-1.8.13/include/X11/Xlocale.h", "libX11-1.8.13/include/X11/Xcms.h", "libX11-1.8.13/include/X11/Xlib-xcb.h", "libX11-1.8.13/include/X11/cursorfont.h", "../d6f89f65bafb8c9b735e0515882b8a1511e8e864dde5e9513e191629369f2256/xorgproto-2025.1/include/X11/X.h", "../d6f89f65bafb8c9b735e0515882b8a1511e8e864dde5e9513e191629369f2256/xorgproto-2025.1/include/X11/Xatom.h", "../d6f89f65bafb8c9b735e0515882b8a1511e8e864dde5e9513e191629369f2256/xorgproto-2025.1/include/X11/keysym.h", "../d6f89f65bafb8c9b735e0515882b8a1511e8e864dde5e9513e191629369f2256/xorgproto-2025.1/include/X11/extensions/XKB.h", "../d6f89f65bafb8c9b735e0515882b8a1511e8e864dde5e9513e191629369f2256/xorgproto-2025.1/include/X11/extensions/XKBstr.h"]
+include  = ["libX11-1.8.13/include", "../d6f89f65bafb8c9b735e0515882b8a1511e8e864dde5e9513e191629369f2256/xorgproto-2025.1/include", "../../../modules/libx11/audit"]
+prefixes = [""]
+extra    = ["XOC", "XSetAfterFunction", "XSizeHints", "XSynchronize", "XkbAnyEvent", "XkbKbdDpyStateRec", "XkbStatePtr", "XkbStateRec", "XrmQuark"]
+also     = [{ source = "https://github.com/xlings-res/xorgproto/releases/download/2025.1-src/xorgproto-2025.1.tar.gz", sha256 = "d6f89f65bafb8c9b735e0515882b8a1511e8e864dde5e9513e191629369f2256" }]
+
+[skip]
+FUNCPROTO = "a pre-ANSI compatibility switch of <X11/Xfuncproto.h> and <X11/Xlib.h>"
+NeedFunctionPrototypes = "a pre-ANSI compatibility switch of <X11/Xfuncproto.h> and <X11/Xlib.h>"
+NeedNestedPrototypes = "a pre-ANSI compatibility switch of <X11/Xfuncproto.h> and <X11/Xlib.h>"
+NeedVarargsPrototypes = "a pre-ANSI compatibility switch of <X11/Xfuncproto.h> and <X11/Xlib.h>"
+NeedWidePrototypes = "a pre-ANSI compatibility switch of <X11/Xfuncproto.h> and <X11/Xlib.h>"
+XATOM_H = "the include guard of <X11/Xatom.h>"
+XkbAddSymInterpret = "upstream declares it and libX11 does not define it"
+XkbGetDeviceIndicatorState = "upstream declares it and libX11 does not define it"
+XkbIsModAction = "upstream's definition names Xkb_SASetMods, which nothing declares"
+_XPrivDisplay = "the header's private view of Display that its macros use, a pointer to a structure with no name: a module cannot export it (GCC)"
+_X_ATTRIBUTE_PRINTF = "a compiler annotation of <X11/Xfuncproto.h> that declarations use"
+_X_COLD = "a compiler annotation of <X11/Xfuncproto.h> that declarations use"
+_X_DEPRECATED = "a compiler annotation of <X11/Xfuncproto.h> that declarations use"
+_X_DEPRECATED_MSG = "a compiler annotation of <X11/Xfuncproto.h> that declarations use"
+_X_EXPORT = "a compiler annotation of <X11/Xfuncproto.h> that declarations use"
+_X_FALLTHROUGH = "a compiler annotation of <X11/Xfuncproto.h> that declarations use"
+_X_HIDDEN = "a compiler annotation of <X11/Xfuncproto.h> that declarations use"
+_X_INLINE = "a compiler annotation of <X11/Xfuncproto.h> that declarations use"
+_X_INTERNAL = "a compiler annotation of <X11/Xfuncproto.h> that declarations use"
+_X_LIKELY = "a compiler annotation of <X11/Xfuncproto.h> that declarations use"
+_X_NONSTRING = "a compiler annotation of <X11/Xfuncproto.h> that declarations use"
+_X_NORETURN = "a compiler annotation of <X11/Xfuncproto.h> that declarations use"
+_X_NOTSAN = "a compiler annotation of <X11/Xfuncproto.h> that declarations use"
+_X_RESTRICT_KYWD = "a compiler annotation of <X11/Xfuncproto.h> that declarations use"
+_X_SENTINEL = "a compiler annotation of <X11/Xfuncproto.h> that declarations use"
+_X_UNLIKELY = "a compiler annotation of <X11/Xfuncproto.h> that declarations use"
+_X_UNUSED = "a compiler annotation of <X11/Xfuncproto.h> that declarations use"
+_Xconst = "a declaration helper of <X11/Xfuncproto.h> (const)"
+_Xmblen = "<X11/Xlib.h> declares it outside its extern 'C' block, so a C++ program cannot link it"
+int = "not a name: the audit reads XSynchronize and XSetAfterFunction, which return a function pointer, as this (both are exported, `extra`)"

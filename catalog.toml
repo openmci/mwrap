@@ -2458,3 +2458,14 @@ category              = "system"
 kind                  = "builtin"
 upstream              = "262.2"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libx11"
+title                 = "libX11"
+summary               = "Xlib, the C library of the X Window System: windows, events, drawing, keyboards and resources"
+summary_zh            = "X Window 系统的 C 客户端库 Xlib：窗口、事件、绘图、键盘与资源数据库"
+homepage              = "https://gitlab.freedesktop.org/xorg/lib/libx11"
+category              = "ui"
+kind                  = "builtin"
+upstream              = "1.8.13"
+associate-maintainers = ["Sunrisepeak"]

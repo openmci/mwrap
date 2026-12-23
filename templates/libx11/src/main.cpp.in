@@ -1,0 +1,34 @@
+#include <cstdio>
+#include <poll.h>
+
+import mcpplibs.mwrap.libx11;
+
+using namespace mcpplibs::mwrap::libx11::macros;
+
+int main() {
+    Display* display = XOpenDisplay(nullptr);
+    if (!display) {
+        std::printf("no X server to connect to (set DISPLAY); Escape is keysym 0x%lx\n",
+                    XStringToKeysym("Escape"));
+        return 0;
+    }
+    const Window window = XCreateSimpleWindow(display, DefaultRootWindow(display), 0, 0, 320, 200, 0,
+                                              BlackPixel(display, DefaultScreen(display)),
+                                              WhitePixel(display, DefaultScreen(display)));
+    XStoreName(display, window, "mwrap: press a key");
+    Atom close = XInternAtom(display, "WM_DELETE_WINDOW", False);
+    XSetWMProtocols(display, window, &close, 1);
+    XSelectInput(display, window, KeyPressMask);
+    XMapWindow(display, window);
+    // Ends on a key, on the window manager's close button, or after ten seconds with neither.
+    for (bool open = true; open;) {
+        pollfd wait{ConnectionNumber(display), POLLIN, 0};
+        if (!XPending(display) && ::poll(&wait, 1, 10000) <= 0) break;
+        XEvent event;
+        XNextEvent(display, &event);
+        open = event.type != KeyPress &&
+               !(event.type == ClientMessage && static_cast<Atom>(event.xclient.data.l[0]) == close);
+    }
+    XCloseDisplay(display);
+    return 0;
+}

@@ -1,0 +1,16 @@
+# compat.x11 alone: what the descriptor builds, linked and called, with no module of the collection.
+[package]
+name    = "libx11-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.x11 = "1.8.13"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

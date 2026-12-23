@@ -1,0 +1,17 @@
+# Where modules/libx11 comes from. tools/check_repo.py checks the documents below.
+name     = "libX11"
+version  = "1.8.13"
+license  = "MIT AND MIT-Open-Group AND X11 AND HPND-sell-variant AND ISC AND BSD-1-Clause"
+source   = "https://github.com/xlings-res/libX11/releases/download/1.8.13-src/libX11-1.8.13.tar.gz"
+sha256   = "acf0e7cd7541110e6330ecb539441a2d53061f386ec7be6906dfde0de2598470"
+provider = "compat.x11@1.8.13"
+
+[[document]]
+path   = "libx11/COPYING"
+source = "https://gitlab.freedesktop.org/xorg/lib/libx11/-/raw/libX11-1.8.13/COPYING"
+sha256 = "eda0c2ed1cae0280c7fe79762eaad8ad31c044afc64e71e92ef2c6f3cd7bc395"
+
+[[document]]
+path   = "libx11/README.md"
+source = "https://gitlab.freedesktop.org/xorg/lib/libx11/-/raw/libX11-1.8.13/README.md"
+sha256 = "cb988bd505b3126a2aaf4983713894ee985d38d2fe0f88170b38897a16d497aa"
