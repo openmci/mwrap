@@ -32,7 +32,9 @@ package = {
         c_standard           = "c11",
         license_files        = { "*/COPYING", "*/COPYRIGHT", "*/src/algs/luksan/COPYRIGHT", "*/src/algs/slsqp/COPYRIGHT" },
         -- src/api holds the public nlopt.h; the other directories are for the build alone.
+        -- Consumers see the public headers alone (mcpp_generated/public); the other directories are the build's own.
         include_dirs         = {
+            "mcpp_generated/public",
             "*/src/api",
             "mcpp_generated/include",
             "*/src/util",
@@ -55,6 +57,7 @@ package = {
             "*/src/algs/luksan",
         },
         private_include_dirs = {
+            "*/src/api",
             "*/src/util",
             "*/src/algs/stogo",
             "*/src/algs/ags",
@@ -75,6 +78,7 @@ package = {
             "*/src/algs/luksan",
         },
         generated_files      = {
+            ["mcpp_generated/public/nlopt.h"] = '#include "../../nlopt-2.11.0/src/api/nlopt.h"\n',
             ["mcpp_generated/include/nlopt_config.h"] = [==[
 /* Written by compat.nlopt from upstream's nlopt_config.h.in: what upstream's cmake finds on each platform. */
 #ifndef NLOPT_CONFIG_H_COMPAT
