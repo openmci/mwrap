@@ -1,0 +1,16 @@
+# compat.h3 by itself, through its headers.
+[package]
+name    = "h3-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.h3 = "4.6.0"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

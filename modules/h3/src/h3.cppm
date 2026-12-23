@@ -1,0 +1,134 @@
+// mcpplibs.mwrap.h3 — H3, the hexagonal hierarchical geospatial index, as a C++ module. Every exported
+// name is the upstream global of <h3api.h>, unchanged; the macros are in mcpplibs.mwrap.h3.macros,
+// re-exported here.
+module;
+#include <h3api.h>
+
+export module mcpplibs.mwrap.h3;
+
+export import mcpplibs.mwrap.h3.macros;
+
+// types
+export using ::CellBoundary;
+export using ::ContainmentMode;
+export using ::CoordIJ;
+export using ::GeoLoop;
+export using ::GeoMultiPolygon;
+export using ::GeoPolygon;
+export using ::H3Error;
+export using ::H3ErrorCodes;
+export using ::H3Index;
+export using ::LatLng;
+export using ::LinkedGeoLoop;
+export using ::LinkedGeoPolygon;
+export using ::LinkedLatLng;
+
+// enumerators
+export using ::CONTAINMENT_CENTER;
+export using ::CONTAINMENT_FULL;
+export using ::CONTAINMENT_INVALID;
+export using ::CONTAINMENT_OVERLAPPING;
+export using ::CONTAINMENT_OVERLAPPING_BBOX;
+export using ::E_BASE_CELL_DOMAIN;
+export using ::E_CELL_INVALID;
+export using ::E_DELETED_DIGIT;
+export using ::E_DIGIT_DOMAIN;
+export using ::E_DIR_EDGE_INVALID;
+export using ::E_DOMAIN;
+export using ::E_DUPLICATE_INPUT;
+export using ::E_FAILED;
+export using ::E_INDEX_INVALID;
+export using ::E_LATLNG_DOMAIN;
+export using ::E_MEMORY_ALLOC;
+export using ::E_MEMORY_BOUNDS;
+export using ::E_NOT_NEIGHBORS;
+export using ::E_OPTION_INVALID;
+export using ::E_PENTAGON;
+export using ::E_RES_DOMAIN;
+export using ::E_RES_MISMATCH;
+export using ::E_SUCCESS;
+export using ::E_UNDIR_EDGE_INVALID;
+export using ::E_VERTEX_INVALID;
+export using ::H3_ERROR_END;
+
+// functions
+export using ::areNeighborCells;
+export using ::cellAreaKm2;
+export using ::cellAreaM2;
+export using ::cellAreaRads2;
+export using ::cellToBoundary;
+export using ::cellToCenterChild;
+export using ::cellToChildPos;
+export using ::cellToChildren;
+export using ::cellToChildrenSize;
+export using ::cellToLatLng;
+export using ::cellToLocalIj;
+export using ::cellToParent;
+export using ::cellToVertex;
+export using ::cellToVertexes;
+export using ::cellsToDirectedEdge;
+export using ::cellsToLinkedMultiPolygon;
+export using ::childPosToCell;
+export using ::compactCells;
+export using ::constructCell;
+export using ::degsToRads;
+export using ::describeH3Error;
+export using ::destroyLinkedMultiPolygon;
+export using ::directedEdgeToBoundary;
+export using ::directedEdgeToCells;
+export using ::edgeLengthKm;
+export using ::edgeLengthM;
+export using ::edgeLengthRads;
+export using ::edgeToVertexes;
+export using ::getBaseCellNumber;
+export using ::getDirectedEdgeDestination;
+export using ::getDirectedEdgeOrigin;
+export using ::getHexagonAreaAvgKm2;
+export using ::getHexagonAreaAvgM2;
+export using ::getHexagonEdgeLengthAvgKm;
+export using ::getHexagonEdgeLengthAvgM;
+export using ::getIcosahedronFaces;
+export using ::getIndexDigit;
+export using ::getNumCells;
+export using ::getPentagons;
+export using ::getRes0Cells;
+export using ::getResolution;
+export using ::greatCircleDistanceKm;
+export using ::greatCircleDistanceM;
+export using ::greatCircleDistanceRads;
+export using ::gridDisk;
+export using ::gridDiskDistances;
+export using ::gridDiskDistancesSafe;
+export using ::gridDiskDistancesUnsafe;
+export using ::gridDiskUnsafe;
+export using ::gridDisksUnsafe;
+export using ::gridDistance;
+export using ::gridPathCells;
+export using ::gridPathCellsSize;
+export using ::gridRing;
+export using ::gridRingUnsafe;
+export using ::h3ToString;
+export using ::isPentagon;
+export using ::isResClassIII;
+export using ::isValidCell;
+export using ::isValidDirectedEdge;
+export using ::isValidIndex;
+export using ::isValidVertex;
+export using ::latLngToCell;
+export using ::localIjToCell;
+export using ::maxFaceCount;
+export using ::maxGridDiskSize;
+export using ::maxGridRingSize;
+export using ::maxPolygonToCellsSize;
+export using ::maxPolygonToCellsSizeExperimental;
+export using ::originToDirectedEdges;
+export using ::pentagonCount;
+export using ::polygonToCells;
+export using ::polygonToCellsExperimental;
+export using ::radsToDegs;
+export using ::res0CellCount;
+export using ::reverseDirectedEdge;
+export using ::stringToH3;
+export using ::uncompactCells;
+export using ::uncompactCellsSize;
+export using ::vertexToLatLng;

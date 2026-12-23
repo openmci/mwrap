@@ -1,0 +1,3 @@
+[template]
+description  = "H3 with import mcpplibs.mwrap.h3: the cell of a point and its neighbours"
+post_message = "Run `mcpp run`."

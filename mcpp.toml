@@ -340,6 +340,7 @@ tinycc      = { sources = ["modules/tinycc/src/*.cppm"] }
 libsystemd  = { sources = ["modules/libsystemd/src/*.cppm"] }
 libdeflate  = { sources = ["modules/libdeflate/src/*.cppm"] }
 sqlite_vec  = { sources = ["modules/sqlite_vec/src/*.cppm"], implies = ["sqlite3"] }
+h3          = { sources = ["modules/h3/src/*.cppm"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
 # from a member), and replaces the default.
@@ -993,6 +994,9 @@ compat.libdeflate = "1.27"
 [feature-deps.sqlite_vec]
 compat.sqlite_vec = { version = "0.1.9", patches = ["modules/sqlite_vec/patches/0001-popcount-takes-64-bits-on-msvc-arm64.patch"], patch_root = "sqlite-vec-0.1.9" }
 compat.sqlite3 = "3.45.3"
+
+[feature-deps.h3]
+compat.h3 = "4.6.0"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

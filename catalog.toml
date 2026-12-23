@@ -2480,3 +2480,14 @@ category              = "database"
 kind                  = "builtin"
 upstream              = "0.1.9"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "h3"
+title                 = "H3"
+summary               = "A hexagonal hierarchical geospatial index: cells for points, neighbours, areas and regions"
+summary_zh            = "六边形分层地理空间索引：点到格元、邻域、面积与区域"
+homepage              = "https://h3geo.org"
+category              = "geometry"
+kind                  = "builtin"
+upstream              = "4.6.0"
+associate-maintainers = ["Sunrisepeak"]

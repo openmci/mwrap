@@ -1,0 +1,9 @@
+# The export audit (tools/surface.py check h3).
+# h3api.h is generated from upstream's h3api.h.in; audit/h3api.h is the one compat.h3 writes (its
+# generated_files), which the build uses. The API has no common prefix: every name of the header is held.
+headers  = ["../../../modules/h3/audit/h3api.h"]
+include  = ["../../../modules/h3/audit"]
+prefixes = [""]
+
+[skip]
+H3_EXPORT = "pastes H3_PREFIX onto a declared name; compat.h3 sets no prefix"

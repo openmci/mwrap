@@ -1,0 +1,22 @@
+# Where modules/h3 comes from. tools/check_repo.py checks the documents below.
+name     = "H3"
+version  = "4.6.0"
+license  = "Apache-2.0"
+source   = "https://github.com/uber/h3/archive/refs/tags/v4.6.0.tar.gz"
+sha256   = "071be536307b9d6c84e3c024ed9aa4b35f8af5a1eff7f1238c04831fa4a77e68"
+provider = "compat.h3@4.6.0"
+
+[[document]]
+path   = "h3/LICENSE"
+source = "https://github.com/uber/h3/blob/v4.6.0/LICENSE"
+sha256 = "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+
+[[document]]
+path   = "h3/NOTICE"
+source = "https://github.com/uber/h3/blob/v4.6.0/NOTICE"
+sha256 = "aa869183968dc0173cd1c218e19ec0249e6a18f3bf3e4b52538365715796f04c"
+
+[[document]]
+path   = "h3/README.md"
+source = "https://github.com/uber/h3/blob/v4.6.0/README.md"
+sha256 = "8ee75b97fffcdbbc204d5177a4bce706b7f96a8be01d0b5cb939d801d6245911"

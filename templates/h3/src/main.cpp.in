@@ -1,0 +1,25 @@
+// {{project.name}}: H3 through import mcpplibs.mwrap.h3.
+#include <cstdint>
+#include <cstdio>
+#include <vector>
+import mcpplibs.mwrap.h3;
+
+int main() {
+    const LatLng point{degsToRads(37.769377), degsToRads(-122.388903)};
+    H3Index cell = 0;
+    if (latLngToCell(&point, 9, &cell) != E_SUCCESS) return 1;
+
+    char name[17];
+    h3ToString(cell, name, sizeof name);
+    std::printf("cell %s at resolution %d\n", name, getResolution(cell));
+
+    std::int64_t size = 0;
+    maxGridDiskSize(1, &size);
+    std::vector<H3Index> disk(static_cast<std::size_t>(size));
+    gridDisk(cell, 1, disk.data());
+    for (H3Index neighbour : disk) {
+        h3ToString(neighbour, name, sizeof name);
+        std::printf("  %s\n", name);
+    }
+    return 0;
+}
