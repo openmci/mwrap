@@ -1,0 +1,16 @@
+# compat.libdeflate by itself, through its headers.
+[package]
+name    = "libdeflate-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.libdeflate = "1.27"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

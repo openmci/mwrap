@@ -1,0 +1,26 @@
+// {{project.name}}: libdeflate through import mcpplibs.mwrap.libdeflate.
+#include <cstddef>
+#include <iostream>
+#include <string>
+#include <vector>
+import mcpplibs.mwrap.libdeflate;
+
+int main() {
+    std::string text;
+    for (int i = 0; i < 200; ++i) text += "libdeflate makes repeated text small. ";
+
+    libdeflate_compressor* c = libdeflate_alloc_compressor(9);
+    libdeflate_decompressor* d = libdeflate_alloc_decompressor();
+    if (!c || !d) return 1;
+    std::vector<unsigned char> packed(libdeflate_gzip_compress_bound(c, text.size()));
+    const std::size_t size = libdeflate_gzip_compress(c, text.data(), text.size(), packed.data(), packed.size());
+
+    std::string back(text.size(), '\0');
+    const libdeflate_result result = libdeflate_gzip_decompress(d, packed.data(), size, back.data(), back.size(), nullptr);
+    libdeflate_free_compressor(c);
+    libdeflate_free_decompressor(d);
+
+    std::cout << text.size() << " bytes -> " << size << " bytes of gzip, "
+              << (result == LIBDEFLATE_SUCCESS && back == text ? "restored intact" : "FAILED") << '\n';
+    return result == LIBDEFLATE_SUCCESS && back == text ? 0 : 1;
+}

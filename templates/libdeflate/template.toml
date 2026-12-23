@@ -1,0 +1,3 @@
+[template]
+description  = "libdeflate with import mcpplibs.mwrap.libdeflate: gzip a text and restore it"
+post_message = "Run `mcpp run`."

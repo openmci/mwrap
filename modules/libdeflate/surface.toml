@@ -1,0 +1,6 @@
+# The export audit (tools/surface.py check libdeflate).
+headers  = ["libdeflate-1.27/libdeflate.h"]
+include  = ["libdeflate-1.27"]
+prefixes = ["libdeflate_", "LIBDEFLATE"]
+
+[skip]

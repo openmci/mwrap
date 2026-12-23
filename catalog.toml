@@ -2458,3 +2458,14 @@ category              = "system"
 kind                  = "builtin"
 upstream              = "262.2"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libdeflate"
+title                 = "libdeflate"
+summary               = "Whole-buffer DEFLATE, zlib and gzip compression and decompression, with CRC-32 and Adler-32"
+summary_zh            = "整块缓冲区的 DEFLATE、zlib、gzip 压缩与解压，以及 CRC-32、Adler-32"
+homepage              = "https://github.com/ebiggers/libdeflate"
+category              = "compression"
+kind                  = "builtin"
+upstream              = "1.27"
+associate-maintainers = ["Sunrisepeak"]
