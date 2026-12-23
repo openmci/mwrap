@@ -84,7 +84,9 @@ using ::phmap::parallel_node_hash_set;
 using ::phmap::parallel_node_hash_set_m;
 using ::phmap::partial_ordering;
 using ::phmap::phmap_mix;
+#if PHMAP_HAVE_INTRINSIC_INT128
 using ::phmap::phmap_uint128;
+#endif
 using ::phmap::phmap_unary_function;
 using ::phmap::pointer_traits;
 using ::phmap::remove_all_extents_t;

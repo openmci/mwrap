@@ -31,6 +31,8 @@ phmap::btree_set<int> ordered{3, 1, 2};
   headers.
 - **The build's settings are the module's.** `PHMAP_NON_DETERMINISTIC` and the like, defined by a unit before the import,
   do not change the module's templates.
+- **`phmap::phmap_uint128`** exists where the headers use the compiler's `__int128` (not with clang or cl.exe on
+  Windows, not on 32-bit ARM).
 - **Not in the module:** `parallel_hashmap/meminfo.h` (process memory sizes, for the benchmarks).
 
 Tests: [tests/](tests) (`python3 tools/test_module.py parallel_hashmap`): each container, a hash of the program's own,
