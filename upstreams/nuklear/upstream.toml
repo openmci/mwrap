@@ -1,0 +1,17 @@
+# Where modules/nuklear comes from. tools/check_repo.py checks the documents below.
+name     = "Nuklear"
+version  = "4.13.4"
+license  = "MIT OR Unlicense"
+source   = "https://github.com/Immediate-Mode-UI/Nuklear/archive/refs/tags/v4.13.4.tar.gz"
+sha256   = "1ce8e78346017518810e3307d85e0b8f701e5ee2f5c34ab9203d99f2ab73ff77"
+provider = "compat.nuklear@4.13.4"
+
+[[document]]
+path   = "nuklear/LICENSE"
+source = "https://github.com/Immediate-Mode-UI/Nuklear/blob/v4.13.4/LICENSE"
+sha256 = "b7c67c24445f3d5c16b6cd7aea2924d23209a416742a619d61bd38b05cbf64f9"
+
+[[document]]
+path   = "nuklear/README.md"
+source = "https://github.com/Immediate-Mode-UI/Nuklear/blob/v4.13.4/README.md"
+sha256 = "13d6a75d442ba6b91acdae8296838b0a964c33742baf94251bfff6fdd51aae7f"

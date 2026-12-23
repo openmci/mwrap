@@ -1,0 +1,3 @@
+[template]
+description  = "An immediate-mode GUI with import mcpplibs.mwrap.nuklear: a frame without a window"
+post_message = "Run `mcpp run`. Give the draw commands to a renderer of your own."

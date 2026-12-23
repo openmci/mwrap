@@ -1,0 +1,16 @@
+# compat.nuklear by itself, through its header.
+[package]
+name    = "nuklear-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.nuklear = "4.13.4"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

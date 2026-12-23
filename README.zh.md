@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 222 个库，23 个分类：内置 209 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 223 个库，23 个分类：内置 210 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -329,7 +329,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>图形界面与平台 · 9</summary>
+<summary>图形界面与平台 · 10</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -340,6 +340,7 @@ flowchart LR
 | libinput | `libinput` | Wayland 合成器使用的输入处理库：从 Linux evdev 设备得到指针、键盘、触摸板、触摸屏与数位板事件 | [`import mcpplibs.mwrap.libinput;`](modules/libinput/src/libinput.cppm) | [1.31.3](https://gitlab.freedesktop.org/libinput/libinput) |
 | linenoise | `linenoise` | 终端程序的小型行编辑器，含历史、补全和提示（Linux 与 macOS） | [`import mcpplibs.mwrap.linenoise;`](modules/linenoise/src/linenoise.cppm) | [2.0](https://github.com/antirez/linenoise) |
 | ncurses | `ncurses` | 终端界面库（窗口、颜色、按键、面板、菜单、表单） | [`import mcpplibs.mwrap.ncurses;`](modules/ncurses/src/ncurses.cppm) | [6.6](https://invisible-island.net/ncurses/) |
+| Nuklear | `nuklear` | 可接任意渲染后端的 C 即时模式 GUI：窗口、控件、布局、输入、顶点输出 | [`import mcpplibs.mwrap.nuklear;`](modules/nuklear/src/nuklear.cppm) | [4.13.4](https://github.com/Immediate-Mode-UI/Nuklear) |
 | SDL 3 | [`sdl3`](modules/sdl3/README.md) | 跨平台的窗口、输入、音频与图形 | [`import mcpplibs.mwrap.sdl3;`](https://github.com/mcpplibs/sdl3-m) | [3.4.18](https://github.com/libsdl-org/SDL) |
 | Slint | [`slint`](modules/slint/README.md) | 声明式原生 GUI 工具包 | [`import mcpplibs.mwrap.slint;`](https://github.com/mcpplibs/slint-m) | [1.19.0](https://github.com/slint-ui/slint) |
 

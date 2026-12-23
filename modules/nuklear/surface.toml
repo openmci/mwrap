@@ -1,0 +1,26 @@
+# The export audit (tools/surface.py check nuklear).
+# The options are those compat.nuklear builds with (its forwarding nuklear.h defines them): several change the
+# layout of struct nk_context.
+headers  = ["Nuklear-4.13.4/nuklear.h"]
+include  = ["Nuklear-4.13.4"]
+prefixes = ["nk_", "NK_"]
+defines  = ["NK_INCLUDE_FIXED_TYPES", "NK_INCLUDE_STANDARD_IO", "NK_INCLUDE_STANDARD_VARARGS", "NK_INCLUDE_DEFAULT_ALLOCATOR", "NK_INCLUDE_VERTEX_BUFFER_OUTPUT", "NK_INCLUDE_FONT_BAKING", "NK_INCLUDE_DEFAULT_FONT"]
+
+[skip]
+NK_API = "a linkage or storage specifier of the header's own declarations, not an interface"
+NK_CONFIGURATION_STACK_TYPE = "declares the header's own stack structures, not an interface"
+NK_CONFIG_STACK = "declares the header's own stack structures, not an interface"
+NK_FILE_LINE = "a preprocessor helper of the header's own declarations (pasting, stringification, unique names)"
+NK_GLOBAL = "a linkage or storage specifier of the header's own declarations, not an interface"
+NK_INTERN = "a linkage or storage specifier of the header's own declarations, not an interface"
+NK_LIB = "a linkage or storage specifier of the header's own declarations, not an interface"
+NK_MACRO_STRINGIFY = "a preprocessor helper of the header's own declarations (pasting, stringification, unique names)"
+NK_PRINTF_VALIST_FUNC = "a compiler attribute on the header's declarations, not an interface"
+NK_PRINTF_VARARG_FUNC = "a compiler attribute on the header's declarations, not an interface"
+NK_STATIC_ASSERT = "a preprocessor helper of the header's own declarations (pasting, stringification, unique names)"
+NK_STORAGE = "a linkage or storage specifier of the header's own declarations, not an interface"
+NK_STRINGIFY = "a preprocessor helper of the header's own declarations (pasting, stringification, unique names)"
+NK_STRING_JOIN = "a preprocessor helper of the header's own declarations (pasting, stringification, unique names)"
+NK_STRING_JOIN_DELAY = "a preprocessor helper of the header's own declarations (pasting, stringification, unique names)"
+NK_STRING_JOIN_IMMEDIATE = "a preprocessor helper of the header's own declarations (pasting, stringification, unique names)"
+NK_UNIQUE_NAME = "a preprocessor helper of the header's own declarations (pasting, stringification, unique names)"

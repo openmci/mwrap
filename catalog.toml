@@ -2667,3 +2667,14 @@ category              = "math"
 kind                  = "builtin"
 upstream              = "1.1.1"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "nuklear"
+title                 = "Nuklear"
+summary               = "Immediate-mode GUI toolkit in C for any renderer: windows, widgets, layout, input, vertex output"
+summary_zh            = "可接任意渲染后端的 C 即时模式 GUI：窗口、控件、布局、输入、顶点输出"
+homepage              = "https://github.com/Immediate-Mode-UI/Nuklear"
+category              = "ui"
+kind                  = "builtin"
+upstream              = "4.13.4"
+associate-maintainers = ["Sunrisepeak"]

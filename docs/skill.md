@@ -78,7 +78,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - Data processing and analytics: `fast_float`, `flecs`, `hdf5`, `libxlsxwriter`, `rapidcsv`
 - Databases: `croaring`, `hiredis`, `leveldb`, `libmaxminddb`, `libpq`, `lmdb`, `mariadb_connector_c`, `mongo_c_driver`, `soci`, `sqlite3`, `sqlite_vec`, `sqlitecpp`, `unixodbc`
 - Geometry, physics and animation: `acl`, `box2d`, `cgltf`, `clipper2`, `earcut`, `h3`, `jolt`, `manifold`, `meshoptimizer`, `nanoflann`, `recastnavigation`, `tinygltf`
-- GUI and platform: `accesskit`, `glfw`, `godot_cpp`, `imgui`, `libinput`, `linenoise`, `ncurses`, `sdl3`, `slint`
+- GUI and platform: `accesskit`, `glfw`, `godot_cpp`, `imgui`, `libinput`, `linenoise`, `ncurses`, `nuklear`, `sdl3`, `slint`
 - Images: `basis_universal`, `giflib`, `lcms2`, `libavif`, `libexif`, `libjpeg_turbo`, `libpng`, `libqrencode`, `libspng`, `libtiff`, `libwebp`, `lodepng`, `nanosvg`, `openjpeg`, `pixman`, `qoi`, `stb`, `wuffs`
 - LLM infrastructure: `llamacpp`
 - Logging, testing and tooling: `capstone`, `libgit2`, `spdlog`, `tinycc`, `tree_sitter`
