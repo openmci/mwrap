@@ -1,0 +1,16 @@
+# soci with spdlog: compat.soci links the compiled compat.fmt, and spdlog compiles the fmt it bundles, header-only.
+[package]
+name    = "soci-spdlog-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../../..", features = ["soci", "spdlog"] }
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

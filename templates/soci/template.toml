@@ -1,0 +1,3 @@
+[template]
+description  = "A SQLite database with import mcpplibs.mwrap.soci: a table, bulk insert and a query"
+post_message = "Run `mcpp run`, or `mcpp run -- <database file>`."

@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-208 libraries in 23 categories: 195 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+209 libraries in 23 categories: 196 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -296,7 +296,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Databases · 11</summary>
+<summary>Databases · 12</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -308,6 +308,7 @@ flowchart LR
 | LMDB | `lmdb` | Symas Lightning Memory-Mapped Database embedded transactional key-value store | [`import mcpplibs.mwrap.lmdb;`](modules/lmdb/src/lmdb.cppm) | [1.0.2](https://github.com/LMDB/lmdb) |
 | MariaDB Connector/C | `mariadb_connector_c` | The C client library of MariaDB and MySQL servers: queries, prepared statements, TLS, compression | [`import mcpplibs.mwrap.mariadb_connector_c;`](modules/mariadb_connector_c/src/mariadb_connector_c.cppm) | [3.4.11](https://mariadb.com/kb/en/mariadb-connector-c/) |
 | mongo-c-driver | `mongo_c_driver` | The MongoDB C driver with libbson: documents, clients, pools and change streams; TLS as a sub-feature | [`import mcpplibs.mwrap.mongo_c_driver;`](modules/mongo_c_driver/src/mongo_c_driver.cppm) | [2.6.1](https://www.mongodb.com/docs/languages/c/c-driver/current/) |
+| SOCI | `soci` | SOCI, database access with C++ stream syntax and one API over engines; the SQLite backend | [`import mcpplibs.mwrap.soci;`](modules/soci/src/soci.cppm) | [4.1.4](https://soci.sourceforge.net) |
 | SQLite | `sqlite3` | The embedded SQL database engine | [`import mcpplibs.mwrap.sqlite3;`](modules/sqlite3/src/sqlite3.cppm) | [3.45.3](https://sqlite.org/) |
 | SQLiteCpp | `sqlitecpp` | SQLiteC++, RAII C++ classes over SQLite: databases, statements, transactions | [`import mcpplibs.mwrap.sqlitecpp;`](modules/sqlitecpp/src/sqlitecpp.cppm) | [3.3.3](https://github.com/SRombauts/SQLiteCpp) |
 | unixODBC | `unixodbc` | ODBC driver manager for Linux: the ODBC 3 API, data sources and driver configuration | [`import mcpplibs.mwrap.unixodbc;`](modules/unixodbc/src/unixodbc.cppm) | [2.3.14](https://www.unixodbc.org) |

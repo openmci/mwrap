@@ -1,0 +1,22 @@
+// {{project.name}}: SQLite through import mcpplibs.mwrap.soci.
+import std;
+import mcpplibs.mwrap.soci;
+
+int main(int argc, char** argv) try {
+    soci::session sql(soci::sqlite3, argc > 1 ? argv[1] : ":memory:");
+    sql << "create table if not exists score (name text primary key, points integer)";
+
+    const std::vector<std::string> names{"ada", "linus", "grace"};
+    const std::vector<int> points{97, 82, 91};
+    soci::transaction transaction(sql);
+    sql << "insert or replace into score values (:name, :points)", soci::use(names), soci::use(points);
+    transaction.commit();
+
+    soci::rowset<soci::row> rows = (sql.prepare << "select name, points from score order by points desc");
+    for (const soci::row& row : rows)
+        std::println("{:<6} {}", row.get<std::string>(0), row.get<int>(1));
+    return 0;
+} catch (const soci::soci_error& error) {
+    std::println(std::cerr, "soci: {}", error.what());
+    return 1;
+}

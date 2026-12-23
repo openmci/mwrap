@@ -1,0 +1,17 @@
+# Where modules/soci comes from. tools/check_repo.py checks the documents below.
+name     = "SOCI"
+version  = "4.1.4"
+license  = "BSL-1.0"
+source   = "https://github.com/SOCI/soci/archive/refs/tags/v4.1.4.tar.gz"
+sha256   = "144f017cccc2e2d806badb3313d6ab3c67a1925bccaa747a46fb3907108a615d"
+provider = "compat.soci@4.1.4"
+
+[[document]]
+path   = "soci/LICENSE_1_0.txt"
+source = "https://github.com/SOCI/soci/blob/v4.1.4/LICENSE_1_0.txt"
+sha256 = "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+
+[[document]]
+path   = "soci/README.md"
+source = "https://github.com/SOCI/soci/blob/v4.1.4/README.md"
+sha256 = "ad8d0a2191be9314a9bc48f17e7d9c6c3e6c5b2b7f54bdbd2b46fc0f1b65bd28"
