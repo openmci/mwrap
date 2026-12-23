@@ -1,0 +1,21 @@
+// {{project.name}}: enkiTS through import mcpplibs.mwrap.enkits.
+#include <atomic>
+#include <cstdint>
+#include <functional>
+#include <iostream>
+import mcpplibs.mwrap.enkits;
+
+int main() {
+    enki::TaskScheduler scheduler;
+    scheduler.Initialize();
+    std::atomic<std::uint64_t> total{0};
+    enki::TaskSet task{100'000, [&](enki::TaskSetPartition range, std::uint32_t) {
+        std::uint64_t part = 0;
+        for (std::uint32_t i = range.start; i < range.end; ++i) part += i;
+        total += part;
+    }};
+    scheduler.AddTaskSetToPipe(&task);
+    scheduler.WaitforTask(&task);
+    std::cout << "sum " << total.load() << " on " << scheduler.GetNumTaskThreads() << " threads\n";
+    return total == 4999950000u ? 0 : 1;
+}

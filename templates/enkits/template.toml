@@ -1,0 +1,3 @@
+[template]
+description  = "enkiTS with import mcpplibs.mwrap.enkits: a parallel sum"
+post_message = "Run `mcpp run`."

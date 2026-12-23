@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 213 个库，23 个分类：内置 200 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 214 个库，23 个分类：内置 201 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -410,11 +410,12 @@ flowchart LR
 </details>
 
 <details>
-<summary>内存与并发 · 6</summary>
+<summary>内存与并发 · 7</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
 | Boehm GC | `bdwgc` | Boehm-Demers-Weiser 保守式垃圾回收器，含终结器、类型化分配和 cord 字符串 | [`import mcpplibs.mwrap.bdwgc;`](modules/bdwgc/src/bdwgc.cppm) | [8.2.12](https://github.com/bdwgc/bdwgc) |
+| enkiTS | `enkits` | 轻量任务调度器：并行循环与任务依赖图，带 C 接口 | [`import mcpplibs.mwrap.enkits;`](modules/enkits/src/enkits.cppm) | [1.12](https://github.com/dougbinks/enkiTS) |
 | jemalloc | `jemalloc` | 与 malloc 并存的通用内存分配器（je_ 前缀） | [`import mcpplibs.mwrap.jemalloc;`](modules/jemalloc/src/jemalloc.cppm) | [5.4.0](https://jemalloc.net) |
 | mimalloc | `mimalloc` | 紧凑高效的通用内存分配器 | [`import mcpplibs.mwrap.mimalloc;`](modules/mimalloc/src/mimalloc.cppm) | [3.6.1](https://github.com/microsoft/mimalloc) |
 | moodycamel::ConcurrentQueue | `concurrentqueue` | 快速的无锁多生产者多消费者队列 | [`import mcpplibs.mwrap.concurrentqueue;`](modules/concurrentqueue/src/concurrentqueue.cppm) | [1.0.5](https://github.com/cameron314/concurrentqueue) |

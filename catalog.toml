@@ -2568,3 +2568,14 @@ category              = "parsing"
 kind                  = "builtin"
 upstream              = "11.0.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "enkits"
+title                 = "enkiTS"
+summary               = "A small task scheduler for parallel loops and task graphs, with a C interface"
+summary_zh            = "轻量任务调度器：并行循环与任务依赖图，带 C 接口"
+homepage              = "https://github.com/dougbinks/enkiTS"
+category              = "memory"
+kind                  = "builtin"
+upstream              = "1.12"
+associate-maintainers = ["Sunrisepeak"]

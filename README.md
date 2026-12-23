@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-213 libraries in 23 categories: 200 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+214 libraries in 23 categories: 201 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -422,11 +422,12 @@ flowchart LR
 </details>
 
 <details>
-<summary>Memory and concurrency · 6</summary>
+<summary>Memory and concurrency · 7</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
 | Boehm GC | `bdwgc` | The Boehm-Demers-Weiser conservative garbage collector, with finalization, typed allocation and cords | [`import mcpplibs.mwrap.bdwgc;`](modules/bdwgc/src/bdwgc.cppm) | [8.2.12](https://github.com/bdwgc/bdwgc) |
+| enkiTS | `enkits` | A small task scheduler for parallel loops and task graphs, with a C interface | [`import mcpplibs.mwrap.enkits;`](modules/enkits/src/enkits.cppm) | [1.12](https://github.com/dougbinks/enkiTS) |
 | jemalloc | `jemalloc` | General-purpose memory allocator that stays beside malloc (je_ prefix) | [`import mcpplibs.mwrap.jemalloc;`](modules/jemalloc/src/jemalloc.cppm) | [5.4.0](https://jemalloc.net) |
 | mimalloc | `mimalloc` | A compact, fast general-purpose allocator | [`import mcpplibs.mwrap.mimalloc;`](modules/mimalloc/src/mimalloc.cppm) | [3.6.1](https://github.com/microsoft/mimalloc) |
 | moodycamel::ConcurrentQueue | `concurrentqueue` | A fast lock-free multi-producer multi-consumer queue | [`import mcpplibs.mwrap.concurrentqueue;`](modules/concurrentqueue/src/concurrentqueue.cppm) | [1.0.5](https://github.com/cameron314/concurrentqueue) |

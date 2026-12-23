@@ -84,7 +84,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - Logging, testing and tooling: `capstone`, `libgit2`, `spdlog`, `tinycc`, `tree_sitter`
 - Machine learning runtimes: `onnxruntime`
 - Mathematics and numerics: `eigen`, `gmp`, `kissfft`, `mpfr`, `openblas`, `pocketfft`
-- Memory and concurrency: `bdwgc`, `concurrentqueue`, `jemalloc`, `mimalloc`, `readerwriterqueue`, `rpmalloc`
+- Memory and concurrency: `bdwgc`, `concurrentqueue`, `enkits`, `jemalloc`, `mimalloc`, `readerwriterqueue`, `rpmalloc`
 - Networking: `c_ares`, `civetweb`, `curl`, `enet`, `kcp`, `libcoap`, `libevent`, `libidn2`, `libmodbus`, `libnl`, `libpcap`, `librdkafka`, `libsrtp`, `libssh2`, `libuv`, `libwebsockets`, `llhttp`, `miniupnpc`, `nghttp2`, `nghttp3`, `ngtcp2`, `nng`, `open62541`, `openldap`, `paho_mqtt_c`, `rabbitmq_c`, `trantor`, `wslay`
 - Parsing and data formats: `cjson`, `expat`, `gumbo`, `inih`, `jsoncpp`, `libconfig`, `libelf`, `libharu`, `libpg_query`, `libxml2`, `libyaml`, `md4c`, `pugixml`, `simdjson`, `tinyxml2`, `uriparser`, `yaml_cpp`, `yyjson`
 - Scripting and language bindings: `libffi`, `lua`, `nanobind`, `pocketpy`, `quickjs_ng`, `wamr`

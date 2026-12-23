@@ -1,0 +1,17 @@
+# Where modules/enkits comes from. tools/check_repo.py checks the documents below.
+name     = "enkiTS"
+version  = "1.12"
+license  = "Zlib"
+source   = "https://github.com/dougbinks/enkiTS/archive/refs/tags/v1.12.tar.gz"
+sha256   = "8373b6199d56816bd3ba58432eae74e2ebd5afcfdffb723073cc34730b189fd5"
+provider = "compat.enkits@1.12"
+
+[[document]]
+path   = "enkits/License.txt"
+source = "https://github.com/dougbinks/enkiTS/blob/v1.12/License.txt"
+sha256 = "445bc1c1f7c6a7c6c7b57e4132c02404816a64ed8bf678d3c8c049bebf57d61b"
+
+[[document]]
+path   = "enkits/README.md"
+source = "https://github.com/dougbinks/enkiTS/blob/v1.12/README.md"
+sha256 = "e9d64312a32b6b074076c3f2d0d881376fae445a174d9a868f0ac8bd957a2ea7"

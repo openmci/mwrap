@@ -1,0 +1,16 @@
+# The export audit (tools/surface.py check enkits).
+# TaskScheduler.h (namespace enki) and the C interface, TaskScheduler_c.h. The two constants declared
+# `static` at namespace scope are declared again in mcpplibs::mwrap::enkits.
+headers  = ["enkiTS-1.12/src/TaskScheduler.h", "enkiTS-1.12/src/TaskScheduler_c.h"]
+include  = ["enkiTS-1.12/src"]
+prefixes = ["ENKITS_", "ENKI_"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["enki", ""]
+exclude-namespaces = []
+
+[skip]
+ENKI_ASSERT = "the assertion hook, a build switch (define it before the header to replace it)"
+ENKI_DEPRECATED = "the spelling of [[deprecated]] for the compiler at hand, used in declarations"
+"enki::SetDependenciesArr" = "a member template of ICompletable (exported with the class); the audit reads its out-of-class definition"
+"enki::SetDependenciesVec" = "a member template of ICompletable (exported with the class); the audit reads its out-of-class definition"
