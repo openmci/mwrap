@@ -1,0 +1,17 @@
+# Where modules/libzip comes from. tools/check_repo.py checks the documents below.
+name     = "libzip"
+version  = "1.12.1"
+license  = "BSD-3-Clause"
+source   = "https://github.com/nih-at/libzip/releases/download/v1.12.1/libzip-1.12.1.tar.xz"
+sha256   = "c40062022a1963c80573d48f6070792297cecd7c6bffe3aefcac0d8b9bee8913"
+provider = "compat.libzip@1.12.1"
+
+[[document]]
+path   = "libzip/LICENSE"
+source = "https://github.com/nih-at/libzip/blob/v1.12.1/LICENSE"
+sha256 = "84a3444c82344fe8e6e13e5745a3e74dc13abd714d307aa0eb41ae26e51f9ae7"
+
+[[document]]
+path   = "libzip/README.md"
+source = "https://github.com/nih-at/libzip/blob/v1.12.1/README.md"
+sha256 = "c7fa1adeba1078279e2c3d5f0014447da8f453eb18b6275fc2826fdecb4f58de"

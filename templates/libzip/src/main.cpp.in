@@ -1,0 +1,31 @@
+// {{project.name}}: libzip through import mcpplibs.mwrap.libzip.
+#include <cstdio>
+#include <string>
+import mcpplibs.mwrap.libzip;
+
+namespace macros = mcpplibs::mwrap::libzip::macros;
+
+int main() {
+    const char* path = "hello.zip";
+    ::remove(path);
+    const std::string text = "Hello from a ZIP archive.";
+
+    int code = 0;
+    zip_t* archive = zip_open(path, macros::ZIP_CREATE, &code);
+    if (!archive) return 1;
+    zip_file_add(archive, "hello.txt", zip_source_buffer(archive, text.data(), text.size(), 0), 0);
+    if (zip_close(archive) != 0) return 1;
+
+    archive = zip_open(path, macros::ZIP_RDONLY, &code);
+    if (!archive) return 1;
+    zip_file_t* file = zip_fopen(archive, "hello.txt", 0);
+    if (!file) return 1;
+    std::string back(text.size(), '\0');
+    zip_fread(file, back.data(), back.size());
+    zip_fclose(file);
+    zip_discard(archive);
+    ::remove(path);
+
+    std::puts(back.c_str());
+    return back == text ? 0 : 1;
+}

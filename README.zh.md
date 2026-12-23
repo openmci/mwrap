@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 204 个库，23 个分类：内置 191 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 205 个库，23 个分类：内置 192 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -225,7 +225,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>压缩 · 8</summary>
+<summary>压缩 · 9</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -233,6 +233,7 @@ flowchart LR
 | bzip2 | `bzip2` | bzip2 块排序压缩：缓冲区、流与 .bz2 文件 | [`import mcpplibs.mwrap.bzip2;`](modules/bzip2/src/bzip2.cppm) | [1.0.8](https://sourceware.org/bzip2/) |
 | c-blosc2 | `c_blosc2` | 面向二进制数值数据的分块压缩库：shuffle 过滤器、帧格式与 N 维数组 | [`import mcpplibs.mwrap.c_blosc2;`](modules/c_blosc2/src/c_blosc2.cppm) | [3.10.1](https://www.blosc.org) |
 | libarchive | `libarchive` | 读写 tar、zip、7z 等归档格式 | [`import mcpplibs.mwrap.libarchive;`](modules/libarchive/src/libarchive.cppm) | [3.8.7](https://github.com/libarchive/libarchive) |
+| libzip | `libzip` | 读取、创建和修改 ZIP 压缩包 | [`import mcpplibs.mwrap.libzip;`](modules/libzip/src/libzip.cppm) | [1.12.1](https://libzip.org) |
 | LZ4 | `lz4` | 极快的压缩，块格式与帧格式 | [`import mcpplibs.mwrap.lz4;`](modules/lz4/src/lz4.cppm) | [1.10.0](https://github.com/lz4/lz4) |
 | XZ Utils (liblzma) | `xz` | LZMA2 压缩（.xz、.lzma） | [`import mcpplibs.mwrap.xz;`](modules/xz/src/xz.cppm) | [5.8.3](https://github.com/tukaani-project/xz) |
 | zlib | `zlib` | Deflate 压缩与 gzip/zlib 流 | [`import mcpplibs.mwrap.zlib;`](modules/zlib/src/zlib.cppm) | [1.4](https://github.com/madler/zlib) |

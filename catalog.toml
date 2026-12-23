@@ -2469,3 +2469,14 @@ category              = "parsing"
 kind                  = "builtin"
 upstream              = "1.8.2"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libzip"
+title                 = "libzip"
+summary               = "Reading, creating and changing ZIP archives"
+summary_zh            = "读取、创建和修改 ZIP 压缩包"
+homepage              = "https://libzip.org"
+category              = "compression"
+kind                  = "builtin"
+upstream              = "1.12.1"
+associate-maintainers = ["Sunrisepeak"]
