@@ -1,0 +1,11 @@
+# The export audit (tools/surface.py check backward).
+# backward::details, system_tag and trace_resolver_tag select and help the platform's implementation.
+headers  = ["backward-cpp-1.6/backward.hpp"]
+include  = ["backward-cpp-1.6"]
+prefixes = ["BACKWARD_"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["backward"]
+exclude-namespaces = ["backward::details", "backward::system_tag", "backward::trace_resolver_tag"]
+
+[skip]

@@ -1,0 +1,13 @@
+// {{project.name}}: backward-cpp through import mcpplibs.mwrap.backward.
+#include <iostream>
+#include <sstream>
+import mcpplibs.mwrap.backward;
+
+int main() {
+    backward::StackTrace trace;
+    trace.load_here(16);
+    std::ostringstream out;
+    backward::Printer{}.print(trace, out);
+    std::cout << out.str();
+    return trace.size() > 0 ? 0 : 1;
+}

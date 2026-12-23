@@ -1,0 +1,3 @@
+[template]
+description  = "backward-cpp with import mcpplibs.mwrap.backward: print a stack trace"
+post_message = "Run `mcpp run`."

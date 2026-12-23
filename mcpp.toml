@@ -354,6 +354,7 @@ snappy      = { sources = ["modules/snappy/src/*.cppm"] }
 ada         = { sources = ["modules/ada/src/*.cppm"] }
 simdutf     = { sources = ["modules/simdutf/src/*.cppm"] }
 vk_bootstrap = { sources = ["modules/vk_bootstrap/src/*.cppm"] }
+backward    = { sources = ["modules/backward/src/*.cppm"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
 # from a member), and replaces the default.
@@ -1051,6 +1052,9 @@ compat.simdutf = { version = "9.6.0", patches = ["modules/simdutf/patches/0001-e
 [feature-deps.vk_bootstrap]
 compat.vk-bootstrap = "1.4.357"
 compat.vulkan-headers = "1.4.357.0"
+
+[feature-deps.backward]
+compat.backward-cpp = { version = "1.6", patches = ["modules/backward/patches/0001-compare-const-iterators.patch"], patch_root = "backward-cpp-1.6" }
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

@@ -2634,3 +2634,14 @@ category              = "graphics"
 kind                  = "builtin"
 upstream              = "1.4.357"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "backward"
+title                 = "backward-cpp"
+summary               = "Stack traces with function names for C++, printed on demand or on a crash"
+summary_zh            = "C++ 调用栈回溯与打印，可手动调用或在崩溃时输出"
+homepage              = "https://github.com/bombela/backward-cpp"
+category              = "devtools"
+kind                  = "builtin"
+upstream              = "1.6"
+associate-maintainers = ["Sunrisepeak"]
