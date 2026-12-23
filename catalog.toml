@@ -2491,3 +2491,14 @@ category              = "image"
 kind                  = "builtin"
 upstream              = "3.1.1"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "thorvg"
+title                 = "ThorVG"
+summary               = "ThorVG: a CPU vector graphics engine (shapes, gradients, masks, scene effects) and Lottie animations"
+summary_zh            = "ThorVG：CPU 矢量图形引擎（图形、渐变、遮罩、场景特效）与 Lottie 动画"
+homepage              = "https://github.com/thorvg/thorvg"
+category              = "graphics"
+kind                  = "builtin"
+upstream              = "1.1.3"
+associate-maintainers = ["Sunrisepeak"]

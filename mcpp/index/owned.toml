@@ -65,6 +65,7 @@ adopted = [
     "spirv-reflect",
     "sqlite3",
     "spdlog",
+    "thorvg",
     "tinygltf",
     "unixodbc",
     "utf8proc",
