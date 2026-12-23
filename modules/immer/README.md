@@ -33,6 +33,8 @@ const auto three = t.persistent();
   over cereal and Boost) and `immer/experimental/`.
 - **The build's settings are the module's.** `IMMER_NO_THREAD_SAFETY` and the like, defined by a unit before the import,
   do not change the module's templates.
+- **Not built with `cl.exe` on ARM64** (C3861 and C3313 in `immer/detail/rbts` when the containers are instantiated),
+  and left out of the umbrella there.
 - **The dev and release profiles differ** in debug checks (`IMMER_TAGGED_NODE`), as with the headers.
 
 Tests: [tests/](tests) (`python3 tools/test_module.py immer`): each container and its updates, the differences of two

@@ -9,6 +9,66 @@ module;
 #include <parallel_hashmap/btree.h>
 #include <parallel_hashmap/phmap_dump.h>
 
+// phmap_config.h defines these only where the platform has the feature (no SSE2 on ARM, no __int128 with
+// cl.exe); elsewhere they are 0 here.
+#ifndef PHMAP_HAS_UMUL128
+#define PHMAP_HAS_UMUL128 0
+#endif
+#ifndef PHMAP_HAVE_ATTRIBUTE_ALWAYS_INLINE
+#define PHMAP_HAVE_ATTRIBUTE_ALWAYS_INLINE 0
+#endif
+#ifndef PHMAP_HAVE_ATTRIBUTE_NOINLINE
+#define PHMAP_HAVE_ATTRIBUTE_NOINLINE 0
+#endif
+#ifndef PHMAP_HAVE_ATTRIBUTE_NO_TAIL_CALL
+#define PHMAP_HAVE_ATTRIBUTE_NO_TAIL_CALL 0
+#endif
+#ifndef PHMAP_HAVE_ATTRIBUTE_SECTION
+#define PHMAP_HAVE_ATTRIBUTE_SECTION 0
+#endif
+#ifndef PHMAP_HAVE_ATTRIBUTE_WEAK
+#define PHMAP_HAVE_ATTRIBUTE_WEAK 0
+#endif
+#ifndef PHMAP_HAVE_CC17
+#define PHMAP_HAVE_CC17 0
+#endif
+#ifndef PHMAP_HAVE_EXCEPTIONS
+#define PHMAP_HAVE_EXCEPTIONS 0
+#endif
+#ifndef PHMAP_HAVE_INTRINSIC_INT128
+#define PHMAP_HAVE_INTRINSIC_INT128 0
+#endif
+#ifndef PHMAP_HAVE_MMAP
+#define PHMAP_HAVE_MMAP 0
+#endif
+#ifndef PHMAP_HAVE_SHARED_MUTEX
+#define PHMAP_HAVE_SHARED_MUTEX 0
+#endif
+#ifndef PHMAP_HAVE_SSE2
+#define PHMAP_HAVE_SSE2 0
+#endif
+#ifndef PHMAP_HAVE_SSSE3
+#define PHMAP_HAVE_SSSE3 0
+#endif
+#ifndef PHMAP_HAVE_STD_ANY
+#define PHMAP_HAVE_STD_ANY 0
+#endif
+#ifndef PHMAP_HAVE_STD_OPTIONAL
+#define PHMAP_HAVE_STD_OPTIONAL 0
+#endif
+#ifndef PHMAP_HAVE_STD_STRING_VIEW
+#define PHMAP_HAVE_STD_STRING_VIEW 0
+#endif
+#ifndef PHMAP_HAVE_STD_VARIANT
+#define PHMAP_HAVE_STD_VARIANT 0
+#endif
+#ifndef PHMAP_HAVE_THREAD_LOCAL
+#define PHMAP_HAVE_THREAD_LOCAL 0
+#endif
+#ifndef PHMAP_IS_LITTLE_ENDIAN
+#define PHMAP_IS_LITTLE_ENDIAN 0
+#endif
+
 namespace mwrap_parallel_hashmap_capture {
 inline constexpr auto value_PHMAP_CACHELINE_SIZE = (PHMAP_CACHELINE_SIZE);
 inline constexpr auto value_PHMAP_HAS_UMUL128 = (PHMAP_HAS_UMUL128);
