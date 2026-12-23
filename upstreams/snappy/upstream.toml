@@ -1,0 +1,17 @@
+# Where modules/snappy comes from. tools/check_repo.py checks the documents below.
+name     = "Snappy"
+version  = "1.3.1"
+license  = "BSD-3-Clause"
+source   = "https://github.com/google/snappy/archive/refs/tags/1.3.1.tar.gz"
+sha256   = "893f708a0bf4b5529d555ffcee390e940e932fcf90261f682604475a76cd0247"
+provider = "compat.snappy@1.3.1"
+
+[[document]]
+path   = "snappy/COPYING"
+source = "https://github.com/google/snappy/blob/1.3.1/COPYING"
+sha256 = "55172044f7e241207117448a4d9d6ba1d0925c8ad66b5d4c08c70adfa9cc3de6"
+
+[[document]]
+path   = "snappy/README.md"
+source = "https://github.com/google/snappy/blob/1.3.1/README.md"
+sha256 = "01b06b79b71b2aff8c93714f165be37cbc55d0bb1e1459e8ae051d9041d4e23b"

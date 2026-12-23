@@ -1,0 +1,15 @@
+// {{project.name}}: Snappy through import mcpplibs.mwrap.snappy.
+#include <iostream>
+#include <string>
+import mcpplibs.mwrap.snappy;
+
+int main() {
+    std::string text;
+    for (int i = 0; i < 200; ++i) text += "snappy is fast. ";
+    std::string packed, back;
+    snappy::Compress(text.data(), text.size(), &packed);
+    if (!snappy::Uncompress(packed.data(), packed.size(), &back)) return 1;
+    std::cout << text.size() << " bytes -> " << packed.size() << " bytes, "
+              << (back == text ? "restored intact" : "DIFFERS") << '\n';
+    return back == text ? 0 : 1;
+}

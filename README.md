@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-215 libraries in 23 categories: 202 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+216 libraries in 23 categories: 203 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -238,7 +238,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Compression · 9</summary>
+<summary>Compression · 10</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -248,6 +248,7 @@ flowchart LR
 | libarchive | `libarchive` | Reading and writing tar, zip, 7z and other archives | [`import mcpplibs.mwrap.libarchive;`](modules/libarchive/src/libarchive.cppm) | [3.8.7](https://github.com/libarchive/libarchive) |
 | libdeflate | `libdeflate` | Whole-buffer DEFLATE, zlib and gzip compression and decompression, with CRC-32 and Adler-32 | [`import mcpplibs.mwrap.libdeflate;`](modules/libdeflate/src/libdeflate.cppm) | [1.27](https://github.com/ebiggers/libdeflate) |
 | LZ4 | `lz4` | Extremely fast compression, block and frame formats | [`import mcpplibs.mwrap.lz4;`](modules/lz4/src/lz4.cppm) | [1.10.0](https://github.com/lz4/lz4) |
+| Snappy | `snappy` | Fast compression and decompression (the Snappy format) | [`import mcpplibs.mwrap.snappy;`](modules/snappy/src/snappy.cppm) | [1.3.1](https://github.com/google/snappy) |
 | XZ Utils (liblzma) | `xz` | LZMA2 compression (.xz, .lzma) | [`import mcpplibs.mwrap.xz;`](modules/xz/src/xz.cppm) | [5.8.3](https://github.com/tukaani-project/xz) |
 | zlib | `zlib` | Deflate compression and gzip/zlib streams | [`import mcpplibs.mwrap.zlib;`](modules/zlib/src/zlib.cppm) | [1.4](https://github.com/madler/zlib) |
 | Zstandard | `zstd` | Fast compression with high ratios | [`import mcpplibs.mwrap.zstd;`](modules/zstd/src/zstd.cppm) | [1.5.7](https://github.com/facebook/zstd) |

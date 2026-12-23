@@ -1,0 +1,14 @@
+# The export audit (tools/surface.py check snappy).
+# snappy.h includes snappy-stubs-public.h, which upstream's CMake generates (compat.snappy writes it):
+# audit/ stands in for it. The `static constexpr` constants of snappy.h are declared again in
+# mcpplibs::mwrap::snappy. `extra`: snappy::iovec, which the header declares on Windows only.
+headers  = ["snappy-1.3.1/snappy.h", "snappy-1.3.1/snappy-sinksource.h", "snappy-1.3.1/snappy-c.h", "../../../modules/snappy/audit/snappy-stubs-public.h"]
+include  = ["snappy-1.3.1", "../../../modules/snappy/audit"]
+prefixes = ["SNAPPY_"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["snappy", ""]
+exclude-namespaces = ["snappy::internal"]
+extra    = ["snappy::iovec"]
+
+[skip]

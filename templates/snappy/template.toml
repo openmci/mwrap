@@ -1,0 +1,3 @@
+[template]
+description  = "Snappy with import mcpplibs.mwrap.snappy: compress a text and restore it"
+post_message = "Run `mcpp run`."
