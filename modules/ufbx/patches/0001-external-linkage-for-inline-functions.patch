@@ -1,0 +1,18 @@
+ufbx 0.25.0: in C++, `ufbx_inline` is `inline` instead of `static inline`, so that the functions the header defines
+(vertex accessors, the overloads taking `ufbx_string_view`) have external linkage and a C++ module can re-export them.
+The C translation unit ufbx.c is compiled as before.
+
+--- a/ufbx.h
++++ b/ufbx.h
+@@ -87,7 +87,10 @@
+ 	#endif
+ #endif
+ 
+-#if UFBX_PLATFORM_MSC
++#if defined(__cplusplus)
++	// A C++ module re-exports the inline functions: they need external linkage.
++	#define ufbx_inline inline
++#elif UFBX_PLATFORM_MSC
+ 	#define ufbx_inline static __forceinline
+ #elif UFBX_PLATFORM_GNUC
+ 	#define ufbx_inline static inline __attribute__((always_inline, unused))

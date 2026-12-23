@@ -1,0 +1,33 @@
+# The export audit (tools/surface.py check ufbx).
+# ufbx.h is read as C++: it declares RAII holders and string-view overloads beside the C interface.
+# The functions of `extra` are `static inline` upstream (so the audit, which reads the unpatched header, does
+# not list them); the patch on the feature's dependency edge gives them external linkage.
+headers  = ["ufbx-0.25.0/ufbx.h"]
+include  = ["ufbx-0.25.0"]
+prefixes = ["UFBX_", "ufbx_"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = [""]
+exclude-namespaces = []
+extra    = ["ufbx_get_skin_vertex_matrix", "ufbx_get_vertex_real", "ufbx_get_vertex_vec2", "ufbx_get_vertex_vec3", "ufbx_get_vertex_vec4", "ufbx_get_vertex_w_vec3"]
+
+[skip]
+UFBX_CALLBACK_IMPL = "a helper of the header's own declarations, not an interface"
+UFBX_CONVERSION_IMPL = "a helper of the header's own declarations, not an interface"
+UFBX_CONVERSION_LIST_IMPL = "a helper of the header's own declarations, not an interface"
+UFBX_CONVERSION_TO_IMPL = "a helper of the header's own declarations, not an interface"
+UFBX_CPP = "how the header detects or configures the compiler and the build, not an interface"
+UFBX_CPP11 = "how the header detects or configures the compiler and the build, not an interface"
+UFBX_ENUM_FORCE_WIDTH = "a helper of the header's own declarations, not an interface"
+UFBX_ENUM_TYPE = "a helper of the header's own declarations, not an interface"
+UFBX_FLAG_FORCE_WIDTH = "a helper of the header's own declarations, not an interface"
+UFBX_HAS_FORCE_32BIT = "how the header detects or configures the compiler and the build, not an interface"
+UFBX_LIST_TYPE = "a helper of the header's own declarations, not an interface"
+UFBX_PLATFORM_GNUC = "how the header detects or configures the compiler and the build, not an interface"
+UFBX_PLATFORM_MSC = "how the header detects or configures the compiler and the build, not an interface"
+UFBX_STDC = "how the header detects or configures the compiler and the build, not an interface"
+UFBX_VERTEX_ATTRIB_IMPL = "a helper of the header's own declarations, not an interface"
+ufbx_abi_data = "linkage of the declarations"
+ufbx_assert = "the assertion of ufbx's own code and inline functions; a build may redefine it"
+ufbx_inline = "linkage of the declarations"
+ufbxi_type_is = "the internal trait behind the conversion operators (ufbxi_ is ufbx's internal prefix)"

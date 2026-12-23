@@ -1,0 +1,17 @@
+# Where modules/ufbx comes from. tools/check_repo.py checks the documents below.
+name     = "ufbx"
+version  = "0.25.0"
+license  = "MIT OR Unlicense"
+source   = "https://github.com/ufbx/ufbx/archive/refs/tags/v0.25.0.tar.gz"
+sha256   = "1520332d3d01cdcaf1b2a6856d619084ac23cc9bde2dfbc9871e1665d9622775"
+provider = "compat.ufbx@0.25.0"
+
+[[document]]
+path   = "ufbx/LICENSE"
+source = "https://github.com/ufbx/ufbx/blob/v0.25.0/LICENSE"
+sha256 = "0dd48ebadf52273c736256325c8f078c03c8bb4facee22a4122de0ad3f615391"
+
+[[document]]
+path   = "ufbx/README.md"
+source = "https://github.com/ufbx/ufbx/blob/v0.25.0/README.md"
+sha256 = "8dd2c07df381fe461f75c447e10da8e10aca76da857fd7bfa6d407e0c936276c"

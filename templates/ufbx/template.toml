@@ -1,0 +1,3 @@
+[template]
+description  = "ufbx with import mcpplibs.mwrap.ufbx: load a model and list its meshes"
+post_message = "Run `mcpp run`, or `mcpp run -- <model.fbx or model.obj>`."

@@ -1,0 +1,36 @@
+// {{project.name}}: ufbx through import mcpplibs.mwrap.ufbx. Loads the file named on the command line, or a
+// square held in memory.
+#include <cstdint>
+#include <iostream>
+#include <string_view>
+#include <vector>
+import mcpplibs.mwrap.ufbx;
+
+int main(int argc, char** argv) {
+    constexpr std::string_view square = "o square\n"
+                                        "v 0 0 0\nv 1 0 0\nv 1 1 0\nv 0 1 0\n"
+                                        "f 1 2 3 4\n";
+    ufbx_load_opts opts = {};
+    ufbx_error error;
+    ufbx_scene* loaded = nullptr;
+    if (argc > 1) {
+        loaded = ufbx_load_file(argv[1], &opts, &error);
+    } else {
+        opts.file_format = UFBX_FILE_FORMAT_OBJ;
+        loaded = ufbx_load_memory(square.data(), square.size(), &opts, &error);
+    }
+    ufbx_unique_ptr<ufbx_scene> scene{loaded};
+    if (!scene) {
+        std::cerr << "cannot load: " << error.description.data << '\n';
+        return 1;
+    }
+    for (ufbx_mesh* mesh : scene->meshes) {
+        std::vector<std::uint32_t> corners(mesh->max_face_triangles * 3);
+        std::size_t triangles = 0;
+        for (const ufbx_face& face : mesh->faces)
+            triangles += ufbx_triangulate_face(corners.data(), corners.size(), mesh, face);
+        std::cout << "mesh: " << mesh->num_vertices << " vertices, " << mesh->num_faces << " faces, "
+                  << triangles << " triangles\n";
+    }
+    return 0;
+}
