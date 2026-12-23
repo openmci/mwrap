@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 221 个库，23 个分类：内置 208 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 222 个库，23 个分类：内置 209 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -403,11 +403,12 @@ flowchart LR
 </details>
 
 <details>
-<summary>数学与数值 · 7</summary>
+<summary>数学与数值 · 8</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
 | Eigen | `eigen` | 纯头文件 C++ 稠密线性代数模板库（<Eigen/Dense>） | [`import mcpplibs.mwrap.eigen;`](modules/eigen/src/eigen.cppm) | [5.0.1](https://gitlab.com/libeigen/eigen) |
+| FastNoise Lite | `fastnoiselite` | 单头文件的 C++ 噪声生成：OpenSimplex2、细胞、Perlin、值噪声，分形与域扭曲 | [`import mcpplibs.mwrap.fastnoiselite;`](modules/fastnoiselite/src/fastnoiselite.cppm) | [1.1.1](https://github.com/Auburn/FastNoiseLite) |
 | GMP | `gmp` | 任意精度的整数、有理数与浮点数运算 | [`import mcpplibs.mwrap.gmp;`](modules/gmp/src/gmp.cppm) | [6.3.0](https://gmplib.org) |
 | kissfft | `kissfft` | 轻量级 BSD 协议快速傅里叶变换（FFT）库，支持复数、实数与多维变换 | [`import mcpplibs.mwrap.kissfft;`](modules/kissfft/src/kissfft.cppm) | [131.2.0](https://github.com/mborgerding/kissfft) |
 | MPFR | `mpfr` | 任意精度、正确舍入的浮点运算（基于 GMP） | [`import mcpplibs.mwrap.mpfr;`](modules/mpfr/src/mpfr.cppm) | [4.2.2](https://www.mpfr.org) |

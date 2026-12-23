@@ -1,0 +1,21 @@
+FastNoise Lite 1.1.1: the four tables of FastNoiseLite::Lookup<T> are declared with their size in the class (they
+are defined with it below the class). Without it a unit that includes the header and then imports the module does not
+compile with GCC 16 ("conflicting type for imported declaration": an array of unknown bound against the defined one).
+
+--- a/Cpp/FastNoiseLite.h
++++ b/Cpp/FastNoiseLite.h
+@@ -432,10 +432,10 @@
+     template <typename T>
+     struct Lookup
+     {
+-        static const T Gradients2D[];
+-        static const T Gradients3D[];
+-        static const T RandVecs2D[];
+-        static const T RandVecs3D[];
++        static const T Gradients2D[256];
++        static const T Gradients3D[256];
++        static const T RandVecs2D[512];
++        static const T RandVecs3D[1024];
+     };
+ 
+     static float FastMin(float a, float b) { return a < b ? a : b; }

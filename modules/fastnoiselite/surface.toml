@@ -1,0 +1,15 @@
+# The export audit (tools/surface.py check fastnoiselite).
+# The header declares one class in the global namespace; its enumerations are members of it.
+headers  = ["FastNoiseLite-1.1.1/Cpp/FastNoiseLite.h"]
+include  = ["FastNoiseLite-1.1.1/Cpp"]
+prefixes = ["FASTNOISELITE_"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = [""]
+exclude-namespaces = []
+
+[skip]
+Gradients2D = "an out-of-class definition of a static member of FastNoiseLite::Lookup<T>, not a name of the namespace (tools/surface.py reads the definition as one)"
+Gradients3D = "an out-of-class definition of a static member of FastNoiseLite::Lookup<T>, not a name of the namespace (tools/surface.py reads the definition as one)"
+RandVecs2D = "an out-of-class definition of a static member of FastNoiseLite::Lookup<T>, not a name of the namespace (tools/surface.py reads the definition as one)"
+RandVecs3D = "an out-of-class definition of a static member of FastNoiseLite::Lookup<T>, not a name of the namespace (tools/surface.py reads the definition as one)"

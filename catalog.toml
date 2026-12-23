@@ -2656,3 +2656,14 @@ category              = "geometry"
 kind                  = "builtin"
 upstream              = "3.2.5"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "fastnoiselite"
+title                 = "FastNoise Lite"
+summary               = "Noise generation in one C++ header: OpenSimplex2, cellular, Perlin and value noise, fractals, domain warp"
+summary_zh            = "单头文件的 C++ 噪声生成：OpenSimplex2、细胞、Perlin、值噪声，分形与域扭曲"
+homepage              = "https://github.com/Auburn/FastNoiseLite"
+category              = "math"
+kind                  = "builtin"
+upstream              = "1.1.1"
+associate-maintainers = ["Sunrisepeak"]

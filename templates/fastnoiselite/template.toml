@@ -1,0 +1,3 @@
+[template]
+description  = "Noise with import mcpplibs.mwrap.fastnoiselite: a height map drawn with characters"
+post_message = "Run `mcpp run`."

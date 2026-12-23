@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-221 libraries in 23 categories: 208 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+222 libraries in 23 categories: 209 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -415,11 +415,12 @@ flowchart LR
 </details>
 
 <details>
-<summary>Mathematics and numerics · 7</summary>
+<summary>Mathematics and numerics · 8</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
 | Eigen | `eigen` | Header-only C++ template library for dense linear algebra (<Eigen/Dense>) | [`import mcpplibs.mwrap.eigen;`](modules/eigen/src/eigen.cppm) | [5.0.1](https://gitlab.com/libeigen/eigen) |
+| FastNoise Lite | `fastnoiselite` | Noise generation in one C++ header: OpenSimplex2, cellular, Perlin and value noise, fractals, domain warp | [`import mcpplibs.mwrap.fastnoiselite;`](modules/fastnoiselite/src/fastnoiselite.cppm) | [1.1.1](https://github.com/Auburn/FastNoiseLite) |
 | GMP | `gmp` | Arbitrary-precision arithmetic on integers, rationals and floating-point numbers | [`import mcpplibs.mwrap.gmp;`](modules/gmp/src/gmp.cppm) | [6.3.0](https://gmplib.org) |
 | kissfft | `kissfft` | Small BSD-licensed Fast Fourier Transform library for complex, real and N-D transforms | [`import mcpplibs.mwrap.kissfft;`](modules/kissfft/src/kissfft.cppm) | [131.2.0](https://github.com/mborgerding/kissfft) |
 | MPFR | `mpfr` | Floating-point numbers of any precision with correct rounding, on GMP | [`import mcpplibs.mwrap.mpfr;`](modules/mpfr/src/mpfr.cppm) | [4.2.2](https://www.mpfr.org) |

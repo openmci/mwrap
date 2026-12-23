@@ -1,0 +1,17 @@
+# Where modules/fastnoiselite comes from. tools/check_repo.py checks the documents below.
+name     = "FastNoise Lite"
+version  = "1.1.1"
+license  = "MIT"
+source   = "https://github.com/Auburn/FastNoiseLite/archive/refs/tags/v1.1.1.tar.gz"
+sha256   = "8b1d439af1ae88eaf8d3d0838540796dfc92ddd216230b2816f0c5bcbb3c9824"
+provider = "compat.fastnoiselite@1.1.1"
+
+[[document]]
+path   = "fastnoiselite/LICENSE"
+source = "https://github.com/Auburn/FastNoiseLite/blob/v1.1.1/LICENSE"
+sha256 = "c08da3239b919c12f4ec616b457a8dd0fc923c8102c8a742c4006fcb5de28fb0"
+
+[[document]]
+path   = "fastnoiselite/README.md"
+source = "https://github.com/Auburn/FastNoiseLite/blob/v1.1.1/README.md"
+sha256 = "aca892f8b1227ca6c8de4c650ab69d93fd70c355bc1229d7668a25b344d73869"

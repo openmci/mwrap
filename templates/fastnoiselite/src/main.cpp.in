@@ -1,0 +1,21 @@
+// {{project.name}}: a height map from FastNoise Lite, drawn with characters.
+import std;
+import mcpplibs.mwrap.fastnoiselite;
+
+int main() {
+    FastNoiseLite noise(2024);
+    noise.SetNoiseType(FastNoiseLite::NoiseType_OpenSimplex2);
+    noise.SetFractalType(FastNoiseLite::FractalType_FBm);
+    noise.SetFrequency(0.05f);
+    const std::string_view shades = " .:-=+*#%@";
+    for (int y = 0; y < 20; ++y) {
+        std::string row;
+        for (int x = 0; x < 60; ++x) {
+            const float height = noise.GetNoise(float(x), float(y) * 2.0f);
+            const int shade = std::clamp(int((height + 1.0f) / 2.0f * shades.size()), 0, int(shades.size()) - 1);
+            row += shades[shade];
+        }
+        std::println("{}", row);
+    }
+    return 0;
+}
