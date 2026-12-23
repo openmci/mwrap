@@ -1,0 +1,22 @@
+# Where modules/nlopt comes from. tools/check_repo.py checks the documents below.
+name     = "NLopt"
+version  = "2.11.0"
+license  = "LGPL-2.1-or-later AND MIT AND BSD-3-Clause"
+source   = "https://github.com/stevengj/nlopt/archive/refs/tags/v2.11.0.tar.gz"
+sha256   = "53e552d83e9294d67db37f0f4a23f15933a9ef698485301a18b98b40004cf0de"
+provider = "compat.nlopt@2.11.0"
+
+[[document]]
+path   = "nlopt/COPYING"
+source = "https://github.com/stevengj/nlopt/blob/v2.11.0/COPYING"
+sha256 = "44039a06cc56e0e29e5c8563502ba143bd12bcd9163c00ffa2e1f15a7462cd07"
+
+[[document]]
+path   = "nlopt/COPYRIGHT"
+source = "https://github.com/stevengj/nlopt/blob/v2.11.0/COPYRIGHT"
+sha256 = "613d6203d16d81a7e0cef29fb83189e667f896ba8239f8cebfd120104c1484c6"
+
+[[document]]
+path   = "nlopt/README.md"
+source = "https://github.com/stevengj/nlopt/blob/v2.11.0/README.md"
+sha256 = "8b95e8a625de5cd2cd2f7e610aef80a8c43d330cc459659c2bdab96cca99e628"

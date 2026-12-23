@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 207 个库，23 个分类：内置 194 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 208 个库，23 个分类：内置 195 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -393,7 +393,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>数学与数值 · 8</summary>
+<summary>数学与数值 · 9</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -402,6 +402,7 @@ flowchart LR
 | kissfft | `kissfft` | 轻量级 BSD 协议快速傅里叶变换（FFT）库，支持复数、实数与多维变换 | [`import mcpplibs.mwrap.kissfft;`](modules/kissfft/src/kissfft.cppm) | [131.2.0](https://github.com/mborgerding/kissfft) |
 | mpdecimal | `mpdecimal` | 正确舍入的任意精度十进制运算（libmpdec） | [`import mcpplibs.mwrap.mpdecimal;`](modules/mpdecimal/src/mpdecimal.cppm) | [4.0.1](https://www.bytereef.org/mpdecimal/) |
 | MPFR | `mpfr` | 任意精度、正确舍入的浮点运算（基于 GMP） | [`import mcpplibs.mwrap.mpfr;`](modules/mpfr/src/mpfr.cppm) | [4.2.2](https://www.mpfr.org) |
+| NLopt | `nlopt` | 非线性优化：局部与全局、有导数与无导数算法（NLopt） | [`import mcpplibs.mwrap.nlopt;`](modules/nlopt/src/nlopt.cppm) | [2.11.0](https://nlopt.readthedocs.io/) |
 | OpenBLAS | `openblas` | BLAS 线性代数库：向量、矩阵向量与矩阵乘法，提供 CBLAS 与 Fortran 两套接口 | [`import mcpplibs.mwrap.openblas;`](modules/openblas/src/openblas.cppm) | [0.3.33](http://www.openmathlib.org/OpenBLAS/) |
 | OSQP | `osqp` | 基于算子分裂的凸二次规划求解器（OSQP） | [`import mcpplibs.mwrap.osqp;`](modules/osqp/src/osqp.cppm) | [1.0.0](https://osqp.org/) |
 | pocketfft | `pocketfft` | 任意长度、任意维度的 FFT、DCT、DST 与 Hartley 变换，只有头文件；各平台结果逐位相同 | [`import mcpplibs.mwrap.pocketfft;`](modules/pocketfft/src/pocketfft.cppm) | [2026.12.01](https://github.com/mreineck/pocketfft) |

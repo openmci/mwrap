@@ -1,0 +1,16 @@
+# The export audit (tools/surface.py check nlopt).
+# nlopt.hpp is made from nlopt-in.hpp and the enumerators of nlopt.h by upstream's cmake; audit/ holds the one
+# compat.nlopt writes.
+headers  = ["nlopt-2.11.0/src/api/nlopt.h", "../../../modules/nlopt/audit/nlopt.hpp"]
+include  = ["nlopt-2.11.0/src/api", "../../../modules/nlopt/audit"]
+prefixes = ["nlopt_", "NLOPT_", "nlopt"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["", "nlopt"]
+exclude-namespaces = []
+
+[skip]
+NLOPT_DEPRECATED = "the deprecation annotation of the old functions"
+NLOPT_EXTERN = "how the header declares a function (extern, the Windows calling convention)"
+NLOPT_GETSET = "writes member functions of nlopt::opt and is undefined again by nlopt.hpp"
+NLOPT_GETSET_VEC = "writes member functions of nlopt::opt and is undefined again by nlopt.hpp"

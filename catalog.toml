@@ -2502,3 +2502,14 @@ category              = "math"
 kind                  = "builtin"
 upstream              = "1.0.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "nlopt"
+title                 = "NLopt"
+summary               = "Nonlinear optimization, local and global, with and without derivatives (NLopt)"
+summary_zh            = "非线性优化：局部与全局、有导数与无导数算法（NLopt）"
+homepage              = "https://nlopt.readthedocs.io/"
+category              = "math"
+kind                  = "builtin"
+upstream              = "2.11.0"
+associate-maintainers = ["Sunrisepeak"]

@@ -83,7 +83,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - LLM infrastructure: `llamacpp`
 - Logging, testing and tooling: `capstone`, `libgit2`, `spdlog`, `tinycc`, `tree_sitter`
 - Machine learning runtimes: `onnxruntime`
-- Mathematics and numerics: `eigen`, `gmp`, `kissfft`, `mpdecimal`, `mpfr`, `openblas`, `osqp`, `pocketfft`
+- Mathematics and numerics: `eigen`, `gmp`, `kissfft`, `mpdecimal`, `mpfr`, `nlopt`, `openblas`, `osqp`, `pocketfft`
 - Memory and concurrency: `bdwgc`, `concurrentqueue`, `jemalloc`, `mimalloc`, `readerwriterqueue`, `rpmalloc`
 - Networking: `c_ares`, `civetweb`, `curl`, `kcp`, `libcoap`, `libevent`, `libidn2`, `libmodbus`, `libnl`, `libpcap`, `librdkafka`, `libsrtp`, `libssh2`, `libuv`, `libwebsockets`, `llhttp`, `miniupnpc`, `nghttp2`, `nghttp3`, `ngtcp2`, `nng`, `open62541`, `openldap`, `paho_mqtt_c`, `rabbitmq_c`, `trantor`, `wslay`
 - Parsing and data formats: `cjson`, `expat`, `gumbo`, `inih`, `jsoncpp`, `libelf`, `libharu`, `libpg_query`, `libxml2`, `libyaml`, `md4c`, `pugixml`, `simdjson`, `uriparser`, `yaml_cpp`, `yyjson`

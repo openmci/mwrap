@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-207 libraries in 23 categories: 194 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+208 libraries in 23 categories: 195 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -405,7 +405,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Mathematics and numerics · 8</summary>
+<summary>Mathematics and numerics · 9</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -414,6 +414,7 @@ flowchart LR
 | kissfft | `kissfft` | Small BSD-licensed Fast Fourier Transform library for complex, real and N-D transforms | [`import mcpplibs.mwrap.kissfft;`](modules/kissfft/src/kissfft.cppm) | [131.2.0](https://github.com/mborgerding/kissfft) |
 | mpdecimal | `mpdecimal` | Correctly rounded arbitrary precision decimal arithmetic (libmpdec) | [`import mcpplibs.mwrap.mpdecimal;`](modules/mpdecimal/src/mpdecimal.cppm) | [4.0.1](https://www.bytereef.org/mpdecimal/) |
 | MPFR | `mpfr` | Floating-point numbers of any precision with correct rounding, on GMP | [`import mcpplibs.mwrap.mpfr;`](modules/mpfr/src/mpfr.cppm) | [4.2.2](https://www.mpfr.org) |
+| NLopt | `nlopt` | Nonlinear optimization, local and global, with and without derivatives (NLopt) | [`import mcpplibs.mwrap.nlopt;`](modules/nlopt/src/nlopt.cppm) | [2.11.0](https://nlopt.readthedocs.io/) |
 | OpenBLAS | `openblas` | Basic linear algebra subprograms: vector, matrix-vector and matrix-matrix products through CBLAS or the Fortran interface | [`import mcpplibs.mwrap.openblas;`](modules/openblas/src/openblas.cppm) | [0.3.33](http://www.openmathlib.org/OpenBLAS/) |
 | OSQP | `osqp` | A solver for convex quadratic programs by operator splitting (OSQP) | [`import mcpplibs.mwrap.osqp;`](modules/osqp/src/osqp.cppm) | [1.0.0](https://osqp.org/) |
 | pocketfft | `pocketfft` | FFTs, DCTs, DSTs and Hartley transforms of any length in any number of dimensions, header only; the same bits on every platform | [`import mcpplibs.mwrap.pocketfft;`](modules/pocketfft/src/pocketfft.cppm) | [2026.12.01](https://github.com/mreineck/pocketfft) |

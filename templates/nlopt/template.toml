@@ -1,0 +1,3 @@
+[template]
+description  = "NLopt with import mcpplibs.mwrap.nlopt: the tutorial problem with two constraints"
+post_message = "Run `mcpp run`."
