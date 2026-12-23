@@ -128,8 +128,6 @@ export using ::opj_end_decompress;
 export using ::opj_get_cstr_index;
 export using ::opj_get_cstr_info;
 export using ::opj_get_decoded_tile;
-export using ::opj_get_jp2_index;
-export using ::opj_get_jp2_metadata;
 export using ::opj_get_num_cpus;
 export using ::opj_has_thread_support;
 export using ::opj_image_create;

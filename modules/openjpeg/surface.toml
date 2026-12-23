@@ -12,3 +12,5 @@ OPJ_ARG_NOT_USED = "silences a compiler's unused-parameter warning; C++ omits th
 OPJ_DEPRECATED = "attaches the deprecation attribute to a declaration"
 OPJ_DEPRECATED_STRUCT_MEMBER = "attaches the deprecation attribute to a declaration"
 OPJ_LOCAL = "the visibility and linkage attributes of the declarations"
+opj_get_jp2_index = "declared by the header and defined by no source of OpenJPEG 2.5.4: a call would not link"
+opj_get_jp2_metadata = "declared by the header and defined by no source of OpenJPEG 2.5.4: a call would not link"
