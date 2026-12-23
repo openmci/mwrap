@@ -2469,3 +2469,14 @@ category              = "base"
 kind                  = "builtin"
 upstream              = "1.2.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "ms_gsl"
+title                 = "Microsoft GSL"
+summary               = "the C++ Core Guidelines Support Library: not_null, span, narrow, finally, owner and contracts"
+summary_zh            = "C++ 核心指南支持库（not_null、span、narrow、finally、契约检查），微软实现"
+homepage              = "https://github.com/microsoft/GSL"
+category              = "base"
+kind                  = "builtin"
+upstream              = "5.0.1"
+associate-maintainers = ["Sunrisepeak"]

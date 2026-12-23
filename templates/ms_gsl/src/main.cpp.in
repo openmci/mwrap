@@ -1,0 +1,33 @@
+// {{project.name}}: Microsoft GSL through import mcpplibs.mwrap.ms_gsl.
+import std;
+import mcpplibs.mwrap.ms_gsl;
+
+namespace macros = mcpplibs::mwrap::ms_gsl::macros;
+
+namespace {
+
+// A span carries the size, so the callee cannot run past the end; the contract states what the caller owes.
+double average(gsl::span<const int> values) {
+    macros::Expects(!values.empty());
+    long long total = 0;
+    for (const int value : values) total += value;
+    return static_cast<double>(total) / gsl::narrow<double>(values.size());
+}
+
+}  // namespace
+
+int main(int argc, char** argv) {
+    std::vector<int> numbers;
+    for (int at = 1; at < argc; ++at) numbers.push_back(std::stoi(argv[at]));
+    if (numbers.empty()) numbers = {3, 4, 8};
+
+    const auto done = gsl::finally([] { std::println("done"); });
+    std::println("average of {} numbers: {:.3f}", numbers.size(), average(numbers));
+    try {
+        const auto small = gsl::narrow<std::int8_t>(numbers.front());
+        std::println("the first fits in a signed byte: {}", static_cast<int>(small));
+    } catch (const gsl::narrowing_error&) {
+        std::println("the first does not fit in a signed byte");
+    }
+    return 0;
+}

@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 204 个库，23 个分类：内置 191 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 205 个库，23 个分类：内置 192 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -207,7 +207,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>基础库与运行时 · 11</summary>
+<summary>基础库与运行时 · 12</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -222,6 +222,7 @@ flowchart LR
 | liburing | `liburing` | Linux io_uring 异步 I/O：提交与完成队列、请求构造函数、注册缓冲区与文件（仅 Linux） | [`import mcpplibs.mwrap.liburing;`](modules/liburing/src/liburing.cppm) | [2.15](https://github.com/axboe/liburing) |
 | libusb | `libusb` | 跨平台通用 USB 设备访问 C 库（LGPL-2.1-or-later，Linux 使用 netlink 无 libudev 依赖） | [`import mcpplibs.mwrap.libusb;`](modules/libusb/src/libusb.cppm) | [1.0.30](https://github.com/libusb/libusb) |
 | libuuid | `libuuid` | UUID：生成 RFC 9562 各版本、解析与格式化（Linux 与 macOS） | [`import mcpplibs.mwrap.libuuid;`](modules/libuuid/src/libuuid.cppm) | [2.42.4](https://github.com/util-linux/util-linux) |
+| Microsoft GSL | `ms_gsl` | C++ 核心指南支持库（not_null、span、narrow、finally、契约检查），微软实现 | [`import mcpplibs.mwrap.ms_gsl;`](modules/ms_gsl/src/ms_gsl.cppm) | [5.0.1](https://github.com/microsoft/GSL) |
 
 </details>
 

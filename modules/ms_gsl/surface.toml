@@ -1,0 +1,23 @@
+# The export audit (tools/surface.py check ms_gsl).
+# The public API of Microsoft GSL 5.0.1, the headers of include/gsl/. gsl::details and gsl::impl are
+# the implementation.
+headers  = ["GSL-5.0.1/include/gsl/gsl", "GSL-5.0.1/include/gsl/algorithm", "GSL-5.0.1/include/gsl/assert", "GSL-5.0.1/include/gsl/byte", "GSL-5.0.1/include/gsl/dyn_array", "GSL-5.0.1/include/gsl/narrow", "GSL-5.0.1/include/gsl/pointers", "GSL-5.0.1/include/gsl/span", "GSL-5.0.1/include/gsl/span_ext", "GSL-5.0.1/include/gsl/util", "GSL-5.0.1/include/gsl/zstring"]
+include  = ["GSL-5.0.1/include"]
+prefixes = ["GSL_", "Expects", "Ensures"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["gsl"]
+exclude-namespaces = ["gsl::details", "gsl::impl"]
+extra    = ["gsl::to_integer"]
+
+[skip]
+GSL_CONSTEXPR_SINCE_CPP20 = "how the headers spell an attribute or a specifier for the compiler and standard at hand, not an interface"
+GSL_CONTRACT_CHECK = "the expansion of Expects and Ensures, not used on its own"
+GSL_DEPRECATED = "how the headers spell an attribute or a specifier for the compiler and standard at hand, not an interface"
+GSL_INLINE = "how the headers spell an attribute or a specifier for the compiler and standard at hand, not an interface"
+GSL_NODISCARD = "how the headers spell an attribute or a specifier for the compiler and standard at hand, not an interface"
+"gsl::<deduction guide for dyn_array>" = "a deduction guide, not a name a using-declaration can take: it comes with its class template, which is exported"
+"gsl::<deduction guide for not_null>" = "a deduction guide, not a name a using-declaration can take: it comes with its class template, which is exported"
+"gsl::<deduction guide for span>" = "a deduction guide, not a name a using-declaration can take: it comes with its class template, which is exported"
+"gsl::<deduction guide for strict_not_null>" = "a deduction guide, not a name a using-declaration can take: it comes with its class template, which is exported"
+"gsl::std::to_integer" = "`using std::to_integer;` in namespace gsl, which the audit reads by this name: exported as gsl::to_integer"

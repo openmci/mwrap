@@ -1,0 +1,3 @@
+[template]
+description  = "Core Guidelines types with import mcpplibs.mwrap.ms_gsl: span, not_null, narrow, finally and contracts"
+post_message = "Run `mcpp run`, or `mcpp run -- <number> ...` to average numbers of your own."

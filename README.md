@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-204 libraries in 23 categories: 191 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+205 libraries in 23 categories: 192 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -219,7 +219,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Base libraries and runtime · 11</summary>
+<summary>Base libraries and runtime · 12</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -234,6 +234,7 @@ flowchart LR
 | liburing | `liburing` | Asynchronous I/O on Linux with io_uring: rings, the request preparation functions, registered buffers and files (Linux) | [`import mcpplibs.mwrap.liburing;`](modules/liburing/src/liburing.cppm) | [2.15](https://github.com/axboe/liburing) |
 | libusb | `libusb` | Cross-platform C library for generic access to USB devices (LGPL-2.1-or-later) | [`import mcpplibs.mwrap.libusb;`](modules/libusb/src/libusb.cppm) | [1.0.30](https://github.com/libusb/libusb) |
 | libuuid | `libuuid` | UUIDs: generation of all RFC 9562 versions that libuuid makes, parsing and formatting (Linux and macOS) | [`import mcpplibs.mwrap.libuuid;`](modules/libuuid/src/libuuid.cppm) | [2.42.4](https://github.com/util-linux/util-linux) |
+| Microsoft GSL | `ms_gsl` | the C++ Core Guidelines Support Library: not_null, span, narrow, finally, owner and contracts | [`import mcpplibs.mwrap.ms_gsl;`](modules/ms_gsl/src/ms_gsl.cppm) | [5.0.1](https://github.com/microsoft/GSL) |
 
 </details>
 
