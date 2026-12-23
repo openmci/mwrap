@@ -1,0 +1,28 @@
+// {{project.name}}: the Embedded Template Library through import mcpplibs.mwrap.etl.
+import std;
+import mcpplibs.mwrap.etl;
+
+namespace {
+
+struct Job {
+    int priority;
+    etl::string<16> name;
+    friend bool operator<(const Job& a, const Job& b) { return a.priority < b.priority; }
+};
+
+}  // namespace
+
+int main() {
+    etl::priority_queue<Job, 8> jobs;  // at most eight, and no heap
+    jobs.push({1, "sweep"});
+    jobs.push({3, "respond"});
+    jobs.push({2, "report"});
+    while (!jobs.empty()) {
+        const Job job = jobs.top();
+        jobs.pop();
+        const std::string_view name(job.name.c_str());
+        const auto crc = etl::crc32(name.begin(), name.end()).value();
+        std::println("{} {:<8} crc32 {:08x}", job.priority, name, crc);
+    }
+    return 0;
+}

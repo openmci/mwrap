@@ -2480,3 +2480,14 @@ category              = "math"
 kind                  = "builtin"
 upstream              = "14.3.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "etl"
+title                 = "Embedded Template Library"
+summary               = "Fixed-capacity containers, state machines and utilities that never allocate (ETL)"
+summary_zh            = "定容容器、状态机等工具，全程不做堆分配（ETL）"
+homepage              = "https://www.etlcpp.com"
+category              = "base"
+kind                  = "builtin"
+upstream              = "20.49.0"
+associate-maintainers = ["Sunrisepeak"]

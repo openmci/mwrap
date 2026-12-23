@@ -340,6 +340,7 @@ tinycc      = { sources = ["modules/tinycc/src/*.cppm"] }
 libsystemd  = { sources = ["modules/libsystemd/src/*.cppm"] }
 mio         = { sources = ["modules/mio/src/*.cppm"] }
 xsimd       = { sources = ["modules/xsimd/src/*.cppm"] }
+etl         = { sources = ["modules/etl/src/*.cppm"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
 # from a member), and replaces the default.
@@ -992,6 +993,9 @@ compat.mio = { version = "2023.3.3", patches = ["modules/mio/patches/0001-inline
 
 [feature-deps.xsimd]
 compat.xsimd = "14.3.0"
+
+[feature-deps.etl]
+compat.etl = { version = "20.49.0", patches = ["modules/etl/patches/0001-external-linkage-for-modules.patch", "modules/etl/patches/0002-named-aligned-struct-for-gcc.patch"], patch_root = "etl-20.49.0" }
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

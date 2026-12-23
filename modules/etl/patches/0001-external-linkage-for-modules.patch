@@ -1,0 +1,457 @@
+--- a/include/etl/platform.h
++++ b/include/etl/platform.h
+@@ -688,72 +688,72 @@
+   {
+     // Documentation: https://www.etlcpp.com/etl_traits.html
+     // General
+-    static ETL_CONSTANT long cplusplus         = __cplusplus;
+-    static ETL_CONSTANT int  language_standard = ETL_LANGUAGE_STANDARD;
++    ETL_INLINE_VAR ETL_CONSTANT long cplusplus         = __cplusplus;
++    ETL_INLINE_VAR ETL_CONSTANT int  language_standard = ETL_LANGUAGE_STANDARD;
+ 
+     // Using...
+-    static ETL_CONSTANT bool using_stl                        = (ETL_USING_STL == 1);
+-    static ETL_CONSTANT bool using_stlport                    = (ETL_USING_STLPORT == 1);
+-    static ETL_CONSTANT bool using_cpp11                      = (ETL_USING_CPP11 == 1);
+-    static ETL_CONSTANT bool using_cpp14                      = (ETL_USING_CPP14 == 1);
+-    static ETL_CONSTANT bool using_cpp17                      = (ETL_USING_CPP17 == 1);
+-    static ETL_CONSTANT bool using_cpp20                      = (ETL_USING_CPP20 == 1);
+-    static ETL_CONSTANT bool using_cpp23                      = (ETL_USING_CPP23 == 1);
+-    static ETL_CONSTANT bool using_cpp26                      = (ETL_USING_CPP26 == 1);
+-    static ETL_CONSTANT bool using_gcc_compiler               = (ETL_USING_GCC_COMPILER == 1);
+-    static ETL_CONSTANT bool using_microsoft_compiler         = (ETL_USING_MICROSOFT_COMPILER == 1);
+-    static ETL_CONSTANT bool using_arm5_compiler              = (ETL_USING_ARM5_COMPILER == 1);
+-    static ETL_CONSTANT bool using_arm6_compiler              = (ETL_USING_ARM6_COMPILER == 1);
+-    static ETL_CONSTANT bool using_arm7_compiler              = (ETL_USING_ARM7_COMPILER == 1);
+-    static ETL_CONSTANT bool using_clang_compiler             = (ETL_USING_CLANG_COMPILER == 1);
+-    static ETL_CONSTANT bool using_green_hills_compiler       = (ETL_USING_GREEN_HILLS_COMPILER == 1);
+-    static ETL_CONSTANT bool using_iar_compiler               = (ETL_USING_IAR_COMPILER == 1);
+-    static ETL_CONSTANT bool using_intel_compiler             = (ETL_USING_INTEL_COMPILER == 1);
+-    static ETL_CONSTANT bool using_texas_instruments_compiler = (ETL_USING_TEXAS_INSTRUMENTS_COMPILER == 1);
+-    static ETL_CONSTANT bool using_generic_compiler           = (ETL_USING_GENERIC_COMPILER == 1);
+-    static ETL_CONSTANT bool using_legacy_bitset              = (ETL_USING_LEGACY_BITSET == 1);
+-    static ETL_CONSTANT bool using_exceptions                 = (ETL_USING_EXCEPTIONS == 1);
+-    static ETL_CONSTANT bool using_libc_wchar_h               = (ETL_USING_LIBC_WCHAR_H == 1);
+-    static ETL_CONSTANT bool using_std_exception              = (ETL_USING_STD_EXCEPTION == 1);
+-    static ETL_CONSTANT bool using_format_floating_point      = (ETL_USING_FORMAT_FLOATING_POINT == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_stl                        = (ETL_USING_STL == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_stlport                    = (ETL_USING_STLPORT == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_cpp11                      = (ETL_USING_CPP11 == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_cpp14                      = (ETL_USING_CPP14 == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_cpp17                      = (ETL_USING_CPP17 == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_cpp20                      = (ETL_USING_CPP20 == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_cpp23                      = (ETL_USING_CPP23 == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_cpp26                      = (ETL_USING_CPP26 == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_gcc_compiler               = (ETL_USING_GCC_COMPILER == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_microsoft_compiler         = (ETL_USING_MICROSOFT_COMPILER == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_arm5_compiler              = (ETL_USING_ARM5_COMPILER == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_arm6_compiler              = (ETL_USING_ARM6_COMPILER == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_arm7_compiler              = (ETL_USING_ARM7_COMPILER == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_clang_compiler             = (ETL_USING_CLANG_COMPILER == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_green_hills_compiler       = (ETL_USING_GREEN_HILLS_COMPILER == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_iar_compiler               = (ETL_USING_IAR_COMPILER == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_intel_compiler             = (ETL_USING_INTEL_COMPILER == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_texas_instruments_compiler = (ETL_USING_TEXAS_INSTRUMENTS_COMPILER == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_generic_compiler           = (ETL_USING_GENERIC_COMPILER == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_legacy_bitset              = (ETL_USING_LEGACY_BITSET == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_exceptions                 = (ETL_USING_EXCEPTIONS == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_libc_wchar_h               = (ETL_USING_LIBC_WCHAR_H == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_std_exception              = (ETL_USING_STD_EXCEPTION == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_format_floating_point      = (ETL_USING_FORMAT_FLOATING_POINT == 1);
+ 
+     // Has...
+-    static ETL_CONSTANT bool has_initializer_list             = (ETL_HAS_INITIALIZER_LIST == 1);
+-    static ETL_CONSTANT bool has_8bit_types                   = (ETL_USING_8BIT_TYPES == 1);
+-    static ETL_CONSTANT bool has_64bit_types                  = (ETL_USING_64BIT_TYPES == 1);
+-    static ETL_CONSTANT bool has_atomic                       = (ETL_HAS_ATOMIC == 1);
+-    static ETL_CONSTANT bool has_atomic_always_lock_free      = (ETL_HAS_ATOMIC_ALWAYS_LOCK_FREE == 1);
+-    static ETL_CONSTANT bool has_nullptr                      = (ETL_HAS_NULLPTR == 1);
+-    static ETL_CONSTANT bool has_char8_t                      = (ETL_HAS_CHAR8_T == 1);
+-    static ETL_CONSTANT bool has_native_char8_t               = (ETL_HAS_NATIVE_CHAR8_T == 1);
+-    static ETL_CONSTANT bool has_native_char16_t              = (ETL_HAS_NATIVE_CHAR16_T == 1);
+-    static ETL_CONSTANT bool has_native_char32_t              = (ETL_HAS_NATIVE_CHAR32_T == 1);
+-    static ETL_CONSTANT bool has_string_truncation_checks     = (ETL_HAS_STRING_TRUNCATION_CHECKS == 1);
+-    static ETL_CONSTANT bool has_error_on_string_truncation   = (ETL_HAS_ERROR_ON_STRING_TRUNCATION == 1);
+-    static ETL_CONSTANT bool has_string_clear_after_use       = (ETL_HAS_STRING_CLEAR_AFTER_USE == 1);
+-    static ETL_CONSTANT bool has_istring_repair               = (ETL_HAS_ISTRING_REPAIR == 1);
+-    static ETL_CONSTANT bool has_ivector_repair               = (ETL_HAS_IVECTOR_REPAIR == 1);
+-    static ETL_CONSTANT bool has_icircular_buffer_repair      = (ETL_HAS_ICIRCULAR_BUFFER_REPAIR == 1);
+-    static ETL_CONSTANT bool has_mutable_array_view           = (ETL_HAS_MUTABLE_ARRAY_VIEW == 1);
+-    static ETL_CONSTANT bool has_ideque_repair                = (ETL_HAS_IDEQUE_REPAIR == 1);
+-    static ETL_CONSTANT bool has_virtual_messages             = (ETL_HAS_VIRTUAL_MESSAGES == 1);
+-    static ETL_CONSTANT bool has_packed                       = (ETL_HAS_PACKED == 1);
+-    static ETL_CONSTANT bool has_chrono_literals_day          = (ETL_HAS_CHRONO_LITERALS_DAY == 1);
+-    static ETL_CONSTANT bool has_chrono_literals_year         = (ETL_HAS_CHRONO_LITERALS_YEAR == 1);
+-    static ETL_CONSTANT bool has_chrono_literals_hours        = (ETL_HAS_CHRONO_LITERALS_DURATION == 1);
+-    static ETL_CONSTANT bool has_chrono_literals_minutes      = (ETL_HAS_CHRONO_LITERALS_DURATION == 1);
+-    static ETL_CONSTANT bool has_chrono_literals_seconds      = (ETL_HAS_CHRONO_LITERALS_DURATION == 1);
+-    static ETL_CONSTANT bool has_chrono_literals_milliseconds = (ETL_HAS_CHRONO_LITERALS_DURATION == 1);
+-    static ETL_CONSTANT bool has_chrono_literals_microseconds = (ETL_HAS_CHRONO_LITERALS_DURATION == 1);
+-    static ETL_CONSTANT bool has_chrono_literals_nanoseconds  = (ETL_HAS_CHRONO_LITERALS_DURATION == 1);
+-    static ETL_CONSTANT bool has_std_byteswap                 = (ETL_HAS_STD_BYTESWAP == 1);
+-    static ETL_CONSTANT bool has_std_is_virtual_base_of       = (ETL_HAS_STD_IS_VIRTUAL_BASE_OF == 1);
+-    static ETL_CONSTANT bool has_std_trivially_relocatable    = (ETL_HAS_STD_TRIVIALLY_RELOCATABLE == 1);
+-    static ETL_CONSTANT bool has_std_atomic_min_max           = (ETL_HAS_STD_ATOMIC_MIN_MAX == 1);
+-    static ETL_CONSTANT bool has_noexcept_function_type       = (ETL_HAS_NOEXCEPT_FUNCTION_TYPE == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool has_initializer_list             = (ETL_HAS_INITIALIZER_LIST == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool has_8bit_types                   = (ETL_USING_8BIT_TYPES == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool has_64bit_types                  = (ETL_USING_64BIT_TYPES == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool has_atomic                       = (ETL_HAS_ATOMIC == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool has_atomic_always_lock_free      = (ETL_HAS_ATOMIC_ALWAYS_LOCK_FREE == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool has_nullptr                      = (ETL_HAS_NULLPTR == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool has_char8_t                      = (ETL_HAS_CHAR8_T == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool has_native_char8_t               = (ETL_HAS_NATIVE_CHAR8_T == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool has_native_char16_t              = (ETL_HAS_NATIVE_CHAR16_T == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool has_native_char32_t              = (ETL_HAS_NATIVE_CHAR32_T == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool has_string_truncation_checks     = (ETL_HAS_STRING_TRUNCATION_CHECKS == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool has_error_on_string_truncation   = (ETL_HAS_ERROR_ON_STRING_TRUNCATION == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool has_string_clear_after_use       = (ETL_HAS_STRING_CLEAR_AFTER_USE == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool has_istring_repair               = (ETL_HAS_ISTRING_REPAIR == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool has_ivector_repair               = (ETL_HAS_IVECTOR_REPAIR == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool has_icircular_buffer_repair      = (ETL_HAS_ICIRCULAR_BUFFER_REPAIR == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool has_mutable_array_view           = (ETL_HAS_MUTABLE_ARRAY_VIEW == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool has_ideque_repair                = (ETL_HAS_IDEQUE_REPAIR == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool has_virtual_messages             = (ETL_HAS_VIRTUAL_MESSAGES == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool has_packed                       = (ETL_HAS_PACKED == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool has_chrono_literals_day          = (ETL_HAS_CHRONO_LITERALS_DAY == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool has_chrono_literals_year         = (ETL_HAS_CHRONO_LITERALS_YEAR == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool has_chrono_literals_hours        = (ETL_HAS_CHRONO_LITERALS_DURATION == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool has_chrono_literals_minutes      = (ETL_HAS_CHRONO_LITERALS_DURATION == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool has_chrono_literals_seconds      = (ETL_HAS_CHRONO_LITERALS_DURATION == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool has_chrono_literals_milliseconds = (ETL_HAS_CHRONO_LITERALS_DURATION == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool has_chrono_literals_microseconds = (ETL_HAS_CHRONO_LITERALS_DURATION == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool has_chrono_literals_nanoseconds  = (ETL_HAS_CHRONO_LITERALS_DURATION == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool has_std_byteswap                 = (ETL_HAS_STD_BYTESWAP == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool has_std_is_virtual_base_of       = (ETL_HAS_STD_IS_VIRTUAL_BASE_OF == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool has_std_trivially_relocatable    = (ETL_HAS_STD_TRIVIALLY_RELOCATABLE == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool has_std_atomic_min_max           = (ETL_HAS_STD_ATOMIC_MIN_MAX == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool has_noexcept_function_type       = (ETL_HAS_NOEXCEPT_FUNCTION_TYPE == 1);
+ 
+     // Is...
+-    static ETL_CONSTANT bool is_debug_build = (ETL_IS_DEBUG_BUILD == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool is_debug_build = (ETL_IS_DEBUG_BUILD == 1);
+   } // namespace traits
+ } // namespace etl
+ 
+--- a/include/etl/version.h
++++ b/include/etl/version.h
+@@ -65,19 +65,19 @@
+ {
+   namespace traits
+   {
+-    static ETL_CONSTANT long version       = ETL_VERSION_VALUE;
+-    static ETL_CONSTANT long version_major = ETL_VERSION_MAJOR;
+-    static ETL_CONSTANT long version_minor = ETL_VERSION_MINOR;
+-    static ETL_CONSTANT long version_patch = ETL_VERSION_PATCH;
++    ETL_INLINE_VAR ETL_CONSTANT long version       = ETL_VERSION_VALUE;
++    ETL_INLINE_VAR ETL_CONSTANT long version_major = ETL_VERSION_MAJOR;
++    ETL_INLINE_VAR ETL_CONSTANT long version_minor = ETL_VERSION_MINOR;
++    ETL_INLINE_VAR ETL_CONSTANT long version_patch = ETL_VERSION_PATCH;
+ 
+ #if ETL_USING_CPP11
+-    static constexpr const char*    version_string  = ETL_VERSION;
+-    static constexpr const wchar_t* version_wstring = ETL_VERSION_W;
++    ETL_INLINE_VAR constexpr const char*    version_string  = ETL_VERSION;
++    ETL_INLINE_VAR constexpr const wchar_t* version_wstring = ETL_VERSION_W;
+   #if ETL_HAS_NATIVE_CHAR8_T
+-    static constexpr const char8_t* version_u8string = ETL_VERSION_U8;
++    ETL_INLINE_VAR constexpr const char8_t* version_u8string = ETL_VERSION_U8;
+   #endif
+-    static constexpr const char16_t* version_u16string = ETL_VERSION_U16;
+-    static constexpr const char32_t* version_u32string = ETL_VERSION_U32;
++    ETL_INLINE_VAR constexpr const char16_t* version_u16string = ETL_VERSION_U16;
++    ETL_INLINE_VAR constexpr const char32_t* version_u32string = ETL_VERSION_U32;
+ #else
+     static const char*    version_string  = ETL_VERSION;
+     static const wchar_t* version_wstring = ETL_VERSION_W;
+--- a/include/etl/mutex.h
++++ b/include/etl/mutex.h
+@@ -60,7 +60,7 @@
+ {
+   namespace traits
+   {
+-    static ETL_CONSTANT bool has_mutex = (ETL_HAS_MUTEX == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool has_mutex = (ETL_HAS_MUTEX == 1);
+   }
+ 
+   //***************************************************************************
+--- a/include/etl/profiles/determine_builtin_support.h
++++ b/include/etl/profiles/determine_builtin_support.h
+@@ -537,26 +537,26 @@
+   {
+     // Documentation: https://www.etlcpp.com/etl_traits.html
+ 
+-    static ETL_CONSTANT bool using_builtin_is_assignable                        = (ETL_USING_BUILTIN_IS_ASSIGNABLE == 1);
+-    static ETL_CONSTANT bool using_builtin_is_constructible                     = (ETL_USING_BUILTIN_IS_CONSTRUCTIBLE == 1);
+-    static ETL_CONSTANT bool using_builtin_is_nothrow_constructible             = (ETL_USING_BUILTIN_IS_NOTHROW_CONSTRUCTIBLE == 1);
+-    static ETL_CONSTANT bool using_builtin_is_nothrow_assignable                = (ETL_USING_BUILTIN_IS_NOTHROW_ASSIGNABLE == 1);
+-    static ETL_CONSTANT bool using_builtin_is_trivially_constructible           = (ETL_USING_BUILTIN_IS_TRIVIALLY_CONSTRUCTIBLE == 1);
+-    static ETL_CONSTANT bool using_builtin_is_trivially_assignable              = (ETL_USING_BUILTIN_IS_TRIVIALLY_ASSIGNABLE == 1);
+-    static ETL_CONSTANT bool using_builtin_is_trivially_destructible            = (ETL_USING_BUILTIN_IS_TRIVIALLY_DESTRUCTIBLE == 1);
+-    static ETL_CONSTANT bool using_builtin_is_trivially_copyable                = (ETL_USING_BUILTIN_IS_TRIVIALLY_COPYABLE == 1);
+-    static ETL_CONSTANT bool using_builtin_underlying_type                      = (ETL_USING_BUILTIN_UNDERLYING_TYPE == 1);
+-    static ETL_CONSTANT bool using_builtin_is_constant_evaluated                = (ETL_USING_BUILTIN_IS_CONSTANT_EVALUATED == 1);
+-    static ETL_CONSTANT bool using_builtin_constant_p                           = (ETL_USING_BUILTIN_CONSTANT_P == 1);
+-    static ETL_CONSTANT bool using_builtin_memcpy                               = (ETL_USING_BUILTIN_MEMCPY == 1);
+-    static ETL_CONSTANT bool using_builtin_memmove                              = (ETL_USING_BUILTIN_MEMMOVE == 1);
+-    static ETL_CONSTANT bool using_builtin_memset                               = (ETL_USING_BUILTIN_MEMSET == 1);
+-    static ETL_CONSTANT bool using_builtin_memcmp                               = (ETL_USING_BUILTIN_MEMCMP == 1);
+-    static ETL_CONSTANT bool using_builtin_memchr                               = (ETL_USING_BUILTIN_MEMCHR == 1);
+-    static ETL_CONSTANT bool using_builtin_is_virtual_base_of                   = (ETL_USING_BUILTIN_IS_VIRTUAL_BASE_OF == 1);
+-    static ETL_CONSTANT bool using_builtin_is_trivially_relocatable             = (ETL_USING_BUILTIN_IS_TRIVIALLY_RELOCATABLE == 1);
+-    static ETL_CONSTANT bool using_builtin_builtin_is_cpp_trivially_relocatable = (ETL_USING_BUILTIN_BUILTIN_IS_CPP_TRIVIALLY_RELOCATABLE == 1);
+-    static ETL_CONSTANT bool using_builtin_bit_cast                             = (ETL_USING_BUILTIN_BIT_CAST == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_builtin_is_assignable                        = (ETL_USING_BUILTIN_IS_ASSIGNABLE == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_builtin_is_constructible                     = (ETL_USING_BUILTIN_IS_CONSTRUCTIBLE == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_builtin_is_nothrow_constructible             = (ETL_USING_BUILTIN_IS_NOTHROW_CONSTRUCTIBLE == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_builtin_is_nothrow_assignable                = (ETL_USING_BUILTIN_IS_NOTHROW_ASSIGNABLE == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_builtin_is_trivially_constructible           = (ETL_USING_BUILTIN_IS_TRIVIALLY_CONSTRUCTIBLE == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_builtin_is_trivially_assignable              = (ETL_USING_BUILTIN_IS_TRIVIALLY_ASSIGNABLE == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_builtin_is_trivially_destructible            = (ETL_USING_BUILTIN_IS_TRIVIALLY_DESTRUCTIBLE == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_builtin_is_trivially_copyable                = (ETL_USING_BUILTIN_IS_TRIVIALLY_COPYABLE == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_builtin_underlying_type                      = (ETL_USING_BUILTIN_UNDERLYING_TYPE == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_builtin_is_constant_evaluated                = (ETL_USING_BUILTIN_IS_CONSTANT_EVALUATED == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_builtin_constant_p                           = (ETL_USING_BUILTIN_CONSTANT_P == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_builtin_memcpy                               = (ETL_USING_BUILTIN_MEMCPY == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_builtin_memmove                              = (ETL_USING_BUILTIN_MEMMOVE == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_builtin_memset                               = (ETL_USING_BUILTIN_MEMSET == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_builtin_memcmp                               = (ETL_USING_BUILTIN_MEMCMP == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_builtin_memchr                               = (ETL_USING_BUILTIN_MEMCHR == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_builtin_is_virtual_base_of                   = (ETL_USING_BUILTIN_IS_VIRTUAL_BASE_OF == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_builtin_is_trivially_relocatable             = (ETL_USING_BUILTIN_IS_TRIVIALLY_RELOCATABLE == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_builtin_builtin_is_cpp_trivially_relocatable = (ETL_USING_BUILTIN_BUILTIN_IS_CPP_TRIVIALLY_RELOCATABLE == 1);
++    ETL_INLINE_VAR ETL_CONSTANT bool using_builtin_bit_cast                             = (ETL_USING_BUILTIN_BIT_CAST == 1);
+   } // namespace traits
+ } // namespace etl
+ 
+--- a/include/etl/basic_format_spec.h
++++ b/include/etl/basic_format_spec.h
+@@ -160,16 +160,16 @@
+   }
+ 
+   //*********************************
+-  static ETL_CONSTANT private_basic_format_spec::base_spec bin(static_cast<uint_least8_t>(2U));
+-
+-  //*********************************
+-  static ETL_CONSTANT private_basic_format_spec::base_spec oct(static_cast<uint_least8_t>(8U));
+-
+-  //*********************************
+-  static ETL_CONSTANT private_basic_format_spec::base_spec dec(static_cast<uint_least8_t>(10U));
+-
+-  //*********************************
+-  static ETL_CONSTANT private_basic_format_spec::base_spec hex(static_cast<uint_least8_t>(16U));
++  ETL_INLINE_VAR ETL_CONSTANT private_basic_format_spec::base_spec bin(static_cast<uint_least8_t>(2U));
++
++  //*********************************
++  ETL_INLINE_VAR ETL_CONSTANT private_basic_format_spec::base_spec oct(static_cast<uint_least8_t>(8U));
++
++  //*********************************
++  ETL_INLINE_VAR ETL_CONSTANT private_basic_format_spec::base_spec dec(static_cast<uint_least8_t>(10U));
++
++  //*********************************
++  ETL_INLINE_VAR ETL_CONSTANT private_basic_format_spec::base_spec hex(static_cast<uint_least8_t>(16U));
+ 
+   //*********************************
+   ETL_INLINE_VAR ETL_CONSTANT private_basic_format_spec::left_spec left = private_basic_format_spec::left_spec();
+--- a/include/etl/format.h
++++ b/include/etl/format.h
+@@ -678,20 +678,20 @@
+     //*************************************************************************
+     typedef unsigned int arg_mask_t;
+ 
+-    static ETL_CONSTANT arg_mask_t mask_monostate   = 1U << 0;
+-    static ETL_CONSTANT arg_mask_t mask_bool        = 1U << 1;
+-    static ETL_CONSTANT arg_mask_t mask_char        = 1U << 2;
+-    static ETL_CONSTANT arg_mask_t mask_int         = 1U << 3;
+-    static ETL_CONSTANT arg_mask_t mask_uint        = 1U << 4;
+-    static ETL_CONSTANT arg_mask_t mask_llong       = 1U << 5;
+-    static ETL_CONSTANT arg_mask_t mask_ullong      = 1U << 6;
+-    static ETL_CONSTANT arg_mask_t mask_float       = 1U << 7;
+-    static ETL_CONSTANT arg_mask_t mask_double      = 1U << 8;
+-    static ETL_CONSTANT arg_mask_t mask_ldouble     = 1U << 9;
+-    static ETL_CONSTANT arg_mask_t mask_cstring     = 1U << 10;
+-    static ETL_CONSTANT arg_mask_t mask_string_view = 1U << 11;
+-    static ETL_CONSTANT arg_mask_t mask_voidp       = 1U << 12;
+-    static ETL_CONSTANT arg_mask_t mask_all         = ~static_cast<arg_mask_t>(0);
++    ETL_INLINE_VAR ETL_CONSTANT arg_mask_t mask_monostate   = 1U << 0;
++    ETL_INLINE_VAR ETL_CONSTANT arg_mask_t mask_bool        = 1U << 1;
++    ETL_INLINE_VAR ETL_CONSTANT arg_mask_t mask_char        = 1U << 2;
++    ETL_INLINE_VAR ETL_CONSTANT arg_mask_t mask_int         = 1U << 3;
++    ETL_INLINE_VAR ETL_CONSTANT arg_mask_t mask_uint        = 1U << 4;
++    ETL_INLINE_VAR ETL_CONSTANT arg_mask_t mask_llong       = 1U << 5;
++    ETL_INLINE_VAR ETL_CONSTANT arg_mask_t mask_ullong      = 1U << 6;
++    ETL_INLINE_VAR ETL_CONSTANT arg_mask_t mask_float       = 1U << 7;
++    ETL_INLINE_VAR ETL_CONSTANT arg_mask_t mask_double      = 1U << 8;
++    ETL_INLINE_VAR ETL_CONSTANT arg_mask_t mask_ldouble     = 1U << 9;
++    ETL_INLINE_VAR ETL_CONSTANT arg_mask_t mask_cstring     = 1U << 10;
++    ETL_INLINE_VAR ETL_CONSTANT arg_mask_t mask_string_view = 1U << 11;
++    ETL_INLINE_VAR ETL_CONSTANT arg_mask_t mask_voidp       = 1U << 12;
++    ETL_INLINE_VAR ETL_CONSTANT arg_mask_t mask_all         = ~static_cast<arg_mask_t>(0);
+ 
+     // Maps a type onto the set of alternatives a value of that type can be
+     // stored as. Mirrors the converting constructors of basic_format_arg.
+--- a/include/etl/private/chrono/month.h
++++ b/include/etl/private/chrono/month.h
+@@ -44,7 +44,7 @@
+ 
+     namespace private_chrono
+     {
+-      static ETL_CONSTANT unsigned char days_in_month[13] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
++      ETL_INLINE_VAR ETL_CONSTANT unsigned char days_in_month[13] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+     }
+ 
+     //***********************************************************************
+--- a/include/etl/message_router.h
++++ b/include/etl/message_router.h
+@@ -391,7 +391,7 @@
+   /// Send a message to a router.
+   //***************************************************************************
+   template <typename TRouter, typename TMessage>
+-  static typename etl::enable_if< etl::is_message_router<TRouter>::value && etl::is_message<TMessage>::value, void>::type
++  inline typename etl::enable_if< etl::is_message_router<TRouter>::value && etl::is_message<TMessage>::value, void>::type
+     send_message(TRouter& destination, const TMessage& message)
+   {
+     destination.receive(message);
+@@ -401,7 +401,7 @@
+   /// Send a shared message to a router.
+   //***************************************************************************
+   template <typename TRouter>
+-  static typename etl::enable_if<etl::is_message_router<TRouter>::value, void>::type send_message(TRouter& destination, etl::shared_message message)
++  inline typename etl::enable_if<etl::is_message_router<TRouter>::value, void>::type send_message(TRouter& destination, etl::shared_message message)
+   {
+     destination.receive(message);
+   }
+@@ -410,7 +410,7 @@
+   /// Send a message to a router with a particular id.
+   //***************************************************************************
+   template <typename TRouter, typename TMessage>
+-  static typename etl::enable_if< etl::is_message_router<TRouter>::value && etl::is_message<TMessage>::value, void>::type
++  inline typename etl::enable_if< etl::is_message_router<TRouter>::value && etl::is_message<TMessage>::value, void>::type
+     send_message(TRouter& destination, etl::message_router_id_t id, const TMessage& message)
+   {
+     destination.receive(id, message);
+@@ -420,7 +420,7 @@
+   /// Send a shared message to a router with a particular id.
+   //***************************************************************************
+   template <typename TRouter>
+-  static typename etl::enable_if<etl::is_message_router<TRouter>::value, void>::type send_message(TRouter& destination, etl::message_router_id_t id,
++  inline typename etl::enable_if<etl::is_message_router<TRouter>::value, void>::type send_message(TRouter& destination, etl::message_router_id_t id,
+                                                                                                   etl::shared_message message)
+   {
+     destination.receive(id, message);
+--- a/include/etl/manchester.h
++++ b/include/etl/manchester.h
+@@ -181,7 +181,7 @@
+     ///\return The value read from the span.
+     //*************************************************************************
+     template <typename T>
+-    static ETL_CONSTEXPR14 T read_little_endian(etl::span<const uint_least8_t> bytes, size_t index)
++    inline ETL_CONSTEXPR14 T read_little_endian(etl::span<const uint_least8_t> bytes, size_t index)
+     {
+       T value = 0;
+       for (size_t j = 0; j < sizeof(T); ++j)
+@@ -199,7 +199,7 @@
+     ///\param value The value to write.
+     //*************************************************************************
+     template <typename T>
+-    static ETL_CONSTEXPR14 void write_little_endian(etl::span<uint_least8_t> bytes, size_t index, T value)
++    inline ETL_CONSTEXPR14 void write_little_endian(etl::span<uint_least8_t> bytes, size_t index, T value)
+     {
+       for (size_t j = 0; j < sizeof(T); ++j)
+       {
+--- a/include/etl/private/crc_implementation.h
++++ b/include/etl/private/crc_implementation.h
+@@ -172,7 +172,7 @@
+     // Accumulator_Bits > Chunk_Bits
+     // Not Reflected
+     template <typename TAccumulator, size_t Accumulator_Bits, size_t Chunk_Bits, uint8_t Chunk_Mask, bool Reflect>
+-    static ETL_CONSTEXPR14 typename etl::enable_if<(Accumulator_Bits > Chunk_Bits) && !Reflect, TAccumulator>::type
++    inline ETL_CONSTEXPR14 typename etl::enable_if<(Accumulator_Bits > Chunk_Bits) && !Reflect, TAccumulator>::type
+       crc_update_chunk(TAccumulator crc, uint8_t value, const TAccumulator table[])
+     {
+       value &= Chunk_Mask;
+@@ -189,7 +189,7 @@
+     // Accumulator_Bits > Chunk_Bits
+     // Reflected
+     template <typename TAccumulator, size_t Accumulator_Bits, size_t Chunk_Bits, uint8_t Chunk_Mask, bool Reflect>
+-    static ETL_CONSTEXPR14 typename etl::enable_if<(Accumulator_Bits > Chunk_Bits) && Reflect, TAccumulator>::type
++    inline ETL_CONSTEXPR14 typename etl::enable_if<(Accumulator_Bits > Chunk_Bits) && Reflect, TAccumulator>::type
+       crc_update_chunk(TAccumulator crc, uint8_t value, const TAccumulator table[])
+     {
+       value &= Chunk_Mask;
+@@ -206,7 +206,7 @@
+     // Accumulator_Bits == Chunk_Bits
+     // Not Reflected
+     template <typename TAccumulator, size_t Accumulator_Bits, size_t Chunk_Bits, uint8_t Chunk_Mask, bool Reflect>
+-    static ETL_CONSTEXPR14 typename etl::enable_if<(Accumulator_Bits == Chunk_Bits) && !Reflect, TAccumulator>::type
++    inline ETL_CONSTEXPR14 typename etl::enable_if<(Accumulator_Bits == Chunk_Bits) && !Reflect, TAccumulator>::type
+       crc_update_chunk(TAccumulator crc, uint8_t value, const TAccumulator table[])
+     {
+       value &= Chunk_Mask;
+@@ -222,7 +222,7 @@
+     // Accumulator_Bits == Chunk_Bits
+     // Reflected
+     template <typename TAccumulator, size_t Accumulator_Bits, size_t Chunk_Bits, uint8_t Chunk_Mask, bool Reflect>
+-    static ETL_CONSTEXPR14 typename etl::enable_if<(Accumulator_Bits == Chunk_Bits) && Reflect, TAccumulator>::type
++    inline ETL_CONSTEXPR14 typename etl::enable_if<(Accumulator_Bits == Chunk_Bits) && Reflect, TAccumulator>::type
+       crc_update_chunk(TAccumulator crc, uint8_t value, const TAccumulator table[])
+     {
+       value &= Chunk_Mask;
+--- a/include/etl/private/variant_variadic.h
++++ b/include/etl/private/variant_variadic.h
+@@ -2094,7 +2094,7 @@
+   namespace private_variant
+   {
+     template <typename TRet, typename TCallable, typename TVariant, size_t tIndex, typename TNext, typename... TVariants>
+-    static ETL_CONSTEXPR14 TRet do_visit_single(TCallable&& f, TVariant&& v, TNext&&, TVariants&&... vs);
++    inline ETL_CONSTEXPR14 TRet do_visit_single(TCallable&& f, TVariant&& v, TNext&&, TVariants&&... vs);
+ 
+     //***************************************************************************
+     /// Dummy-struct used to indicate that the return type should be auto-deduced
+@@ -2217,7 +2217,7 @@
+     /// Dispatch current variant into recursive calls to dispatch the rest.
+     //***************************************************************************
+     template <typename TRet, typename TCallable, typename TVariant, size_t... tIndices, typename... TVarRest>
+-    static ETL_CONSTEXPR14 TRet do_visit(TCallable&& f, TVariant&& v, index_sequence<tIndices...>, TVarRest&&... variants)
++    inline ETL_CONSTEXPR14 TRet do_visit(TCallable&& f, TVariant&& v, index_sequence<tIndices...>, TVarRest&&... variants)
+     {
+       ETL_ASSERT(!v.valueless_by_exception(), ETL_ERROR(bad_variant_access));
+ 
+@@ -2230,7 +2230,7 @@
+     }
+ 
+     template <typename TRet, typename TCallable, typename TVariant, typename... TVs>
+-    static ETL_CONSTEXPR14 TRet visit(TCallable&& f, TVariant&& v, TVs&&... vs)
++    inline ETL_CONSTEXPR14 TRet visit(TCallable&& f, TVariant&& v, TVs&&... vs)
+     {
+       constexpr size_t variants = etl::variant_size<typename remove_reference<TVariant>::type>::value;
+       return private_variant::do_visit<TRet>(static_cast<TCallable&&>(f), static_cast<TVariant&&>(v), make_index_sequence<variants>{},
+@@ -2263,7 +2263,7 @@
+     };
+ 
+     template <typename TRet, typename TCallable, typename TVariant, size_t tIndex, typename TNext, typename... TVariants>
+-    static ETL_CONSTEXPR14 TRet do_visit_single(TCallable&& f, TVariant&& v, TNext&& next, TVariants&&... vs)
++    inline ETL_CONSTEXPR14 TRet do_visit_single(TCallable&& f, TVariant&& v, TNext&& next, TVariants&&... vs)
+     {
+       return private_variant::visit<TRet>(
+         constexpr_visit_closure<TRet, TCallable, TVariant, tIndex>(static_cast<TCallable&&>(f), static_cast<TVariant&&>(v)),
+@@ -2278,7 +2278,7 @@
+   //***************************************************************************
+   template <typename TRet           = private_variant::visit_auto_return, typename... TVariants, typename TCallable,
+             typename TDeducedReturn = private_variant::visit_result_t<TRet, TCallable, TVariants...> >
+-  static ETL_CONSTEXPR14 TDeducedReturn visit(TCallable&& f, TVariants&&... vs)
++  inline ETL_CONSTEXPR14 TDeducedReturn visit(TCallable&& f, TVariants&&... vs)
+   {
+     return private_variant::visit<TDeducedReturn>(static_cast<TCallable&&>(f), static_cast<TVariants&&>(vs)...);
+   }
+--- a/include/etl/private/variant_legacy.h
++++ b/include/etl/private/variant_legacy.h
+@@ -1034,7 +1034,7 @@
+ 
+ #define ETL_GEN_LEGACY_VISIT(VISITQUAL, VARIANTQUAL)                                       \
+   template <typename TReturn, typename TVisitor, typename TVariant>                        \
+-  static TReturn visit(TVisitor VISITQUAL visitor, TVariant VARIANTQUAL variant)           \
++  inline TReturn visit(TVisitor VISITQUAL visitor, TVariant VARIANTQUAL variant)           \
+   {                                                                                        \
+     switch (variant.index())                                                               \
+     {                                                                                      \

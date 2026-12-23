@@ -1,0 +1,3 @@
+[template]
+description  = "Containers without a heap with import mcpplibs.mwrap.etl: a fixed queue of jobs and a CRC"
+post_message = "Run `mcpp run`."

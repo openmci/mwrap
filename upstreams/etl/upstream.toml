@@ -1,0 +1,17 @@
+# Where modules/etl comes from. tools/check_repo.py checks the documents below.
+name     = "Embedded Template Library"
+version  = "20.49.0"
+license  = "MIT"
+source   = "https://github.com/ETLCPP/etl/archive/refs/tags/20.49.0.tar.gz"
+sha256   = "b3e7a5544795ec8f4a1b2ab46f6e88fdb78be5a07738f008ce11dd37ed14b6e4"
+provider = "compat.etl@20.49.0"
+
+[[document]]
+path   = "etl/LICENSE"
+source = "https://github.com/ETLCPP/etl/blob/20.49.0/LICENSE"
+sha256 = "c0fc02a86ae2b179c4729694c523bbf42da674e5136ed8e12e3cb2f26556ea9f"
+
+[[document]]
+path   = "etl/README.md"
+source = "https://github.com/ETLCPP/etl/blob/20.49.0/README.md"
+sha256 = "a30045ee5978219264808b9cc21d55e4eb20ff05429009643a1bbd6481051f66"

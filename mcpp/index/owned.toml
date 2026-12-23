@@ -12,6 +12,7 @@ adopted = [
     "concurrentqueue",
     "curl",
     "dr_libs",
+    "etl",
     "freetype",
     "fribidi",
     "glfw",
