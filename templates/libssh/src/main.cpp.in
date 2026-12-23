@@ -1,0 +1,31 @@
+// {{project.name}}: libssh through import mcpplibs.mwrap.libssh.
+#include <cstdio>
+import mcpplibs.mwrap.libssh;
+
+namespace macros = mcpplibs::mwrap::libssh::macros;
+
+int main(int argc, char** argv) {
+    if (ssh_init() != macros::SSH_OK) return 1;
+    std::printf("libssh %s\n", ssh_version(0));
+
+    ssh_key key = nullptr;
+    if (argc > 1) {
+        ssh_session session = ssh_new();
+        ssh_options_set(session, SSH_OPTIONS_HOST, argv[1]);
+        if (ssh_connect(session) != macros::SSH_OK || ssh_get_server_publickey(session, &key) != macros::SSH_OK) {
+            std::printf("%s\n", ssh_get_error(session));
+        }
+        ssh_disconnect(session);
+        ssh_free(session);
+    } else {
+        ssh_pki_generate_key(SSH_KEYTYPE_ED25519, nullptr, &key);
+    }
+    char* text = nullptr;
+    if (key != nullptr && ssh_pki_export_pubkey_base64(key, &text) == macros::SSH_OK) {
+        std::printf("%s %s\n", ssh_key_type_to_char(ssh_key_type(key)), text);
+    }
+    macros::SSH_STRING_FREE_CHAR(text);
+    macros::SSH_KEY_FREE(key);
+    ssh_finalize();
+    return 0;
+}

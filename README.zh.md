@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 207 个库，23 个分类：内置 194 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 208 个库，23 个分类：内置 195 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -420,7 +420,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>网络 · 28</summary>
+<summary>网络 · 29</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -437,6 +437,7 @@ flowchart LR
 | libpcap | `libpcap` | 抓包库：实时抓包、BPF 过滤器编译、捕获文件读写，tcpdump 的基础 | [`import mcpplibs.mwrap.libpcap;`](modules/libpcap/src/libpcap.cppm) | [1.11.1](https://www.tcpdump.org) |
 | librdkafka | `librdkafka` | Apache Kafka 客户端：生产者、消费者、管理接口与进程内模拟集群；TLS 作为子特性 | [`import mcpplibs.mwrap.librdkafka;`](modules/librdkafka/src/librdkafka.cppm) | [2.16.0](https://github.com/confluentinc/librdkafka) |
 | libSRTP | `libsrtp` | SRTP 与 SRTCP，RTP 媒体加密；OpenSSL 或 mbedTLS 作为子特性 | [`import mcpplibs.mwrap.libsrtp;`](modules/libsrtp/src/libsrtp.cppm) | [2.8.3](https://github.com/cisco/libsrtp) |
+| libssh | `libssh` | SSH 客户端与服务端库（含 SFTP），使用集合中的 OpenSSL | [`import mcpplibs.mwrap.libssh;`](modules/libssh/src/libssh.cppm) | [0.12.2](https://www.libssh.org) |
 | libssh2 | `libssh2` | 基于 mbedTLS 与 zlib 的纯 C SSH2 客户端库（支持会话、通道、SFTP/SCP 与 known_hosts） | [`import mcpplibs.mwrap.libssh2;`](modules/libssh2/src/libssh2.cppm) | [1.11.1](https://github.com/libssh2/libssh2) |
 | libuv | `libuv` | 跨平台异步 I/O 库，提供事件循环、TCP/UDP/管道网络、文件系统与线程池 | [`import mcpplibs.mwrap.libuv;`](modules/libuv/src/libuv.cppm) | [1.53.0](https://github.com/libuv/libuv) |
 | libwebsockets | `libwebsockets` | HTTP/1.1、HTTP/2 与 WebSocket 的客户端和服务端；TLS 作为子特性 | [`import mcpplibs.mwrap.libwebsockets;`](modules/libwebsockets/src/libwebsockets.cppm) | [5.1.0](https://libwebsockets.org) |

@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-207 libraries in 23 categories: 194 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+208 libraries in 23 categories: 195 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -432,7 +432,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Networking · 28</summary>
+<summary>Networking · 29</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -449,6 +449,7 @@ flowchart LR
 | libpcap | `libpcap` | Packet capture, BPF filter compilation and capture files, the base of tcpdump | [`import mcpplibs.mwrap.libpcap;`](modules/libpcap/src/libpcap.cppm) | [1.11.1](https://www.tcpdump.org) |
 | librdkafka | `librdkafka` | Apache Kafka client: producer, consumer, admin and an in-process mock cluster; TLS as a sub-feature | [`import mcpplibs.mwrap.librdkafka;`](modules/librdkafka/src/librdkafka.cppm) | [2.16.0](https://github.com/confluentinc/librdkafka) |
 | libSRTP | `libsrtp` | SRTP and SRTCP, the encryption of RTP media; OpenSSL or mbedTLS crypto as a sub-feature | [`import mcpplibs.mwrap.libsrtp;`](modules/libsrtp/src/libsrtp.cppm) | [2.8.3](https://github.com/cisco/libsrtp) |
+| libssh | `libssh` | The SSH client and server library with SFTP, over the collection's OpenSSL | [`import mcpplibs.mwrap.libssh;`](modules/libssh/src/libssh.cppm) | [0.12.2](https://www.libssh.org) |
 | libssh2 | `libssh2` | Client-side C library implementing the SSH2 protocol, SFTP and SCP with mbedTLS and zlib | [`import mcpplibs.mwrap.libssh2;`](modules/libssh2/src/libssh2.cppm) | [1.11.1](https://github.com/libssh2/libssh2) |
 | libuv | `libuv` | Multi-platform asynchronous I/O library with event loops, networking, files and threading | [`import mcpplibs.mwrap.libuv;`](modules/libuv/src/libuv.cppm) | [1.53.0](https://github.com/libuv/libuv) |
 | libwebsockets | `libwebsockets` | HTTP/1.1, HTTP/2 and WebSocket clients and servers; TLS as a sub-feature | [`import mcpplibs.mwrap.libwebsockets;`](modules/libwebsockets/src/libwebsockets.cppm) | [5.1.0](https://libwebsockets.org) |

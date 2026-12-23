@@ -1,0 +1,3 @@
+[template]
+description  = "libssh with import mcpplibs.mwrap.libssh: connect to a host and print its key"
+post_message = "Run `mcpp run -- <host>`; without a host it makes a key pair and prints the public half."
