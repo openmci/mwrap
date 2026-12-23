@@ -1,0 +1,27 @@
+# The export audit (tools/surface.py check jwt_cpp).
+# jwt.h with the picojson traits it includes by default, and the bundled picojson.h, whose values the claims are.
+# audit/openssl/ declares what jwt.h names of OpenSSL, for this audit alone. The traits for other JSON libraries
+# (traits/boost-json, nlohmann-json, ...) need those libraries and are used by including them.
+# `extra`: the stream operators the two headers define at global scope.
+headers  = ["jwt-cpp-0.7.2/include/jwt-cpp/jwt.h", "jwt-cpp-0.7.2/include/jwt-cpp/base.h", "jwt-cpp-0.7.2/include/jwt-cpp/traits/kazuho-picojson/traits.h", "jwt-cpp-0.7.2/include/jwt-cpp/traits/kazuho-picojson/defaults.h", "jwt-cpp-0.7.2/include/picojson/picojson.h"]
+include  = ["jwt-cpp-0.7.2/include", "../../../modules/jwt_cpp/audit"]
+prefixes = ["JWT_", "PICOJSON_"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["jwt", "picojson"]
+exclude-namespaces = ["jwt::details", "jwt::base::details"]
+extra    = ["operator<<", "operator>>"]
+
+[skip]
+JWT_CLAIM_EXPLICIT = "the spelling of a keyword or attribute for the compiler at hand, used in the headers' declarations, not an interface"
+JWT_CPP_AS_TYPE_T = "a helper the header uses to write its own code, not an interface"
+JWT_CPP_JSON_TYPE_TYPE = "a helper the header uses to write its own code, not an interface"
+JWT_CPP_SUPPORTS_AS = "a helper the header uses to write its own code, not an interface"
+JWT_FALLTHROUGH = "the spelling of a keyword or attribute for the compiler at hand, used in the headers' declarations, not an interface"
+PICOJSON_ASSERT = "a helper the header uses to write its own code, not an interface"
+PICOJSON_CMP = "a helper the header uses to write its own code, not an interface"
+PICOJSON_NOEXCEPT = "the spelling of a keyword or attribute for the compiler at hand, used in the headers' declarations, not an interface"
+"picojson::_indent" = "an out-of-class definition of a member, not a name of the namespace (tools/surface.py reads the definition as one)"
+"picojson::_serialize" = "an out-of-class definition of a member, not a name of the namespace (tools/surface.py reads the definition as one)"
+"picojson::s" = "an out-of-class definition of a member, not a name of the namespace (tools/surface.py reads the definition as one)"
+"picojson::serialize" = "an out-of-class definition of a member, not a name of the namespace (tools/surface.py reads the definition as one)"

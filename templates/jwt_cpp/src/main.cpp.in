@@ -1,0 +1,28 @@
+// {{project.name}}: JSON Web Tokens through import mcpplibs.mwrap.jwt_cpp.
+import std;
+import mcpplibs.mwrap.jwt_cpp;
+
+int main(int argc, char** argv) {
+    const std::string user = argc > 1 ? argv[1] : "ada";
+    const std::string secret = "change-me";  // read it from your configuration
+
+    const std::string token = jwt::create()
+                                  .set_issuer("{{project.name}}")
+                                  .set_subject(user)
+                                  .set_expires_in(std::chrono::seconds{3600})
+                                  .sign(jwt::algorithm::hs256{secret});
+    std::println("token: {}", token);
+
+    const auto decoded = jwt::decode(token);
+    std::error_code error;
+    jwt::verify()
+        .allow_algorithm(jwt::algorithm::hs256{secret})
+        .with_issuer("{{project.name}}")
+        .verify(decoded, error);
+    if (error) {
+        std::println(std::cerr, "rejected: {}", error.message());
+        return 1;
+    }
+    std::println("verified, subject {}", decoded.get_subject());
+    return 0;
+}

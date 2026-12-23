@@ -2491,3 +2491,14 @@ category              = "base"
 kind                  = "builtin"
 upstream              = "20.49.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "jwt_cpp"
+title                 = "jwt-cpp"
+summary               = "JSON Web Tokens: create, sign and verify (HMAC, RSA, ECDSA, EdDSA), JWK sets"
+summary_zh            = "JSON Web Token 的生成、签名与校验（HMAC、RSA、ECDSA、EdDSA）及 JWK 集合"
+homepage              = "https://github.com/Thalhammer/jwt-cpp"
+category              = "crypto"
+kind                  = "builtin"
+upstream              = "0.7.2"
+associate-maintainers = ["Sunrisepeak"]

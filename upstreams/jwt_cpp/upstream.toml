@@ -1,0 +1,17 @@
+# Where modules/jwt_cpp comes from. tools/check_repo.py checks the documents below.
+name     = "jwt-cpp"
+version  = "0.7.2"
+license  = "MIT"
+source   = "https://github.com/Thalhammer/jwt-cpp/archive/refs/tags/v0.7.2.tar.gz"
+sha256   = "6e815d86c168eb521a27937d603747dec0ca3c39ffc12d6fa72e2cf78a5b02d2"
+provider = "compat.jwt-cpp@0.7.2"
+
+[[document]]
+path   = "jwt_cpp/LICENSE"
+source = "https://github.com/Thalhammer/jwt-cpp/blob/v0.7.2/LICENSE"
+sha256 = "35c2d7d6824a1e1ed2b266ec334b7862726ae593855c3cfa68b952bb75f082c4"
+
+[[document]]
+path   = "jwt_cpp/README.md"
+source = "https://github.com/Thalhammer/jwt-cpp/blob/v0.7.2/README.md"
+sha256 = "28df6c160d73a384946da4e520ce64a65e626cd1d59cdd6e1335cb886809c588"

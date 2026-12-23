@@ -23,6 +23,7 @@ adopted = [
     "hiredis",
     "imgui",
     "jsoncpp",
+    "jwt-cpp",
     "khrplatform",
     "libarchive",
     "libdrm",

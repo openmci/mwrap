@@ -1,0 +1,3 @@
+[template]
+description  = "JSON Web Tokens with import mcpplibs.mwrap.jwt_cpp: sign a token, verify it, read its claims"
+post_message = "Run `mcpp run`, or `mcpp run -- <user>`."
