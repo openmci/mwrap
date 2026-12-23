@@ -105,4 +105,5 @@ adopted = [
     "eigen",
     "openblas",
     "libudev",
+    "zxing-cpp",
 ]

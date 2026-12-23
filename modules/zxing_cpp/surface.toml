@@ -1,0 +1,19 @@
+# The export audit (tools/surface.py check zxing_cpp).
+# The public headers of core/src, among them the C interface ZXingC.h (its names are the "" namespace's).
+# audit/ holds the Version.h compat.zxing-cpp writes. ZXVersion.h (deprecated, warns) and ZXingQt.h (needs
+# Qt) are not read. The constants of namespace ZXing::BarcodeExtra are `static`, so the audit does not list
+# them: the module declares them again.
+headers  = ["zxing-cpp-3.1.1/core/src/ZXingCpp.h", "zxing-cpp-3.1.1/core/src/ZXingC.h", "zxing-cpp-3.1.1/core/src/GTIN.h", "zxing-cpp-3.1.1/core/src/Barcode.h", "zxing-cpp-3.1.1/core/src/BarcodeFormat.h", "zxing-cpp-3.1.1/core/src/CharacterSet.h", "zxing-cpp-3.1.1/core/src/ContentType.h", "zxing-cpp-3.1.1/core/src/CreateBarcode.h", "zxing-cpp-3.1.1/core/src/Error.h", "zxing-cpp-3.1.1/core/src/ImageView.h", "zxing-cpp-3.1.1/core/src/Point.h", "zxing-cpp-3.1.1/core/src/Quadrilateral.h", "zxing-cpp-3.1.1/core/src/ReadBarcode.h", "zxing-cpp-3.1.1/core/src/ReaderOptions.h", "zxing-cpp-3.1.1/core/src/WriteBarcode.h", "../../../modules/zxing_cpp/audit/Version.h"]
+include  = ["zxing-cpp-3.1.1/core/src", "../../../modules/zxing_cpp/audit"]
+prefixes = ["ZXING_", "ZXing_", "ZX_"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["ZXing", ""]
+exclude-namespaces = []
+
+[skip]
+ZX_ = "a helper the header defines to write a list of declarations and undefines right after it"
+ZX_DEPRECATED_PROPERTY = "a helper the header defines to write a list of declarations and undefines right after it"
+ZX_EXTRA = "a helper the header defines to write a list of declarations and undefines right after it"
+ZX_PROPERTY = "a helper the header defines to write a list of declarations and undefines right after it"
+ZX_RO_PROPERTY = "a helper the header defines to write a list of declarations and undefines right after it"

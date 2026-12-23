@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-205 libraries in 23 categories: 192 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+206 libraries in 23 categories: 193 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -348,7 +348,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Images · 17</summary>
+<summary>Images · 18</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -369,6 +369,7 @@ flowchart LR
 | QOI | `qoi` | Quite OK Image Format: fast, lossless RGB/RGBA image encoder and decoder | [`import mcpplibs.mwrap.qoi;`](modules/qoi/src/qoi.cppm) | [2026.9.27](https://github.com/phoboslab/qoi) |
 | stb | `stb` | Single-file image, font, Vorbis, DXT, rect-pack and noise libraries | [`import mcpplibs.mwrap.stb;`](modules/stb/src/stb.cppm) | [2026.12.11](https://github.com/nothings/stb) |
 | Wuffs | `wuffs` | Memory-safe decoders for images and compressed data | [`import mcpplibs.mwrap.wuffs;`](modules/wuffs/src/wuffs.cppm) | [0.3.6](https://github.com/google/wuffs) |
+| ZXing-C++ | `zxing_cpp` | ZXing-C++: reading and writing of 1D and 2D barcodes (QR Code, Data Matrix, Aztec, PDF417, EAN, Code 128, ...) | [`import mcpplibs.mwrap.zxing_cpp;`](modules/zxing_cpp/src/zxing_cpp.cppm) | [3.1.1](https://github.com/zxing-cpp/zxing-cpp) |
 
 </details>
 

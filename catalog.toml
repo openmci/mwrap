@@ -2480,3 +2480,14 @@ category              = "graphics"
 kind                  = "builtin"
 upstream              = "3.4.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "zxing_cpp"
+title                 = "ZXing-C++"
+summary               = "ZXing-C++: reading and writing of 1D and 2D barcodes (QR Code, Data Matrix, Aztec, PDF417, EAN, Code 128, ...)"
+summary_zh            = "ZXing-C++：一维、二维条码的识别与生成（QR、Data Matrix、Aztec、PDF417、EAN、Code 128 等）"
+homepage              = "https://github.com/zxing-cpp/zxing-cpp"
+category              = "image"
+kind                  = "builtin"
+upstream              = "3.1.1"
+associate-maintainers = ["Sunrisepeak"]
