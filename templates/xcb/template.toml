@@ -1,0 +1,3 @@
+[template]
+description  = "XCB with import mcpplibs.mwrap.xcb: print the screen's size and atoms of an X server"
+post_message = "Run `mcpp run` under an X server (DISPLAY set); without one it says so and ends. Linux only."

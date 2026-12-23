@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 204 个库，23 个分类：内置 191 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 205 个库，23 个分类：内置 192 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -318,7 +318,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>图形界面与平台 · 10</summary>
+<summary>图形界面与平台 · 11</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -332,6 +332,7 @@ flowchart LR
 | ncurses | `ncurses` | 终端界面库（窗口、颜色、按键、面板、菜单、表单） | [`import mcpplibs.mwrap.ncurses;`](modules/ncurses/src/ncurses.cppm) | [6.6](https://invisible-island.net/ncurses/) |
 | SDL 3 | [`sdl3`](modules/sdl3/README.md) | 跨平台的窗口、输入、音频与图形 | [`import mcpplibs.mwrap.sdl3;`](https://github.com/mcpplibs/sdl3-m) | [3.4.18](https://github.com/libsdl-org/SDL) |
 | Slint | [`slint`](modules/slint/README.md) | 声明式原生 GUI 工具包 | [`import mcpplibs.mwrap.slint;`](https://github.com/mcpplibs/slint-m) | [1.19.0](https://github.com/slint-ui/slint) |
+| XCB | `xcb` | X11 协议的 C 绑定：异步请求、应答、事件与错误 | [`import mcpplibs.mwrap.xcb;`](modules/xcb/src/xcb.cppm) | [1.17.0](https://xcb.freedesktop.org) |
 
 </details>
 

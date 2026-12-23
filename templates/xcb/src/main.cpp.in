@@ -1,0 +1,24 @@
+#include <cstdio>
+#include <cstdlib>
+
+import mcpplibs.mwrap.xcb;
+
+int main() {
+    int number = 0;
+    xcb_connection_t* c = xcb_connect(nullptr, &number);
+    if (xcb_connection_has_error(c)) {
+        std::puts("no X server to connect to (set DISPLAY)");
+        xcb_disconnect(c);
+        return 0;
+    }
+    xcb_screen_iterator_t screens = xcb_setup_roots_iterator(xcb_get_setup(c));
+    for (int i = 0; i < number; ++i) xcb_screen_next(&screens);
+    std::printf("screen %d: %dx%d, depth %d\n", number, screens.data->width_in_pixels,
+                screens.data->height_in_pixels, screens.data->root_depth);
+    xcb_intern_atom_reply_t* atom =
+        xcb_intern_atom_reply(c, xcb_intern_atom(c, 0, 12, "WM_PROTOCOLS"), nullptr);
+    if (atom) std::printf("WM_PROTOCOLS is atom %u\n", atom->atom);
+    std::free(atom);
+    xcb_disconnect(c);
+    return 0;
+}

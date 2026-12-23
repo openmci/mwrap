@@ -2469,3 +2469,14 @@ category              = "ui"
 kind                  = "builtin"
 upstream              = "1.8.13"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "xcb"
+title                 = "XCB"
+summary               = "The X C binding: the X11 protocol as asynchronous requests, replies, events and errors"
+summary_zh            = "X11 协议的 C 绑定：异步请求、应答、事件与错误"
+homepage              = "https://xcb.freedesktop.org"
+category              = "ui"
+kind                  = "builtin"
+upstream              = "1.17.0"
+associate-maintainers = ["Sunrisepeak"]

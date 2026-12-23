@@ -1,0 +1,10 @@
+# The export audit (tools/surface.py check xcb).
+# compat.xcb builds the core library with the protocol files xproto, bigreq and xc_misc. The release archive has
+# no generated header, so audit/xcb/ holds the three that compat.xcb generates, without their comments.
+# xcb_windefs.h is Windows'. The extensions of libxcb (randr, shm, ...) are not built by compat.xcb.
+headers  = ["libxcb-1.17.0/src/xcb.h", "libxcb-1.17.0/src/xcbext.h", "../../../modules/xcb/audit/xcb/xproto.h", "../../../modules/xcb/audit/xcb/bigreq.h", "../../../modules/xcb/audit/xcb/xc_misc.h"]
+include  = ["libxcb-1.17.0/src", "../../../modules/xcb/audit/xcb", "../../../modules/xcb/audit"]
+prefixes = ["xcb_", "XCB_", "_xcb_"]
+
+[skip]
+XCB_PACKED = "a declaration helper of the headers (__attribute__((packed)))"

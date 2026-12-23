@@ -1,0 +1,17 @@
+# Where modules/xcb comes from. tools/check_repo.py checks the documents below.
+name     = "XCB"
+version  = "1.17.0"
+license  = "MIT"
+source   = "https://github.com/xlings-res/libxcb/releases/download/1.17.0-src/libxcb-1.17.0.tar.xz"
+sha256   = "599ebf9996710fea71622e6e184f3a8ad5b43d0e5fa8c4e407123c88a59a6d55"
+provider = "compat.xcb@1.17.0"
+
+[[document]]
+path   = "xcb/COPYING"
+source = "https://gitlab.freedesktop.org/xorg/lib/libxcb/-/raw/libxcb-1.17.0/COPYING"
+sha256 = "c5ffbfeaa501071ceeb97b7de2c0d703fdaa35de01c0fb6cbac1c28453a3e9fd"
+
+[[document]]
+path   = "xcb/README.md"
+source = "https://gitlab.freedesktop.org/xorg/lib/libxcb/-/raw/libxcb-1.17.0/README.md"
+sha256 = "ced03c1aeac34fd7f49df2ec387aaa4e468be04165189d8e4570ca00c00b8684"
