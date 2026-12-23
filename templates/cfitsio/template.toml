@@ -1,0 +1,3 @@
+[template]
+description  = "CFITSIO with import mcpplibs.mwrap.cfitsio: write an image to a FITS file and read its header"
+post_message = "Run `mcpp run`; it writes gradient.fits."

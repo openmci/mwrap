@@ -1,0 +1,28 @@
+// {{project.name}}: CFITSIO through import mcpplibs.mwrap.cfitsio.
+#include <iostream>
+#include <vector>
+import mcpplibs.mwrap.cfitsio;
+using namespace mcpplibs::mwrap::cfitsio::macros;
+
+int main() {
+    long axes[2] = {256, 128};
+    std::vector<float> pixels(256 * 128);
+    for (int y = 0; y < 128; ++y)
+        for (int x = 0; x < 256; ++x) pixels[y * 256 + x] = static_cast<float>(x + y);
+
+    fitsfile* file = nullptr;
+    int status = 0;
+    fits_create_file(&file, "!gradient.fits", &status);  // ! overwrites
+    fits_create_img(file, FLOAT_IMG, 2, axes, &status);
+    fits_write_img(file, TFLOAT, 1, 256 * 128, pixels.data(), &status);
+    int count = 0;
+    fits_get_hdrspace(file, &count, nullptr, &status);
+    for (int i = 1; i <= count; ++i) {
+        char card[FLEN_CARD];
+        fits_read_record(file, i, card, &status);
+        std::cout << card << '\n';
+    }
+    fits_close_file(file, &status);
+    if (status) fits_report_error(stderr, status);
+    return status;
+}

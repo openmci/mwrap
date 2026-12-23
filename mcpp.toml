@@ -344,6 +344,7 @@ mpdecimal   = { sources = ["modules/mpdecimal/src/*.cppm"] }
 osqp        = { sources = ["modules/osqp/src/*.cppm"] }
 nlopt       = { sources = ["modules/nlopt/src/*.cppm"] }
 lame        = { sources = ["modules/lame/src/*.cppm"] }
+cfitsio     = { sources = ["modules/cfitsio/src/*.cppm"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
 # from a member), and replaces the default.
@@ -1008,6 +1009,9 @@ compat.nlopt = "2.11.0"
 
 [feature-deps.lame]
 compat.lame = "4.1"
+
+[feature-deps.cfitsio]
+compat.cfitsio = "4.8.0"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

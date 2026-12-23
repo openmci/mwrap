@@ -1,0 +1,9 @@
+# The export audit (tools/surface.py check cfitsio).
+# fitsio.h has no single prefix, so every name it and longnam.h declare or define is audited.
+headers  = ["cfitsio-4.8.0/fitsio.h", "cfitsio-4.8.0/longnam.h"]
+include  = ["cfitsio-4.8.0"]
+prefixes = [""]
+
+[skip]
+USE_LL_SUFFIX = "how the header spells 64-bit constants for old compilers"
+fits_parse_output_url = "names ffourl, which only the internal header fitsio2.h declares"

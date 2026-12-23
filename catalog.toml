@@ -2524,3 +2524,14 @@ category              = "media"
 kind                  = "builtin"
 upstream              = "4.1"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "cfitsio"
+title                 = "CFITSIO"
+summary               = "Reading and writing FITS files, the data format of astronomy (CFITSIO)"
+summary_zh            = "读写天文学数据格式 FITS 文件（CFITSIO）"
+homepage              = "https://heasarc.gsfc.nasa.gov/fitsio/"
+category              = "data"
+kind                  = "builtin"
+upstream              = "4.8.0"
+associate-maintainers = ["Sunrisepeak"]
