@@ -1,0 +1,17 @@
+# Where modules/msdfgen comes from. tools/check_repo.py checks the documents below.
+name     = "msdfgen"
+version  = "1.13"
+license  = "MIT"
+source   = "https://github.com/Chlumsky/msdfgen/archive/refs/tags/v1.13.tar.gz"
+sha256   = "93cd1ad8918c1a78c5c96e82d4f4c77f0eb86c2e7e8579a0967e54196c4b7167"
+provider = "compat.msdfgen@1.13"
+
+[[document]]
+path   = "msdfgen/LICENSE.txt"
+source = "https://github.com/Chlumsky/msdfgen/blob/v1.13/LICENSE.txt"
+sha256 = "32a94b25ad7072a78457d35019b32d73d2c265c806b0b76e9638fe800330bbe4"
+
+[[document]]
+path   = "msdfgen/README.md"
+source = "https://github.com/Chlumsky/msdfgen/blob/v1.13/README.md"
+sha256 = "e361e3c316068cdba726fd6f3113d1067ed7a69a3ad982e080c7f055f4e201d8"

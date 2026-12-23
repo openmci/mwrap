@@ -1,0 +1,26 @@
+// {{project.name}}: the MSDF of a shape, rendered back at a higher resolution.
+import std;
+import mcpplibs.mwrap.msdfgen;
+
+int main(int argc, char** argv) {
+    msdfgen::Shape shape;
+    if (!msdfgen::readShapeDescription(argc > 1 ? argv[1] : "{ 1,1; 15,1; 8,15; # }", shape) || !shape.validate()) {
+        std::println(std::cerr, "not a shape description");
+        return 1;
+    }
+    shape.normalize();
+    shape.orientContours();
+    msdfgen::edgeColoringSimple(shape, 3.0);
+
+    msdfgen::Bitmap<float, 3> field(16, 16);
+    msdfgen::generateMSDF(field, shape, msdfgen::SDFTransformation(
+        msdfgen::Projection(msdfgen::Vector2(1), msdfgen::Vector2(0)), msdfgen::Range(2)));
+    msdfgen::Bitmap<float, 1> image(48, 24);
+    msdfgen::renderSDF(image, field, 2);
+    for (int y = image.height() - 1; y >= 0; --y) {
+        std::string row;
+        for (int x = 0; x < image.width(); ++x) row += " .:-=+*#"[static_cast<int>(*image(x, y) * 7)];
+        std::println("{}", row);
+    }
+    return 0;
+}

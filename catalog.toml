@@ -2458,3 +2458,14 @@ category              = "system"
 kind                  = "builtin"
 upstream              = "262.2"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "msdfgen"
+title                 = "msdfgen"
+summary               = "Multi-channel signed distance fields of shapes and font glyphs, with sharp corners"
+summary_zh            = "形状与字形的多通道有向距离场（MSDF）生成，保留尖角"
+homepage              = "https://github.com/Chlumsky/msdfgen"
+category              = "text"
+kind                  = "builtin"
+upstream              = "1.13"
+associate-maintainers = ["Sunrisepeak"]

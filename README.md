@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-203 libraries in 23 categories: 190 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+204 libraries in 23 categories: 191 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -535,7 +535,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Text, fonts and encodings · 15</summary>
+<summary>Text, fonts and encodings · 16</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -547,6 +547,7 @@ flowchart LR
 | libpsl | `libpsl` | The Public Suffix List as a library, the list built in: cookie domains and registrable domains | [`import mcpplibs.mwrap.libpsl;`](modules/libpsl/src/libpsl.cppm) | [0.23.3](https://github.com/rockdaboot/libpsl) |
 | libstemmer (Snowball) | `libstemmer` | Snowball stemmers: reduce the words of some forty languages to their stems, for full-text search | [`import mcpplibs.mwrap.libstemmer;`](modules/libstemmer/src/libstemmer.cppm) | [3.2.1](https://snowballstem.org) |
 | libunibreak | `libunibreak` | Line breaking (UAX #14) and word and grapheme cluster breaking (UAX #29) over UTF-8, 16 and 32 | [`import mcpplibs.mwrap.libunibreak;`](modules/libunibreak/src/libunibreak.cppm) | [8.0.1](https://github.com/adah1972/libunibreak) |
+| msdfgen | `msdfgen` | Multi-channel signed distance fields of shapes and font glyphs, with sharp corners | [`import mcpplibs.mwrap.msdfgen;`](modules/msdfgen/src/msdfgen.cppm) | [1.13](https://github.com/Chlumsky/msdfgen) |
 | Oniguruma | `oniguruma` | Regular expression C library supporting UTF-8, UTF-16, UTF-32 and many legacy encodings | [`import mcpplibs.mwrap.oniguruma;`](modules/oniguruma/src/oniguruma.cppm) | [6.9.10](https://github.com/kkos/oniguruma) |
 | PCRE2 | `pcre2` | 8-bit Perl-compatible regular expressions with Unicode properties (libpcre2-8, JIT off) | [`import mcpplibs.mwrap.pcre2;`](modules/pcre2/src/pcre2.cppm) | [10.44](https://github.com/PCRE2Project/pcre2) |
 | RE2 | `re2` | Fast, safe, thread-friendly linear-time regular expression C++ library | [`import mcpplibs.mwrap.re2;`](modules/re2/src/re2.cppm) | [2022-04-01](https://github.com/google/re2) |

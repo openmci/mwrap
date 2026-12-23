@@ -37,6 +37,7 @@ adopted = [
     "lua",
     "lz4",
     "md4c",
+    "msdfgen",
     "mtdev",
     "nanoflann",
     "mbedtls",
