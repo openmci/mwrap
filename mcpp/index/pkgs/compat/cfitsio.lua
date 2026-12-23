@@ -32,7 +32,15 @@ package = {
         c_standard           = "c11",
         license_files        = { "*/licenses/License.txt" },
         -- The public headers are fitsio.h and longnam.h, at the root of the tree.
-        include_dirs         = { "*" },
+        -- Consumers see the public headers alone (mcpp_generated/public); the other directories are the build's own.
+        include_dirs         = { "mcpp_generated/public", "*" },
+        private_include_dirs = { "*" },
+        generated_files      = {
+            ["mcpp_generated/public/fitsio.h"] = '#include "../../cfitsio-4.8.0/fitsio.h"\n',
+            ["mcpp_generated/public/fitsio2.h"] = '#include "../../cfitsio-4.8.0/fitsio2.h"\n',
+            ["mcpp_generated/public/longnam.h"] = '#include "../../cfitsio-4.8.0/longnam.h"\n',
+            ["mcpp_generated/public/drvrsmem.h"] = '#include "../../cfitsio-4.8.0/drvrsmem.h"\n',
+        },
         -- The internal functions of the drivers, the compression and the template parser have no prefix of their own
         -- (file_open, mem_read, shared_malloc); each is built as cfitsio_int_<name>.
         cflags               = {
@@ -334,7 +342,8 @@ package = {
         windows              = {
             -- eval_l.c (flex) includes <unistd.h> unless told not to; upstream's cmake writes an empty one instead.
             -- cmake defines WIN32 for MSVC; fitsio.h, group.c and cfortran.h test it.
-            cflags = { "-DWIN32", "-DYY_NO_UNISTD_H", "-D_CRT_SECURE_NO_DEPRECATE" },
+            -- <io.h> declares the isatty that eval_l.c calls.
+            cflags = { "-DWIN32", "-DYY_NO_UNISTD_H", "-D_CRT_SECURE_NO_DEPRECATE", "-include", "io.h" },
         },
     },
 }

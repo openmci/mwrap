@@ -14,6 +14,13 @@ module;
 #include <libqhull_r/stat_r.h>
 #include <libqhull_r/user_r.h>
 
+#ifdef _MSC_VER
+// libqhull_r.h declares qh_version and qh_version2 outside its extern "C" block, so for the MSVC ABI a C++ unit asks for
+// mangled names that the C objects do not have.
+#pragma comment(linker, "/alternatename:?qh_version@@3QBDB=qh_version")
+#pragma comment(linker, "/alternatename:?qh_version2@@3QBDB=qh_version2")
+#endif
+
 export module mcpplibs.mwrap.qhull;
 
 export import mcpplibs.mwrap.qhull.macros;

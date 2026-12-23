@@ -1,5 +1,6 @@
 // The function-like macros as functions, in a unit without <mwrap/qhull/macros.hpp> (whose macros of the same
 // names would expand in their place).
+import std;
 import mcpplibs.mwrap.qhull;
 import mcpplibs.mtest;
 
@@ -25,5 +26,5 @@ UTest helpers{"minimum, maximum, ids and ridge neighbours", tag{"macros"}, [] {
     expect(macros::otherfacet_(&ridge, &bottom) == &top);
     expect(eq(macros::getid_(&top), 7));
     expect(eq(macros::getid_(static_cast<facetT*>(nullptr)), -1));
-    static_assert(__is_same(macros::realT, double) && __is_same(macros::boolT, unsigned int));
+    static_assert(std::is_same_v<macros::realT, double> && std::is_same_v<macros::boolT, unsigned int>);
 }};

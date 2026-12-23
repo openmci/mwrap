@@ -57,6 +57,28 @@ package = {
 typedef double ieee754_float64_t;
 typedef float ieee754_float32_t;
 
+#if defined(_MSC_VER) && defined(__clang__) && !defined(__GNUC__) && defined(_M_X64)
+/* clang for the MSVC ABI has __builtin_cpu_supports, but its __cpu_model is in a compiler-rt library the link does not
+   have: util.c's questions are answered from Windows (which knows the registers the system saves) and CPUID. */
+#include <intrin.h>
+#include <string.h>
+__declspec(dllimport) int __stdcall IsProcessorFeaturePresent(unsigned long);
+static __inline int lame_int_cpu_supports(const char *feature)
+{
+    int regs[4];
+    if (strcmp(feature, "sse2") == 0) return 1;                                 /* the x86-64 baseline */
+    if (strcmp(feature, "avx2") == 0) return IsProcessorFeaturePresent(40) != 0;
+    if (IsProcessorFeaturePresent(41) == 0) return 0;                           /* AVX-512 */
+    __cpuidex(regs, 7, 0);
+    if (strcmp(feature, "avx512f") == 0) return (regs[1] >> 16) & 1;
+    if (strcmp(feature, "avx512dq") == 0) return (regs[1] >> 17) & 1;
+    if (strcmp(feature, "avx512bw") == 0) return (regs[1] >> 30) & 1;
+    if (strcmp(feature, "avx512vl") == 0) return (regs[1] >> 31) & 1;
+    return 0;
+}
+#define __builtin_cpu_supports(feature) lame_int_cpu_supports(feature)
+#endif
+
 /* The vector routines. Which of them runs is decided by a check of the CPU at run time. */
 #if (defined(__i386__) || defined(__x86_64__) || defined(_M_IX86) || defined(_M_X64)) && !defined(_M_ARM64EC)
 #define HAVE_SSE2_INTRINSICS 1
