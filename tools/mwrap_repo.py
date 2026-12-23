@@ -76,6 +76,8 @@ NOT_ON = {
     "concurrentqueue": {"windows-arm64": "cl.exe: C2129, static functions of concurrentqueue.h are undefined in an importer"},
     "ffmpeg": {"windows-arm64": _NASM},
     "glaze": {"windows-arm64": "cl.exe: C2871, namespaces glaze names in using-directives are not found in an importer"},
+    "etl": {"windows-arm64": "cl.exe: C3857, the friend declarations of const_iterator in etl/io_port.h and etl/poly_span.h "
+                              "are rejected in the module"},
     "glfw": {"windows": _MTEST_GRAPH},
     "grpc": {"windows": "mcpplibs.mwrap.grpc is a Linux and macOS package (its index entry has no windows)"},
     "hnswlib": {"windows-arm64": "cl.exe: C2664, the const of DISTFUNC's parameters is lost through the module"},
@@ -90,14 +92,19 @@ NOT_ON = {
     "sheenbidi": {"windows-arm64": "cl.exe: C2872, names of the global module fragment are ambiguous in an importer"},
     "simdjson": {"windows-arm64": "cl.exe: C2129, static functions of simdjson.h are undefined in an importer"},
     "slint": {"windows-arm64": "the slint package does not link on ARM64 Windows (unresolved slint_* symbols)"},
+    "soci": {"windows-arm64": "its package passes -include, which cl.exe ignores"},
     "spdlog": {"windows-arm64": "cl.exe: internal compiler error C1001 in pattern_formatter-inl.h"},
     "wuffs": {"windows-arm64": "cl.exe: C2668, functions of the global module fragment are ambiguous in an importer"},
+    "xsimd": {"windows-arm64": "cl.exe: C2440 in xsimd/arch/xsimd_neon64.hpp"},
 }
 NOT_ON.update({name: {"windows": reason, "macos": reason} for name, reason in LINUX_ONLY.items()})
 NOT_ON.update({name: {"windows": reason} for name, reason in NO_WINDOWS.items()})
 # One test project of a library that a platform does not run, by its directory under modules/: the library is built and
 # tested there by its other test projects.
 PROJECTS_NOT_ON = {
+    "soci/tests/spdlog": {
+        "windows": "compat.fmt, which compat.soci links, and the fmt spdlog bundles define the same symbols: link.exe and "
+                   "lld-link reject that (LNK2005), so one program cannot use both features on Windows"},
     # raylib needs GLFW: its templates and the umbrella build it on Windows, its mtest programs cannot.
     "raylib/tests": {"windows": _MTEST_GRAPH},
     "raylib/tests/compat": {"windows": _MTEST_GRAPH},

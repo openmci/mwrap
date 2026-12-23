@@ -24,6 +24,8 @@ etl::to_string(values.size(), text);
 
 ## What to know
 
+- **Not built with `cl.exe` on ARM64** (C3857 on the friend declarations of `const_iterator` in `etl/io_port.h` and
+  `etl/poly_span.h`).
 - **The configuration is the module's**: ETL's defaults, with no `etl_profile.h`. An overflow of a container is
   not checked unless a check is configured, which a user of the module cannot do: test `full()` first.
 - **Left out**: `callback_timer.h` and `message_timer.h`, which need the program to name their lock

@@ -26,6 +26,7 @@ float sum = xsimd::reduce_add(total);
 
 ## What to know
 
+- **Not built with `cl.exe` on ARM64** (C2440 in `xsimd/arch/xsimd_neon64.hpp`).
 - **The instruction sets are the module's.** A batch exists for the architectures the module's build targets:
   SSE2 on x86-64 and NEON on ARM64 unless the build's flags enable more. `xsimd::dispatch` chooses among those.
 - **`xsimd::kernel`** (the per-architecture implementations) is not exported.
