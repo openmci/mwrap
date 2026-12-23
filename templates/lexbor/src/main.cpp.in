@@ -1,0 +1,24 @@
+// {{project.name}}: lexbor through import mcpplibs.mwrap.lexbor.
+#include <cstddef>
+#include <cstdio>
+#include <cstring>
+import mcpplibs.mwrap.lexbor;
+
+using namespace mcpplibs::mwrap::lexbor;
+namespace macros = mcpplibs::mwrap::lexbor::macros;
+
+lxb_status_t print(const lxb_char_t* data, size_t length, void*) {
+    std::fwrite(data, 1, length, stdout);
+    return LXB_STATUS_OK;
+}
+
+int main() {
+    const char* html = "<title>{{project.name}}</title><p>Hello, <b>world";
+    lxb_html_document_t* document = lxb_html_document_create();
+    if (document == nullptr) return 1;
+    lxb_html_document_parse(document, reinterpret_cast<const lxb_char_t*>(html), std::strlen(html));
+    lxb_html_serialize_tree_cb(macros::lxb_dom_interface_node(document), print, nullptr);
+    std::putchar('\n');
+    lxb_html_document_destroy(document);
+    return 0;
+}

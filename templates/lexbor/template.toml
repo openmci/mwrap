@@ -1,0 +1,3 @@
+[template]
+description  = "lexbor with import mcpplibs.mwrap.lexbor: parse HTML and print the tree"
+post_message = "Run `mcpp run`; it prints the tree of a small HTML document."

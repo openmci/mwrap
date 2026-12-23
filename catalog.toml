@@ -2524,3 +2524,14 @@ category              = "image"
 kind                  = "builtin"
 upstream              = "1.87.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "lexbor"
+title                 = "lexbor"
+summary               = "An HTML5 parser with DOM, CSS parsing and selectors, URL and encodings"
+summary_zh            = "HTML5 解析器：DOM、CSS 解析与选择器、URL 与字符编码"
+homepage              = "https://lexbor.com"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "3.0.1"
+associate-maintainers = ["Sunrisepeak"]

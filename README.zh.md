@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 209 个库，23 个分类：内置 196 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 210 个库，23 个分类：内置 197 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -458,7 +458,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>解析与数据格式 · 18</summary>
+<summary>解析与数据格式 · 19</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -468,6 +468,7 @@ flowchart LR
 | inih | `inih` | inih 小型 INI 解析器：对文件、FILE 或字符串里的每个键值调用一次回调 | [`import mcpplibs.mwrap.inih;`](modules/inih/src/inih.cppm) | [63](https://github.com/benhoyt/inih) |
 | jq | `jq` | libjq：在程序里执行 jq 的 JSON 查询与变换 | [`import mcpplibs.mwrap.jq;`](modules/jq/src/jq.cppm) | [1.8.2](https://jqlang.org) |
 | JsonCpp | `jsoncpp` | 经典的 C++ JSON 解析、DOM 值模型与写出库 | [`import mcpplibs.mwrap.jsoncpp;`](modules/jsoncpp/src/jsoncpp.cppm) | [1.9.8](https://github.com/open-source-parsers/jsoncpp) |
+| lexbor | `lexbor` | HTML5 解析器：DOM、CSS 解析与选择器、URL 与字符编码 | [`import mcpplibs.mwrap.lexbor;`](modules/lexbor/src/lexbor.cppm) | [3.0.1](https://lexbor.com) |
 | libelf | `libelf` | ELF 文件：读取、生成与修改目标文件、可执行文件、静态库及其节与符号（elfutils 的 libelf，仅 Linux） | [`import mcpplibs.mwrap.libelf;`](modules/libelf/src/libelf.cppm) | [0.197](https://sourceware.org/elfutils/) |
 | libHaru | `libharu` | 生成 PDF 文件：文字、矢量图形、图像、字体、批注、大纲与加密 | [`import mcpplibs.mwrap.libharu;`](modules/libharu/src/libharu.cppm) | [2.4.6](http://libharu.org/) |
 | libpg_query | `libpg_query` | PostgreSQL 解析器：SQL 语法树、归一化、指纹、语句切分与反解析 | [`import mcpplibs.mwrap.libpg_query;`](modules/libpg_query/src/libpg_query.cppm) | [18.1.0](https://github.com/pganalyze/libpg_query) |

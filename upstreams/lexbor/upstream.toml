@@ -1,0 +1,22 @@
+# Where modules/lexbor comes from. tools/check_repo.py checks the documents below.
+name     = "lexbor"
+version  = "3.0.1"
+license  = "Apache-2.0"
+source   = "https://github.com/lexbor/lexbor/archive/refs/tags/v3.0.1.tar.gz"
+sha256   = "08ce3d18efdd09b8b3488779b97509f83cc181e09a5a4cd8162ac08d77266600"
+provider = "compat.lexbor@3.0.1"
+
+[[document]]
+path   = "lexbor/LICENSE"
+source = "https://github.com/lexbor/lexbor/blob/v3.0.1/LICENSE"
+sha256 = "7321caa1f366dfbebf799b6c6c2604772dbb12ef10ed6a6b7cbb384b3401c4dd"
+
+[[document]]
+path   = "lexbor/NOTICE"
+source = "https://github.com/lexbor/lexbor/blob/v3.0.1/NOTICE"
+sha256 = "b87f965fd2eba846a0a502d633dd7e7a680b93de5c514c404c948ccf1e5c9dc7"
+
+[[document]]
+path   = "lexbor/README.md"
+source = "https://github.com/lexbor/lexbor/blob/v3.0.1/README.md"
+sha256 = "2bb70f8d8993c90b47d2a9bf9ec349984ac8aaa8800ab415cf0a9e2a77b8f52f"

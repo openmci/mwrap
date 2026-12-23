@@ -1,0 +1,16 @@
+# compat.lexbor by itself, through its headers.
+[package]
+name    = "lexbor-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.lexbor = "3.0.1"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }
