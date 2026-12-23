@@ -2601,3 +2601,14 @@ category              = "geometry"
 kind                  = "builtin"
 upstream              = "2.8"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "spirv_cross"
+title                 = "SPIRV-Cross"
+summary               = "SPIR-V reflection and translation to GLSL, HLSL, MSL and C++, with the C interface"
+summary_zh            = "SPIR-V 反射,以及转译为 GLSL、HLSL、MSL 和 C++,含 C 接口"
+homepage              = "https://github.com/KhronosGroup/SPIRV-Cross"
+category              = "graphics"
+kind                  = "builtin"
+upstream              = "1.4.370.0"
+associate-maintainers = ["Sunrisepeak"]

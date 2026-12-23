@@ -1,0 +1,3 @@
+[template]
+description  = "Translate SPIR-V to GLSL with import mcpplibs.mwrap.spirv_cross"
+post_message = "Run `mcpp run -- shader.spv`."

@@ -1,0 +1,17 @@
+# Where modules/spirv_cross comes from. tools/check_repo.py checks the documents below.
+name     = "SPIRV-Cross"
+version  = "1.4.370.0"
+license  = "Apache-2.0"
+source   = "https://github.com/KhronosGroup/SPIRV-Cross/archive/refs/tags/vulkan-sdk-1.4.370.0.tar.gz"
+sha256   = "b18cbcbc564ba21853e2d77956de949157cf70cf50928a7f97a5287e70494093"
+provider = "compat.spirv-cross@1.4.370.0"
+
+[[document]]
+path   = "spirv_cross/LICENSE"
+source = "https://github.com/KhronosGroup/SPIRV-Cross/blob/vulkan-sdk-1.4.370.0/LICENSE"
+sha256 = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+
+[[document]]
+path   = "spirv_cross/README.md"
+source = "https://github.com/KhronosGroup/SPIRV-Cross/blob/vulkan-sdk-1.4.370.0/README.md"
+sha256 = "363213d2dc920a7eb7fb5ab1c3599f56935773f05d96879941d93399a4869e32"

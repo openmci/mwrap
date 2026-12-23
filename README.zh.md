@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 216 个库，23 个分类：内置 203 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 217 个库，23 个分类：内置 204 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -169,7 +169,7 @@ flowchart LR
 | zlib | `zlib` | Deflate 压缩与 gzip/zlib 流 | [`import mcpplibs.mwrap.zlib;`](modules/zlib/src/zlib.cppm) | [1.4](https://github.com/madler/zlib) |
 
 <details>
-<summary>3D 图形与 GPU · 9</summary>
+<summary>3D 图形与 GPU · 10</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -179,6 +179,7 @@ flowchart LR
 | LVGL | `lvgl` | 嵌入式与小屏幕图形界面库：控件、样式、布局与动画（MIT 许可） | [`import mcpplibs.mwrap.lvgl;`](modules/lvgl/src/lvgl.cppm) | [9.6.1](https://lvgl.io) |
 | OpenCL | `opencl` | OpenCL：经 Khronos ICD loader 在 GPU 与 CPU 上计算 | [`import mcpplibs.mwrap.opencl;`](modules/opencl/src/opencl.cppm) | [2026.05.29](https://www.khronos.org/opencl/) |
 | raylib | `raylib` | 学习游戏编程的简洁库：窗口、2D/3D 绘制、音频与输入（zlib 许可） | [`import mcpplibs.mwrap.raylib;`](modules/raylib/src/raylib.cppm) | [6.2](https://www.raylib.com) |
+| SPIRV-Cross | `spirv_cross` | SPIR-V 反射,以及转译为 GLSL、HLSL、MSL 和 C++,含 C 接口 | [`import mcpplibs.mwrap.spirv_cross;`](modules/spirv_cross/src/spirv_cross.cppm) | [1.4.370.0](https://github.com/KhronosGroup/SPIRV-Cross) |
 | SPIRV-Reflect | `spirv_reflect` | Khronos 官方 SPIR-V 着色器反射库，解析描述符集、绑定与推送常量 | [`import mcpplibs.mwrap.spirv_reflect;`](modules/spirv_reflect/src/spirv_reflect.cppm) | [1.4.357.0](https://github.com/KhronosGroup/SPIRV-Reflect) |
 | tinyobjloader | `tinyobjloader` | 轻量级单头文件 C++ Wavefront .obj / .mtl 模型加载库 | [`import mcpplibs.mwrap.tinyobjloader;`](modules/tinyobjloader/src/tinyobjloader.cppm) | [2.0.1](https://github.com/tinyobjloader/tinyobjloader) |
 | volk | `volk` | Vulkan 元加载器：运行时加载函数指针，不链接 Vulkan loader | [`import mcpplibs.mwrap.volk;`](modules/volk/src/volk.cppm) | [1.4.357.0](https://github.com/zeux/volk) |

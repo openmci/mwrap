@@ -1,0 +1,13 @@
+# The export audit (tools/surface.py check spirv_cross).
+# Every header upstream installs: namespaces spirv_cross, spirv_cross_util and spv, and the global
+# names of the C interface (spirv_cross_c.h, spirv.h, GLSL.std.450.h).
+headers  = ["SPIRV-Cross-vulkan-sdk-1.4.370.0/spirv.hpp", "SPIRV-Cross-vulkan-sdk-1.4.370.0/spirv_cross.hpp", "SPIRV-Cross-vulkan-sdk-1.4.370.0/spirv_parser.hpp", "SPIRV-Cross-vulkan-sdk-1.4.370.0/spirv_cross_parsed_ir.hpp", "SPIRV-Cross-vulkan-sdk-1.4.370.0/spirv_cfg.hpp", "SPIRV-Cross-vulkan-sdk-1.4.370.0/spirv_glsl.hpp", "SPIRV-Cross-vulkan-sdk-1.4.370.0/spirv_hlsl.hpp", "SPIRV-Cross-vulkan-sdk-1.4.370.0/spirv_msl.hpp", "SPIRV-Cross-vulkan-sdk-1.4.370.0/spirv_cpp.hpp", "SPIRV-Cross-vulkan-sdk-1.4.370.0/spirv_reflect.hpp", "SPIRV-Cross-vulkan-sdk-1.4.370.0/spirv_cross_util.hpp", "SPIRV-Cross-vulkan-sdk-1.4.370.0/spirv_common.hpp", "SPIRV-Cross-vulkan-sdk-1.4.370.0/spirv_cross_containers.hpp", "SPIRV-Cross-vulkan-sdk-1.4.370.0/spirv_cross_error_handling.hpp", "SPIRV-Cross-vulkan-sdk-1.4.370.0/spirv_cross_c.h", "SPIRV-Cross-vulkan-sdk-1.4.370.0/spirv.h", "SPIRV-Cross-vulkan-sdk-1.4.370.0/GLSL.std.450.h"]
+include  = ["SPIRV-Cross-vulkan-sdk-1.4.370.0"]
+prefixes = ["SPVC_"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["", "spirv_cross", "spv", "spirv_cross_util"]
+exclude-namespaces = ["spirv_cross::inner"]
+
+[skip]
+"spirv_cross::convert_to_string" = "a static function of spirv_common.hpp (internal linkage): a helper of the library's code generators"

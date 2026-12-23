@@ -1,0 +1,28 @@
+// {{project.name}}: SPIRV-Cross through import mcpplibs.mwrap.spirv_cross. It reads a SPIR-V file, names its
+// entry points and prints it as GLSL 450.
+import std;
+import mcpplibs.mwrap.spirv_cross;
+
+int main(int argc, char** argv) {
+    if (argc < 2) {
+        unsigned major = 0, minor = 0, patch = 0;
+        spvc_get_version(&major, &minor, &patch);
+        std::println("usage: {} shader.spv  (SPIRV-Cross C API {}.{}.{})", argv[0], major, minor, patch);
+        return 0;
+    }
+    std::ifstream file(argv[1], std::ios::binary);
+    const std::string bytes(std::istreambuf_iterator<char>(file), {});
+    std::vector<std::uint32_t> words(bytes.size() / 4);
+    std::ranges::copy_n(bytes.data(), words.size() * 4, reinterpret_cast<char*>(words.data()));
+    try {
+        spirv_cross::CompilerGLSL compiler(std::move(words));
+        for (const auto& entry : compiler.get_entry_points_and_stages()) std::println("// entry point {}", entry.name);
+        spirv_cross::CompilerGLSL::Options options;
+        options.version = 450;
+        compiler.set_common_options(options);
+        std::print("{}", compiler.compile());
+    } catch (const spirv_cross::CompilerError& error) {
+        std::println(std::cerr, "{}", error.what());
+        return 1;
+    }
+}

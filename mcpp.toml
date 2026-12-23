@@ -351,6 +351,7 @@ hunspell    = { sources = ["modules/hunspell/src/*.cppm"] }
 benchmark   = { sources = ["modules/benchmark/src/*.cppm"] }
 date        = { sources = ["modules/date/src/*.cppm"] }
 geographiclib = { sources = ["modules/geographiclib/src/*.cppm"] }
+spirv_cross = { sources = ["modules/spirv_cross/src/*.cppm"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
 # from a member), and replaces the default.
@@ -1038,6 +1039,9 @@ compat.date = { version = "3.0.6", patches = ["modules/date/patches/0001-inline-
 
 [feature-deps.geographiclib]
 compat.geographiclib = "2.8"
+
+[feature-deps.spirv_cross]
+compat.spirv-cross = "1.4.370.0"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the
