@@ -2634,3 +2634,14 @@ category              = "base"
 kind                  = "builtin"
 upstream              = "0.16.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "minicoro"
+title                 = "minicoro"
+summary               = "Stackful asymmetric coroutines in C: resume, yield, values passed between them, own stacks"
+summary_zh            = "C 的有栈非对称协程：恢复、让出、双向传值，每个协程有自己的栈"
+homepage              = "https://github.com/edubart/minicoro"
+category              = "base"
+kind                  = "builtin"
+upstream              = "0.1.3"
+associate-maintainers = ["Sunrisepeak"]

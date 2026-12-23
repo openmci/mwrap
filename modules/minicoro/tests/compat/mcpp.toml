@@ -1,0 +1,16 @@
+# compat.minicoro by itself, through its header.
+[package]
+name    = "minicoro-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.minicoro = "0.1.3"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

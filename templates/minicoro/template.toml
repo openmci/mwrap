@@ -1,0 +1,3 @@
+[template]
+description  = "Coroutines with import mcpplibs.mwrap.minicoro: a generator of primes"
+post_message = "Run `mcpp run`."

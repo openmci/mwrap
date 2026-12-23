@@ -1,0 +1,7 @@
+# The export audit (tools/surface.py check minicoro).
+headers  = ["minicoro-0.1.3/minicoro.h"]
+include  = ["minicoro-0.1.3"]
+prefixes = ["mco_", "MCO_"]
+
+[skip]
+MCO_API = "the linkage specifier of the header's declarations, not an interface"
