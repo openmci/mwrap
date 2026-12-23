@@ -1,0 +1,16 @@
+// {{project.name}}: GeographicLib through import mcpplibs.mwrap.geographiclib.
+import std;
+import mcpplibs.mwrap.geographiclib;
+
+int main() {
+    double metres = 0, azimuth1 = 0, azimuth2 = 0;
+    GeographicLib::Geodesic::WGS84().Inverse(51.47, -0.45, 35.55, 139.78, metres, azimuth1, azimuth2);
+    std::println("London to Tokyo: {:.1f} km, leaving at azimuth {:.2f} degrees", metres / 1000, azimuth1);
+
+    int zone = 0;
+    bool north = false;
+    double x = 0, y = 0;
+    GeographicLib::UTMUPS::Forward(35.55, 139.78, zone, north, x, y);
+    std::println("Tokyo is in UTM zone {}{}: {:.0f} {:.0f}", zone, north ? "N" : "S", x, y);
+    return metres > 9'000'000 && zone == 54 ? 0 : 1;
+}

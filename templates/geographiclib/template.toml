@@ -1,0 +1,3 @@
+[template]
+description  = "Distance and bearing between two places with import mcpplibs.mwrap.geographiclib"
+post_message = "Run `mcpp run`."

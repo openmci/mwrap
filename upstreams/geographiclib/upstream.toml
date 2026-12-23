@@ -1,0 +1,17 @@
+# Where modules/geographiclib comes from. tools/check_repo.py checks the documents below.
+name     = "GeographicLib"
+version  = "2.8"
+license  = "MIT"
+source   = "https://github.com/geographiclib/geographiclib/archive/refs/tags/r2.8.tar.gz"
+sha256   = "e80ecbc81e5f1b131501c85083ecad60e0bf214069846bb0922d29036a2a405a"
+provider = "compat.geographiclib@2.8"
+
+[[document]]
+path   = "geographiclib/LICENSE.txt"
+source = "https://github.com/geographiclib/geographiclib/blob/r2.8/LICENSE.txt"
+sha256 = "f1ce42ac5a54a84f0781605a411cd3b4b93cd09fa3fe9af23d0a1cbfe0a72ab0"
+
+[[document]]
+path   = "geographiclib/README.md"
+source = "https://github.com/geographiclib/geographiclib/blob/r2.8/README.md"
+sha256 = "5ffed3d19abe034b3796c5e83cab4c4a463e32afd25a9209de17217b7b059ecb"

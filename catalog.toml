@@ -2590,3 +2590,14 @@ category              = "base"
 kind                  = "builtin"
 upstream              = "3.0.6"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "geographiclib"
+title                 = "GeographicLib"
+summary               = "Geodesics on the ellipsoid, map projections, UTM, MGRS and gravity and magnetic models"
+summary_zh            = "椭球面测地线、地图投影、UTM/MGRS 以及重力与地磁模型"
+homepage              = "https://geographiclib.sourceforge.io"
+category              = "geometry"
+kind                  = "builtin"
+upstream              = "2.8"
+associate-maintainers = ["Sunrisepeak"]
