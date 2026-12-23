@@ -42,7 +42,9 @@ package = {
                 },
                 sha256 = "ba9957aeeadb4151d4486f11c638ae118c00210fa4906daa7b30143aa341e690",
                 -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
-                revision = 1,
+                -- 2: consumers get the public headers only (mcpp_generated/public), and RapidJSON has its own
+                -- namespace.
+                revision = 2,
             },
         },
         macosx = { ref = "linux" },
@@ -53,13 +55,15 @@ package = {
         language      = "c++23",
         import_std    = false,
         license_files = { "*/LICENSE" },
-        include_dirs  = { "*/inc" },
+        -- thorvg.h and, as upstream installs it beside it, thorvg_lottie.h.
+        include_dirs  = { "mcpp_generated/public", "*/inc" },
         features      = {
             ["default"]   = { implies = { "staticlib" } },
             ["staticlib"] = { defines = { "TVG_STATIC" } },
         },
 
         generated_files = {
+            ["mcpp_generated/public/thorvg_lottie.h"] = "#pragma once\n#include \"../../thorvg-1.1.3/src/loaders/lottie/thorvg_lottie.h\"\n",
             ["mcpp_generated/config.h"] = "#pragma once\n\n#define THORVG_VERSION_STRING \"1.1.3\"\n#define THORVG_CPU_ENGINE_SUPPORT 1\n#define THORVG_LOTTIE_LOADER_SUPPORT 1\n",
         },
 
@@ -132,7 +136,7 @@ package = {
                 "*/src/loaders/raw",
                 "*/src/loaders/lottie",
             },
-            cxxflags = { "-fPIC", "-fvisibility=hidden" },
+            cxxflags = { "-fPIC", "-fvisibility=hidden", "-Drapidjson=tvg_rapidjson" },
             ldflags  = { "-lm", "-lpthread" },
         },
         macosx = {
@@ -152,7 +156,7 @@ package = {
                 "*/src/loaders/raw",
                 "*/src/loaders/lottie",
             },
-            cxxflags = { "-fPIC", "-fvisibility=hidden" },
+            cxxflags = { "-fPIC", "-fvisibility=hidden", "-Drapidjson=tvg_rapidjson" },
             ldflags  = { "-lm" },
         },
         windows = {

@@ -33,9 +33,8 @@ tvg::Initializer::term();
   loading (`Picture::load(filename)` fails: pass the bytes and `"lot"`), no SVG, PNG, JPEG or WebP loader, no font
   loader (so `tvg::Text` draws nothing), no saver, no GL or WebGPU canvas (`gen()` returns null), no Lottie
   expressions and no SIMD paths. The declarations are all there; these calls report it at run time.
-- **Lottie**: `tvg::LottieAnimation` is in the module. Its header, `thorvg_lottie.h`, is not on a consumer's include
-  path, so import it rather than include it. The loader parses JSON with the copy of RapidJSON that upstream
-  bundles.
+- **Lottie**: `tvg::LottieAnimation` is in the module; its header is `<thorvg_lottie.h>`. The loader parses JSON
+  with the copy of RapidJSON that upstream bundles.
 - The C interface (`thorvg_capi.h`) is not built.
 
 Tests: [tests/](tests) (`python3 tools/test_module.py thorvg`): pixel values of shapes, paths, transforms,

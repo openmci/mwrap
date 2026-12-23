@@ -1,6 +1,6 @@
 # The export audit (tools/surface.py check thorvg).
-# <thorvg.h> and <thorvg_lottie.h> (tvg::LottieAnimation), which upstream installs beside it; compat.thorvg
-# keeps the second in the source tree. thorvg_capi.h, the C binding, is not built.
+# <thorvg.h> and <thorvg_lottie.h> (tvg::LottieAnimation), which upstream installs beside it.
+# thorvg_capi.h, the C binding, is not built.
 headers  = ["thorvg-1.1.3/inc/thorvg.h", "thorvg-1.1.3/src/loaders/lottie/thorvg_lottie.h"]
 include  = ["thorvg-1.1.3/inc"]
 prefixes = ["TVG_", "_TVG_"]

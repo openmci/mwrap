@@ -3,9 +3,7 @@
 // are in the .macros module, re-exported here.
 module;
 #include <thorvg.h>
-// compat.thorvg puts inc/ alone on a consumer's include path; the header upstream installs next to thorvg.h
-// is reached from there.
-#include <../src/loaders/lottie/thorvg_lottie.h>
+#include <thorvg_lottie.h>
 
 export module mcpplibs.mwrap.thorvg;
 
