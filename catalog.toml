@@ -2458,3 +2458,14 @@ category              = "system"
 kind                  = "builtin"
 upstream              = "262.2"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "mio"
+title                 = "mio"
+summary               = "Memory-mapped file IO: read-only and writable mappings of files"
+summary_zh            = "内存映射文件读写：只读和可写的文件映射"
+homepage              = "https://github.com/vimpunk/mio"
+category              = "system"
+kind                  = "builtin"
+upstream              = "2023.3.3"
+associate-maintainers = ["Sunrisepeak"]

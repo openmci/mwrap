@@ -1,0 +1,27 @@
+// {{project.name}}: memory-mapped file IO through import mcpplibs.mwrap.mio.
+import std;
+import mcpplibs.mwrap.mio;
+
+int main(int argc, char** argv) {
+    std::string path = argc > 1 ? argv[1] : "greeting.txt";
+    std::error_code error;
+    if (argc <= 1) {
+        std::ofstream(path, std::ios::binary) << "hello\nmapped\nworld\n";
+        mio::mmap_sink sink = mio::make_mmap_sink(path, error);
+        if (error) {
+            std::println(std::cerr, "{}: {}", path, error.message());
+            return 1;
+        }
+        for (char& byte : sink)
+            if (byte >= 'a' && byte <= 'z') byte = static_cast<char>(byte - 'a' + 'A');
+        sink.sync(error);
+    }
+    const mio::mmap_source source = mio::make_mmap_source(path, error);
+    if (error) {
+        std::println(std::cerr, "{}: {}", path, error.message());
+        return 1;
+    }
+    std::println("{}: {} bytes, {} lines", path, source.size(), std::ranges::count(source, '\n'));
+    if (argc <= 1) std::print("{}", std::string_view(source.data(), source.size()));
+    return 0;
+}

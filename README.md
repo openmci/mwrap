@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-203 libraries in 23 categories: 190 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+204 libraries in 23 categories: 191 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -518,7 +518,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>System and devices · 9</summary>
+<summary>System and devices · 10</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -531,6 +531,7 @@ flowchart LR
 | libsystemd | `libsystemd` | systemd's client library: service notification, the journal, sd-bus, sd-event, devices and IDs | [`import mcpplibs.mwrap.libsystemd;`](modules/libsystemd/src/libsystemd.cppm) | [262.2](https://systemd.io) |
 | libunwind | `libunwind` | Call stack unwinding of this process, another process (ptrace) or a core file, with procedure names | [`import mcpplibs.mwrap.libunwind;`](modules/libunwind/src/libunwind.cppm) | [1.8.3](https://www.nongnu.org/libunwind/) |
 | littlefs | `littlefs` | A small filesystem for flash that survives a loss of power, over a block device the program supplies | [`import mcpplibs.mwrap.littlefs;`](modules/littlefs/src/littlefs.cppm) | [2.11.3](https://github.com/littlefs-project/littlefs) |
+| mio | `mio` | Memory-mapped file IO: read-only and writable mappings of files | [`import mcpplibs.mwrap.mio;`](modules/mio/src/mio.cppm) | [2023.3.3](https://github.com/vimpunk/mio) |
 
 </details>
 

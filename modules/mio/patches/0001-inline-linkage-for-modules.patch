@@ -1,0 +1,11 @@
+--- a/include/mio/mmap.hpp
++++ b/include/mio/mmap.hpp
+@@ -51,7 +51,7 @@
+ 
+ // This value represents an invalid file handle type. This can be used to
+ // determine whether `basic_mmap::file_handle` is valid, for example.
+-const static file_handle_type invalid_handle = INVALID_HANDLE_VALUE;
++inline const file_handle_type invalid_handle = INVALID_HANDLE_VALUE;
+ 
+ template<access_mode AccessMode, typename ByteT>
+ struct basic_mmap

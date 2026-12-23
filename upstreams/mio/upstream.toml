@@ -1,0 +1,17 @@
+# Where modules/mio comes from. tools/check_repo.py checks the documents below.
+name     = "mio"
+version  = "2023.3.3"
+license  = "MIT"
+source   = "https://github.com/mandreyel/mio/archive/8b6b7d878c89e81614d05edca7936de41ccdd2da.tar.gz"
+sha256   = "86248113bb2f1484f9cd44a260fe09beaa911307073c6f21fa9e765588d54b4b"
+provider = "compat.mio@2023.3.3"
+
+[[document]]
+path   = "mio/LICENSE"
+source = "https://github.com/mandreyel/mio/blob/8b6b7d878c89e81614d05edca7936de41ccdd2da/LICENSE"
+sha256 = "1a0fe0714e5fc17741dd880bddf445c4b3c579868df1f198f652129a9fa7c3cc"
+
+[[document]]
+path   = "mio/README.md"
+source = "https://github.com/mandreyel/mio/blob/8b6b7d878c89e81614d05edca7936de41ccdd2da/README.md"
+sha256 = "e8c3456a14be78060f6d01050b855d66cbc9861669f58dd2bee2fdf34d1fb892"

@@ -1,0 +1,16 @@
+# The export audit (tools/surface.py check mio).
+# mio::invalid_handle is `const static` upstream, which no module can export and the audit does not read;
+# patches/0001 makes it `inline const`, and it is exported (`extra`).
+headers  = ["mio-8b6b7d878c89e81614d05edca7936de41ccdd2da/include/mio/mmap.hpp", "mio-8b6b7d878c89e81614d05edca7936de41ccdd2da/include/mio/shared_mmap.hpp", "mio-8b6b7d878c89e81614d05edca7936de41ccdd2da/include/mio/page.hpp"]
+include  = ["mio-8b6b7d878c89e81614d05edca7936de41ccdd2da/include"]
+prefixes = ["MIO_"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["mio"]
+exclude-namespaces = ["mio::detail"]
+extra    = ["mio::invalid_handle"]
+
+[skip]
+"mio::conditional_sync" = "an out-of-class definition of a member template, not a name of the namespace (tools/surface.py reads the definition as one)"
+"mio::map" = "an out-of-class definition of a member template, not a name of the namespace (tools/surface.py reads the definition as one)"
+"mio::sync" = "an out-of-class definition of a member template, not a name of the namespace (tools/surface.py reads the definition as one)"

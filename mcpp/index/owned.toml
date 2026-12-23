@@ -37,6 +37,7 @@ adopted = [
     "lua",
     "lz4",
     "md4c",
+    "mio",
     "mtdev",
     "nanoflann",
     "mbedtls",
