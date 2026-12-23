@@ -1,0 +1,16 @@
+# The export audit (tools/surface.py check mpdecimal).
+# mpdecimal.h is made from mpdecimal.h.in by upstream's configure; audit/ holds the one compat.mpdecimal writes.
+# The header has no single prefix, so every name it declares or defines is audited (prefixes = [""]).
+# `extra` are the function pointer variables, which the audit reads as a function named `void`.
+headers  = ["../../../modules/mpdecimal/audit/mpdecimal.h"]
+include  = ["../../../modules/mpdecimal/audit"]
+prefixes = [""]
+extra    = ["mpd_callocfunc", "mpd_free", "mpd_mallocfunc", "mpd_reallocfunc", "mpd_traphandler"]
+
+[skip]
+MPD_CONFIG_64 = "which ABI block of mpdecimal.h a 64-bit target took; MPD_BITS_PER_UINT says the same everywhere"
+MPD_HIDE_SYMBOLS_END = "the pragma strings for the visibility of the header's declarations"
+MPD_HIDE_SYMBOLS_START = "the pragma strings for the visibility of the header's declarations"
+MPD_PRAGMA = "how the header spells _Pragma for the visibility of its declarations"
+_mpd_strtossize = "internal: the strtol of the width of mpd_ssize_t, for the library's parser"
+void = "not a name: the audit reads `extern void (*name)(...)` as a function named void; the five pointers are in `extra`"

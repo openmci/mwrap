@@ -1,0 +1,17 @@
+# Where modules/mpdecimal comes from. tools/check_repo.py checks the documents below.
+name     = "mpdecimal"
+version  = "4.0.1"
+license  = "BSD-2-Clause"
+source   = "https://www.bytereef.org/software/mpdecimal/releases/mpdecimal-4.0.1.tar.gz"
+sha256   = "96d33abb4bb0070c7be0fed4246cd38416188325f820468214471938545b1ac8"
+provider = "compat.mpdecimal@4.0.1"
+
+[[document]]
+path   = "mpdecimal/COPYRIGHT.txt"
+source = "https://www.bytereef.org/mpdecimal/download.html"
+sha256 = "dba079e24a0286052f9f36a5e0b4f6cc95bc83ada657eb26bef8c0b6473f6512"
+
+[[document]]
+path   = "mpdecimal/README.txt"
+source = "https://www.bytereef.org/mpdecimal/download.html"
+sha256 = "73e6b1987819c9a7240ebc8035120a28d91d0ca551f351c2893c21d6f389fbd1"

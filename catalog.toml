@@ -2480,3 +2480,14 @@ category              = "geometry"
 kind                  = "builtin"
 upstream              = "2020.2"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "mpdecimal"
+title                 = "mpdecimal"
+summary               = "Correctly rounded arbitrary precision decimal arithmetic (libmpdec)"
+summary_zh            = "正确舍入的任意精度十进制运算（libmpdec）"
+homepage              = "https://www.bytereef.org/mpdecimal/"
+category              = "math"
+kind                  = "builtin"
+upstream              = "4.0.1"
+associate-maintainers = ["Sunrisepeak"]

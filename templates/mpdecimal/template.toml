@@ -1,0 +1,3 @@
+[template]
+description  = "mpdecimal with import mcpplibs.mwrap.mpdecimal: exact decimal money and many digits of a square root"
+post_message = "Run `mcpp run`."
