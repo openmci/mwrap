@@ -1,0 +1,3 @@
+[template]
+description  = "Vector graphics with import mcpplibs.mwrap.thorvg: shapes drawn by the CPU and shown as text"
+post_message = "Run `mcpp run`."

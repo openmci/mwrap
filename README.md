@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-206 libraries in 23 categories: 193 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+207 libraries in 23 categories: 194 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -181,7 +181,7 @@ flowchart LR
 | zlib | `zlib` | Deflate compression and gzip/zlib streams | [`import mcpplibs.mwrap.zlib;`](modules/zlib/src/zlib.cppm) | [1.4](https://github.com/madler/zlib) |
 
 <details>
-<summary>3D graphics and GPU · 9</summary>
+<summary>3D graphics and GPU · 10</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -192,6 +192,7 @@ flowchart LR
 | OpenCL | `opencl` | OpenCL: compute on GPUs and CPUs, through the Khronos ICD loader | [`import mcpplibs.mwrap.opencl;`](modules/opencl/src/opencl.cppm) | [2026.05.29](https://www.khronos.org/opencl/) |
 | raylib | `raylib` | A simple library to learn videogame programming: windows, 2D and 3D drawing, audio and input | [`import mcpplibs.mwrap.raylib;`](modules/raylib/src/raylib.cppm) | [6.2](https://www.raylib.com) |
 | SPIRV-Reflect | `spirv_reflect` | Khronos reflection library for SPIR-V shader modules, descriptor sets and push constants | [`import mcpplibs.mwrap.spirv_reflect;`](modules/spirv_reflect/src/spirv_reflect.cppm) | [1.4.357.0](https://github.com/KhronosGroup/SPIRV-Reflect) |
+| ThorVG | `thorvg` | ThorVG: a CPU vector graphics engine (shapes, gradients, masks, scene effects) and Lottie animations | [`import mcpplibs.mwrap.thorvg;`](modules/thorvg/src/thorvg.cppm) | [1.1.3](https://github.com/thorvg/thorvg) |
 | tinyobjloader | `tinyobjloader` | Tiny single-header C++ Wavefront .obj and .mtl loader | [`import mcpplibs.mwrap.tinyobjloader;`](modules/tinyobjloader/src/tinyobjloader.cppm) | [2.0.1](https://github.com/tinyobjloader/tinyobjloader) |
 | Vulkan Memory Allocator | `vma` | Vulkan Memory Allocator: sub-allocation of Vulkan device memory, and a virtual allocator | [`import mcpplibs.mwrap.vma;`](modules/vma/src/vma.cppm) | [3.4.0](https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator) |
 

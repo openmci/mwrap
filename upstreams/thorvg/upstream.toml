@@ -1,0 +1,17 @@
+# Where modules/thorvg comes from. tools/check_repo.py checks the documents below.
+name     = "ThorVG"
+version  = "1.1.3"
+license  = "MIT"
+source   = "https://github.com/thorvg/thorvg/archive/refs/tags/v1.1.3.tar.gz"
+sha256   = "ba9957aeeadb4151d4486f11c638ae118c00210fa4906daa7b30143aa341e690"
+provider = "compat.thorvg@1.1.3"
+
+[[document]]
+path   = "thorvg/LICENSE"
+source = "https://github.com/thorvg/thorvg/blob/v1.1.3/LICENSE"
+sha256 = "74242cdc4ccaebc73fa04fbd52a538429eae2be7a231f9eaf1dbf59d2bedc16b"
+
+[[document]]
+path   = "thorvg/README.md"
+source = "https://github.com/thorvg/thorvg/blob/v1.1.3/README.md"
+sha256 = "6a84702cb8de5c0c3b3bbb2fd41cdb36fb67e46e85fe2d3caf46558b0df3f331"

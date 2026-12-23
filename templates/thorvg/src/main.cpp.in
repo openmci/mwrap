@@ -1,0 +1,37 @@
+// {{project.name}}: ThorVG draws into a buffer, which is printed as characters.
+import std;
+import mcpplibs.mwrap.thorvg;
+
+int main() {
+    constexpr int width = 64, height = 32;
+    if (tvg::Initializer::init(2) != tvg::Result::Success) return 1;
+    std::vector<std::uint32_t> pixels(width * height, 0);
+    {
+        const std::unique_ptr<tvg::SwCanvas> canvas(tvg::SwCanvas::gen());
+        canvas->target(pixels.data(), width, width, height, tvg::ColorSpace::ARGB8888);
+
+        tvg::Shape* circle = tvg::Shape::gen();
+        circle->appendCircle(18, 16, 14, 14);
+        circle->fill(255, 255, 255);
+        tvg::Shape* star = tvg::Shape::gen();
+        star->moveTo(46, 2);
+        for (const auto [x, y] : {std::pair{54.f, 29.f}, {33.f, 12.f}, {59.f, 12.f}, {38.f, 29.f}})
+            star->lineTo(x, y);
+        star->close();
+        star->fill(160, 160, 160);
+        star->strokeWidth(1);
+        star->strokeFill(255, 255, 255);
+        canvas->add(circle);
+        canvas->add(star);
+        canvas->update();
+        canvas->draw(true);
+        canvas->sync();
+    }
+    for (int y = 0; y < height; y += 2) {
+        std::string row;
+        for (int x = 0; x < width; ++x) row += " .:-=+*#"[((pixels[y * width + x] >> 16) & 0xff) / 32];
+        std::println("{}", row);
+    }
+    tvg::Initializer::term();
+    return 0;
+}
