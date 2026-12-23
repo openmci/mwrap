@@ -32,15 +32,26 @@ package = {
         import_std           = false,
         c_standard           = "c11",
         license_files        = { "*/COPYING" },
-        -- include/ holds the public rnnoise.h; src/ is for the build alone.
-        include_dirs         = { "*/include", "*/src" },
-        private_include_dirs = { "*/src" },
+        -- include/ holds the public rnnoise.h; src/ and the generated header are for the build alone.
+        include_dirs         = { "*/include", "*/src", "mcpp_generated/private" },
+        private_include_dirs = { "*/src", "mcpp_generated/private" },
         cflags               = {
             "-DRNNOISE_BUILD",
             "-DDISABLE_DEBUG_FLOAT",
             "-Dcompute_rnn=rnn_int_compute_rnn",
             "-Deband20ms=rnn_int_eband20ms",
             "-Dinit_rnnoise=rnn_int_init_rnnoise",
+        },
+        generated_files      = {
+            -- vec.h and vec_neon.h include opus's os_support.h, which the release archive lacks; where neither
+            -- x86 path is taken (ARM, or cl.exe) they use OPUS_CLEAR of it.
+            ["mcpp_generated/private/os_support.h"] = [==[
+#ifndef OS_SUPPORT_H
+#define OS_SUPPORT_H
+#include <string.h>
+#define OPUS_CLEAR(dst, n) (memset((dst), 0, (n) * sizeof(*(dst))))
+#endif
+]==],
         },
         sources              = {
             "*/src/denoise.c",

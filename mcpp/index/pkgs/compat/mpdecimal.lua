@@ -887,5 +887,12 @@ int mpd_resize_zero(mpd_t *result, mpd_ssize_t nwords, mpd_context_t *ctx);
         linux           = { ldflags = { "-lm" } },
         macosx          = { ldflags = { "-lm" } },
         windows         = { cflags = { "-D_CRT_SECURE_NO_WARNINGS" } },
+        target_cfg      = {
+            -- mpdecimal.c defines public functions with __forceinline. cl.exe still emits them; clang for the MSVC
+            -- ABI emits none, and the programs do not link.
+            ['cfg(all(windows, not(compiler = "msvc")))'] = {
+                flags = { { glob = "*/libmpdec/mpdecimal.c", cflags = { "-D__forceinline=" } } },
+            },
+        },
     },
 }
