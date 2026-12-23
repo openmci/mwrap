@@ -341,6 +341,7 @@ libsystemd  = { sources = ["modules/libsystemd/src/*.cppm"] }
 frozen      = { sources = ["modules/frozen/src/*.cppm"] }
 ms_gsl      = { sources = ["modules/ms_gsl/src/*.cppm"] }
 cxxopts     = { sources = ["modules/cxxopts/src/*.cppm"] }
+immer       = { sources = ["modules/immer/src/*.cppm"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
 # from a member), and replaces the default.
@@ -996,6 +997,9 @@ compat.ms-gsl = "5.0.1"
 
 [feature-deps.cxxopts]
 compat.cxxopts = { version = "3.3.1", patches = ["modules/cxxopts/patches/0001-inline-linkage-for-modules.patch"], patch_root = "cxxopts-3.3.1" }
+
+[feature-deps.immer]
+compat.immer = { version = "0.9.1", patches = ["modules/immer/patches/0001-box-comparisons-as-hidden-friends.patch"], patch_root = "immer-0.9.1" }
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

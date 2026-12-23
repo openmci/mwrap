@@ -1,0 +1,23 @@
+// {{project.name}}: an undo history with immer through import mcpplibs.mwrap.immer.
+import std;
+import mcpplibs.mwrap.immer;
+
+int main(int argc, char** argv) {
+    std::vector<std::string> words(argv + 1, argv + argc);
+    if (words.empty()) words = {"persistent", "data", "structures"};
+
+    // Each state is a whole value; keeping them all is cheap, because they share what did not change.
+    using Text = immer::flex_vector<std::string>;
+    std::vector<Text> history{Text{}};
+    for (const auto& word : words) history.push_back(history.back().push_back(word));
+    history.push_back(history.back().set(0, "immutable"));
+
+    const auto show = [](const Text& text) {
+        std::string line;
+        for (const auto& word : text) line += word + ' ';
+        return line;
+    };
+    for (std::size_t version = history.size(); version-- > 0;)
+        std::println("version {}: {}", version, show(history[version]));
+    return 0;
+}

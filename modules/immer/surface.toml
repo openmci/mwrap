@@ -1,0 +1,40 @@
+# The export audit (tools/surface.py check immer).
+# The public API of immer 0.9.1: the containers, their transients, box and atom, the algorithms and the
+# memory, heap, reference-count, lock and transience policies. immer::detail is the implementation.
+# Left out: heap/gc_heap.hpp (the Boehm collector's headers), extra/ (integrations over cereal and
+# Boost) and experimental/. default_bits and default_free_list_size have internal linkage: the module
+# declares them again in mcpplibs::mwrap::immer.
+headers  = ["immer-0.9.1/immer/config.hpp", "immer-0.9.1/immer/algorithm.hpp", "immer-0.9.1/immer/array.hpp", "immer-0.9.1/immer/array_transient.hpp", "immer-0.9.1/immer/atom.hpp", "immer-0.9.1/immer/box.hpp", "immer-0.9.1/immer/flex_vector.hpp", "immer-0.9.1/immer/flex_vector_transient.hpp", "immer-0.9.1/immer/map.hpp", "immer-0.9.1/immer/map_transient.hpp", "immer-0.9.1/immer/memory_policy.hpp", "immer-0.9.1/immer/set.hpp", "immer-0.9.1/immer/set_transient.hpp", "immer-0.9.1/immer/table.hpp", "immer-0.9.1/immer/table_transient.hpp", "immer-0.9.1/immer/vector.hpp", "immer-0.9.1/immer/vector_transient.hpp", "immer-0.9.1/immer/heap/cpp_heap.hpp", "immer-0.9.1/immer/heap/debug_size_heap.hpp", "immer-0.9.1/immer/heap/free_list_heap.hpp", "immer-0.9.1/immer/heap/heap_policy.hpp", "immer-0.9.1/immer/heap/identity_heap.hpp", "immer-0.9.1/immer/heap/malloc_heap.hpp", "immer-0.9.1/immer/heap/split_heap.hpp", "immer-0.9.1/immer/heap/tags.hpp", "immer-0.9.1/immer/heap/thread_local_free_list_heap.hpp", "immer-0.9.1/immer/heap/unsafe_free_list_heap.hpp", "immer-0.9.1/immer/refcount/enable_intrusive_ptr.hpp", "immer-0.9.1/immer/refcount/no_refcount_policy.hpp", "immer-0.9.1/immer/refcount/refcount_policy.hpp", "immer-0.9.1/immer/refcount/unsafe_refcount_policy.hpp", "immer-0.9.1/immer/lock/no_lock_policy.hpp", "immer-0.9.1/immer/lock/spinlock_policy.hpp", "immer-0.9.1/immer/transience/gc_transience_policy.hpp", "immer-0.9.1/immer/transience/no_transience_policy.hpp"]
+include  = ["immer-0.9.1"]
+prefixes = ["IMMER_", "immer_"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["immer"]
+exclude-namespaces = ["immer::detail"]
+extra    = ["immer::detail::rbts::make_full_pos"]
+
+[skip]
+IMMER_ASSERT_TAGGED = "an assertion of the headers' own code, not an interface"
+IMMER_CATCH = "how the headers' own code throws and catches, with or without exceptions, not an interface"
+IMMER_COMPILER_HAS_FEATURE = "how the headers spell a builtin, an attribute or an instruction for the compiler at hand, not an interface"
+IMMER_FORCEINLINE = "how the headers spell a builtin, an attribute or an instruction for the compiler at hand, not an interface"
+IMMER_INVALID_STATE_ASSERT = "an assertion of the headers' own code, not an interface"
+IMMER_LIKELY = "an optimizer hint of the headers' own code, not an interface"
+IMMER_NODISCARD = "how the headers spell a builtin, an attribute or an instruction for the compiler at hand, not an interface"
+IMMER_PREFETCH = "an optimizer hint of the headers' own code, not an interface"
+IMMER_RETHROW = "how the headers' own code throws and catches, with or without exceptions, not an interface"
+IMMER_SMT_PAUSE = "how the headers spell a builtin, an attribute or an instruction for the compiler at hand, not an interface"
+IMMER_THROW = "how the headers' own code throws and catches, with or without exceptions, not an interface"
+IMMER_TRACE = "debug tracing of the headers' own code (off), not an interface"
+IMMER_TRACE_E = "debug tracing of the headers' own code (off), not an interface"
+IMMER_TRACE_F = "debug tracing of the headers' own code (off), not an interface"
+IMMER_TRY = "how the headers' own code throws and catches, with or without exceptions, not an interface"
+IMMER_UNLIKELY = "an optimizer hint of the headers' own code, not an interface"
+IMMER_UNREACHABLE = "how the headers spell a builtin, an attribute or an instruction for the compiler at hand, not an interface"
+"immer::default_bits" = "internal-linkage constant re-declared in mcpplibs::mwrap::immer"
+"immer::default_free_list_size" = "internal-linkage constant re-declared in mcpplibs::mwrap::immer"
+"immer::noone" = "the out-of-class definition of a static member of the transience policies, not a name of namespace immer"
+"immer::operator!=" = "box's comparisons: hidden friends of immer::box by patches/0001, found by argument-dependent lookup and so not exported"
+"immer::operator<" = "box's comparisons: hidden friends of immer::box by patches/0001, found by argument-dependent lookup and so not exported"
+"immer::operator==" = "box's comparisons: hidden friends of immer::box by patches/0001, found by argument-dependent lookup and so not exported"
+immer_offsetof = "how the headers spell a builtin, an attribute or an instruction for the compiler at hand, not an interface"

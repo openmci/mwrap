@@ -1,0 +1,142 @@
+mwrap: the comparisons of immer::box are hidden friends of the class instead of nine templates at namespace scope.
+The same operands compare the same way: each still deduces the box from its argument. A module would have to export the
+namespace templates (argument-dependent lookup finds no other), and GCC 16.2 stops with an internal compiler error on
+any unit that imports a module exporting them.
+
+--- a/immer/box.hpp
++++ b/immer/box.hpp
+@@ -176,67 +176,74 @@
+             *this = std::forward<Fn>(fn)(impl_->value);
+         return std::move(*this);
+     }
+-};
+ 
+-template <typename T, typename MP>
+-IMMER_NODISCARD bool operator==(const box<T, MP>& a, const box<T, MP>& b)
+-{
+-    return a.impl() == b.impl() || a.get() == b.get();
+-}
+-template <typename T, typename MP>
+-IMMER_NODISCARD bool operator!=(const box<T, MP>& a, const box<T, MP>& b)
+-{
+-    return a.impl() != b.impl() && a.get() != b.get();
+-}
+-template <typename T, typename MP>
+-IMMER_NODISCARD bool operator<(const box<T, MP>& a, const box<T, MP>& b)
+-{
+-    return a.impl() != b.impl() && a.get() < b.get();
+-}
+-
+-template <typename T, typename MP, typename T2>
+-IMMER_NODISCARD auto operator==(const box<T, MP>& a, T2&& b)
+-    -> std::enable_if_t<!std::is_same<box<T, MP>, std::decay_t<T2>>::value,
+-                        decltype(a.get() == b)>
+-{
+-    return a.get() == b;
+-}
+-template <typename T, typename MP, typename T2>
+-IMMER_NODISCARD auto operator!=(const box<T, MP>& a, T2&& b)
+-    -> std::enable_if_t<!std::is_same<box<T, MP>, std::decay_t<T2>>::value,
+-                        decltype(a.get() != b)>
+-{
+-    return a.get() != b;
+-}
+-template <typename T, typename MP, typename T2>
+-IMMER_NODISCARD auto operator<(const box<T, MP>& a, T2&& b)
+-    -> std::enable_if_t<!std::is_same<box<T, MP>, std::decay_t<T2>>::value,
+-                        decltype(a.get() < b)>
+-{
+-    return a.get() < b;
+-}
+-
+-template <typename T2, typename T, typename MP>
+-IMMER_NODISCARD auto operator==(T2&& b, const box<T, MP>& a)
+-    -> std::enable_if_t<!std::is_same<box<T, MP>, std::decay_t<T2>>::value,
+-                        decltype(a.get() == b)>
+-{
+-    return a.get() == b;
+-}
+-template <typename T2, typename T, typename MP>
+-IMMER_NODISCARD auto operator!=(T2&& b, const box<T, MP>& a)
+-    -> std::enable_if_t<!std::is_same<box<T, MP>, std::decay_t<T2>>::value,
+-                        decltype(a.get() != b)>
+-{
+-    return a.get() != b;
+-}
+-template <typename T2, typename T, typename MP>
+-IMMER_NODISCARD auto operator<(T2&& b, const box<T, MP>& a)
+-    -> std::enable_if_t<!std::is_same<box<T, MP>, std::decay_t<T2>>::value,
+-                        decltype(b < a.get())>
+-{
+-    return b < a.get();
+-}
++    // The comparisons, as hidden friends: found by argument-dependent lookup only, as the namespace's templates were.
++    template <typename B, std::enable_if_t<std::is_same<B, box>::value, bool> = true>
++    IMMER_NODISCARD friend bool operator==(const B& a, const B& b)
++    {
++        return a.impl() == b.impl() || a.get() == b.get();
++    }
++
++    template <typename B, std::enable_if_t<std::is_same<B, box>::value, bool> = true>
++    IMMER_NODISCARD friend bool operator!=(const B& a, const B& b)
++    {
++        return a.impl() != b.impl() && a.get() != b.get();
++    }
++
++    template <typename B, std::enable_if_t<std::is_same<B, box>::value, bool> = true>
++    IMMER_NODISCARD friend bool operator<(const B& a, const B& b)
++    {
++        return a.impl() != b.impl() && a.get() < b.get();
++    }
++
++    template <typename B, typename T2, std::enable_if_t<std::is_same<B, box>::value, bool> = true>
++    IMMER_NODISCARD friend auto operator==(const B& a, T2&& b)
++        -> std::enable_if_t<!std::is_same<B, std::decay_t<T2>>::value,
++                            decltype(a.get() == b)>
++    {
++        return a.get() == b;
++    }
++
++    template <typename B, typename T2, std::enable_if_t<std::is_same<B, box>::value, bool> = true>
++    IMMER_NODISCARD friend auto operator!=(const B& a, T2&& b)
++        -> std::enable_if_t<!std::is_same<B, std::decay_t<T2>>::value,
++                            decltype(a.get() != b)>
++    {
++        return a.get() != b;
++    }
++
++    template <typename B, typename T2, std::enable_if_t<std::is_same<B, box>::value, bool> = true>
++    IMMER_NODISCARD friend auto operator<(const B& a, T2&& b)
++        -> std::enable_if_t<!std::is_same<B, std::decay_t<T2>>::value,
++                            decltype(a.get() < b)>
++    {
++        return a.get() < b;
++    }
++
++    template <typename B, typename T2, std::enable_if_t<std::is_same<B, box>::value, bool> = true>
++    IMMER_NODISCARD friend auto operator==(T2&& b, const B& a)
++        -> std::enable_if_t<!std::is_same<B, std::decay_t<T2>>::value,
++                            decltype(a.get() == b)>
++    {
++        return a.get() == b;
++    }
++
++    template <typename B, typename T2, std::enable_if_t<std::is_same<B, box>::value, bool> = true>
++    IMMER_NODISCARD friend auto operator!=(T2&& b, const B& a)
++        -> std::enable_if_t<!std::is_same<B, std::decay_t<T2>>::value,
++                            decltype(a.get() != b)>
++    {
++        return a.get() != b;
++    }
++
++    template <typename B, typename T2, std::enable_if_t<std::is_same<B, box>::value, bool> = true>
++    IMMER_NODISCARD friend auto operator<(T2&& b, const B& a)
++        -> std::enable_if_t<!std::is_same<B, std::decay_t<T2>>::value,
++                            decltype(b < a.get())>
++    {
++        return b < a.get();
++    }
++};
+ 
+ } // namespace immer
+ 

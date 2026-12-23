@@ -2491,3 +2491,14 @@ category              = "devtools"
 kind                  = "builtin"
 upstream              = "3.3.1"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "immer"
+title                 = "immer"
+summary               = "persistent and immutable data structures (vector, map, set, box, atom) with structural sharing"
+summary_zh            = "持久化不可变数据结构（vector、map、set、box、atom），结构共享"
+homepage              = "https://github.com/arximboldi/immer"
+category              = "base"
+kind                  = "builtin"
+upstream              = "0.9.1"
+associate-maintainers = ["Sunrisepeak"]

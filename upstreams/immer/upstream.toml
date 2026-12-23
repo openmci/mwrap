@@ -1,0 +1,17 @@
+# Where modules/immer comes from. tools/check_repo.py checks the documents below.
+name     = "immer"
+version  = "0.9.1"
+license  = "BSL-1.0"
+source   = "https://github.com/arximboldi/immer/archive/refs/tags/v0.9.1.tar.gz"
+sha256   = "b18b92ba60ec3186dc36ef671d3c2ae542cbb63eb6dc0e258476c6111a67c971"
+provider = "compat.immer@0.9.1"
+
+[[document]]
+path   = "immer/LICENSE"
+source = "https://github.com/arximboldi/immer/blob/v0.9.1/LICENSE"
+sha256 = "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+
+[[document]]
+path   = "immer/README.rst"
+source = "https://github.com/arximboldi/immer/blob/v0.9.1/README.rst"
+sha256 = "a918a86c9929b2acbbd88639e02d8abb7a7a7371a78887f41d0a77743a44aadc"
