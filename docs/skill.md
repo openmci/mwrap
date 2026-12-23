@@ -81,7 +81,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - GUI and platform: `accesskit`, `glfw`, `godot_cpp`, `imgui`, `libinput`, `linenoise`, `ncurses`, `sdl3`, `slint`
 - Images: `basis_universal`, `giflib`, `lcms2`, `libavif`, `libexif`, `libjpeg_turbo`, `libpng`, `libqrencode`, `libspng`, `libtiff`, `libwebp`, `lodepng`, `nanosvg`, `pixman`, `qoi`, `stb`, `wuffs`
 - LLM infrastructure: `llamacpp`
-- Logging, testing and tooling: `capstone`, `libgit2`, `spdlog`, `tinycc`, `tree_sitter`
+- Logging, testing and tooling: `capstone`, `cxxopts`, `libgit2`, `spdlog`, `tinycc`, `tree_sitter`
 - Machine learning runtimes: `onnxruntime`
 - Mathematics and numerics: `eigen`, `gmp`, `kissfft`, `mpfr`, `openblas`, `pocketfft`
 - Memory and concurrency: `bdwgc`, `concurrentqueue`, `jemalloc`, `mimalloc`, `readerwriterqueue`, `rpmalloc`

@@ -1,0 +1,84 @@
+mwrap: the anonymous namespaces of cxxopts.hpp hold what its inline functions use (the quote strings, the
+parser patterns, the help formatter). A module unit cannot give an importer an entity with internal linkage, so
+each is `inline` with external linkage instead. No behaviour changes.
+
+--- a/include/cxxopts.hpp
++++ b/include/cxxopts.hpp
+@@ -352,10 +352,8 @@
+ 
+ namespace cxxopts {
+ 
+-namespace {
+-CXXOPTS_LINKONCE_CONST std::string LQUOTE("\'");
+-CXXOPTS_LINKONCE_CONST std::string RQUOTE("\'");
+-} // namespace
++inline const std::string LQUOTE("\'");
++inline const std::string RQUOTE("\'");
+ 
+ // GNU GCC with -Weffc++ will issue a warning regarding the upcoming class, we
+ // want to silence it: warning: base class 'class
+@@ -770,27 +768,24 @@
+ 
+ #else  // CXXOPTS_NO_REGEX
+ 
+-namespace {
+-CXXOPTS_LINKONCE
++inline
+ const char* const integer_pattern =
+   "(-)?(0x)?([0-9a-zA-Z]+)|((0x)?0)";
+-CXXOPTS_LINKONCE
++inline
+ const char* const truthy_pattern =
+   "(t|T)(rue)?|1";
+-CXXOPTS_LINKONCE
++inline
+ const char* const falsy_pattern =
+   "(f|F)(alse)?|0";
+-CXXOPTS_LINKONCE
++inline
+ const char* const option_pattern =
+   "--([[:alnum:]][-_[:alnum:]\\.]+)(=(.*))?|-([[:alnum:]].*)";
+-CXXOPTS_LINKONCE
++inline
+ const char* const option_specifier_pattern =
+   "([[:alnum:]][-_[:alnum:]\\.]*)(,[ ]*[[:alnum:]][-_[:alnum:]]*)*";
+-CXXOPTS_LINKONCE
++inline
+ const char* const option_specifier_separator_pattern = ", *";
+ 
+-} // namespace
+-
+ inline IntegerDesc SplitInteger(const std::string &text)
+ {
+   static const std::basic_regex<char> integer_matcher(integer_pattern);
+@@ -2127,10 +2122,10 @@
+   std::string m_group;
+ };
+ 
+-namespace {
+-constexpr std::size_t OPTION_LONGEST = 30;
+-constexpr std::size_t OPTION_DESC_GAP = 2;
++inline constexpr std::size_t OPTION_LONGEST = 30;
++inline constexpr std::size_t OPTION_DESC_GAP = 2;
+ 
++inline
+ String
+ format_option
+ (
+@@ -2177,6 +2172,7 @@
+   return result;
+ }
+ 
++inline
+ String
+ format_description
+ (
+@@ -2305,8 +2301,6 @@
+   return result;
+ }
+ 
+-} // namespace
+-
+ inline
+ void
+ Options::add_options

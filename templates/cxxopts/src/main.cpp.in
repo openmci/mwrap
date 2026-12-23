@@ -1,0 +1,31 @@
+// {{project.name}}: command-line parsing with cxxopts through import mcpplibs.mwrap.cxxopts.
+import std;
+import mcpplibs.mwrap.cxxopts;
+
+int main(int argc, char** argv) {
+    cxxopts::Options options("{{project.name}}", "greets the names given");
+    options.add_options()
+        ("h,help", "print this help")
+        ("v,verbose", "say what is done")
+        ("n,times", "how many times", cxxopts::value<int>()->default_value("1"), "N")
+        ("names", "whom to greet", cxxopts::value<std::vector<std::string>>());
+    options.parse_positional({"names"});
+    options.positional_help("[name...]");
+
+    try {
+        const auto result = options.parse(argc, argv);
+        if (result.count("help")) {
+            std::println("{}", options.help());
+            return 0;
+        }
+        const auto names = result.count("names") ? result["names"].as<std::vector<std::string>>()
+                                                 : std::vector<std::string>{"world"};
+        for (int i = 0; i < result["times"].as<int>(); ++i)
+            for (const auto& name : names) std::println("hello, {}", name);
+        if (result["verbose"].as<bool>()) std::println("greeted {} name(s)", names.size());
+    } catch (const cxxopts::exceptions::parsing& error) {
+        std::println("{}", error.what());
+        return 1;
+    }
+    return 0;
+}

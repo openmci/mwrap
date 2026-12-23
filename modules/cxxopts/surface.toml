@@ -1,0 +1,19 @@
+# The export audit (tools/surface.py check cxxopts).
+# The public API of cxxopts 3.3.1, <cxxopts.hpp>. cxxopts::values::detail and values::parser_tool are the
+# implementation. cxxopts::version has internal linkage (static constexpr): the module declares it again
+# in mcpplibs::mwrap::cxxopts.
+headers  = ["cxxopts-3.3.1/include/cxxopts.hpp"]
+include  = ["cxxopts-3.3.1/include"]
+prefixes = ["CXXOPTS_"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["cxxopts"]
+exclude-namespaces = ["cxxopts::values::detail", "cxxopts::values::parser_tool"]
+
+[skip]
+CXXOPTS_DIAGNOSTIC_POP = "the header's own warning pragmas, not an interface"
+CXXOPTS_DIAGNOSTIC_PUSH = "the header's own warning pragmas, not an interface"
+CXXOPTS_FALLTHROUGH = "how the header spells a specifier, an attribute or a cast for the compiler at hand, not an interface"
+CXXOPTS_IGNORE_WARNING = "the header's own warning pragmas, not an interface"
+CXXOPTS_NODISCARD = "how the header spells a specifier, an attribute or a cast for the compiler at hand, not an interface"
+CXXOPTS_RTTI_CAST = "how the header spells a specifier, an attribute or a cast for the compiler at hand, not an interface"

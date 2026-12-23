@@ -1,0 +1,3 @@
+[template]
+description  = "Command-line options with import mcpplibs.mwrap.cxxopts: flags, typed values, positionals and help"
+post_message = "Run `mcpp run -- --help`, or `mcpp run -- -v -n 3 one two`."

@@ -2480,3 +2480,14 @@ category              = "base"
 kind                  = "builtin"
 upstream              = "5.0.1"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "cxxopts"
+title                 = "cxxopts"
+summary               = "command-line option parsing with typed values, defaults and generated help, header only"
+summary_zh            = "命令行参数解析：带类型的取值、默认值与自动生成的帮助，只有头文件"
+homepage              = "https://github.com/jarro2783/cxxopts"
+category              = "devtools"
+kind                  = "builtin"
+upstream              = "3.3.1"
+associate-maintainers = ["Sunrisepeak"]
