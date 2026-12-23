@@ -1,0 +1,8 @@
+# The export audit (tools/surface.py check libgpiod).
+# <gpiod.h> is the one public header. It declares functions, opaque structures and enumerations; its only
+# macro is the include guard, so there is no macros unit.
+headers  = ["libgpiod-2.3.2/include/gpiod.h"]
+include  = ["libgpiod-2.3.2/include"]
+prefixes = ["gpiod_", "GPIOD_"]
+
+[skip]

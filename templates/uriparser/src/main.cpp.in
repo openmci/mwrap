@@ -1,0 +1,17 @@
+// {{project.name}}: URI handling through import mcpplibs.mwrap.uriparser.
+#include <cstdio>
+import mcpplibs.mwrap.uriparser;
+
+int main(int argc, char** argv) {
+    const char* text = argc > 1 ? argv[1] : "HTTP://Example.org/a/./b/../c?x=1";
+    UriUriA uri;
+    const char* error_at = nullptr;
+    if (uriParseSingleUriA(&uri, text, &error_at) != 0) {
+        std::printf("not a URI from: %s\n", error_at ? error_at : text);
+        return 1;
+    }
+    uriNormalizeSyntaxA(&uri);
+    char out[1024];
+    if (uriToStringA(out, &uri, sizeof out, nullptr) == 0) std::printf("%s\n", out);
+    uriFreeUriMembersA(&uri);
+}

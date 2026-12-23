@@ -1,0 +1,12 @@
+# Where modules/libnl comes from. tools/check_repo.py checks the documents below.
+name     = "libnl"
+version  = "3.12.0"
+license  = "LGPL-2.1-only"
+source   = "https://github.com/thom311/libnl/releases/download/libnl3_12_0/libnl-3.12.0.tar.gz"
+sha256   = "fc51ca7196f1a3f5fdf6ffd3864b50f4f9c02333be28be4eeca057e103c0dd18"
+provider = "compat.libnl@3.12.0"
+
+[[document]]
+path   = "libnl/COPYING"
+source = "https://github.com/thom311/libnl/blob/libnl3_12_0/COPYING"
+sha256 = "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"

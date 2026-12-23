@@ -1,0 +1,3 @@
+[template]
+description  = "MPFR with import mcpplibs.mwrap.mpfr: print pi to any number of digits"
+post_message = "Run `mcpp run -- 100`."

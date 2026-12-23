@@ -1,0 +1,17 @@
+# Where modules/libunwind comes from. tools/check_repo.py checks the documents below.
+name     = "libunwind"
+version  = "1.8.3"
+license  = "MIT"
+source   = "https://github.com/libunwind/libunwind/releases/download/v1.8.3/libunwind-1.8.3.tar.gz"
+sha256   = "be30d910e67f58d82e753231f1357f326a1a088acf126b21ff77e60aab19b90b"
+provider = "compat.libunwind@1.8.3"
+
+[[document]]
+path   = "libunwind/COPYING"
+source = "https://raw.githubusercontent.com/libunwind/libunwind/v1.8.3/COPYING"
+sha256 = "6a0dbbdaec2b3136b7bf045586f4212bdf74e7af688bf9dfe9154607cf5ec156"
+
+[[document]]
+path   = "libunwind/README"
+source = "https://raw.githubusercontent.com/libunwind/libunwind/v1.8.3/README"
+sha256 = "02bc2eb46811e401669d1920e1d3d79611419657a80bd754c93464408449697d"

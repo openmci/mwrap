@@ -1,0 +1,3 @@
+[template]
+description  = "libfuse with import mcpplibs.mwrap.libfuse: a filesystem with one file, hello"
+post_message = "Run `mcpp run -- -f <mountpoint>` (needs /dev/fuse and fusermount3 or root). Linux only."

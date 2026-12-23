@@ -1,0 +1,3 @@
+[template]
+description  = "An MQTT publisher with Paho's asynchronous client (MQTTAsync)"
+post_message = "Run: mcpp run -- tcp://localhost:1883 (an MQTT broker's address; without it the library's version is printed)"

@@ -1,0 +1,17 @@
+# Where modules/ngtcp2 comes from. tools/check_repo.py checks the documents below.
+name     = "ngtcp2"
+version  = "1.26.0"
+license  = "MIT"
+source   = "https://github.com/ngtcp2/ngtcp2/releases/download/v1.26.0/ngtcp2-1.26.0.tar.gz"
+sha256   = "85174d674e7f8fd911a827c6e483fd417b21b1f54d7853dac464cee446c8d35f"
+provider = "compat.ngtcp2@1.26.0"
+
+[[document]]
+path   = "ngtcp2/COPYING"
+source = "https://github.com/ngtcp2/ngtcp2/blob/v1.26.0/COPYING"
+sha256 = "542dd526d2ea23565f0571cc68df6f05ed11248a90ff0f32de19d8ba589db513"
+
+[[document]]
+path   = "ngtcp2/README.rst"
+source = "https://github.com/ngtcp2/ngtcp2/blob/v1.26.0/README.rst"
+sha256 = "32a40b43418b0e8c089ba17f0c1c052205d4f177267de2d1c2d7e27421c77bfd"

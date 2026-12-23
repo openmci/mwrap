@@ -1,0 +1,16 @@
+# compat.libcbor by itself, through its header.
+[package]
+name    = "libcbor-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.libcbor = "0.15.2"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

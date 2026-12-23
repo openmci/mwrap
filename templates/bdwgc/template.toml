@@ -1,0 +1,3 @@
+[template]
+description  = "Boehm GC with import mcpplibs.mwrap.bdwgc: allocate without freeing"
+post_message = "Run `mcpp run`."

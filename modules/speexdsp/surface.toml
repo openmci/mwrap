@@ -1,0 +1,8 @@
+# The export audit (tools/surface.py check speexdsp).
+# audit/ holds the generated speexdsp_config_types.h, as compat.speexdsp writes it: it declares
+# the spx_int*_t typedefs on Linux.
+headers  = ["speexdsp-1.2.1/include/speex/speexdsp_types.h", "speexdsp-1.2.1/include/speex/speex_resampler.h", "speexdsp-1.2.1/include/speex/speex_echo.h", "speexdsp-1.2.1/include/speex/speex_preprocess.h", "speexdsp-1.2.1/include/speex/speex_jitter.h", "speexdsp-1.2.1/include/speex/speex_buffer.h", "../../../modules/speexdsp/audit/speexdsp_config_types.h"]
+include  = ["speexdsp-1.2.1/include", "../../../modules/speexdsp/audit"]
+prefixes = ["speex_", "Speex", "SPEEX_", "spx_", "jitter_buffer_", "JitterBuffer", "_JitterBuffer", "JITTER_BUFFER_", "RESAMPLER_"]
+
+[skip]

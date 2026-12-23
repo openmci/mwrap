@@ -1,0 +1,20 @@
+// {{project.name}}: the expression given on the command line, compiled by libtcc and called.
+#include <cstdio>
+#include <cstdlib>
+#include <string>
+import mcpplibs.mwrap.tinycc;
+
+using namespace mcpplibs::mwrap::tinycc::macros;
+
+int main(int argc, char** argv) {
+    const std::string expression = argc > 1 ? argv[1] : "x * x + 1";
+    const int x = argc > 2 ? std::atoi(argv[2]) : 6;
+
+    TCCState* state = tcc_new();
+    tcc_set_output_type(state, TCC_OUTPUT_MEMORY);
+    const std::string source = "int f(int x) { return " + expression + "; }";
+    if (tcc_compile_string(state, source.c_str()) != 0 || tcc_relocate(state) != 0) return 1;
+    auto* f = reinterpret_cast<int (*)(int)>(tcc_get_symbol(state, "f"));
+    std::printf("f(%d) = %d\n", x, f(x));
+    tcc_delete(state);
+}

@@ -1,0 +1,16 @@
+# compat.uriparser by itself, through its header.
+[package]
+name    = "uriparser-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.uriparser = { version = "1.0.3", patches = ["../../patches/0001-std-headers-with-cpp-linkage.patch"], patch_root = "uriparser-1.0.3" }
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

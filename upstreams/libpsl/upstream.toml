@@ -1,0 +1,22 @@
+# Where modules/libpsl comes from. tools/check_repo.py checks the documents below.
+name     = "libpsl"
+version  = "0.23.3"
+license  = "MIT AND BSD-3-Clause AND MPL-2.0"
+source   = "https://github.com/rockdaboot/libpsl/releases/download/0.23.3/libpsl-0.23.3.tar.gz"
+sha256   = "93941f85a1e7bd593fa94f299233cb5dfc91cd144fd9a78a6ceb75001c5b03be"
+provider = "compat.libpsl@0.23.3"
+
+[[document]]
+path   = "libpsl/LICENSE"
+source = "https://raw.githubusercontent.com/rockdaboot/libpsl/0.23.3/LICENSE"
+sha256 = "e7c9f0d8498d28a360a7e8293ea70fd7bd952955b636938322c13d60a03b5a45"
+
+[[document]]
+path   = "libpsl/src/LICENSE.chromium"
+source = "https://raw.githubusercontent.com/rockdaboot/libpsl/0.23.3/src/LICENSE.chromium"
+sha256 = "1d7f52747a9169751cdf2641a8299c0098e9ecdf9429296ffd55bdb14c9ed5b3"
+
+[[document]]
+path   = "libpsl/README.md"
+source = "https://raw.githubusercontent.com/rockdaboot/libpsl/0.23.3/README.md"
+sha256 = "fa30206cf2a1675f28846a02659cb3d4259c07ceb18da5eaa6a3113e6fb0e1c5"

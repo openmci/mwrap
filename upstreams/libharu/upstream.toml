@@ -1,0 +1,17 @@
+# Where modules/libharu comes from. tools/check_repo.py checks the documents below.
+name     = "libHaru"
+version  = "2.4.6"
+license  = "Zlib"
+source   = "https://github.com/libharu/libharu/archive/refs/tags/v2.4.6.tar.gz"
+sha256   = "ec8f327520d1d354ce58b5d2af75b64f380cddc522437c169463b39760921348"
+provider = "compat.libharu@2.4.6"
+
+[[document]]
+path   = "libharu/LICENSE"
+source = "https://github.com/libharu/libharu/blob/v2.4.6/LICENSE"
+sha256 = "860e4e6f467a9c02298e36382a581a2fa31b2d1e7755da08f8cc0f2036b6857d"
+
+[[document]]
+path   = "libharu/README.md"
+source = "https://github.com/libharu/libharu/blob/v2.4.6/README.md"
+sha256 = "f8dc32ff27ceac31264dc9169b79a69c4e65ab7f233f0e7aa49f02153150c506"

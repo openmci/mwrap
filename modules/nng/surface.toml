@@ -1,0 +1,20 @@
+# The export audit (tools/surface.py check nng).
+# nng.h and http.h. args.h is not part of the module: it defines nng_args_parse in the header, so one unit of
+# the program includes it.
+headers  = ["nng-2.1.0/include/nng/nng.h", "nng-2.1.0/include/nng/http.h"]
+include  = ["nng-2.1.0/include"]
+prefixes = [""]
+
+[skip]
+NNG_DECL = "the import and visibility attribute of the declarations, not an interface"
+NNG_DEPRECATED = "annotates the header's own deprecated declarations"
+nng_ctx_set = "declared by the header and defined by no source of 2.1.0"
+nng_dialer_get_uint64 = "declared by the header and defined by no source of 2.1.0"
+nng_dialer_set_uint64 = "declared by the header and defined by no source of 2.1.0"
+nng_http_server_set_error_file = "declared by the header and defined by no source of 2.1.0"
+nng_listener_get_uint64 = "declared by the header and defined by no source of 2.1.0"
+nng_listener_set_uint64 = "declared by the header and defined by no source of 2.1.0"
+nng_stream_dialer_get_uint64 = "declared by the header and defined by no source of 2.1.0"
+nng_stream_dialer_set_uint64 = "declared by the header and defined by no source of 2.1.0"
+nng_stream_listener_get_uint64 = "declared by the header and defined by no source of 2.1.0"
+nng_stream_listener_set_uint64 = "declared by the header and defined by no source of 2.1.0"

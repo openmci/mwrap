@@ -1,0 +1,14 @@
+# compat.libpg_query with compat.libpq, from this repository (docs/collection.md, "compat descriptors").
+[package]
+name    = "libpg_query-compat-tests"
+version = "0.0.0"
+
+[indices]
+compat = { path = "../../../../mcpp/index" }
+
+[dependencies]
+compat.libpg_query = "18.1.0"
+compat.libpq       = "19.0"
+
+[test]
+discover = ["*.cpp"]

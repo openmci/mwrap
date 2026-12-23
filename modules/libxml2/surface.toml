@@ -1,0 +1,15 @@
+# The export audit (tools/surface.py check libxml2).
+# Every name of the public headers is audited (prefixes holds the empty string). audit/libxml/xmlversion.h
+# is the header compat.libxml2 generates, as the Linux build reads it.
+headers  = ["libxml2-2.15.4/include/libxml/c14n.h", "libxml2-2.15.4/include/libxml/catalog.h", "libxml2-2.15.4/include/libxml/chvalid.h", "libxml2-2.15.4/include/libxml/debugXML.h", "libxml2-2.15.4/include/libxml/dict.h", "libxml2-2.15.4/include/libxml/encoding.h", "libxml2-2.15.4/include/libxml/entities.h", "libxml2-2.15.4/include/libxml/globals.h", "libxml2-2.15.4/include/libxml/hash.h", "libxml2-2.15.4/include/libxml/HTMLparser.h", "libxml2-2.15.4/include/libxml/HTMLtree.h", "libxml2-2.15.4/include/libxml/list.h", "libxml2-2.15.4/include/libxml/nanohttp.h", "libxml2-2.15.4/include/libxml/parser.h", "libxml2-2.15.4/include/libxml/parserInternals.h", "libxml2-2.15.4/include/libxml/pattern.h", "libxml2-2.15.4/include/libxml/relaxng.h", "libxml2-2.15.4/include/libxml/SAX2.h", "libxml2-2.15.4/include/libxml/schemasInternals.h", "libxml2-2.15.4/include/libxml/schematron.h", "libxml2-2.15.4/include/libxml/threads.h", "libxml2-2.15.4/include/libxml/tree.h", "libxml2-2.15.4/include/libxml/uri.h", "libxml2-2.15.4/include/libxml/valid.h", "libxml2-2.15.4/include/libxml/xinclude.h", "libxml2-2.15.4/include/libxml/xlink.h", "libxml2-2.15.4/include/libxml/xmlautomata.h", "libxml2-2.15.4/include/libxml/xmlerror.h", "libxml2-2.15.4/include/libxml/xmlexports.h", "libxml2-2.15.4/include/libxml/xmlIO.h", "libxml2-2.15.4/include/libxml/xmlmemory.h", "libxml2-2.15.4/include/libxml/xmlmodule.h", "libxml2-2.15.4/include/libxml/xmlreader.h", "libxml2-2.15.4/include/libxml/xmlregexp.h", "libxml2-2.15.4/include/libxml/xmlsave.h", "libxml2-2.15.4/include/libxml/xmlschemas.h", "libxml2-2.15.4/include/libxml/xmlschemastypes.h", "libxml2-2.15.4/include/libxml/xmlstring.h", "libxml2-2.15.4/include/libxml/xmlunicode.h", "libxml2-2.15.4/include/libxml/xmlwriter.h", "libxml2-2.15.4/include/libxml/xpath.h", "libxml2-2.15.4/include/libxml/xpathInternals.h", "libxml2-2.15.4/include/libxml/xpointer.h", "../../../modules/libxml2/audit/libxml/xmlversion.h"]
+include  = ["libxml2-2.15.4/include", "../../../modules/libxml2/audit"]
+prefixes = [""]
+defines  = ["LIBXML_STATIC"]
+
+[skip]
+LIBXML_ATTR_ALLOC_SIZE = "an attribute upstream puts on its own declarations, which the exported names keep"
+LIBXML_ATTR_FORMAT = "an attribute upstream puts on its own declarations, which the exported names keep"
+LIBXML_DLL_IMPORT = "the linkage of upstream's own declarations of global variables"
+XMLPUBVAR = "the linkage of upstream's own declarations of global variables"
+XML_DEPRECATED = "an attribute upstream puts on its own declarations, which the exported names keep"
+XML_DEPRECATED_MEMBER = "an attribute upstream puts on its own declarations, which the exported names keep"

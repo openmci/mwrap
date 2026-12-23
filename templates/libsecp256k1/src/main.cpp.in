@@ -1,0 +1,23 @@
+// {{project.name}}: a BIP 340 signature through import mcpplibs.mwrap.libsecp256k1. The secret key here is
+// fixed for the example: a real one comes from the system's random source.
+#include <cstdio>
+import mcpplibs.mwrap.libsecp256k1;
+
+namespace macros = mcpplibs::mwrap::libsecp256k1::macros;
+
+int main() {
+    secp256k1_context* ctx = secp256k1_context_create(macros::SECP256K1_CONTEXT_NONE);
+    const unsigned char key[32] = {1}, message[32] = {2};
+    secp256k1_keypair keypair;
+    unsigned char signature[64];
+    secp256k1_xonly_pubkey pubkey;
+    if (!secp256k1_keypair_create(ctx, &keypair, key)
+        || !secp256k1_schnorrsig_sign32(ctx, signature, message, &keypair, nullptr)
+        || !secp256k1_keypair_xonly_pub(ctx, &pubkey, nullptr, &keypair))
+        return 1;
+    for (const unsigned char byte : signature) std::printf("%02x", byte);
+    const int valid = secp256k1_schnorrsig_verify(ctx, signature, message, sizeof message, &pubkey);
+    std::printf("\nsignature %s\n", valid ? "verifies" : "does not verify");
+    secp256k1_context_destroy(ctx);
+    return valid ? 0 : 1;
+}

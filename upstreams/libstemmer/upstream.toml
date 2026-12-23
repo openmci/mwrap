@@ -1,0 +1,17 @@
+# Where modules/libstemmer comes from. tools/check_repo.py checks the documents below.
+name     = "libstemmer (Snowball)"
+version  = "3.2.1"
+license  = "BSD-3-Clause"
+source   = "https://snowballstem.org/dist/libstemmer_c-3.2.1.tar.gz"
+sha256   = "15f082325f4a9aa5402eaa4af4a97edcac2b5afe96267dde42797de3fc2949e3"
+provider = "compat.libstemmer@3.2.1"
+
+[[document]]
+path   = "libstemmer/COPYING"
+source = "https://raw.githubusercontent.com/snowballstem/snowball/v3.2.1/COPYING"
+sha256 = "880802872ce34f313df826e96131b1b147dcfa09c76fc82129f25503a922a678"
+
+[[document]]
+path   = "libstemmer/README"
+source = "https://raw.githubusercontent.com/snowballstem/snowball/v3.2.1/doc/libstemmer_c_README"
+sha256 = "c303092285c492833a21a7436b6910ca4e07b93c75624d162c452f5940cec1ba"

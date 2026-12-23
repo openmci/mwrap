@@ -1,0 +1,22 @@
+# Where modules/libiconv comes from. tools/check_repo.py checks the documents below.
+name     = "GNU libiconv"
+version  = "1.19.1"
+license  = "LGPL-2.1-or-later"
+source   = "https://ftp.gnu.org/gnu/libiconv/libiconv-1.19.1.tar.gz"
+sha256   = "9a06844846d664d7122161700c10a64480d7c7bcead3091925a785b38c91edab"
+provider = "compat.libiconv@1.19.1"
+
+[[document]]
+path   = "libiconv/COPYING.LIB"
+source = "https://ftp.gnu.org/gnu/libiconv/libiconv-1.19.1.tar.gz"
+sha256 = "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95"
+
+[[document]]
+path   = "libiconv/README"
+source = "https://ftp.gnu.org/gnu/libiconv/libiconv-1.19.1.tar.gz"
+sha256 = "ff0400ffb0c3dace1a64012f4125f292a3fef58c5b8486c7f9ba0c01a0637f3c"
+
+[[document]]
+path   = "libiconv/AUTHORS"
+source = "https://ftp.gnu.org/gnu/libiconv/libiconv-1.19.1.tar.gz"
+sha256 = "ed10ef2a01effb12849006d43262ffde5cf72a7d5423bbc8aa66fc6959774c0c"

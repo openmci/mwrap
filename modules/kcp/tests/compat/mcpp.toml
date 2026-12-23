@@ -1,0 +1,16 @@
+# compat.kcp by itself, through its header.
+[package]
+name    = "kcp-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.kcp = "2.1.1"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

@@ -1,0 +1,31 @@
+// {{project.name}}: a wasm module through import mcpplibs.mwrap.wamr.
+#include <cstdint>
+#include <cstdio>
+import mcpplibs.mwrap.wamr;
+
+// (func (export "add") (param i32 i32) (result i32) local.get 0 local.get 1 i32.add)
+static std::uint8_t wasm[] = {0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00, 0x01, 0x07, 0x01, 0x60, 0x02,
+                              0x7f, 0x7f, 0x01, 0x7f, 0x03, 0x02, 0x01, 0x00, 0x07, 0x07, 0x01, 0x03, 0x61,
+                              0x64, 0x64, 0x00, 0x00, 0x0a, 0x09, 0x01, 0x07, 0x00, 0x20, 0x00, 0x20, 0x01,
+                              0x6a, 0x0b};
+
+int main() {
+    if (!wasm_runtime_init()) return 1;
+    char error[128] = {};
+    wasm_module_t code = wasm_runtime_load(wasm, sizeof wasm, error, sizeof error);
+    wasm_module_inst_t instance =
+        code == nullptr ? nullptr : wasm_runtime_instantiate(code, 8192, 0, error, sizeof error);
+    if (instance == nullptr) {
+        std::fprintf(stderr, "%s\n", error);
+        return 1;
+    }
+    wasm_exec_env_t env = wasm_runtime_create_exec_env(instance, 8192);
+    std::uint32_t arguments[2] = {2, 3};
+    const bool ok = wasm_runtime_call_wasm(env, wasm_runtime_lookup_function(instance, "add"), 2, arguments);
+    if (ok) std::printf("add(2, 3) = %u\n", arguments[0]);
+    wasm_runtime_destroy_exec_env(env);
+    wasm_runtime_deinstantiate(instance);
+    wasm_runtime_unload(code);
+    wasm_runtime_destroy();
+    return ok ? 0 : 1;
+}

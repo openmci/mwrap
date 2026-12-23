@@ -1,0 +1,15 @@
+# The export audit (tools/surface.py check libfuse).
+# audit/libfuse_config.h is the one compat.libfuse writes. The API level is FUSE_USE_VERSION 318, the one
+# the module is built with. extra: two structures the headers declare without a definition or prefix.
+headers  = ["fuse-3.18.3/include/fuse.h", "fuse-3.18.3/include/fuse_common.h", "fuse-3.18.3/include/fuse_lowlevel.h", "fuse-3.18.3/include/fuse_opt.h", "fuse-3.18.3/include/cuse_lowlevel.h", "fuse-3.18.3/include/fuse_log.h", "../../../modules/libfuse/audit/libfuse-audit-root.h"]
+include  = ["fuse-3.18.3/include", "../../../modules/libfuse/audit"]
+prefixes = ["fuse_", "FUSE_", "cuse_", "CUSE_", "libfuse_", "_fuse"]
+defines  = ["FUSE_USE_VERSION=318", "_FILE_OFFSET_BITS=64"]
+extra    = ["fuse", "fuse_loop_config"]
+
+[skip]
+fuse_main_fn = "static inline body of the macro of the same name without _fn; the module gives that one as mcpplibs::mwrap::libfuse::macros::fuse_main"
+fuse_main_real = "static inline that only logs that it is libfuse's internal function: use fuse_main"
+fuse_new_fn = "static inline body of the macro of the same name without _fn; the module gives that one as mcpplibs::mwrap::libfuse::macros::fuse_new"
+fuse_session_custom_io = "static inline (internal linkage, not exportable); adapted as mcpplibs::mwrap::libfuse::macros::fuse_session_custom_io"
+fuse_session_new_fn = "static inline body of the macro of the same name without _fn; the module gives that one as mcpplibs::mwrap::libfuse::macros::fuse_session_new"

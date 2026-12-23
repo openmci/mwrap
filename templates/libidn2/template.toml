@@ -1,0 +1,3 @@
+[template]
+description  = "libidn2 with import mcpplibs.mwrap.libidn2: print a domain name's ASCII form"
+post_message = "Run `mcpp run -- <domain>`."

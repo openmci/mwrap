@@ -1,0 +1,17 @@
+# Where modules/wamr comes from. tools/check_repo.py checks the documents below.
+name     = "WebAssembly Micro Runtime"
+version  = "2.4.5"
+license  = "Apache-2.0 WITH LLVM-exception"
+source   = "https://github.com/bytecodealliance/wasm-micro-runtime/archive/refs/tags/WAMR-2.4.5.tar.gz"
+sha256   = "1ab09d51099f276ca4a1d6629f6b589aab2bd0caa01445e05031a4bed22c199b"
+provider = "compat.wamr@2.4.5"
+
+[[document]]
+path   = "wamr/LICENSE"
+source = "https://github.com/bytecodealliance/wasm-micro-runtime/blob/WAMR-2.4.5/LICENSE"
+sha256 = "0a274df3755e61b169266fba62d842489378bc9a6e9a63fe24f02ee6f5de419f"
+
+[[document]]
+path   = "wamr/README.md"
+source = "https://github.com/bytecodealliance/wasm-micro-runtime/blob/WAMR-2.4.5/README.md"
+sha256 = "610030910be92a2d3938a296d2da115751aff572cbd17b31464440d7dcee2f31"

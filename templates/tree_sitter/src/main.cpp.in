@@ -1,0 +1,21 @@
+// {{project.name}}: the syntax tree of a JSON text. The grammar (src/grammar/) is compiled with the program.
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <string_view>
+import mcpplibs.mwrap.tree_sitter;
+
+extern "C" const TSLanguage* tree_sitter_json(void);
+
+int main(int argc, char** argv) {
+    const std::string_view text = argc > 1 ? argv[1] : R"({"library": "tree_sitter", "works": true})";
+    TSParser* parser = ts_parser_new();
+    if (!ts_parser_set_language(parser, tree_sitter_json())) return 1;
+    TSTree* tree = ts_parser_parse_string(parser, nullptr, text.data(), static_cast<std::uint32_t>(text.size()));
+    const TSNode root = ts_tree_root_node(tree);
+    char* shape = ts_node_string(root);
+    std::printf("%s\n%s\n", shape, ts_node_has_error(root) ? "the text has errors" : "the text parses");
+    std::free(shape);
+    ts_tree_delete(tree);
+    ts_parser_delete(parser);
+}

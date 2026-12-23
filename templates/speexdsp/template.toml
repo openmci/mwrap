@@ -1,0 +1,3 @@
+[template]
+description  = "SpeexDSP with import mcpplibs.mwrap.speexdsp: a tone from 8 kHz to 48 kHz"
+post_message = "Run `mcpp run`."

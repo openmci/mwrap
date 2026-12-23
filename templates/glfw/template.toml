@@ -1,0 +1,3 @@
+[template]
+description  = "GLFW with import mcpplibs.mwrap.glfw: open a window, or report the monitors where there is no display"
+post_message = "Run `mcpp run`. Without a display it uses GLFW's null platform."

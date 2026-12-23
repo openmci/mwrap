@@ -1,0 +1,17 @@
+# Where modules/libsrtp comes from. tools/check_repo.py checks the documents below.
+name     = "libSRTP"
+version  = "2.8.3"
+license  = "BSD-3-Clause"
+source   = "https://github.com/cisco/libsrtp/archive/refs/tags/v2.8.3.tar.gz"
+sha256   = "dd658603493bfca0c66acee174c9655083a267f56f69d92a9d931300eb21b059"
+provider = "compat.libsrtp@2.8.3"
+
+[[document]]
+path   = "libsrtp/LICENSE"
+source = "https://github.com/cisco/libsrtp/blob/v2.8.3/LICENSE"
+sha256 = "8e19d42a1eec9561f3f347253ddf2e385c55f392f025bb0fd41b88dbf38db5ae"
+
+[[document]]
+path   = "libsrtp/README.md"
+source = "https://github.com/cisco/libsrtp/blob/v2.8.3/README.md"
+sha256 = "62b2d8688ecdd6782c2eedac738ac6ba0b77593dadbad9b01e1f92618d3ef25f"

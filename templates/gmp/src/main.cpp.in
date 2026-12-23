@@ -1,0 +1,14 @@
+// {{project.name}}: arbitrary-precision integers through import mcpplibs.mwrap.gmp.
+#include <cstdlib>
+import mcpplibs.mwrap.gmp;
+
+using namespace mcpplibs::mwrap::gmp::macros;
+
+int main(int argc, char** argv) {
+    const unsigned long n = argc > 1 ? std::strtoul(argv[1], nullptr, 10) : 100;
+    mpz_t factorial;
+    mpz_init(factorial);
+    mpz_fac_ui(factorial, n);
+    gmp_printf("%lu! = %Zd\n", n, factorial);
+    mpz_clear(factorial);
+}

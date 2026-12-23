@@ -1,0 +1,27 @@
+# Where modules/libbpf comes from. tools/check_repo.py checks the documents below.
+name     = "libbpf"
+version  = "1.8.0"
+license  = "LGPL-2.1-only OR BSD-2-Clause"
+source   = "https://github.com/libbpf/libbpf/archive/refs/tags/v1.8.0.tar.gz"
+sha256   = "b7a1e685f90f6a63ead0dd85d053694b222975da8d09c1a966041cff6f0055ff"
+provider = "compat.libbpf@1.8.0"
+
+[[document]]
+path   = "libbpf/LICENSE"
+source = "https://github.com/libbpf/libbpf/blob/v1.8.0/LICENSE"
+sha256 = "270472dd1702129178b8442e21804128d29d4cb7cfa3b8fea3ef4156b1a47c9d"
+
+[[document]]
+path   = "libbpf/LICENSE.BSD-2-Clause"
+source = "https://github.com/libbpf/libbpf/blob/v1.8.0/LICENSE.BSD-2-Clause"
+sha256 = "e1638b9a0c68ca90fad3df1d6b4e430804d2fbdc15e58d02cffddfae38953bbf"
+
+[[document]]
+path   = "libbpf/LICENSE.LGPL-2.1-only"
+source = "https://github.com/libbpf/libbpf/blob/v1.8.0/LICENSE.LGPL-2.1-only"
+sha256 = "fe482a156acd576ecc147de2b0bee8e97b7adb461afb11efaf4022b9e8e9a229"
+
+[[document]]
+path   = "libbpf/README.md"
+source = "https://github.com/libbpf/libbpf/blob/v1.8.0/README.md"
+sha256 = "185248a3d3052b3da990f2d2ef1990bc333054e512b983322f33731734cdb4e9"

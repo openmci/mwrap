@@ -1,0 +1,15 @@
+// {{project.name}}: correctly rounded arithmetic through import mcpplibs.mwrap.mpfr.
+#include <cstdlib>
+import mcpplibs.mwrap.mpfr;
+
+using namespace mcpplibs::mwrap::mpfr::macros;
+
+int main(int argc, char** argv) {
+    const long digits = argc > 1 ? std::strtol(argv[1], nullptr, 10) : 50;
+    mpfr_t pi;
+    mpfr_init2(pi, digits * 4 + 16);
+    mpfr_const_pi(pi, MPFR_RNDN);
+    mpfr_printf("%.*Rf\n", static_cast<int>(digits), pi);
+    mpfr_clear(pi);
+    mpfr_free_cache();
+}

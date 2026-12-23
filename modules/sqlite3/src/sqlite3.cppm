@@ -195,9 +195,13 @@ export using ::sqlite3_msize;
 export using ::sqlite3_mutex_alloc;
 export using ::sqlite3_mutex_enter;
 export using ::sqlite3_mutex_free;
+#ifndef NDEBUG  // sqlite3.h declares it only then
 export using ::sqlite3_mutex_held;
+#endif
 export using ::sqlite3_mutex_leave;
+#ifndef NDEBUG
 export using ::sqlite3_mutex_notheld;
+#endif
 export using ::sqlite3_mutex_try;
 export using ::sqlite3_next_stmt;
 export using ::sqlite3_open;

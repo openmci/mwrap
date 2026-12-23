@@ -1,0 +1,17 @@
+# Where modules/speexdsp comes from. tools/check_repo.py checks the documents below.
+name     = "SpeexDSP"
+version  = "1.2.1"
+license  = "BSD-3-Clause"
+source   = "https://downloads.xiph.org/releases/speex/speexdsp-1.2.1.tar.gz"
+sha256   = "8c777343e4a6399569c72abc38a95b24db56882c83dbdb6c6424a5f4aeb54d3d"
+provider = "compat.speexdsp@1.2.1"
+
+[[document]]
+path   = "speexdsp/COPYING"
+source = "https://gitlab.xiph.org/xiph/speexdsp/-/blob/SpeexDSP-1.2.1/COPYING"
+sha256 = "2654a4264b2bfe298dedc508748d140111840c315cc8eb646a3a68c13fa75b01"
+
+[[document]]
+path   = "speexdsp/README"
+source = "https://gitlab.xiph.org/xiph/speexdsp/-/blob/SpeexDSP-1.2.1/README"
+sha256 = "446f5683eaed88e73c4dc881898b46ee0cc5cba78b92b1b3dfcd3148d802a2de"

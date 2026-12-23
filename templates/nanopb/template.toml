@@ -1,0 +1,3 @@
+[template]
+description  = "nanopb with import mcpplibs.mwrap.nanopb: encode and decode a message"
+post_message = "Run `mcpp run`."

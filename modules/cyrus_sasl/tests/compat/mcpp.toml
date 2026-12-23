@@ -1,0 +1,16 @@
+# compat.cyrus-sasl by itself, through its headers.
+[package]
+name    = "cyrus-sasl-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.cyrus-sasl = "2.1.28"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

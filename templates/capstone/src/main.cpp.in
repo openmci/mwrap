@@ -1,0 +1,26 @@
+// {{project.name}}: x86-64 machine code, given as hexadecimal bytes, disassembled with Capstone.
+#include <cstddef>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <vector>
+import mcpplibs.mwrap.capstone;
+
+int main(int argc, char** argv) {
+    std::vector<std::uint8_t> code{0x55, 0x48, 0x89, 0xe5, 0xc3};
+    if (argc > 1) {
+        code.clear();
+        for (int i = 1; i < argc; ++i)
+            code.push_back(static_cast<std::uint8_t>(std::strtoul(argv[i], nullptr, 16)));
+    }
+    csh handle;
+    if (cs_open(CS_ARCH_X86, CS_MODE_64, &handle) != CS_ERR_OK) return 1;
+    cs_insn* insns = nullptr;
+    const std::size_t count = cs_disasm(handle, code.data(), code.size(), 0x1000, 0, &insns);
+    for (std::size_t i = 0; i < count; ++i)
+        std::printf("0x%llx  %s %s\n", static_cast<unsigned long long>(insns[i].address), insns[i].mnemonic,
+                    insns[i].op_str);
+    cs_free(insns, count);
+    cs_close(&handle);
+    std::printf("capstone: %zu instructions\n", count);
+}

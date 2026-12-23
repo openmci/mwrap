@@ -1,0 +1,39 @@
+// {{project.name}}: rabbitmq-c through import mcpplibs.mwrap.rabbitmq_c. With AMQP_URL set
+// (amqp://user:password@host/vhost) it logs in and publishes to the queue "hello"; without it, it shows how
+// the default URL is read, so it runs without a broker.
+#include <cstdlib>
+#include <iostream>
+#include <string>
+import mcpplibs.mwrap.rabbitmq_c;
+
+namespace macros = mcpplibs::mwrap::rabbitmq_c::macros;
+
+int main() {
+    const char* variable = std::getenv("AMQP_URL");
+    std::string url = variable ? variable : "amqp://guest:guest@localhost/";
+    amqp_connection_info info{};
+    amqp_default_connection_info(&info);
+    if (amqp_parse_url(url.data(), &info) != AMQP_STATUS_OK) return 1;
+    std::cout << "rabbitmq-c " << amqp_version() << ": " << info.user << " at " << info.host << ':' << info.port
+              << ", vhost " << info.vhost << '\n';
+    if (!variable) return 0;
+
+    amqp_connection_state_t connection = amqp_new_connection();
+    amqp_socket_t* socket = amqp_tcp_socket_new(connection);
+    int status = amqp_socket_open(socket, info.host, info.port);
+    if (status == AMQP_STATUS_OK) {
+        amqp_rpc_reply_t reply = amqp_login(connection, info.vhost, 0, 131072, 0, AMQP_SASL_METHOD_PLAIN,
+                                            info.user, info.password);
+        if (reply.reply_type == AMQP_RESPONSE_NORMAL) {
+            amqp_channel_open(connection, 1);
+            status = amqp_basic_publish(connection, 1, amqp_empty_bytes, amqp_cstring_bytes("hello"), 0, 0,
+                                        nullptr, amqp_cstring_bytes("hello from {{project.name}}"));
+            amqp_connection_close(connection, macros::AMQP_REPLY_SUCCESS);
+        } else {
+            status = reply.library_error;
+        }
+    }
+    std::cout << amqp_error_string2(status) << '\n';
+    amqp_destroy_connection(connection);
+    return status == AMQP_STATUS_OK ? 0 : 1;
+}

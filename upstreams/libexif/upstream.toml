@@ -1,0 +1,17 @@
+# Where modules/libexif comes from. tools/check_repo.py checks the documents below.
+name     = "libexif"
+version  = "0.6.26"
+license  = "LGPL-2.0-or-later"
+source   = "https://github.com/libexif/libexif/releases/download/v0.6.26/libexif-0.6.26.tar.gz"
+sha256   = "985d04b8d361fe85acc9a95b949e0bfc4b8b979adace559a6fbdc528be7ec9e5"
+provider = "compat.libexif@0.6.26"
+
+[[document]]
+path   = "libexif/COPYING"
+source = "https://raw.githubusercontent.com/libexif/libexif/v0.6.26/COPYING"
+sha256 = "36b6d3fa47916943fd5fec313c584784946047ec1337a78b440e5992cb595f89"
+
+[[document]]
+path   = "libexif/README"
+source = "https://raw.githubusercontent.com/libexif/libexif/v0.6.26/README"
+sha256 = "cf4073dbfe3013cdba2aa48d9f840d2fc6d0e1da7097fb25abcebb7d9182207c"

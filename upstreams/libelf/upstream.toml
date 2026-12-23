@@ -1,0 +1,17 @@
+# Where modules/libelf comes from. tools/check_repo.py checks the documents below.
+name     = "libelf"
+version  = "0.197"
+license  = "LGPL-3.0-or-later"
+source   = "https://sourceware.org/elfutils/ftp/0.197/elfutils-0.197.tar.bz2"
+sha256   = "1fdf525f22dcf796d99a99ba3ea00a1f7b1ae5421bc62e8443a708920b99b904"
+provider = "compat.libelf@0.197"
+
+[[document]]
+path   = "libelf/COPYING-LGPLV3"
+source = "https://sourceware.org/git/?p=elfutils.git;a=blob_plain;f=COPYING-LGPLV3;hb=elfutils-0.197"
+sha256 = "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+
+[[document]]
+path   = "libelf/README"
+source = "https://sourceware.org/git/?p=elfutils.git;a=blob_plain;f=README;hb=elfutils-0.197"
+sha256 = "57cbd369cc5131df619fb7cdd21e8e777f1c2ec28f4a08ce062786d14c46eb17"

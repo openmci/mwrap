@@ -1,0 +1,3 @@
+[template]
+description  = "Write a tone as WAV and FLAC with libsndfile and read it back"
+post_message = "Run `mcpp run`: it writes tone.wav and tone.flac in the current directory."

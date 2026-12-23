@@ -1,0 +1,19 @@
+// {{project.name}}: QUIC transport parameters through import mcpplibs.mwrap.ngtcp2.
+#include <cstddef>
+#include <cstdint>
+#include <cstdio>
+import mcpplibs.mwrap.ngtcp2;
+
+namespace macros = mcpplibs::mwrap::ngtcp2::macros;
+
+int main() {
+    ngtcp2_transport_params params;
+    macros::ngtcp2_transport_params_default(&params);
+    params.initial_max_data = 1 << 20;
+    params.initial_max_streams_bidi = 100;
+    std::uint8_t wire[256];
+    const ngtcp2_ssize size = macros::ngtcp2_transport_params_encode(wire, sizeof wire, &params);
+    if (size < 0) return 1;
+    std::printf("ngtcp2 %s: transport parameters in %td bytes\n", ngtcp2_version(0)->version_str,
+                static_cast<std::ptrdiff_t>(size));
+}

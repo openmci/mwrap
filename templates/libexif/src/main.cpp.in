@@ -1,0 +1,24 @@
+// {{project.name}}: the EXIF data of an image through import mcpplibs.mwrap.libexif.
+#include <cstdio>
+import mcpplibs.mwrap.libexif;
+
+int main(int argc, char** argv) {
+    if (argc < 2) {
+        std::printf("usage: <photo.jpg>\n");
+        return 0;
+    }
+    ExifData* data = exif_data_new_from_file(argv[1]);
+    if (data == nullptr) {
+        std::printf("%s: no EXIF data\n", argv[1]);
+        return 1;
+    }
+    for (int i = 0; i < EXIF_IFD_COUNT; ++i) {
+        ExifIfd ifd = static_cast<ExifIfd>(i);
+        exif_content_foreach_entry(data->ifd[i], [](ExifEntry* entry, void* in) {
+            char value[256]{};
+            std::printf("%s: %s\n", exif_tag_get_name_in_ifd(entry->tag, *static_cast<ExifIfd*>(in)),
+                        exif_entry_get_value(entry, value, sizeof value));
+        }, &ifd);
+    }
+    exif_data_unref(data);
+}

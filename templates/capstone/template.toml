@@ -1,0 +1,3 @@
+[template]
+description  = "Capstone with import mcpplibs.mwrap.capstone: disassemble bytes given in hexadecimal"
+post_message = "Run `mcpp run -- 55 48 89 e5 c3`."

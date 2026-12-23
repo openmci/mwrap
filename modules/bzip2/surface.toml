@@ -1,0 +1,8 @@
+# The export audit (tools/surface.py check bzip2).
+headers  = ["bzip2-1.0.8/bzlib.h"]
+include  = ["bzip2-1.0.8"]
+prefixes = ["BZ2_", "BZ_", "bz_", "BZFILE"]
+
+[skip]
+BZ_API = "a declaration helper of bzlib.h (calling convention and linkage)"
+BZ_EXTERN = "a declaration helper of bzlib.h (calling convention and linkage)"

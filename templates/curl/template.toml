@@ -1,0 +1,3 @@
+[template]
+description  = "libcurl with import mcpplibs.mwrap.curl: fetch the URL given as an argument"
+post_message = "Run `mcpp run -- <url>`."

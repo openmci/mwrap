@@ -1,0 +1,3 @@
+[template]
+description  = "libbpf with import mcpplibs.mwrap.libbpf: describe a struct in BTF and print it as C"
+post_message = "Run `mcpp run`. Nothing is loaded into the kernel. Linux only."

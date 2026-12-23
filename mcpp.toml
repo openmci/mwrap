@@ -200,6 +200,149 @@ uchardet    = { sources = ["modules/uchardet/src/*.cppm"] }
 flac        = { sources = ["modules/flac/src/*.cppm"] }
 libgit2     = { sources = ["modules/libgit2/src/*.cppm"] }
 trantor     = { sources = ["modules/trantor/src/*.cppm"] }
+# TLS: compat.trantor builds its OpenSSL provider with compat.openssl; the module's names are the same.
+trantor-openssl = { implies = ["trantor"], forward = ["compat.trantor/openssl"] }
+brotli      = { sources = ["modules/brotli/src/*.cppm"] }
+blake3      = { sources = ["modules/blake3/src/*.cppm"] }
+libmaxminddb = { sources = ["modules/libmaxminddb/src/*.cppm"] }
+libevent    = { sources = ["modules/libevent/src/*.cppm"] }
+gmp         = { sources = ["modules/gmp/src/*.cppm"] }
+pixman      = { sources = ["modules/pixman/src/*.cppm"] }
+unixodbc    = { sources = ["modules/unixodbc/src/*.cppm"] }
+libdrm      = { sources = ["modules/libdrm/src/*.cppm", "modules/libdrm/src/*.cpp"] }
+libinput    = { sources = ["modules/libinput/src/*.cppm"] }
+glfw        = { sources = ["modules/glfw/src/*.cppm"] }
+glfw-vulkan = { sources = ["modules/glfw/src/vulkan/*.cppm"], implies = ["glfw"] }
+openblas    = { sources = ["modules/openblas/src/*.cppm"] }
+bzip2       = { sources = ["modules/bzip2/src/*.cppm"] }
+ogg         = { sources = ["modules/ogg/src/*.cppm"] }
+libffi      = { sources = ["modules/libffi/src/*.cppm"] }
+nghttp3     = { sources = ["modules/nghttp3/src/*.cppm"] }
+ngtcp2      = { sources = ["modules/ngtcp2/src/*.cppm"] }
+ngtcp2-openssl = { sources = ["modules/ngtcp2/src/openssl/*.cppm"], implies = ["ngtcp2"], forward = ["compat.ngtcp2/openssl"] }
+curl        = { sources = ["modules/curl/src/*.cppm"] }
+curl-http2  = { implies = ["curl"], forward = ["compat.curl/http2"] }
+wamr        = { sources = ["modules/wamr/src/*.cppm", "modules/wamr/src/*.cpp"] }
+wamr-libc-builtin = { implies = ["wamr"], forward = ["compat.wamr/libc-builtin"] }
+wamr-libc-wasi = { implies = ["wamr"], forward = ["compat.wamr/libc-wasi"] }
+wamr-instruction-metering = { implies = ["wamr"], forward = ["compat.wamr/instruction-metering"] }
+wamr-thread-mgr = { implies = ["wamr"], forward = ["compat.wamr/thread-mgr"] }
+wamr-no-hw-bound-check = { implies = ["wamr"], forward = ["compat.wamr/no-hw-bound-check"] }
+opencl      = { sources = ["modules/opencl/src/*.cppm", "modules/opencl/src/*.cpp"] }
+inih        = { sources = ["modules/inih/src/*.cppm"] }
+kcp         = { sources = ["modules/kcp/src/*.cppm"] }
+uriparser   = { sources = ["modules/uriparser/src/*.cppm"] }
+libcbor     = { sources = ["modules/libcbor/src/*.cppm", "modules/libcbor/src/*.cpp"] }
+nanopb      = { sources = ["modules/nanopb/src/*.cppm"] }
+libsecp256k1 = { sources = ["modules/libsecp256k1/src/*.cppm"] }
+croaring    = { sources = ["modules/croaring/src/*.cppm", "modules/croaring/src/*.cpp"] }
+cpu_features = { sources = ["modules/cpu_features/src/*.cppm"] }
+bdwgc       = { sources = ["modules/bdwgc/src/*.cppm"] }
+littlefs    = { sources = ["modules/littlefs/src/*.cppm"] }
+linenoise   = { sources = ["modules/linenoise/src/*.cppm"] }
+libuuid     = { sources = ["modules/libuuid/src/*.cppm"] }
+libunibreak = { sources = ["modules/libunibreak/src/*.cppm"] }
+libstemmer  = { sources = ["modules/libstemmer/src/*.cppm"] }
+libqrencode = { sources = ["modules/libqrencode/src/*.cppm"] }
+libpsl      = { sources = ["modules/libpsl/src/*.cppm"] }
+capstone    = { sources = ["modules/capstone/src/*.cppm"] }
+tree_sitter = { sources = ["modules/tree_sitter/src/*.cppm"] }
+miniupnpc   = { sources = ["modules/miniupnpc/src/*.cppm"] }
+civetweb    = { sources = ["modules/civetweb/src/*.cppm"] }
+# TLS: compat.civetweb links compat.openssl; the module's names are the same.
+civetweb-openssl = { implies = ["civetweb"], forward = ["compat.civetweb/openssl"] }
+rabbitmq_c  = { sources = ["modules/rabbitmq_c/src/*.cppm"] }
+# TLS: compat.rabbitmq-c builds its OpenSSL socket with compat.openssl.
+rabbitmq_c-openssl = { sources = ["modules/rabbitmq_c/src/openssl/*.cppm"], implies = ["rabbitmq_c"], forward = ["compat.rabbitmq-c/openssl"] }
+nng         = { sources = ["modules/nng/src/*.cppm"] }
+# TLS: compat.nng builds its OpenSSL engine with compat.openssl, which also has the certificate functions.
+nng-openssl = { sources = ["modules/nng/src/openssl/*.cppm"], implies = ["nng"], forward = ["compat.nng/openssl"] }
+libpq       = { sources = ["modules/libpq/src/*.cppm"] }
+# TLS: compat.libpq builds its OpenSSL files with compat.openssl; the module's names are the same.
+libpq-openssl = { implies = ["libpq"], forward = ["compat.libpq/openssl"] }
+libsamplerate = { sources = ["modules/libsamplerate/src/*.cppm"] }
+speexdsp    = { sources = ["modules/speexdsp/src/*.cppm"] }
+lcms2       = { sources = ["modules/lcms2/src/*.cppm"] }
+vorbis      = { sources = ["modules/vorbis/src/*.cppm"], implies = ["ogg"] }
+libxml2     = { sources = ["modules/libxml2/src/*.cppm"] }
+libtiff     = { sources = ["modules/libtiff/src/*.cppm"] }
+libharu     = { sources = ["modules/libharu/src/*.cppm"] }
+paho_mqtt_c = { sources = ["modules/paho_mqtt_c/src/*.cppm"] }
+# Paho's two client APIs define the same global symbols, so a build has one: MQTTAsync (the default) or MQTTClient.
+# Ask for the client as `features = ["paho_mqtt_c", "paho_mqtt_c-client"]` ([feature-mutex-groups.paho_mqtt_c.client]).
+paho_mqtt_c-async  = { sources = ["modules/paho_mqtt_c/src/async/*.cppm"], forward = ["compat.paho-mqtt-c/async"] }
+paho_mqtt_c-client = { sources = ["modules/paho_mqtt_c/src/client/*.cppm"], forward = ["compat.paho-mqtt-c/client"] }
+# TLS: compat.paho-mqtt-c builds its SSL socket with compat.openssl; the modules' names are the same.
+paho_mqtt_c-openssl = { implies = ["paho_mqtt_c"], forward = ["compat.paho-mqtt-c/openssl"] }
+liburing    = { sources = ["modules/liburing/src/*.cppm"] }
+libcap      = { sources = ["modules/libcap/src/*.cppm"] }
+libseccomp  = { sources = ["modules/libseccomp/src/*.cppm"] }
+libnl       = { sources = ["modules/libnl/src/*.cppm", "modules/libnl/src/*.cpp"] }
+libgpiod    = { sources = ["modules/libgpiod/src/*.cppm"] }
+libelf      = { sources = ["modules/libelf/src/*.cppm"] }
+libserialport = { sources = ["modules/libserialport/src/*.cppm"] }
+libmodbus   = { sources = ["modules/libmodbus/src/*.cppm"] }
+libpcap     = { sources = ["modules/libpcap/src/*.cppm"] }
+libexif     = { sources = ["modules/libexif/src/*.cppm"] }
+flecs       = { sources = ["modules/flecs/src/*.cppm"] }
+hwloc       = { sources = ["modules/hwloc/src/*.cppm", "modules/hwloc/src/*.cpp"] }
+libiconv    = { sources = ["modules/libiconv/src/*.cppm"] }
+libidn2     = { sources = ["modules/libidn2/src/*.cppm"] }
+mpfr        = { sources = ["modules/mpfr/src/*.cppm"], implies = ["gmp"] }
+libxlsxwriter = { sources = ["modules/libxlsxwriter/src/*.cppm"] }
+libsndfile  = { sources = ["modules/libsndfile/src/*.cppm"] }
+libmagic    = { sources = ["modules/libmagic/src/*.cppm"] }
+libsrtp     = { sources = ["modules/libsrtp/src/*.cppm"] }
+# The crypto of compat.libsrtp: upstream's own by default (no AES-GCM), or compat.openssl or compat.mbedtls; the
+# module's names are the same. With both on, OpenSSL is used.
+libsrtp-openssl = { implies = ["libsrtp"], forward = ["compat.libsrtp/openssl"] }
+libsrtp-mbedtls = { implies = ["libsrtp"], forward = ["compat.libsrtp/mbedtls"] }
+librdkafka  = { sources = ["modules/librdkafka/src/*.cppm"] }
+# TLS and SASL SCRAM and OAUTHBEARER: compat.librdkafka builds them with compat.openssl; the module's names
+# are the same.
+librdkafka-openssl = { implies = ["librdkafka"], forward = ["compat.librdkafka/openssl"] }
+libwebsockets = { sources = ["modules/libwebsockets/src/*.cppm", "modules/libwebsockets/src/*.cpp"] }
+# TLS and the generic crypto api: compat.libwebsockets builds them with compat.openssl; the module exports the
+# TLS declarations with them.
+libwebsockets-openssl = { implies = ["libwebsockets"], forward = ["compat.libwebsockets/openssl"] }
+mongo_c_driver = { sources = ["modules/mongo_c_driver/src/*.cppm", "modules/mongo_c_driver/src/*.cpp"] }
+# TLS, SCRAM, X.509 and MONGODB-AWS: compat.mongo-c-driver builds them with compat.openssl; the module exports the
+# TLS declarations with them.
+mongo_c_driver-openssl = { implies = ["mongo_c_driver"], forward = ["compat.mongo-c-driver/openssl"] }
+mariadb_connector_c = { sources = ["modules/mariadb_connector_c/src/*.cppm"] }
+c_blosc2    = { sources = ["modules/c_blosc2/src/*.cppm", "modules/c_blosc2/src/*.cpp"] }
+libcoap     = { sources = ["modules/libcoap/src/*.cppm", "modules/libcoap/src/*.cpp"] }
+libcoap-mbedtls = { implies = ["libcoap"], forward = ["compat.libcoap/mbedtls"] }
+liboqs      = { sources = ["modules/liboqs/src/*.cppm"] }
+libfido2    = { sources = ["modules/libfido2/src/*.cppm"] }
+yara        = { sources = ["modules/yara/src/*.cppm", "modules/yara/src/*.cpp"] }
+cyrus_sasl  = { sources = ["modules/cyrus_sasl/src/*.cppm"] }
+# SCRAM and OTP (compat.openssl), and the sasldb user database (compat.lmdb): compat.cyrus-sasl builds them.
+cyrus_sasl-openssl = { implies = ["cyrus_sasl"], forward = ["compat.cyrus-sasl/openssl"] }
+cyrus_sasl-sasldb  = { implies = ["cyrus_sasl"], forward = ["compat.cyrus-sasl/sasldb"] }
+libpg_query = { sources = ["modules/libpg_query/src/*.cppm"] }
+libunwind   = { sources = ["modules/libunwind/src/*.cppm"] }
+libfuse     = { sources = ["modules/libfuse/src/*.cppm"] }
+libbpf      = { sources = ["modules/libbpf/src/*.cppm", "modules/libbpf/src/*.cpp"] }
+libintl     = { sources = ["modules/libintl/src/*.cppm"] }
+libass      = { sources = ["modules/libass/src/*.cppm"] }
+raylib      = { sources = ["modules/raylib/src/*.cppm"] }
+lvgl        = { sources = ["modules/lvgl/src/*.cppm", "modules/lvgl/src/*.cpp"] }
+open62541   = { sources = ["modules/open62541/src/*.cppm"] }
+dav1d       = { sources = ["modules/dav1d/src/*.cppm"] }
+libavif     = { sources = ["modules/libavif/src/*.cppm"] }
+jemalloc    = { sources = ["modules/jemalloc/src/*.cppm"] }
+ncurses     = { sources = ["modules/ncurses/src/*.cppm"] }
+alsa        = { sources = ["modules/alsa/src/*.cppm"] }
+hdf5        = { sources = ["modules/hdf5/src/*.cppm"] }
+openldap    = { sources = ["modules/openldap/src/*.cppm"] }
+tinycc      = { sources = ["modules/tinycc/src/*.cppm"] }
+
+# One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
+# from a member), and replaces the default.
+[feature-mutex-groups.paho_mqtt_c.client]
+members = ["paho_mqtt_c-async", "paho_mqtt_c-client"]
+default = "paho_mqtt_c-async"
 
 [feature-deps.cjson]
 compat.cjson = "1.7.19"
@@ -290,8 +433,10 @@ compat.fribidi = "1.0.16"
 [feature-deps.sheenbidi]
 compat.sheenbidi = "3.0.0"
 
+# "=": the module names the release (png_libpng_version_1_6_43). Without it mcpp reads the pin as ^1.6.43 once a second
+# dependency asks for ^1.6.43 (freetype and libharu), and takes the newest libpng.
 [feature-deps.libpng]
-compat.libpng = "1.6.43"
+compat.libpng = "=1.6.43"
 
 [feature-deps.libwebp]
 compat.libwebp = "1.5.0"
@@ -531,6 +676,310 @@ compat.libgit2 = "1.9.7"
 
 [feature-deps.trantor]
 compat.trantor = "1.5.29"
+
+[feature-deps.brotli]
+compat.brotli = "1.2.1"
+
+[feature-deps.blake3]
+compat.blake3 = "1.8.9"
+
+[feature-deps.libmaxminddb]
+compat.libmaxminddb = "1.14.1"
+
+[feature-deps.libevent]
+compat.libevent = "2.1.13"
+
+[feature-deps.gmp]
+compat.gmp = "6.3.0"
+
+# A library that exists for Linux only (tools/mwrap_repo.py, LINUX_ONLY) declares its compat package as the others do:
+# the package has no release for another platform, so turning the feature on there is refused at resolution.
+[feature-deps.pixman]
+compat.pixman = "0.46.4"
+
+[feature-deps.unixodbc]
+compat.unixodbc = "2.3.14"
+
+[feature-deps.libdrm]
+compat.libdrm = "2.4.134"
+
+[feature-deps.libinput]
+compat.libinput = "1.31.3"
+
+[feature-deps.glfw]
+compat.glfw = "3.4"
+
+[feature-deps.glfw-vulkan]
+compat.vulkan-headers = "1.4.357.0"
+
+[feature-deps.openblas]
+compat.openblas = "0.3.33"
+
+[feature-deps.bzip2]
+compat.bzip2 = "1.0.8"
+
+[feature-deps.ogg]
+compat.ogg = "1.3.6"
+
+[feature-deps.libffi]
+compat.libffi = "3.4.8"
+
+[feature-deps.nghttp3]
+compat.nghttp3 = "1.19.0"
+
+[feature-deps.ngtcp2]
+compat.ngtcp2 = "1.26.0"
+
+[feature-deps.curl]
+compat.curl = "8.21.0"
+
+[feature-deps.wamr]
+compat.wamr = "2.4.5"
+
+[feature-deps.opencl]
+compat.opencl = "2026.09.11"
+
+[feature-deps.inih]
+compat.inih = "63"
+
+[feature-deps.kcp]
+compat.kcp = "2.1.1"
+
+[feature-deps.uriparser]
+compat.uriparser = { version = "1.0.3", patches = ["modules/uriparser/patches/0001-std-headers-with-cpp-linkage.patch"], patch_root = "uriparser-1.0.3" }
+
+[feature-deps.libcbor]
+compat.libcbor = "0.15.2"
+
+[feature-deps.nanopb]
+compat.nanopb = "0.4.9.3"
+
+[feature-deps.libsecp256k1]
+compat.libsecp256k1 = "0.8.0"
+
+[feature-deps.croaring]
+compat.croaring = "5.7.1"
+
+[feature-deps.cpu_features]
+compat.cpu_features = "0.11.0"
+
+[feature-deps.bdwgc]
+compat.bdwgc = "8.2.12"
+
+[feature-deps.littlefs]
+compat.littlefs = "2.11.3"
+
+[feature-deps.linenoise]
+compat.linenoise = "2.0"
+
+[feature-deps.libuuid]
+compat.libuuid = "2.42.4"
+
+[feature-deps.libunibreak]
+compat.libunibreak = "8.0.1"
+
+[feature-deps.libstemmer]
+compat.libstemmer = "3.2.1"
+
+[feature-deps.libqrencode]
+compat.libqrencode = "4.1.1"
+
+[feature-deps.libpsl]
+compat.libpsl = "0.23.3"
+
+[feature-deps.capstone]
+compat.capstone = "5.0.9"
+
+[feature-deps.tree_sitter]
+compat.tree-sitter = "0.27.3"
+
+[feature-deps.miniupnpc]
+compat.miniupnpc = "2.3.5"
+
+[feature-deps.civetweb]
+compat.civetweb = "1.16"
+
+[feature-deps.rabbitmq_c]
+compat.rabbitmq-c = "0.18.2"
+
+[feature-deps.nng]
+compat.nng = "2.1.0"
+
+[feature-deps.libpq]
+compat.libpq = "19.0"
+
+[feature-deps.libsamplerate]
+compat.libsamplerate = "0.2.2"
+
+[feature-deps.speexdsp]
+compat.speexdsp = "1.2.1"
+
+[feature-deps.lcms2]
+compat.lcms2 = "2.20"
+
+[feature-deps.vorbis]
+compat.vorbis = "1.3.7"
+compat.ogg = "1.3.6"
+
+[feature-deps.libxml2]
+compat.libxml2 = "2.15.4"
+
+[feature-deps.libtiff]
+compat.libtiff = "4.7.2"
+
+[feature-deps.libharu]
+compat.libharu = "2.4.6"
+
+[feature-deps.paho_mqtt_c]
+compat.paho-mqtt-c = "1.3.17"
+
+[feature-deps.liburing]
+compat.liburing = "2.15"
+
+[feature-deps.libcap]
+compat.libcap = "2.78"
+
+[feature-deps.libseccomp]
+compat.libseccomp = "2.6.2"
+
+[feature-deps.libnl]
+compat.libnl = "3.12.0"
+
+[feature-deps.libgpiod]
+compat.libgpiod = "2.3.2"
+
+[feature-deps.libelf]
+compat.libelf = "0.197"
+
+[feature-deps.libserialport]
+compat.libserialport = "0.1.2"
+
+[feature-deps.libmodbus]
+compat.libmodbus = "3.2.0"
+
+[feature-deps.libpcap]
+compat.libpcap = "1.11.1"
+
+[feature-deps.libexif]
+compat.libexif = "0.6.26"
+
+[feature-deps.flecs]
+compat.flecs = "4.2.0"
+
+[feature-deps.hwloc]
+compat.hwloc = "2.16.0"
+
+[feature-deps.libiconv]
+compat.libiconv = "1.19.1"
+
+[feature-deps.libidn2]
+compat.libidn2 = "2.3.8"
+
+[feature-deps.mpfr]
+compat.mpfr = "4.2.2"
+
+[feature-deps.libxlsxwriter]
+compat.libxlsxwriter = "1.2.5"
+
+[feature-deps.libsndfile]
+# 1.2.2 is upstream's latest release; these are the fixes published for it since (modules/libsndfile/README.md).
+compat.libsndfile = { version = "1.2.2", patch_root = "libsndfile-1.2.2", patches = [
+    "modules/libsndfile/patches/0001-CVE-2022-33065-signed-integer-overflows.patch",
+    "modules/libsndfile/patches/0002-CVE-2024-50612-vorbis-write-errors.patch",
+    "modules/libsndfile/patches/0003-CVE-2025-52194-ircam-sample-rate.patch",
+    "modules/libsndfile/patches/0004-CVE-2026-37555-ima-adpcm-frame-count.patch",
+    "modules/libsndfile/patches/0005-CVE-2026-88372-mat4-channel-count.patch",
+    "modules/libsndfile/patches/0006-CVE-2026-88386-unaligned-header-stores.patch",
+    "modules/libsndfile/patches/0007-CVE-2026-109828-label-copy.patch",
+] }
+
+[feature-deps.libmagic]
+compat.libmagic = "5.48"
+
+[feature-deps.libsrtp]
+compat.libsrtp = "2.8.3"
+
+[feature-deps.librdkafka]
+# rdkafka_ssl.c names libcrypto.lib and libssl.lib to the Windows linker; compat.openssl makes neither.
+compat.librdkafka = { version = "2.16.0", patches = ["modules/librdkafka/patches/0001-link-openssl-by-the-package.patch"], patch_root = "librdkafka-2.16.0" }
+
+[feature-deps.libwebsockets]
+compat.libwebsockets = "5.1.0"
+
+[feature-deps.mongo_c_driver]
+compat.mongo-c-driver = "2.6.1"
+
+[feature-deps.mariadb_connector_c]
+compat.mariadb-connector-c = "3.4.11"
+
+[feature-deps.c_blosc2]
+compat.c-blosc2 = "3.10.1"
+
+[feature-deps.libcoap]
+compat.libcoap = "4.3.5.2"
+
+[feature-deps.liboqs]
+compat.liboqs = "0.17.0"
+
+[feature-deps.libfido2]
+compat.libfido2 = "1.17.0"
+
+[feature-deps.yara]
+compat.yara = "4.6.0"
+
+[feature-deps.cyrus_sasl]
+compat.cyrus-sasl = "2.1.28"
+
+[feature-deps.libpg_query]
+compat.libpg_query = "18.1.0"
+
+[feature-deps.libunwind]
+compat.libunwind = "1.8.3"
+
+[feature-deps.libfuse]
+compat.libfuse = "3.18.3"
+
+[feature-deps.libbpf]
+compat.libbpf = "1.8.0"
+
+[feature-deps.libintl]
+compat.libintl = "1.0"
+
+[feature-deps.libass]
+compat.libass = "0.17.5"
+
+[feature-deps.raylib]
+compat.raylib = "6.2"
+
+[feature-deps.lvgl]
+compat.lvgl = "9.6.1"
+
+[feature-deps.open62541]
+compat.open62541 = "1.5.11"
+
+[feature-deps.dav1d]
+compat.dav1d = "1.5.5"
+
+[feature-deps.libavif]
+compat.libavif = "1.4.2"
+
+[feature-deps.jemalloc]
+compat.jemalloc = "5.4.0"
+
+[feature-deps.ncurses]
+compat.ncurses = "6.6"
+
+[feature-deps.alsa]
+compat.alsa-lib = "1.2.16.1"
+
+[feature-deps.hdf5]
+compat.hdf5 = "2.3.0"
+
+[feature-deps.openldap]
+compat.openldap = "2.6.16"
+
+[feature-deps.tinycc]
+compat.tinycc = "2026.12.18"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

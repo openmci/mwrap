@@ -1,0 +1,3 @@
+[template]
+description  = "LibTIFF with import mcpplibs.mwrap.libtiff: write a grey gradient and read its size back"
+post_message = "Run `mcpp run`."

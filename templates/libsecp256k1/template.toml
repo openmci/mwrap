@@ -1,0 +1,3 @@
+[template]
+description  = "libsecp256k1 with import mcpplibs.mwrap.libsecp256k1: a Schnorr signature and its check"
+post_message = "Run `mcpp run`."

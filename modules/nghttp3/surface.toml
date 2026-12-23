@@ -1,0 +1,7 @@
+# The export audit (tools/surface.py check nghttp3).
+headers  = ["nghttp3-1.19.0/lib/includes/nghttp3/nghttp3.h", "nghttp3-1.19.0/lib/includes/nghttp3/version.h"]
+include  = ["nghttp3-1.19.0/lib/includes"]
+prefixes = ["nghttp3_", "NGHTTP3_"]
+
+[skip]
+NGHTTP3_ALIGN = "a declaration helper of nghttp3.h (linkage and alignment)"

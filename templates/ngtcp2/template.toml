@@ -1,0 +1,3 @@
+[template]
+description  = "ngtcp2 with import mcpplibs.mwrap.ngtcp2: QUIC transport parameters"
+post_message = "Run `mcpp run`."

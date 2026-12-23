@@ -1,0 +1,12 @@
+# Where modules/alsa comes from. tools/check_repo.py checks the documents below.
+name     = "alsa-lib"
+version  = "1.2.16.1"
+license  = "LGPL-2.1-or-later"
+source   = "https://www.alsa-project.org/files/pub/lib/alsa-lib-1.2.16.1.tar.bz2"
+sha256   = "f740db7f488255944ffd4428416ee3390a96742856916433df468c281436480e"
+provider = "compat.alsa-lib@1.2.16.1"
+
+[[document]]
+path   = "alsa/COPYING"
+source = "https://github.com/alsa-project/alsa-lib/blob/v1.2.16.1/COPYING"
+sha256 = "32434afcc8666ba060e111d715bfdb6c2d5dd8a35fa4d3ab8ad67d8f850d2f2b"

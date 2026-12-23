@@ -1,0 +1,8 @@
+# The export audit (tools/surface.py check ogg).
+# audit/ holds the generated ogg/config_types.h, as compat.ogg writes it: it declares the
+# ogg_int*_t typedefs on Linux, so it is audited too.
+headers  = ["libogg-1.3.6/include/ogg/ogg.h", "libogg-1.3.6/include/ogg/os_types.h", "../../../modules/ogg/audit/ogg/config_types.h"]
+include  = ["libogg-1.3.6/include", "../../../modules/ogg/audit"]
+prefixes = ["ogg", "_ogg_"]
+
+[skip]

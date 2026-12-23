@@ -1,0 +1,3 @@
+[template]
+description  = "raylib with import mcpplibs.mwrap.raylib: draw into an image and save it, no window needed"
+post_message = "Run `mcpp run`: it writes raylib.png. See the README for a window."

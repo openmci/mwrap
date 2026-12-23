@@ -1,0 +1,3 @@
+[template]
+description  = "NNG with import mcpplibs.mwrap.nng: a request and its reply"
+post_message = "Run `mcpp run`."

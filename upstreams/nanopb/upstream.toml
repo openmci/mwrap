@@ -1,0 +1,17 @@
+# Where modules/nanopb comes from. tools/check_repo.py checks the documents below.
+name     = "nanopb"
+version  = "0.4.9.3"
+license  = "Zlib"
+source   = "https://github.com/nanopb/nanopb/archive/refs/tags/nanopb-0.4.9.3.tar.gz"
+sha256   = "968f7cb9690b7a22fd89ce7694628a6863d48b31c75aa93163f4818670bec19a"
+provider = "compat.nanopb@0.4.9.3"
+
+[[document]]
+path   = "nanopb/LICENSE.txt"
+source = "https://github.com/nanopb/nanopb/blob/nanopb-0.4.9.3/LICENSE.txt"
+sha256 = "e2f2fc8fe3faa7dcb09dbe995db48c6ec5c1f72705db915101e4a83fed44f66d"
+
+[[document]]
+path   = "nanopb/README.md"
+source = "https://github.com/nanopb/nanopb/blob/nanopb-0.4.9.3/README.md"
+sha256 = "b4a41d0ff20589940948c18e5a71c0041b5a4051ea0b329cbda75a826a8aec34"

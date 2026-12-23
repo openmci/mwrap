@@ -1,0 +1,16 @@
+# compat.vorbis by itself, through its headers.
+[package]
+name    = "vorbis-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.vorbis = "1.3.7"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

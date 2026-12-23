@@ -1,0 +1,20 @@
+// {{project.name}}: the BPF program of a filter through import mcpplibs.mwrap.libpcap.
+#include <cstdio>
+import mcpplibs.mwrap.libpcap;
+
+namespace macros = mcpplibs::mwrap::libpcap::macros;
+
+int main(int argc, char** argv) {
+    const char* filter = argc > 1 ? argv[1] : "udp port 53";
+    pcap_t* handle = pcap_open_dead(macros::DLT_EN10MB, 65535);
+    bpf_program program{};
+    if (pcap_compile(handle, &program, filter, 1, macros::PCAP_NETMASK_UNKNOWN) != 0) {
+        std::printf("%s\n", pcap_geterr(handle));
+        pcap_close(handle);
+        return 1;
+    }
+    std::printf("%s: filter \"%s\"\n", pcap_lib_version(), filter);
+    for (unsigned i = 0; i < program.bf_len; ++i) std::printf("%s\n", bpf_image(&program.bf_insns[i], int(i)));
+    pcap_freecode(&program);
+    pcap_close(handle);
+}

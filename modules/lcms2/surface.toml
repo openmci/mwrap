@@ -1,0 +1,8 @@
+# The export audit (tools/surface.py check lcms2).
+# Every name of the two headers is audited (prefixes holds the empty string).
+headers  = ["lcms2-2.20/include/lcms2.h", "lcms2-2.20/include/lcms2_plugin.h"]
+include  = ["lcms2-2.20/include"]
+prefixes = [""]
+
+[skip]
+CMSREGISTER = "the header's spelling of the `register` keyword (nothing in C++17), not a value"

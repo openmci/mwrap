@@ -1,0 +1,27 @@
+// {{project.name}}: print a QR Code of the argument, two rows of modules in each line of text.
+#include <cstdio>
+import mcpplibs.mwrap.libqrencode;
+
+int main(int argc, char** argv) {
+    const char* text = argc > 1 ? argv[1] : "libqrencode";
+    QRcode* code = QRcode_encodeString8bit(text, 0, QR_ECLEVEL_M);
+    if (code == nullptr) {
+        std::puts("the text does not fit in a QR Code");
+        return 1;
+    }
+    const int quiet = 4, side = code->width + 2 * quiet;
+    const auto black = [&](int x, int y) {
+        x -= quiet;
+        y -= quiet;
+        return x >= 0 && y >= 0 && x < code->width && y < code->width && (code->data[y * code->width + x] & 1);
+    };
+    // Black on white whatever the terminal's colours: U+2580 upper half, U+2584 lower half, U+2588 full.
+    const char* glyph[] = {" ", "\u2580", "\u2584", "\u2588"};
+    for (int y = 0; y < side; y += 2) {
+        std::printf("\x1b[30;107m");
+        for (int x = 0; x < side; ++x) std::printf("%s", glyph[black(x, y) + 2 * black(x, y + 1)]);
+        std::printf("\x1b[0m\n");
+    }
+    std::printf("libqrencode %s, version %d, %d modules\n", QRcode_APIVersionString(), code->version, code->width);
+    QRcode_free(code);
+}

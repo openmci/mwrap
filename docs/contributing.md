@@ -200,7 +200,9 @@ UTest round_trip{"a round trip", tag{"api"}, [] {
 On Windows on ARM64 mcpp builds with cl.exe (`msvc@system`); on x86_64 it is one of the toolchains a user may select. A library
 that does not build with it, or whose upstream has no ARM64 build, is listed with its reason in `NOT_ON`
 (`tools/mwrap_repo.py`, key `windows-arm64`): that is the list of the features that do not work there, and the umbrella's CI leg
-turns them off (`tools/umbrella_features.py`). Remove an entry when its reason ends.
+turns them off (`tools/umbrella_features.py`). Where only one of a library's test projects cannot run (it turns on another
+package's feature that does not build there), that project alone is listed, in `PROJECTS_NOT_ON`. Remove an entry when its
+reason ends.
 
 What a descriptor or a manifest has to say for cl.exe, which the other compilers do not need:
 
@@ -211,6 +213,21 @@ What a descriptor or a manifest has to say for cl.exe, which the other compilers
 | A header included first | `/FI<header>`; `-include` is ignored |
 | The C standard | `c_standard` is not passed to cl.exe: give `/std:c17` |
 | `__cplusplus`, variadic macros | `/Zc:__cplusplus` (else it reads 199711), `/Zc:preprocessor` |
+
+## A library for Linux only
+
+A library whose `compat.<lib>` package has releases for Linux alone is built in as any other: the feature and
+`[feature-deps.<lib>]` are not conditional, so turning it on elsewhere is refused when the dependency is resolved, which is
+the explicit error a platform without the library has to give. List it with its reason in `LINUX_ONLY`
+(`tools/mwrap_repo.py`): its tests and templates are then not run on macOS or Windows, and the umbrella's CI legs there turn
+it off (`tools/umbrella_features.py`). It stays in `tests/all-features`, and its README says which platforms it has.
+
+## A library without Windows
+
+A library whose `compat.<lib>` package has releases for Linux and macOS but none for Windows (its sources are written
+against POSIX) is handled the same way: list it with its reason in `NO_WINDOWS` (`tools/mwrap_repo.py`). Its tests and
+templates are then not run on Windows, and the umbrella's CI legs there turn it off. Its README says which platforms it
+has.
 
 ## Submitting a mwrap version to mcpp-index
 
@@ -319,6 +336,9 @@ application issue once there is a record of maintaining it and of writing about 
   that module for a build's features, the feature's module found by its name); a new
   built-in library joins `tests/all-features`, which turns every library on at once (CI, four legs), or is left out
   there with its reason in `ALL_FEATURES_EXCLUDED`.
+- One program gets each global symbol once: a bundled copy of a library the collection has is replaced by its
+  `compat.<dep>`, and a copy that cannot be is renamed. `tools/check_symbols.py` reads the objects of the umbrella's
+  build (its Linux CI legs) and fails on a symbol two compat packages define.
 - `tools/check_repo.py` also holds the agent sheet: `[package] agent_skill_doc` names a file with its front matter, under 120
   lines, and the mcpp pinned in `xlings.toml` is one that knows the key (2026.12.6.1 and later).
 - `tools/test_module.py <lib>` on four legs, several libraries to a job (`tools/ci_shards.py`): the test project, the nested ones,

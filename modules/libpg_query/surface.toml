@@ -1,0 +1,8 @@
+# The export audit (tools/surface.py check libpg_query).
+headers  = ["libpg_query-18.1.0/pg_query.h", "libpg_query-18.1.0/pg_query_scan_tokens.h", "libpg_query-18.1.0/postgres_deparse.h"]
+include  = ["libpg_query-18.1.0"]
+prefixes = [""]
+
+[skip]
+deparseRawStmt = "takes PostgreSQL's RawStmt and StringInfo, which the public headers only forward-declare and no public function returns; declared outside extern 'C', and renamed pg_query_x_ in compat.libpg_query"
+deparseRawStmtOpts = "takes PostgreSQL's RawStmt and StringInfo, which the public headers only forward-declare and no public function returns; declared outside extern 'C', and renamed pg_query_x_ in compat.libpg_query"

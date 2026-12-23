@@ -1,0 +1,3 @@
+[template]
+description  = "libnl with import mcpplibs.mwrap.libnl: list the network interfaces"
+post_message = "Run `mcpp run` (Linux)."

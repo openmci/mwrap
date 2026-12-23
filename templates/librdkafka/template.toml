@@ -1,0 +1,3 @@
+[template]
+description  = "librdkafka with import mcpplibs.mwrap.librdkafka: produce and consume on a mock cluster"
+post_message = "Run `mcpp run`. No broker is needed."

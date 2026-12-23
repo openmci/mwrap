@@ -1,0 +1,16 @@
+# compat.libunibreak by itself, through its headers.
+[package]
+name    = "libunibreak-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.libunibreak = "8.0.1"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

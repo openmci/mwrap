@@ -1,0 +1,17 @@
+# Where modules/dav1d comes from. tools/check_repo.py checks the documents below.
+name     = "dav1d"
+version  = "1.5.5"
+license  = "BSD-2-Clause"
+source   = "https://downloads.videolan.org/pub/videolan/dav1d/1.5.5/dav1d-1.5.5.tar.xz"
+sha256   = "ca96b1d0ba3f01f55de7231d775892b64994ba061aaeeaaa4f662a390b3abf9e"
+provider = "compat.dav1d@1.5.5"
+
+[[document]]
+path   = "dav1d/COPYING"
+source = "https://code.videolan.org/videolan/dav1d/-/blob/1.5.5/COPYING"
+sha256 = "dd92c3c2247c5651606fc23a5e2d6a1ebc5ace9a3e49cbde0e12f05ad1cb1ee5"
+
+[[document]]
+path   = "dav1d/README.md"
+source = "https://code.videolan.org/videolan/dav1d/-/blob/1.5.5/README.md"
+sha256 = "392f5b97fef0590409a372fac6dc6dc99284f0e05b189131973812fca3f0c1b9"

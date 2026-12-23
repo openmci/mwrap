@@ -1,0 +1,3 @@
+[template]
+description  = "An OPC UA server with one variable, read by a client in the same program"
+post_message = "mcpp run"

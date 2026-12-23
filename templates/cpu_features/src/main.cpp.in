@@ -1,0 +1,26 @@
+// {{project.name}}: the processor's features through import mcpplibs.mwrap.cpu_features.
+#include <mwrap/cpu_features/macros.hpp>
+#include <cstdio>
+import mcpplibs.mwrap.cpu_features;
+
+int main() {
+#if defined(CPU_FEATURES_ARCH_X86)
+    const auto info = cpu_features::GetX86Info();
+    std::printf("%s %s\n", info.vendor, info.brand_string);
+    for (int i = 0; i < cpu_features::X86_LAST_; ++i) {
+        const auto feature = static_cast<cpu_features::X86FeaturesEnum>(i);
+        if (cpu_features::GetX86FeaturesEnumValue(&info.features, feature))
+            std::printf("%s ", cpu_features::GetX86FeaturesEnumName(feature));
+    }
+#elif defined(CPU_FEATURES_ARCH_AARCH64)
+    const auto info = cpu_features::GetAarch64Info();
+    for (int i = 0; i < cpu_features::AARCH64_LAST_; ++i) {
+        const auto feature = static_cast<cpu_features::Aarch64FeaturesEnum>(i);
+        if (cpu_features::GetAarch64FeaturesEnumValue(&info.features, feature))
+            std::printf("%s ", cpu_features::GetAarch64FeaturesEnumName(feature));
+    }
+#else
+    std::printf("an architecture this program has no code for");
+#endif
+    std::printf("\n");
+}

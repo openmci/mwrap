@@ -1,0 +1,3 @@
+[template]
+description  = "Play a tone on the default sound device, or say why there is none"
+post_message = "mcpp run"

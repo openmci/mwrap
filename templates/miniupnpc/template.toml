@@ -1,0 +1,3 @@
+[template]
+description  = "MiniUPnPc with import mcpplibs.mwrap.miniupnpc: read a gateway's description"
+post_message = "Run `mcpp run`."

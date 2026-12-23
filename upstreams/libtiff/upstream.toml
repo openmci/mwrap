@@ -1,0 +1,17 @@
+# Where modules/libtiff comes from. tools/check_repo.py checks the documents below.
+name     = "LibTIFF"
+version  = "4.7.2"
+license  = "libtiff"
+source   = "https://download.osgeo.org/libtiff/tiff-4.7.2.tar.xz"
+sha256   = "4996f0c4f93094719b1ca5c6279b20e588773ba8a247533e486416fb662ddb88"
+provider = "compat.libtiff@4.7.2"
+
+[[document]]
+path   = "libtiff/LICENSE.md"
+source = "https://gitlab.com/libtiff/libtiff/-/blob/v4.7.2/LICENSE.md"
+sha256 = "0e27c2382d7b8147972bbb746e04059a1152c8d0fda9d03ef1399d1a433c4ade"
+
+[[document]]
+path   = "libtiff/README.md"
+source = "https://gitlab.com/libtiff/libtiff/-/blob/v4.7.2/README.md"
+sha256 = "13ae2e117af780a9232ab80f1f7427107417a2d877e5d1b37a248ea49a08ea8b"

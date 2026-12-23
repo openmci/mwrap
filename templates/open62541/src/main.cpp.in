@@ -1,0 +1,52 @@
+// An OPC UA server with one variable, and a client that reads it over the loopback interface.
+import std;
+import mcpplibs.mwrap.open62541;
+
+using namespace mcpplibs::mwrap::open62541::macros;
+
+int main() {
+    UA_ServerConfig config{};
+    config.logging = UA_Log_Stdout_new(UA_LOGLEVEL_WARNING);
+    if (UA_ServerConfig_setMinimal(&config, 4840, nullptr) != UA_STATUSCODE_GOOD) return 1;
+    UA_Server* server = UA_Server_newWithConfig(&config);
+
+    UA_VariableAttributes attributes = UA_VariableAttributes_default;
+    UA_Int32 answer = 42;
+    UA_Variant_setScalar(&attributes.value, &answer, &UA_TYPES[UA_TYPES_INT32]);
+    char name[] = "answer";
+    const UA_NodeId node = UA_NODEID_STRING(1, name);
+    UA_Server_addVariableNode(server, node, UA_NODEID_NUMERIC(0, UA_NS0ID_OBJECTSFOLDER),
+                              UA_NODEID_NUMERIC(0, UA_NS0ID_ORGANIZES), UA_QUALIFIEDNAME(1, name),
+                              UA_NODEID_NUMERIC(0, UA_NS0ID_BASEDATAVARIABLETYPE), attributes, nullptr, nullptr);
+
+    if (UA_Server_run_startup(server) != UA_STATUSCODE_GOOD) {
+        std::println(std::cerr, "port 4840 is taken");
+        UA_Server_delete(server);
+        return 1;
+    }
+    std::jthread loop{[server](std::stop_token stop) {
+        while (!stop.stop_requested()) UA_Server_run_iterate(server, true);
+    }};
+
+    UA_Client* client = UA_Client_new();
+    UA_ClientConfig_setDefault(UA_Client_getConfig(client));
+    int status = 1;
+    if (UA_Client_connect(client, "opc.tcp://localhost:4840") == UA_STATUSCODE_GOOD) {
+        UA_Variant value;
+        UA_Variant_init(&value);
+        if (UA_Client_readValueAttribute(client, node, &value) == UA_STATUSCODE_GOOD &&
+            UA_Variant_hasScalarType(&value, &UA_TYPES[UA_TYPES_INT32])) {
+            std::println("answer = {}", *static_cast<UA_Int32*>(value.data));
+            status = 0;
+        }
+        UA_Variant_clear(&value);
+        UA_Client_disconnect(client);
+    }
+    UA_Client_delete(client);
+
+    loop.request_stop();
+    loop.join();
+    UA_Server_run_shutdown(server);
+    UA_Server_delete(server);
+    return status;
+}

@@ -1,0 +1,3 @@
+[template]
+description  = "Compile a YARA rule and scan a buffer with it"
+post_message = "mcpp run"

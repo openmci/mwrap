@@ -1,0 +1,22 @@
+# Where modules/libunibreak comes from. tools/check_repo.py checks the documents below.
+name     = "libunibreak"
+version  = "8.0.1"
+license  = "Zlib"
+source   = "https://github.com/adah1972/libunibreak/releases/download/libunibreak_8_0_1/libunibreak-8.0.1.tar.gz"
+sha256   = "ac0dcc96c395bc86ff7f86f6b91d8b45bc8c39db775f3f1e73f947a11520737b"
+provider = "compat.libunibreak@8.0.1"
+
+[[document]]
+path   = "libunibreak/LICENCE"
+source = "https://raw.githubusercontent.com/adah1972/libunibreak/libunibreak_8_0_1/LICENCE"
+sha256 = "0c57e2ec42ece17791a75d2f9b2f8e0663181be008667a507f765b3ef22522db"
+
+[[document]]
+path   = "libunibreak/README.md"
+source = "https://raw.githubusercontent.com/adah1972/libunibreak/libunibreak_8_0_1/README.md"
+sha256 = "cc38c7b86a88afb77dd3710628b2622c01bfb90d78709e868f0da95c70c02cf5"
+
+[[document]]
+path   = "libunibreak/AUTHORS"
+source = "https://raw.githubusercontent.com/adah1972/libunibreak/libunibreak_8_0_1/AUTHORS"
+sha256 = "34e46e31651a6fe15d1a802d7aaa0f349a0529b84d7cf03eb00c96c9f07f789a"

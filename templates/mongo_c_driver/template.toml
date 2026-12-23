@@ -1,0 +1,3 @@
+[template]
+description  = "mongo-c-driver with import mcpplibs.mwrap.mongo_c_driver: a document and a ping of a server"
+post_message = "Run `mcpp run`. It pings mongodb://127.0.0.1:27017, or the URI given as the first argument."

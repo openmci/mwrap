@@ -1,0 +1,16 @@
+# compat.mongo-c-driver by itself, through its headers.
+[package]
+name    = "mongo-c-driver-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.mongo-c-driver = "2.6.1"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

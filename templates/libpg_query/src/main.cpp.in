@@ -1,0 +1,25 @@
+// libpg_query: what PostgreSQL's parser says about a query.
+import std;
+import mcpplibs.mwrap.libpg_query;
+
+using namespace mcpplibs::mwrap::libpg_query;
+
+int main() {
+    const char* query = "SELECT name FROM users WHERE id = 42";
+
+    PgQueryNormalizeResult normalized = pg_query_normalize(query);
+    PgQueryFingerprintResult fingerprint = pg_query_fingerprint(query);
+    if (normalized.error != nullptr || fingerprint.error != nullptr) {
+        std::println("the query does not parse");
+        return 1;
+    }
+    std::println("normalized:  {}", normalized.normalized_query);
+    std::println("fingerprint: {}", fingerprint.fingerprint_str);
+    pg_query_free_normalize_result(normalized);
+    pg_query_free_fingerprint_result(fingerprint);
+
+    PgQueryParseResult tree = pg_query_parse(query);
+    std::println("parse tree:  {}", tree.parse_tree);
+    pg_query_free_parse_result(tree);
+    return 0;
+}

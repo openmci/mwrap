@@ -1,0 +1,3 @@
+[template]
+description  = "LVGL with import mcpplibs.mwrap.lvgl: draw widgets into memory and save the picture"
+post_message = "Run `mcpp run`: it writes lvgl.ppm. For a real display, send the flush callback's pixels to it."

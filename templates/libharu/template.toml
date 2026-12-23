@@ -1,0 +1,3 @@
+[template]
+description  = "libHaru with import mcpplibs.mwrap.libharu: write a one-page PDF"
+post_message = "Run `mcpp run`."

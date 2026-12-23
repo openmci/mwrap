@@ -1,0 +1,3 @@
+[template]
+description  = "libvorbis with import mcpplibs.mwrap.vorbis: what the encoder makes of a second of a tone"
+post_message = "Run `mcpp run`."

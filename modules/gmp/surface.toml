@@ -1,0 +1,11 @@
+# The export audit (tools/surface.py check gmp).
+# gmp.h is generated at GMP's configure; audit/gmp.h is the one compat.gmp writes (its generated_files),
+# which the build uses. LGPL-3.0-or-later or GPL-2.0-or-later, as GMP's COPYING files say.
+headers  = ["../../../modules/gmp/audit/gmp.h"]
+include  = ["../../../modules/gmp/audit"]
+prefixes = ["mp", "gmp_", "GMP_", "__GNU_MP"]
+preinclude = ["stdarg.h", "stdio.h"]
+
+[skip]
+gmp_obstack_printf = "declared only after <obstack.h>, which only glibc has"
+gmp_obstack_vprintf = "declared only after <obstack.h>, which only glibc has"

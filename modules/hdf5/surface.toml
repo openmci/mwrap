@@ -1,0 +1,28 @@
+# The export audit (tools/surface.py check hdf5).
+# audit/H5pubconf.h is the configuration header compat.hdf5 writes (its generated_files), which the build uses.
+# H5PLextern.h (what a filter plugin implements) and H5FDwindows.h (declared under H5_HAVE_WINDOWS, which
+# upstream's configuration never defines) are not part of what a program calls.
+headers  = ["hdf5-2.3.0/src/hdf5.h", "hdf5-2.3.0/src/H5public.h", "hdf5-2.3.0/src/H5version.h", "hdf5-2.3.0/src/H5api_adpt.h", "hdf5-2.3.0/src/H5Apublic.h", "hdf5-2.3.0/src/H5Ipublic.h", "hdf5-2.3.0/src/H5Opublic.h", "hdf5-2.3.0/src/H5Tpublic.h", "hdf5-2.3.0/src/H5ACpublic.h", "hdf5-2.3.0/src/H5Cpublic.h", "hdf5-2.3.0/src/H5Dpublic.h", "hdf5-2.3.0/src/H5Epublic.h", "hdf5-2.3.0/src/H5Epubgen.h", "hdf5-2.3.0/src/H5ESpublic.h", "hdf5-2.3.0/src/H5Fpublic.h", "hdf5-2.3.0/src/H5FDpublic.h", "hdf5-2.3.0/src/H5Gpublic.h", "hdf5-2.3.0/src/H5Lpublic.h", "hdf5-2.3.0/src/H5Mpublic.h", "hdf5-2.3.0/src/H5VLpublic.h", "hdf5-2.3.0/src/H5VLconnector.h", "hdf5-2.3.0/src/H5Rpublic.h", "hdf5-2.3.0/src/H5MMpublic.h", "hdf5-2.3.0/src/H5Ppublic.h", "hdf5-2.3.0/src/H5Spublic.h", "hdf5-2.3.0/src/H5Zpublic.h", "hdf5-2.3.0/src/H5PLpublic.h", "hdf5-2.3.0/src/H5TSpublic.h", "hdf5-2.3.0/src/H5ESdevelop.h", "hdf5-2.3.0/src/H5FDdevelop.h", "hdf5-2.3.0/src/H5Idevelop.h", "hdf5-2.3.0/src/H5Ldevelop.h", "hdf5-2.3.0/src/H5Tdevelop.h", "hdf5-2.3.0/src/H5TSdevelop.h", "hdf5-2.3.0/src/H5Zdevelop.h", "hdf5-2.3.0/src/H5VLconnector_passthru.h", "hdf5-2.3.0/src/H5VLnative.h", "hdf5-2.3.0/src/H5FDcore.h", "hdf5-2.3.0/src/H5FDdirect.h", "hdf5-2.3.0/src/H5FDfamily.h", "hdf5-2.3.0/src/H5FDhdfs.h", "hdf5-2.3.0/src/H5FDlog.h", "hdf5-2.3.0/src/H5FDmirror.h", "hdf5-2.3.0/src/H5FDmpi.h", "hdf5-2.3.0/src/H5FDmpio.h", "hdf5-2.3.0/src/H5FDmulti.h", "hdf5-2.3.0/src/H5FDonion.h", "hdf5-2.3.0/src/H5FDros3.h", "hdf5-2.3.0/src/H5FDsec2.h", "hdf5-2.3.0/src/H5FDsplitter.h", "hdf5-2.3.0/src/H5FDstdio.h", "hdf5-2.3.0/src/H5VLpassthru.h", "hdf5-2.3.0/src/H5FDsubfiling/H5FDsubfiling.h", "hdf5-2.3.0/src/H5FDsubfiling/H5FDioc.h", "hdf5-2.3.0/hl/src/hdf5_hl.h", "hdf5-2.3.0/hl/src/H5DOpublic.h", "hdf5-2.3.0/hl/src/H5DSpublic.h", "hdf5-2.3.0/hl/src/H5LTpublic.h", "hdf5-2.3.0/hl/src/H5IMpublic.h", "hdf5-2.3.0/hl/src/H5TBpublic.h", "hdf5-2.3.0/hl/src/H5PTpublic.h", "hdf5-2.3.0/hl/src/H5LDpublic.h"]
+include  = ["hdf5-2.3.0/src", "hdf5-2.3.0/hl/src", "hdf5-2.3.0/src/H5FDsubfiling", "../../../modules/hdf5/audit"]
+prefixes = ["H5", "h5", "hbool_t", "herr_t", "hid_t", "hsize_t", "hssize_t", "haddr_t", "htri_t", "hobj_ref_t", "hdset_reg_ref_t", "hvl_t", "HDoff_t"]
+
+[skip]
+H5CPP_DLLVAR = "a linkage decoration of the header's declarations"
+H5CPP_HL_DLLVAR = "a linkage decoration of the header's declarations"
+H5FC_DLLVAR = "a linkage decoration of the header's declarations"
+H5FC_HL_DLLVAR = "a linkage decoration of the header's declarations"
+H5FC_TEST_DLLVAR = "a linkage decoration of the header's declarations"
+H5FD_MIRROR = "expands to H5I_INAVLID_HID, a name no header declares (the mirror driver is not built)"
+H5HL_DLLVAR = "a linkage decoration of the header's declarations"
+H5OPEN = "the prefix that makes an identifier macro call H5open(); the module's identifiers do that themselves"
+H5TESTPAR_DLLVAR = "a linkage decoration of the header's declarations"
+H5TEST_DLLVAR = "a linkage decoration of the header's declarations"
+H5TOOLS_DLLVAR = "a linkage decoration of the header's declarations"
+H5TSmutex_acquire = "defined by a thread-safe build only (H5_HAVE_THREADSAFE_API); compat.hdf5 builds upstream's serial default"
+H5TSmutex_get_attempt_count = "defined by a thread-safe build only (H5_HAVE_THREADSAFE_API); compat.hdf5 builds upstream's serial default"
+H5TSmutex_release = "defined by a thread-safe build only (H5_HAVE_THREADSAFE_API); compat.hdf5 builds upstream's serial default"
+H5_DLLVAR = "a linkage decoration of the header's declarations"
+H5_HAVE_BUILTIN_EXPECT = "what the header found out about the compiler for its own use"
+H5_NO_EXPAND = "pastes or suppresses tokens: meaningful only to the preprocessor"
+H5_VERS_STR_CONCAT = "pastes or suppresses tokens: meaningful only to the preprocessor"
+H5_VERS_STR_HELPER = "pastes or suppresses tokens: meaningful only to the preprocessor"

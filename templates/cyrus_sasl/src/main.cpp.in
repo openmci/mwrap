@@ -1,0 +1,40 @@
+// {{project.name}}: the mechanisms built in and the first message of PLAIN, through
+// import mcpplibs.mwrap.cyrus_sasl.
+#include <cstdio>
+#include <cstring>
+
+import mcpplibs.mwrap.cyrus_sasl;
+
+using namespace mcpplibs::mwrap::cyrus_sasl::macros;
+
+namespace {
+int get_name(void*, int, const char** result, unsigned* length) {
+    *result = "user";
+    if (length) *length = 4;
+    return SASL_OK;
+}
+}  // namespace
+
+int main() {
+    if (sasl_client_init(nullptr) != SASL_OK) return 1;
+    std::printf("mechanisms:");
+    for (const char** mechanism = sasl_global_listmech(); mechanism && *mechanism; ++mechanism)
+        std::printf(" %s", *mechanism);
+    std::printf("\n");
+
+    const sasl_callback_t callbacks[] = {
+        {SASL_CB_USER, reinterpret_cast<sasl_callback_ft>(get_name), nullptr},
+        {SASL_CB_AUTHNAME, reinterpret_cast<sasl_callback_ft>(get_name), nullptr},
+        {SASL_CB_LIST_END, nullptr, nullptr}};
+    sasl_conn_t* connection = nullptr;
+    if (sasl_client_new("imap", "localhost", nullptr, nullptr, callbacks, 0, &connection) != SASL_OK)
+        return 1;
+    const char* out = nullptr;
+    const char* mechanism = nullptr;
+    unsigned length = 0;
+    const int result = sasl_client_start(connection, "EXTERNAL ANONYMOUS", nullptr, &out, &length, &mechanism);
+    std::printf("%s: %s\n", mechanism ? mechanism : "none", sasl_errstring(result, nullptr, nullptr));
+    sasl_dispose(&connection);
+    sasl_client_done();
+    return 0;
+}

@@ -1,0 +1,64 @@
+// {{project.name}}: a CoAP server and client through import mcpplibs.mwrap.libcoap.
+#ifdef _WIN32
+#include <winsock2.h>
+#else
+#include <netinet/in.h>
+#include <sys/socket.h>
+#endif
+#include <cstdint>
+#include <cstdio>
+import mcpplibs.mwrap.libcoap;
+
+namespace macros = mcpplibs::mwrap::libcoap::macros;
+
+namespace {
+bool done = false;
+
+void greet(coap_resource_t*, coap_session_t*, const coap_pdu_t*, const coap_string_t*, coap_pdu_t* response) {
+    coap_pdu_set_code(response, COAP_RESPONSE_CODE_CONTENT);
+    coap_add_data(response, 5, reinterpret_cast<const std::uint8_t*>("hello"));
+}
+
+coap_response_t received(coap_session_t*, const coap_pdu_t*, const coap_pdu_t* pdu, const coap_mid_t) {
+    std::size_t length = 0;
+    const std::uint8_t* data = nullptr;
+    if (coap_get_data(pdu, &length, &data))
+        std::printf("received: %.*s\n", static_cast<int>(length), reinterpret_cast<const char*>(data));
+    done = true;
+    return COAP_RESPONSE_OK;
+}
+}  // namespace
+
+int main() {
+    coap_startup();
+    coap_address_t address;
+    coap_address_init(&address);
+    address.size = sizeof address.addr.sin;
+    address.addr.sin.sin_family = AF_INET;
+    address.addr.sin.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    address.addr.sin.sin_port = htons(56830);
+
+    coap_context_t* server = coap_new_context(nullptr);
+    if (coap_new_endpoint(server, &address, COAP_PROTO_UDP) == nullptr) return 1;
+    coap_resource_t* resource = coap_resource_init(coap_make_str_const("hello"), 0);
+    coap_register_request_handler(resource, COAP_REQUEST_GET, greet);
+    coap_add_resource(server, resource);
+
+    coap_context_t* client = coap_new_context(nullptr);
+    coap_session_t* session = coap_new_client_session(client, nullptr, &address, COAP_PROTO_UDP);
+    coap_register_response_handler(client, received);
+    coap_pdu_t* request = coap_pdu_init(COAP_MESSAGE_CON, COAP_REQUEST_CODE_GET,
+                                        coap_new_message_id(session), coap_session_max_pdu_size(session));
+    coap_add_option(request, macros::COAP_OPTION_URI_PATH, 5, reinterpret_cast<const std::uint8_t*>("hello"));
+    coap_send(session, request);
+    for (int i = 0; i < 500 && !done; ++i) {
+        coap_io_process(server, 10);
+        coap_io_process(client, 10);
+    }
+    coap_session_release(session);
+    coap_free_context(client);
+    coap_free_context(server);
+    coap_cleanup();
+    std::printf("%s\n", coap_package_version());
+    return done ? 0 : 1;
+}

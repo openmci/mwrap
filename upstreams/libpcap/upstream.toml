@@ -1,0 +1,17 @@
+# Where modules/libpcap comes from. tools/check_repo.py checks the documents below.
+name     = "libpcap"
+version  = "1.11.1"
+license  = "BSD-3-Clause"
+source   = "https://www.tcpdump.org/release/libpcap-1.11.1.tar.gz"
+sha256   = "7985b1d20ff82c1e384115038046e0b15034648c6f45c92e08601d4ee1b369ed"
+provider = "compat.libpcap@1.11.1"
+
+[[document]]
+path   = "libpcap/LICENSE"
+source = "https://raw.githubusercontent.com/the-tcpdump-group/libpcap/libpcap-1.11.1/LICENSE"
+sha256 = "8a54594d257e14a5260ac770f1633516cb51e3fc28c40136ce2697014eda7afd"
+
+[[document]]
+path   = "libpcap/README.md"
+source = "https://raw.githubusercontent.com/the-tcpdump-group/libpcap/libpcap-1.11.1/README.md"
+sha256 = "48d7f5ede15e5d9b8a7cb90e6d602e5b19ed324f9fb03e5acce21d4a1c621c14"

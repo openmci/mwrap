@@ -1,0 +1,8 @@
+# The export audit (tools/surface.py check libavif).
+headers  = ["libavif-1.4.2/include/avif/avif.h"]
+include  = ["libavif-1.4.2/include"]
+prefixes = ["avif", "AVIF_"]
+
+[skip]
+AVIF_HELPER_EXPORT = "an attribute of the declarations"
+AVIF_NODISCARD = "an attribute of the declarations"

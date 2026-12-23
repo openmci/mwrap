@@ -1,0 +1,53 @@
+# The export audit (tools/surface.py check open62541).
+# open62541.h is a release asset of its own; UA_ENABLE_INLINABLE_EXPORT is compat.open62541's.
+headers  = ["open62541.h"]
+include  = ["."]
+prefixes = ["UA_", "ZIP_", "aa_", "AA_"]
+defines  = ["UA_ENABLE_INLINABLE_EXPORT"]
+upstream = { source = "https://github.com/open62541/open62541/releases/download/v1.5.11/open62541.h", sha256 = "30f16cfe0930bfea830c2dcb70310957a2d68550f3ef7ac6e65b2607bae353db" }
+
+[skip]
+UA_CLIENT_ASYNCWRITE = "declares the signatures of the async write functions, which are exported"
+UA_CreateSubscriptionRequest_default = "static inline (internal linkage, not exportable): the same function is in namespace mcpplibs::mwrap::open62541"
+UA_DEPRECATED = "a declaration attribute or helper"
+UA_EXPORT = "a declaration attribute or helper"
+UA_FORMAT = "a declaration attribute or helper"
+UA_FUNC_ATTR_CONST = "a declaration attribute or helper"
+UA_FUNC_ATTR_MALLOC = "a declaration attribute or helper"
+UA_FUNC_ATTR_PURE = "a declaration attribute or helper"
+UA_INLINABLE = "a declaration attribute or helper"
+UA_INLINE = "a declaration attribute or helper"
+UA_LIKELY = "a branch hint to the compiler"
+UA_LOCK = "static inline (internal linkage, not exportable): the same function is in namespace mcpplibs::mwrap::open62541"
+UA_LOCK_ASSERT = "static inline (internal linkage, not exportable): the same function is in namespace mcpplibs::mwrap::open62541"
+UA_LOCK_DESTROY = "static inline (internal linkage, not exportable): the same function is in namespace mcpplibs::mwrap::open62541"
+UA_LOCK_INIT = "static inline (internal linkage, not exportable): the same function is in namespace mcpplibs::mwrap::open62541"
+UA_LOGLEVEL = "a build switch of the amalgamation"
+UA_LOG_DEBUG = "static inline (internal linkage, not exportable): the same function is in namespace mcpplibs::mwrap::open62541"
+UA_LOG_ERROR = "static inline (internal linkage, not exportable): the same function is in namespace mcpplibs::mwrap::open62541"
+UA_LOG_FATAL = "static inline (internal linkage, not exportable): the same function is in namespace mcpplibs::mwrap::open62541"
+UA_LOG_INFO = "static inline (internal linkage, not exportable): the same function is in namespace mcpplibs::mwrap::open62541"
+UA_LOG_TRACE = "static inline (internal linkage, not exportable): the same function is in namespace mcpplibs::mwrap::open62541"
+UA_LOG_WARNING = "static inline (internal linkage, not exportable): the same function is in namespace mcpplibs::mwrap::open62541"
+UA_MULTITHREADING = "a build switch of the amalgamation"
+UA_MonitoredItemCreateRequest_default = "static inline (internal linkage, not exportable): the same function is in namespace mcpplibs::mwrap::open62541"
+UA_NODE_VARIABLEATTRIBUTES = "the member list the header pastes into its own structs; the structs are exported"
+UA_NodePointer_equal = "static inline (internal linkage, not exportable): the same function is in namespace mcpplibs::mwrap::open62541"
+UA_NodePointer_init = "static inline (internal linkage, not exportable): the same function is in namespace mcpplibs::mwrap::open62541"
+UA_PUBSUBCOMPONENT_COMMON = "the member list the header pastes into its own structs; the structs are exported"
+UA_PUBSUB_COMPONENT_CONTEXT = "the member list the header pastes into its own structs; the structs are exported"
+UA_REFTYPESET = "static inline (internal linkage, not exportable): the same function is in namespace mcpplibs::mwrap::open62541"
+UA_RESTRICT = "a declaration keyword, spelled per compiler"
+UA_ReferenceTypeSet_add = "static inline (internal linkage, not exportable): the same function is in namespace mcpplibs::mwrap::open62541"
+UA_ReferenceTypeSet_contains = "static inline (internal linkage, not exportable): the same function is in namespace mcpplibs::mwrap::open62541"
+UA_ReferenceTypeSet_init = "static inline (internal linkage, not exportable): the same function is in namespace mcpplibs::mwrap::open62541"
+UA_ReferenceTypeSet_union = "static inline (internal linkage, not exportable): the same function is in namespace mcpplibs::mwrap::open62541"
+UA_ServerConfig_clean = "static inline (internal linkage, not exportable): the same function is in namespace mcpplibs::mwrap::open62541"
+UA_THREAD_LOCAL = "a declaration keyword, spelled per compiler"
+UA_TYPENAME = "writes a type's name into the header's own type tables"
+UA_UNLIKELY = "a branch hint to the compiler"
+UA_UNLOCK = "static inline (internal linkage, not exportable): the same function is in namespace mcpplibs::mwrap::open62541"
+UA_assert = "assert when UA_DEBUG is defined, which this build does not define"
+UA_atomic_cmpxchg = "static inline (internal linkage, not exportable): the same function is in namespace mcpplibs::mwrap::open62541"
+UA_atomic_load = "static inline (internal linkage, not exportable): the same function is in namespace mcpplibs::mwrap::open62541"
+UA_atomic_xchg = "static inline (internal linkage, not exportable): the same function is in namespace mcpplibs::mwrap::open62541"

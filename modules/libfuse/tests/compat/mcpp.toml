@@ -1,0 +1,16 @@
+# compat.libfuse by itself, through its headers.
+[package]
+name    = "libfuse-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.libfuse = "3.18.3"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

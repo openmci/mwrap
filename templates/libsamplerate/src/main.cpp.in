@@ -1,0 +1,22 @@
+// {{project.name}}: one second of a 440 Hz tone, resampled through import mcpplibs.mwrap.libsamplerate.
+#include <cmath>
+#include <cstdio>
+#include <vector>
+import mcpplibs.mwrap.libsamplerate;
+
+int main() {
+    std::vector<float> input(44100), output(48016);
+    for (int i = 0; i < 44100; ++i) input[i] = static_cast<float>(0.5 * std::sin(6.283185307179586 * 440 * i / 44100));
+    SRC_DATA data{};
+    data.data_in = input.data();
+    data.input_frames = 44100;
+    data.data_out = output.data();
+    data.output_frames = 48016;
+    data.src_ratio = 48000.0 / 44100.0;
+    if (const int error = src_simple(&data, SRC_SINC_MEDIUM_QUALITY, 1)) {
+        std::printf("%s\n", src_strerror(error));
+        return 1;
+    }
+    std::printf("%s: %ld frames at 44100 Hz -> %ld frames at 48000 Hz\n", src_get_version(),
+                data.input_frames_used, data.output_frames_gen);
+}

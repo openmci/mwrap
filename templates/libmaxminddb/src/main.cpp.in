@@ -1,0 +1,28 @@
+// {{project.name}}: MaxMind DB lookups through import mcpplibs.mwrap.libmaxminddb.
+#include <cstdio>
+import mcpplibs.mwrap.libmaxminddb;
+
+namespace macros = mcpplibs::mwrap::libmaxminddb::macros;
+
+int main(int argc, char** argv) {
+    if (argc < 3) {
+        std::printf("libmaxminddb %s\nusage: <database.mmdb> <address>\n", MMDB_lib_version());
+        return 0;
+    }
+    MMDB_s db;
+    if (const int status = MMDB_open(argv[1], macros::MMDB_MODE_MMAP, &db); status != macros::MMDB_SUCCESS) {
+        std::printf("%s: %s\n", argv[1], MMDB_strerror(status));
+        return 1;
+    }
+    int gai_error = 0, error = 0;
+    MMDB_lookup_result_s result = MMDB_lookup_string(&db, argv[2], &gai_error, &error);
+    MMDB_entry_data_list_s* list = nullptr;
+    if (gai_error == 0 && error == macros::MMDB_SUCCESS && result.found_entry
+        && MMDB_get_entry_data_list(&result.entry, &list) == macros::MMDB_SUCCESS) {
+        MMDB_dump_entry_data_list(stdout, list, 2);
+        MMDB_free_entry_data_list(list);
+    } else {
+        std::printf("%s: no record\n", argv[2]);
+    }
+    MMDB_close(&db);
+}

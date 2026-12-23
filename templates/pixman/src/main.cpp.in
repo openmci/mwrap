@@ -1,0 +1,24 @@
+// {{project.name}}: pixman through import mcpplibs.mwrap.pixman.
+#include <cstdint>
+#include <iostream>
+#include <vector>
+import mcpplibs.mwrap.pixman;
+
+int main() {
+    constexpr int width = 16, height = 8;
+    std::vector<std::uint32_t> pixels(width * height, 0xff000080);  // opaque navy
+    pixman_image_t* canvas =
+        pixman_image_create_bits_no_clear(PIXMAN_a8r8g8b8, width, height, pixels.data(), width * 4);
+    const pixman_color_t half_yellow{0x8000, 0x8000, 0, 0x8000};  // premultiplied
+    const pixman_rectangle16_t box{4, 2, 8, 4};
+    if (!pixman_image_fill_rectangles(PIXMAN_OP_OVER, canvas, &half_yellow, 1, &box)) return 1;
+    pixman_image_unref(canvas);
+
+    for (int y = 0; y < height; ++y) {
+        for (int x = 0; x < width; ++x) std::cout << (pixels[y * width + x] == 0xff000080 ? '.' : '#');
+        std::cout << '\n';
+    }
+    std::cout << "pixman " << pixman_version_string() << ", centre 0x" << std::hex
+              << pixels[4 * width + 8] << '\n';
+    return 0;
+}

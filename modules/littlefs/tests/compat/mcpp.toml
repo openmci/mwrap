@@ -1,0 +1,16 @@
+# compat.littlefs by itself, through its headers.
+[package]
+name    = "littlefs-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.littlefs = "2.11.3"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import gen_codeowners  # noqa: E402
 from check_repo import (discover_problems, is_ours, maintainer_problems, openkal_problems,  # noqa: E402
                         standalone_readme_problems, subfeature_problems, workflow_jobs,
-                        pinned_mcpp)
+                        mutex_alternatives, pinned_mcpp)
 from mwrap_repo import ROOT  # noqa: E402
 
 
@@ -194,6 +194,27 @@ class StandaloneSubFeature(unittest.TestCase):
                       {e["name"]: e for e in load_toml(ROOT / "catalog.toml")["library"]})
         self.assertEqual([e for e in errors if "sub-feature" in e], [])
         errors.clear()
+
+
+class MutexAlternatives(unittest.TestCase):
+    """What tests/all-features cannot list: a member a build never has beside its group's default."""
+
+    def test_the_members_that_are_not_the_default(self):
+        group = {"members": ["a-x", "a-y", "a-z"], "default": "a-x"}
+        self.assertEqual(mutex_alternatives({"feature-mutex-groups": {"a": {"api": group}}}), {"a-y", "a-z"})
+        self.assertEqual(mutex_alternatives({"feature-mutex-groups": {"api": group}}), {"a-y", "a-z"})  # no gate
+
+    def test_a_group_without_a_default_takes_none_out(self):
+        group = {"members": ["a-x", "a-y"], "required": True}
+        self.assertEqual(mutex_alternatives({"feature-mutex-groups": {"a": {"api": group}}}), set())
+        self.assertEqual(mutex_alternatives({}), set())
+
+    def test_all_features_of_this_repository_agrees(self):
+        from check_repo import load_toml
+        manifest = load_toml(ROOT / "mcpp.toml")
+        on = set(load_toml(ROOT / "tests" / "all-features" / "mcpp.toml")["dependencies"]["mcpplibs"]["mwrap"]["features"])
+        self.assertIn("paho_mqtt_c-async", on)
+        self.assertEqual(mutex_alternatives(manifest) & on, set())
 
 
 class PinnedMcpp(unittest.TestCase):

@@ -1,0 +1,54 @@
+// Decode an AV1 stream of OBUs (`ffmpeg -i video -c:v libaom-av1 -f obu video.obu`) and report its frames.
+#include <cerrno>
+
+import std;
+import mcpplibs.mwrap.dav1d;
+
+using namespace mcpplibs::mwrap::dav1d::macros;
+
+int main(int argc, char** argv) {
+    if (argc < 2) {
+        std::println("dav1d {}; give the name of an .obu file to decode it", dav1d_version());
+        return 0;
+    }
+    std::ifstream file{argv[1], std::ios::binary};
+    const std::vector<char> bytes{std::istreambuf_iterator<char>{file}, {}};
+    if (bytes.empty()) {
+        std::println(std::cerr, "{}: nothing to read", argv[1]);
+        return 1;
+    }
+
+    Dav1dSettings settings;
+    dav1d_default_settings(&settings);
+    Dav1dContext* context = nullptr;
+    if (dav1d_open(&context, &settings) < 0) return 1;
+
+    Dav1dData data{};
+    std::uint8_t* buffer = dav1d_data_create(&data, bytes.size());
+    if (buffer == nullptr) return 1;
+    std::memcpy(buffer, bytes.data(), bytes.size());
+
+    int frames = 0;
+    bool draining = false;
+    while (true) {
+        if (data.sz > 0) {
+            const int sent = dav1d_send_data(context, &data);
+            if (sent < 0 && sent != DAV1D_ERR(EAGAIN)) break;
+        }
+        Dav1dPicture picture{};
+        const int got = dav1d_get_picture(context, &picture);
+        if (got == 0) {
+            if (frames++ == 0) std::println("{}x{}, {} bits", picture.p.w, picture.p.h, picture.p.bpc);
+            dav1d_picture_unref(&picture);
+        } else if (got != DAV1D_ERR(EAGAIN)) {
+            break;
+        } else if (data.sz == 0) {
+            // The pictures still held for reordering and threads come out after one more call with no data.
+            if (draining) break;
+            draining = true;
+        }
+    }
+    std::println("{} frames", frames);
+    dav1d_data_unref(&data);
+    dav1d_close(&context);
+}

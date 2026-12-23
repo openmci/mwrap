@@ -1,0 +1,3 @@
+[template]
+description  = "libintl with import mcpplibs.mwrap.libintl: translate messages from a catalog"
+post_message = "Run `mcpp run`. Linux and macOS."

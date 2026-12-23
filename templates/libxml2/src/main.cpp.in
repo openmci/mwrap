@@ -1,0 +1,20 @@
+// {{project.name}}: an XML document and an XPath query through import mcpplibs.mwrap.libxml2.
+#include <cstdio>
+#include <cstring>
+import mcpplibs.mwrap.libxml2;
+
+int main() {
+    const char* text = "<library><book><title>Ulysses</title></book><book><title>Emma</title></book></library>";
+    xmlDocPtr doc = xmlReadMemory(text, static_cast<int>(std::strlen(text)), "library.xml", nullptr, 0);
+    if (doc == nullptr) return 1;
+    xmlXPathContextPtr context = xmlXPathNewContext(doc);
+    xmlXPathObjectPtr titles = xmlXPathEvalExpression(reinterpret_cast<const xmlChar*>("//title"), context);
+    for (int i = 0; titles != nullptr && titles->nodesetval != nullptr && i < titles->nodesetval->nodeNr; ++i) {
+        xmlChar* content = xmlNodeGetContent(titles->nodesetval->nodeTab[i]);
+        std::printf("%s\n", reinterpret_cast<const char*>(content));
+        xmlFree(content);
+    }
+    xmlXPathFreeObject(titles);
+    xmlXPathFreeContext(context);
+    xmlFreeDoc(doc);
+}

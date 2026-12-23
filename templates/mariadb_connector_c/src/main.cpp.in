@@ -1,0 +1,25 @@
+// {{project.name}}: the version of a MariaDB or MySQL server, through
+// import mcpplibs.mwrap.mariadb_connector_c.
+#include <cstdio>
+
+import mcpplibs.mwrap.mariadb_connector_c;
+
+int main(int argc, char** argv) {
+    MYSQL* mysql = mysql_init(nullptr);
+    if (!mysql) return 1;
+    const unsigned int seconds = 2;
+    mysql_options(mysql, MYSQL_OPT_CONNECT_TIMEOUT, &seconds);
+    const char* host = argc > 1 ? argv[1] : "127.0.0.1";
+    const char* user = argc > 2 ? argv[2] : "root";
+    const char* password = argc > 3 ? argv[3] : "";
+    if (!mysql_real_connect(mysql, host, user, password, nullptr, 0, nullptr, 0)) {
+        std::printf("client %s, no server: %s\n", mysql_get_client_info(), mysql_error(mysql));
+    } else if (mysql_query(mysql, "select version()") == 0) {
+        MYSQL_RES* result = mysql_store_result(mysql);
+        if (MYSQL_ROW row = mysql_fetch_row(result)) std::printf("server %s\n", row[0]);
+        mysql_free_result(result);
+    }
+    mysql_close(mysql);
+    mysql_server_end();
+    return 0;
+}

@@ -1,0 +1,26 @@
+// {{project.name}}: the sections of an ELF file through import mcpplibs.mwrap.libelf.
+#include <elf.h>
+#include <fcntl.h>
+#include <iostream>
+#include <unistd.h>
+import mcpplibs.mwrap.libelf;
+
+int main(int argc, char** argv) {
+    const char* path = argc > 1 ? argv[1] : "/proc/self/exe";
+    if (elf_version(EV_CURRENT) == EV_NONE) return 1;
+    const int fd = open(path, O_RDONLY);
+    Elf* elf = fd < 0 ? nullptr : elf_begin(fd, ELF_C_READ_MMAP, nullptr);
+    std::size_t names = 0;
+    if (!elf || elf_kind(elf) != ELF_K_ELF || elf_getshdrstrndx(elf, &names) != 0) {
+        std::cerr << path << ": not an ELF file that can be read\n";
+        return 1;
+    }
+    for (Elf_Scn* s = elf_nextscn(elf, nullptr); s; s = elf_nextscn(elf, s)) {
+        GElf_Shdr header{};
+        gelf_getshdr(s, &header);
+        std::cout << elf_ndxscn(s) << ' ' << elf_strptr(elf, names, header.sh_name) << ' ' << header.sh_size
+                  << " bytes" << (header.sh_type == SHT_NOBITS ? " (no data)" : "") << '\n';
+    }
+    elf_end(elf);
+    close(fd);
+}

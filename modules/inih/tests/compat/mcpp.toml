@@ -1,0 +1,16 @@
+# compat.inih by itself, through its header.
+[package]
+name    = "inih-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.inih = "63"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

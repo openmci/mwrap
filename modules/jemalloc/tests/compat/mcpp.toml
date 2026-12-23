@@ -1,0 +1,16 @@
+# compat.jemalloc by itself, through its headers.
+[package]
+name    = "jemalloc-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.jemalloc = "5.4.0"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

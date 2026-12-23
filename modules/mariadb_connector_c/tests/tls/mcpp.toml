@@ -1,0 +1,19 @@
+# TLS: a consumer of the collection, by path, with compat.openssl's headers for the stand-in server.
+[package]
+name    = "mariadb_connector_c-tls-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../../..", features = ["mariadb_connector_c"] }
+compat.openssl = "~3.5.9"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+# The sources are beside this manifest.
+discover = ["*.cpp"]
+
+# compat comes from this repository (docs/collection.md, "compat descriptors"), not from the published index.
+[indices]
+compat = { path = "../../../../mcpp/index" }

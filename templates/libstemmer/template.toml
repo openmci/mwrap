@@ -1,0 +1,3 @@
+[template]
+description  = "libstemmer with import mcpplibs.mwrap.libstemmer: the stems of the words of a command line"
+post_message = "Run `mcpp run -- connected connections connecting`."

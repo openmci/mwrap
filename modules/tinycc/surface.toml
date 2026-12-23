@@ -1,0 +1,7 @@
+# The export audit (tools/surface.py check tinycc).
+headers  = ["tinycc-3d75aa81765c1231b00a54249e3febb3619f0fb0/libtcc.h"]
+include  = ["tinycc-3d75aa81765c1231b00a54249e3febb3619f0fb0"]
+prefixes = ["tcc", "TCC", "_tcc", "LIBTCC"]
+
+[skip]
+tcc_setjmp = "a setjmp for run-time errors caught with backtraces (-bt), which compat.tinycc does not build; as written it is C only (longjmp passed as void*)"

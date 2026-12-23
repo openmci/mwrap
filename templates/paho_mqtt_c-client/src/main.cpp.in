@@ -1,0 +1,36 @@
+// Publish one message with Paho's classic client. `mcpp run -- tcp://localhost:1883` needs a broker there.
+#include <cstdio>
+#include <cstring>
+
+import mcpplibs.mwrap.paho_mqtt_c.client;
+
+namespace macros = mcpplibs::mwrap::paho_mqtt_c::macros;
+
+int main(int argc, char** argv) {
+    for (const MQTTClient_nameValue* info = MQTTClient_getVersionInfo(); info->name; ++info)
+        std::printf("%s: %s\n", info->name, info->value);
+    if (argc < 2) {
+        std::puts("give a broker's address to publish a message, such as tcp://localhost:1883");
+        return 0;
+    }
+
+    MQTTClient client{};
+    if (MQTTClient_create(&client, argv[1], "{{project.name}}", macros::MQTTCLIENT_PERSISTENCE_NONE, nullptr) !=
+        macros::MQTTCLIENT_SUCCESS) {
+        std::fprintf(stderr, "not an address: %s\n", argv[1]);
+        return 1;
+    }
+    MQTTClient_connectOptions options = macros::MQTTClient_connectOptions_initializer;
+    bool sent = false;
+    if (MQTTClient_connect(client, &options) == macros::MQTTCLIENT_SUCCESS) {
+        const char* text = "hello";
+        MQTTClient_deliveryToken token{};
+        sent = MQTTClient_publish(client, "{{project.name}}/greeting", static_cast<int>(std::strlen(text)), text, 1, 0,
+                                  &token) == macros::MQTTCLIENT_SUCCESS &&
+               MQTTClient_waitForCompletion(client, token, 10000) == macros::MQTTCLIENT_SUCCESS;
+        MQTTClient_disconnect(client, 1000);
+    }
+    MQTTClient_destroy(&client);
+    std::puts(sent ? "sent" : "not sent");
+    return sent ? 0 : 1;
+}

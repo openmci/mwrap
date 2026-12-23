@@ -1,0 +1,9 @@
+# The export audit (tools/surface.py check liboqs).
+# <oqs/...> is made by upstream's configure; audit/oqs/ has oqsconfig.h as compat.liboqs writes it and one file
+# for each public header that includes the header of the archive.
+headers  = ["../../../modules/liboqs/audit/oqs/oqsconfig.h", "liboqs-0.17.0/src/common/aes/aes.h", "liboqs-0.17.0/src/common/aes/aes_ops.h", "liboqs-0.17.0/src/common/common.h", "liboqs-0.17.0/src/kem/kem.h", "liboqs-0.17.0/src/kem/bike/kem_bike.h", "liboqs-0.17.0/src/kem/frodokem/kem_frodokem.h", "liboqs-0.17.0/src/kem/hqc/kem_hqc.h", "liboqs-0.17.0/src/kem/kyber/kem_kyber.h", "liboqs-0.17.0/src/kem/ml_kem/kem_ml_kem.h", "liboqs-0.17.0/src/kem/ntru/kem_ntru.h", "liboqs-0.17.0/src/kem/ntruprime/kem_ntruprime.h", "liboqs-0.17.0/src/oqs.h", "liboqs-0.17.0/src/common/rand/rand.h", "liboqs-0.17.0/src/common/sha2/sha2.h", "liboqs-0.17.0/src/common/sha2/sha2_ops.h", "liboqs-0.17.0/src/common/sha3/sha3.h", "liboqs-0.17.0/src/common/sha3/sha3_ops.h", "liboqs-0.17.0/src/common/sha3/sha3x4.h", "liboqs-0.17.0/src/common/sha3/sha3x4_ops.h", "liboqs-0.17.0/src/sig/sig.h", "liboqs-0.17.0/src/sig/cross/sig_cross.h", "liboqs-0.17.0/src/sig/faest/sig_faest.h", "liboqs-0.17.0/src/sig/falcon/sig_falcon.h", "liboqs-0.17.0/src/sig/mayo/sig_mayo.h", "liboqs-0.17.0/src/sig/ml_dsa/sig_ml_dsa.h", "liboqs-0.17.0/src/sig/mqom/sig_mqom.h", "liboqs-0.17.0/src/sig/qruov/sig_qruov.h", "liboqs-0.17.0/src/sig/sdith/sig_sdith.h", "liboqs-0.17.0/src/sig/slh_dsa/sig_slh_dsa.h", "liboqs-0.17.0/src/sig/snova/sig_snova.h", "liboqs-0.17.0/src/sig/sqisign/sig_sqisign.h", "liboqs-0.17.0/src/sig_stfl/sig_stfl.h", "liboqs-0.17.0/src/sig/uov/sig_uov.h"]
+include  = ["../../../modules/liboqs/audit"]
+prefixes = ["OQS_", "SIZE_T_TO_INT_OR_EXIT", "secure_store_sk", "lock_key", "unlock_key"]
+
+[skip]
+OQS_API = "a symbol visibility attribute, not an interface"

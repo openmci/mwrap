@@ -1,0 +1,3 @@
+[template]
+description  = "libunwind with import mcpplibs.mwrap.libunwind: print the call stack with procedure names"
+post_message = "Run `mcpp run`. Linux only."

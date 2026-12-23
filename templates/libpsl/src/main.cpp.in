@@ -1,0 +1,16 @@
+// {{project.name}}: where the public suffix of each name ends, through import mcpplibs.mwrap.libpsl.
+#include <cstdio>
+import mcpplibs.mwrap.libpsl;
+
+int main(int argc, char** argv) {
+    const psl_ctx_t* psl = psl_builtin();
+    const char* samples[] = {"libpsl.example.com", "www.example.co.uk", "me.github.io", "com"};
+    const int count = argc > 1 ? argc - 1 : 4;
+    for (int i = 0; i < count; ++i) {
+        const char* name = argc > 1 ? argv[i + 1] : samples[i];
+        const char* suffix = psl_unregistrable_domain(psl, name);
+        const char* domain = psl_registrable_domain(psl, name);
+        std::printf("%s: suffix %s, registrable domain %s\n", name, suffix ? suffix : "-", domain ? domain : "-");
+    }
+    std::printf("libpsl %s, %d suffixes\n", psl_get_version(), psl_suffix_count(psl));
+}

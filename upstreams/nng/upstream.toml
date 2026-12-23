@@ -1,0 +1,17 @@
+# Where modules/nng comes from. tools/check_repo.py checks the documents below.
+name     = "NNG"
+version  = "2.1.0"
+license  = "MIT"
+source   = "https://github.com/nanomsg/nng/archive/refs/tags/v2.1.0.tar.gz"
+sha256   = "e2fdcdf126b530e331b4727812b710629cdb5d90d230ce8f080e2eb520299d8d"
+provider = "compat.nng@2.1.0"
+
+[[document]]
+path   = "nng/LICENSE.txt"
+source = "https://github.com/nanomsg/nng/blob/v2.1.0/LICENSE.txt"
+sha256 = "40138c116893285687962cf132b1a9cb545a502d0626f19a9103e34221cd58fd"
+
+[[document]]
+path   = "nng/README.md"
+source = "https://github.com/nanomsg/nng/blob/v2.1.0/README.md"
+sha256 = "d7a1b40ab0d395d026f9195f1b72016197680da3768c5ec50ded76366e5a2814"

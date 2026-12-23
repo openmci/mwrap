@@ -1,5 +1,8 @@
 """python3 -m unittest discover -s tools/tests"""
 
+import json
+import os
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -48,6 +51,13 @@ class Select(unittest.TestCase):
 
     def test_core_tests_select_the_core_only(self):
         self.assertEqual(chosen(["tests/version_test.cpp"]), {"core": True, "modules": [], "spec": False})
+
+    def test_a_manual_run_takes_core_for_the_core_and_the_umbrella(self):
+        script = Path(__file__).resolve().parent.parent / "select_modules.py"
+        environment = {k: v for k, v in os.environ.items() if k != "GITHUB_OUTPUT"}
+        result = subprocess.run([sys.executable, str(script), "--modules", "core"], capture_output=True, text=True,
+                                env=environment, check=True)
+        self.assertEqual(json.loads(result.stdout), {"core": True, "modules": [], "spec": False, "audit": []})
 
     def test_a_template_selects_the_core(self):
         self.assertEqual(chosen(["templates/quickstart/src/main.cpp.in"]),

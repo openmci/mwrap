@@ -1,0 +1,16 @@
+# compat.rabbitmq-c by itself, through its headers.
+[package]
+name    = "rabbitmq_c-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.rabbitmq-c = "0.18.2"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

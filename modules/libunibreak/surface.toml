@@ -1,0 +1,7 @@
+# The export audit (tools/surface.py check libunibreak).
+# The five headers upstream installs.
+headers  = ["libunibreak-8.0.1/src/unibreakbase.h", "libunibreak-8.0.1/src/unibreakdef.h", "libunibreak-8.0.1/src/linebreak.h", "libunibreak-8.0.1/src/graphemebreak.h", "libunibreak-8.0.1/src/wordbreak.h"]
+include  = ["libunibreak-8.0.1/src"]
+prefixes = ["set_", "init_", "is_line", "ub_", "utf", "get_next_char", "unibreak", "UNIBREAK", "LINEBREAK", "GRAPHEMEBREAK", "WORDBREAK", "EOS", "ARRAY_LEN"]
+
+[skip]

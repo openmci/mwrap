@@ -1,0 +1,3 @@
+[template]
+description  = "libcap with import mcpplibs.mwrap.libcap: print the capabilities of this process"
+post_message = "Run `mcpp run` (Linux)."

@@ -1,0 +1,16 @@
+# compat.libwebsockets by itself, through its headers.
+[package]
+name    = "libwebsockets-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.libwebsockets = "5.1.0"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

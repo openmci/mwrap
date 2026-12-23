@@ -1,0 +1,3 @@
+[template]
+description  = "libcbor with import mcpplibs.mwrap.libcbor: encode a map and print it"
+post_message = "Run `mcpp run`."

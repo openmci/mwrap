@@ -1,0 +1,15 @@
+# The export audit (tools/surface.py check libffi).
+# compat.libffi generates ffi.h when it is installed; audit/ holds ffi.h as it writes it for x86_64, and
+# src/x86/ffitarget.h of the archive (MIT, their notices kept). FFI_SYSV is the aarch64 default ABI, which the
+# x86_64 headers do not declare: the module exports it under AARCH64.
+headers  = ["../../../modules/libffi/audit/ffi.h", "../../../modules/libffi/audit/ffitarget.h"]
+include  = ["../../../modules/libffi/audit"]
+prefixes = ["ffi_", "FFI_"]
+extra    = ["FFI_SYSV"]
+
+[skip]
+FFI_EXTERN = "a declaration helper of ffi.h (DLL linkage)"
+FFI_TYPE_MS_STRUCT = "internal return-type codes between the x86 assembly and ffi64.c, absent on other processors"
+FFI_TYPE_SMALL_STRUCT_1B = "internal return-type codes between the x86 assembly and ffi64.c, absent on other processors"
+FFI_TYPE_SMALL_STRUCT_2B = "internal return-type codes between the x86 assembly and ffi64.c, absent on other processors"
+FFI_TYPE_SMALL_STRUCT_4B = "internal return-type codes between the x86 assembly and ffi64.c, absent on other processors"

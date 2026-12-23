@@ -1,0 +1,15 @@
+# The export audit (tools/surface.py check cpu_features).
+# A C library whose C++ interface is namespace cpu_features. Each cpuinfo_<arch>.h refuses another
+# architecture unless its CPU_FEATURES_ARCH_<arch> is defined: they are all defined here, so that one audit
+# reads every header. The units are under the same conditions as the headers.
+headers  = ["cpu_features-0.11.0/include/cpu_features_macros.h", "cpu_features-0.11.0/include/cpu_features_cache_info.h", "cpu_features-0.11.0/include/cpuinfo_x86.h", "cpu_features-0.11.0/include/cpuinfo_aarch64.h", "cpu_features-0.11.0/include/cpuinfo_arm.h", "cpu_features-0.11.0/include/cpuinfo_loongarch.h", "cpu_features-0.11.0/include/cpuinfo_mips.h", "cpu_features-0.11.0/include/cpuinfo_ppc.h", "cpu_features-0.11.0/include/cpuinfo_riscv.h", "cpu_features-0.11.0/include/cpuinfo_s390x.h"]
+include  = ["cpu_features-0.11.0/include"]
+prefixes = ["CPU_FEATURES_"]
+defines  = ["CPU_FEATURES_ARCH_AARCH64", "CPU_FEATURES_ARCH_ARM", "CPU_FEATURES_ARCH_LOONGARCH", "CPU_FEATURES_ARCH_MIPS", "CPU_FEATURES_ARCH_PPC", "CPU_FEATURES_ARCH_RISCV", "CPU_FEATURES_ARCH_S390X"]
+lang     = "c++"
+std      = "c++23"
+namespaces = ["cpu_features"]
+
+[skip]
+CPU_FEATURES_END_CPP_NAMESPACE = "opens and closes namespace cpu_features in the headers' own declarations"
+CPU_FEATURES_START_CPP_NAMESPACE = "opens and closes namespace cpu_features in the headers' own declarations"

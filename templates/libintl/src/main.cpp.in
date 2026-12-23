@@ -1,0 +1,16 @@
+// {{project.name}}: translated messages through import mcpplibs.mwrap.libintl. The catalog is named by
+// bindtextdomain; make one from a .po file with msgfmt and put it in <directory>/<language>/LC_MESSAGES/.
+#include <clocale>
+#include <cstdio>
+
+import mcpplibs.mwrap.libintl;
+
+int main(int argc, char** argv) {
+    std::setlocale(LC_ALL, "");
+    bindtextdomain("{{project.name}}", argc > 1 ? argv[1] : "locale");
+    textdomain("{{project.name}}");
+    std::printf("%s\n", gettext("Hello, world"));
+    for (unsigned long count = 1; count <= 2; ++count)
+        std::printf(ngettext("%lu file\n", "%lu files\n", count), count);
+    return 0;
+}

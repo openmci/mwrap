@@ -1,0 +1,3 @@
+[template]
+description  = "OpenBLAS with import mcpplibs.mwrap.openblas: multiply two matrices with cblas_dgemm"
+post_message = "Run `mcpp run`. The first build compiles OpenBLAS, which takes a few minutes."

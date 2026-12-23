@@ -1,0 +1,8 @@
+# The export audit (tools/surface.py check pixman).
+# audit/ holds the generated pixman-version.h, as compat.pixman writes it.
+headers  = ["pixman-pixman-0.46.4/pixman/pixman.h", "../../../modules/pixman/audit/pixman-version.h"]
+include  = ["pixman-pixman-0.46.4/pixman", "../../../modules/pixman/audit"]
+prefixes = ["pixman_", "PIXMAN_"]
+
+[skip]
+pixman_fixed_mod_2 = "upstream defines it with pixman_fixed1, which nothing declares: no use of it compiles"

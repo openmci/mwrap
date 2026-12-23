@@ -1,0 +1,17 @@
+# compat.libxlsxwriter by itself, through its headers.
+[package]
+name    = "libxlsxwriter-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.libxlsxwriter = "1.2.5"
+compat.minizip = "1.4"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

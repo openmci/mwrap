@@ -1,0 +1,3 @@
+[template]
+description  = "cpu_features with import mcpplibs.mwrap.cpu_features: list what the processor can do"
+post_message = "Run `mcpp run`."

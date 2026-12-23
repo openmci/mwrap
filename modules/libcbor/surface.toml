@@ -1,0 +1,43 @@
+# The export audit (tools/surface.py check libcbor).
+# audit/ holds the two generated headers, as compat.libcbor writes them.
+headers  = ["libcbor-0.15.2/src/cbor.h", "libcbor-0.15.2/src/cbor/common.h", "libcbor-0.15.2/src/cbor/data.h", "libcbor-0.15.2/src/cbor/arrays.h", "libcbor-0.15.2/src/cbor/bytestrings.h", "libcbor-0.15.2/src/cbor/floats_ctrls.h", "libcbor-0.15.2/src/cbor/ints.h", "libcbor-0.15.2/src/cbor/maps.h", "libcbor-0.15.2/src/cbor/strings.h", "libcbor-0.15.2/src/cbor/tags.h", "libcbor-0.15.2/src/cbor/callbacks.h", "libcbor-0.15.2/src/cbor/encoding.h", "libcbor-0.15.2/src/cbor/serialization.h", "libcbor-0.15.2/src/cbor/streaming.h", "../../../modules/libcbor/audit/cbor/configuration.h"]
+include  = ["libcbor-0.15.2/src", "../../../modules/libcbor/audit"]
+prefixes = ["cbor", "CBOR", "_cbor", "_CBOR", "LIBCBOR"]
+
+[skip]
+CBOR_ASSERT = "the library's own debug assertions, which do nothing without DEBUG"
+CBOR_ASSERT_VALID_TYPE = "the library's own debug assertions, which do nothing without DEBUG"
+CBOR_RESTRICT_POINTER = "a compiler attribute or keyword of the declarations, not an interface"
+CBOR_RESTRICT_SPECIFIER = "a compiler attribute or keyword of the declarations, not an interface"
+_CBOR_COLD = "a private helper of the headers (a leading underscore)"
+_CBOR_DEPENDENT_NOTNULL = "a private helper of the headers (a leading underscore)"
+_CBOR_METADATA_DEFINITE = "a private helper of the headers (a leading underscore)"
+_CBOR_METADATA_INDEFINITE = "a private helper of the headers (a leading underscore)"
+_CBOR_NODISCARD = "a private helper of the headers (a leading underscore)"
+_CBOR_NOTNULL = "a private helper of the headers (a leading underscore)"
+_CBOR_TO_STR = "a private helper of the headers (a leading underscore)"
+_CBOR_TO_STR_ = "a private helper of the headers (a leading underscore)"
+_CBOR_UNUSED = "a private helper of the headers (a leading underscore)"
+_cbor_array_metadata = "a private name of the library (a leading underscore)"
+_cbor_bytestring_metadata = "a private name of the library (a leading underscore)"
+_cbor_ctrl = "a private name of the library (a leading underscore)"
+_cbor_decref_free = "a private name of the library (a leading underscore)"
+_cbor_double_helper = "a private name of the library (a leading underscore)"
+_cbor_dst_metadata = "a private name of the library (a leading underscore)"
+_cbor_float_ctrl_metadata = "a private name of the library (a leading underscore)"
+_cbor_float_helper = "a private name of the library (a leading underscore)"
+_cbor_free = "a private name of the library (a leading underscore)"
+_cbor_free_t = "a private name of the library (a leading underscore)"
+_cbor_int_metadata = "a private name of the library (a leading underscore)"
+_cbor_malloc = "a private name of the library (a leading underscore)"
+_cbor_malloc_t = "a private name of the library (a leading underscore)"
+_cbor_map_metadata = "a private name of the library (a leading underscore)"
+_cbor_realloc = "a private name of the library (a leading underscore)"
+_cbor_realloc_t = "a private name of the library (a leading underscore)"
+_cbor_string_metadata = "a private name of the library (a leading underscore)"
+_cbor_tag_metadata = "a private name of the library (a leading underscore)"
+cbor_decref = "static in <cbor/common.h> (internal linkage); adapted in mcpplibs::mwrap::libcbor"
+cbor_incref = "static in <cbor/common.h> (internal linkage); adapted in mcpplibs::mwrap::libcbor"
+cbor_major_version = "static in <cbor/common.h> (internal linkage); adapted in mcpplibs::mwrap::libcbor"
+cbor_minor_version = "static in <cbor/common.h> (internal linkage); adapted in mcpplibs::mwrap::libcbor"
+cbor_patch_version = "static in <cbor/common.h> (internal linkage); adapted in mcpplibs::mwrap::libcbor"

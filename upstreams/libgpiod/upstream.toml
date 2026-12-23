@@ -1,0 +1,17 @@
+# Where modules/libgpiod comes from. tools/check_repo.py checks the documents below.
+name     = "libgpiod"
+version  = "2.3.2"
+license  = "LGPL-2.1-or-later"
+source   = "https://www.kernel.org/pub/software/libs/libgpiod/libgpiod-2.3.2.tar.xz"
+sha256   = "dc48fb87cd72019745acb201599caf559556b5d913844df0ed011067d19e9a6b"
+provider = "compat.libgpiod@2.3.2"
+
+[[document]]
+path   = "libgpiod/COPYING"
+source = "https://git.kernel.org/pub/scm/libs/libgpiod/libgpiod.git/tree/COPYING?h=v2.3.2"
+sha256 = "f646ad5159efb51c1130a4b43c31f0759750b1e254d2acf510f368ee2e2085c3"
+
+[[document]]
+path   = "libgpiod/README.md"
+source = "https://git.kernel.org/pub/scm/libs/libgpiod/libgpiod.git/tree/README.md?h=v2.3.2"
+sha256 = "e789c3d7854406c777d84906c99b2f78371aa9dccb583e6405d7fb625cd4ce73"

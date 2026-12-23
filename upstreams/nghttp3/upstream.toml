@@ -1,0 +1,17 @@
+# Where modules/nghttp3 comes from. tools/check_repo.py checks the documents below.
+name     = "nghttp3"
+version  = "1.19.0"
+license  = "MIT"
+source   = "https://github.com/ngtcp2/nghttp3/releases/download/v1.19.0/nghttp3-1.19.0.tar.gz"
+sha256   = "0dc9a55d38ca04c282524bfecdc5e31d393a4bb430200263dd06a87801a150af"
+provider = "compat.nghttp3@1.19.0"
+
+[[document]]
+path   = "nghttp3/COPYING"
+source = "https://github.com/ngtcp2/nghttp3/blob/v1.19.0/COPYING"
+sha256 = "58cc3fc8c6d6cb2485ab35eb5918e849b5bf1e56522974e106d7a39a88d61dcd"
+
+[[document]]
+path   = "nghttp3/README.rst"
+source = "https://github.com/ngtcp2/nghttp3/blob/v1.19.0/README.rst"
+sha256 = "8dbe7d64bd7b70dded18965ce117240d90b68ff00713acb9344466884582e41a"

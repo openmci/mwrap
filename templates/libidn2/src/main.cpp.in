@@ -1,0 +1,15 @@
+// {{project.name}}: internationalized domain names through import mcpplibs.mwrap.libidn2.
+#include <cstdio>
+import mcpplibs.mwrap.libidn2;
+
+int main(int argc, char** argv) {
+    const char* name = argc > 1 ? argv[1] : "b\xc3\xbc" "cher.example";
+    char* ascii = nullptr;
+    const int rc = idn2_to_ascii_8z(name, &ascii, IDN2_NONTRANSITIONAL);
+    if (rc != IDN2_OK) {
+        std::printf("%s: %s\n", name, idn2_strerror(rc));
+        return 1;
+    }
+    std::printf("%s\n", ascii);
+    idn2_free(ascii);
+}

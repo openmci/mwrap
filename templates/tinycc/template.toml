@@ -1,0 +1,3 @@
+[template]
+description  = "TinyCC with import mcpplibs.mwrap.tinycc: compile a C expression at run time and call it"
+post_message = "Run `mcpp run -- 'x * x + 1' 6`."

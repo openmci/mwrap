@@ -1,0 +1,29 @@
+// liboqs: two parties agree on a secret with ML-KEM, and one signs with ML-DSA.
+import std;
+import mcpplibs.mwrap.liboqs;
+
+using namespace mcpplibs::mwrap::liboqs;
+
+int main() {
+    OQS_init();
+    std::unique_ptr<OQS_KEM, decltype(&OQS_KEM_free)> kem{OQS_KEM_new(macros::OQS_KEM_alg_ml_kem_768), &OQS_KEM_free};
+    std::vector<std::uint8_t> public_key(kem->length_public_key), secret_key(kem->length_secret_key),
+        ciphertext(kem->length_ciphertext), theirs(kem->length_shared_secret), ours(kem->length_shared_secret);
+    OQS_KEM_keypair(kem.get(), public_key.data(), secret_key.data());
+    OQS_KEM_encaps(kem.get(), ciphertext.data(), theirs.data(), public_key.data());
+    OQS_KEM_decaps(kem.get(), ours.data(), ciphertext.data(), secret_key.data());
+    std::println("liboqs {}: ML-KEM-768 secrets {}", OQS_version(), ours == theirs ? "agree" : "differ");
+
+    std::unique_ptr<OQS_SIG, decltype(&OQS_SIG_free)> sig{OQS_SIG_new(macros::OQS_SIG_alg_ml_dsa_65), &OQS_SIG_free};
+    std::vector<std::uint8_t> verify_key(sig->length_public_key), sign_key(sig->length_secret_key),
+        signature(sig->length_signature);
+    const std::uint8_t message[] = {'h', 'e', 'l', 'l', 'o'};
+    std::size_t length = 0;
+    OQS_SIG_keypair(sig.get(), verify_key.data(), sign_key.data());
+    OQS_SIG_sign(sig.get(), signature.data(), &length, message, sizeof message, sign_key.data());
+    const bool good = OQS_SIG_verify(sig.get(), message, sizeof message, signature.data(), length, verify_key.data())
+                      == OQS_SUCCESS;
+    std::println("ML-DSA-65 signature of {} bytes {}", length, good ? "verifies" : "does not verify");
+    OQS_destroy();
+    return ours == theirs && good ? 0 : 1;
+}

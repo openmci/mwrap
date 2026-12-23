@@ -1,0 +1,3 @@
+[template]
+description  = "Little CMS with import mcpplibs.mwrap.lcms2: sRGB colours as CIELAB values"
+post_message = "Run `mcpp run`."

@@ -1,0 +1,3 @@
+[template]
+description  = "unixODBC with import mcpplibs.mwrap.unixodbc: list the installed drivers and data sources"
+post_message = "Run `mcpp run`. Linux only."

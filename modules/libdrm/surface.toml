@@ -1,0 +1,17 @@
+# The export audit (tools/surface.py check libdrm).
+# Every name of the headers upstream installs; they have no common prefix. msm_drm.h (a member named `or`)
+# and via_drm.h (includes via_drmclient.h, which the release does not have) are not C++ and not covered.
+headers  = ["libdrm-2.4.134/xf86drm.h", "libdrm-2.4.134/xf86drmMode.h", "libdrm-2.4.134/libsync.h", "libdrm-2.4.134/include/drm/amdgpu_drm.h", "libdrm-2.4.134/include/drm/drm_fourcc.h", "libdrm-2.4.134/include/drm/drm.h", "libdrm-2.4.134/include/drm/drm_mode.h", "libdrm-2.4.134/include/drm/drm_sarea.h", "libdrm-2.4.134/include/drm/i915_drm.h", "libdrm-2.4.134/include/drm/mach64_drm.h", "libdrm-2.4.134/include/drm/mga_drm.h", "libdrm-2.4.134/include/drm/nouveau_drm.h", "libdrm-2.4.134/include/drm/qxl_drm.h", "libdrm-2.4.134/include/drm/r128_drm.h", "libdrm-2.4.134/include/drm/radeon_drm.h", "libdrm-2.4.134/include/drm/savage_drm.h", "libdrm-2.4.134/include/drm/sis_drm.h", "libdrm-2.4.134/include/drm/tegra_drm.h", "libdrm-2.4.134/include/drm/vc4_drm.h", "libdrm-2.4.134/include/drm/virtgpu_drm.h", "libdrm-2.4.134/include/drm/vmwgfx_drm.h"]
+include  = ["libdrm-2.4.134", "libdrm-2.4.134/include/drm"]
+prefixes = [""]
+
+[skip]
+DRM_IOCTL_R128_CLEAR2 = "upstream names drm_r128_clear2_t, which nothing declares: no use of it compiles"
+DRM_NODE_NAME_MAX = "upstream defines it with MAX3, which no header defines: no use of it compiles"
+DRM_PRINTFLIKE = "the compiler's format attribute, a helper of the header's own declarations"
+drmModeGetPropertyType = "static inline (internal linkage); adapted as mcpplibs::mwrap::libdrm::drmModeGetPropertyType"
+drm_fourcc_canonicalize_nvidia_format_mod = "static inline (internal linkage); adapted as mcpplibs::mwrap::libdrm::drm_fourcc_canonicalize_nvidia_format_mod"
+drm_property_type_is = "static inline (internal linkage); adapted as mcpplibs::mwrap::libdrm::drm_property_type_is"
+sync_accumulate = "static inline (internal linkage); adapted as mcpplibs::mwrap::libdrm::sync_accumulate"
+sync_merge = "static inline (internal linkage); adapted as mcpplibs::mwrap::libdrm::sync_merge"
+sync_wait = "static inline (internal linkage); adapted as mcpplibs::mwrap::libdrm::sync_wait"

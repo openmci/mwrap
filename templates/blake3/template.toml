@@ -1,0 +1,3 @@
+[template]
+description  = "BLAKE3 with import mcpplibs.mwrap.blake3: hash the command line arguments"
+post_message = "Run `mcpp run`."

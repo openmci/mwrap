@@ -1,0 +1,79 @@
+// {{project.name}}: an HTTP server and a client of it in one event loop, through
+// import mcpplibs.mwrap.libwebsockets.
+#include <cstddef>
+#include <cstdio>
+#include <cstring>
+import mcpplibs.mwrap.libwebsockets;
+
+using mcpplibs::mwrap::libwebsockets::macros::LWS_PRE;
+
+namespace {
+bool done = false;
+
+int callback(lws* wsi, lws_callback_reasons reason, void*, void* in, std::size_t len) {
+    unsigned char buffer[LWS_PRE + 256];
+    unsigned char* start = buffer + LWS_PRE;
+    switch (reason) {
+    case LWS_CALLBACK_HTTP: {
+        unsigned char* p = start;
+        unsigned char* end = buffer + sizeof buffer - 1;
+        if (lws_add_http_common_headers(wsi, HTTP_STATUS_OK, "text/plain", 5, &p, end) ||
+            lws_finalize_write_http_header(wsi, start, &p, end))
+            return 1;
+        lws_callback_on_writable(wsi);
+        return 0;
+    }
+    case LWS_CALLBACK_HTTP_WRITEABLE:
+        std::memcpy(start, "hello", 5);
+        if (lws_write(wsi, start, 5, LWS_WRITE_HTTP_FINAL) != 5) return 1;
+        return lws_http_transaction_completed(wsi) ? -1 : 0;
+    case LWS_CALLBACK_RECEIVE_CLIENT_HTTP: {
+        char data[LWS_PRE + 256];
+        char* at = data + LWS_PRE;
+        int size = sizeof data - LWS_PRE;
+        return lws_http_client_read(wsi, &at, &size) < 0 ? -1 : 0;
+    }
+    case LWS_CALLBACK_RECEIVE_CLIENT_HTTP_READ:
+        std::printf("received %.*s\n", static_cast<int>(len), static_cast<const char*>(in));
+        return 0;
+    case LWS_CALLBACK_COMPLETED_CLIENT_HTTP:
+        done = true;
+        lws_cancel_service(lws_get_context(wsi));
+        break;
+    case LWS_CALLBACK_CLIENT_CONNECTION_ERROR:
+        done = true;
+        break;
+    default:
+        break;
+    }
+    return lws_callback_http_dummy(wsi, reason, nullptr, in, len);
+}
+}  // namespace
+
+int main() {
+    lws_set_log_level(0, nullptr);
+    const lws_protocols protocols[] = {{"http", callback, 0, 4096, 0, nullptr, 0}, {}};
+    lws_context_creation_info info{};
+    info.port = 0;
+    info.iface = "127.0.0.1";
+    info.http_proxy_address = "";  // not the http_proxy of the environment
+    info.protocols = protocols;
+    lws_context* context = lws_create_context(&info);
+    if (!context) return 1;
+
+    lws_client_connect_info connect{};
+    connect.context = context;
+    connect.address = "127.0.0.1";
+    connect.port = lws_get_vhost_listen_port(lws_get_vhost_by_name(context, "default"));
+    connect.path = "/";
+    connect.host = connect.address;
+    connect.origin = connect.address;
+    connect.method = "GET";
+    connect.local_protocol_name = "http";
+    if (!lws_client_connect_via_info(&connect)) return 1;
+
+    while (!done && lws_service(context, 0) >= 0) {}
+    lws_context_destroy(context);
+    std::printf("libwebsockets %s\n", lws_get_library_version());
+    return 0;
+}

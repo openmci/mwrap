@@ -1,0 +1,13 @@
+# The export audit (tools/surface.py check raylib).
+headers  = ["raylib-6.2/src/raylib.h", "raylib-6.2/src/raymath.h", "raylib-6.2/src/rlgl.h"]
+include  = ["raylib-6.2/src"]
+prefixes = [""]
+defines  = ["GRAPHICS_API_OPENGL_33"]
+extra    = ["operator+", "operator-", "operator*", "operator/", "operator+=", "operator-=", "operator*=", "operator/=", "operator==", "operator!="]
+
+[skip]
+CLITERAL = "in <mwrap/raylib/macros.hpp>: a type operand, or a pointer into a temporary"
+MatrixToFloat = "in <mwrap/raylib/macros.hpp>: a type operand, or a pointer into a temporary"
+RMAPI = "the linkage specifiers of raymath's functions"
+TRACELOG = "the internal logging switch of <rlgl.h>"
+Vector3ToFloat = "in <mwrap/raylib/macros.hpp>: a type operand, or a pointer into a temporary"

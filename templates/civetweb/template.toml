@@ -1,0 +1,3 @@
+[template]
+description  = "CivetWeb with import mcpplibs.mwrap.civetweb: a server that answers one request"
+post_message = "Run `mcpp run`."

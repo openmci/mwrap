@@ -1,0 +1,30 @@
+// {{project.name}}: a .bz2 writer through import mcpplibs.mwrap.bzip2.
+#include <cstdio>
+#include <string>
+import mcpplibs.mwrap.bzip2;
+
+int main(int argc, char** argv) {
+    if (argc < 2) {
+        std::printf("bzip2 %s\nusage: <file>\n", BZ2_bzlibVersion());
+        return 0;
+    }
+    std::FILE* in = std::fopen(argv[1], "rb");
+    if (!in) {
+        std::printf("cannot read %s\n", argv[1]);
+        return 1;
+    }
+    const std::string target = std::string(argv[1]) + ".bz2";
+    BZFILE* out = BZ2_bzopen(target.c_str(), "wb9");
+    if (!out) {
+        std::printf("cannot write %s\n", target.c_str());
+        std::fclose(in);
+        return 1;
+    }
+    char buffer[65536];
+    for (std::size_t n; (n = std::fread(buffer, 1, sizeof buffer, in)) > 0;) {
+        BZ2_bzwrite(out, buffer, static_cast<int>(n));
+    }
+    BZ2_bzclose(out);
+    std::fclose(in);
+    std::printf("wrote %s\n", target.c_str());
+}

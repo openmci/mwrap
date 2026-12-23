@@ -1,0 +1,17 @@
+# Where modules/flecs comes from. tools/check_repo.py checks the documents below.
+name     = "Flecs"
+version  = "4.2.0"
+license  = "MIT"
+source   = "https://github.com/SanderMertens/flecs/archive/refs/tags/v4.2.0.tar.gz"
+sha256   = "4107b0a36aa25f80ddcd6f939451ccfe1bacafcccdd2695840a4a8c413d05b40"
+provider = "compat.flecs@4.2.0"
+
+[[document]]
+path   = "flecs/LICENSE"
+source = "https://github.com/SanderMertens/flecs/blob/v4.2.0/LICENSE"
+sha256 = "5f89f3edd5d1e458cd48509818e23b57d85869f7d57d0ebe31bcfd3a73e5dd60"
+
+[[document]]
+path   = "flecs/README.md"
+source = "https://github.com/SanderMertens/flecs/blob/v4.2.0/README.md"
+sha256 = "dc8fd3b9fbecba271b8be31aaf64b5e590dbdcf3ab4983f911e45d2c71b37e1e"

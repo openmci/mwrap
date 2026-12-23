@@ -83,6 +83,7 @@ The same workflow runs on a fork, on your runners. Enable Actions on the fork, p
 ```sh
 gh workflow run ci.yml -R <you>/mwrap --ref <branch> -f modules=<lib>      # one library (names separated by spaces)
 gh workflow run ci.yml -R <you>/mwrap --ref <branch> -f modules=all        # everything
+gh workflow run ci.yml -R <you>/mwrap --ref <branch> -f modules=core       # the core package and the umbrella
 ```
 
 A manual run tests the libraries it names (the records job always runs). A push to the fork's `main` selects from what changed, as

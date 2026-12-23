@@ -1,0 +1,19 @@
+# The export audit (tools/surface.py check libunwind).
+# audit/libunwind-common.h is the one compat.libunwind writes (upstream's .in with the version filled in).
+# extra: the register names and context types of aarch64, exported there in place of the x86_64 ones;
+# the audit reads x86_64.
+headers  = ["libunwind-1.8.3/include/libunwind.h", "libunwind-1.8.3/include/libunwind-ptrace.h", "libunwind-1.8.3/include/libunwind-coredump.h", "../../../modules/libunwind/audit/libunwind-audit-root.h"]
+include  = ["libunwind-1.8.3/include", "../../../modules/libunwind/audit"]
+prefixes = ["unw_", "UNW_", "_UPT_", "_UCD_", "_U_", "x86_64_", "UCD_"]
+extra    = ["UNW_AARCH64_X0", "UNW_AARCH64_X1", "UNW_AARCH64_X2", "UNW_AARCH64_X3", "UNW_AARCH64_X4", "UNW_AARCH64_X5", "UNW_AARCH64_X6", "UNW_AARCH64_X7", "UNW_AARCH64_X8", "UNW_AARCH64_X9", "UNW_AARCH64_X10", "UNW_AARCH64_X11", "UNW_AARCH64_X12", "UNW_AARCH64_X13", "UNW_AARCH64_X14", "UNW_AARCH64_X15", "UNW_AARCH64_X16", "UNW_AARCH64_X17", "UNW_AARCH64_X18", "UNW_AARCH64_X19", "UNW_AARCH64_X20", "UNW_AARCH64_X21", "UNW_AARCH64_X22", "UNW_AARCH64_X23", "UNW_AARCH64_X24", "UNW_AARCH64_X25", "UNW_AARCH64_X26", "UNW_AARCH64_X27", "UNW_AARCH64_X28", "UNW_AARCH64_X29", "UNW_AARCH64_X30", "UNW_AARCH64_V0", "UNW_AARCH64_V1", "UNW_AARCH64_V2", "UNW_AARCH64_V3", "UNW_AARCH64_V4", "UNW_AARCH64_V5", "UNW_AARCH64_V6", "UNW_AARCH64_V7", "UNW_AARCH64_V8", "UNW_AARCH64_V9", "UNW_AARCH64_V10", "UNW_AARCH64_V11", "UNW_AARCH64_V12", "UNW_AARCH64_V13", "UNW_AARCH64_V14", "UNW_AARCH64_V15", "UNW_AARCH64_V16", "UNW_AARCH64_V17", "UNW_AARCH64_V18", "UNW_AARCH64_V19", "UNW_AARCH64_V20", "UNW_AARCH64_V21", "UNW_AARCH64_V22", "UNW_AARCH64_V23", "UNW_AARCH64_V24", "UNW_AARCH64_V25", "UNW_AARCH64_V26", "UNW_AARCH64_V27", "UNW_AARCH64_V28", "UNW_AARCH64_V29", "UNW_AARCH64_V30", "UNW_AARCH64_V31", "UNW_AARCH64_SP", "UNW_AARCH64_PC", "UNW_AARCH64_PSTATE", "UNW_AARCH64_RA_SIGN_STATE", "UNW_AARCH64_VG", "UNW_AARCH64_FPSR", "UNW_AARCH64_FPCR", "UNW_AARCH64_CFA", "aarch64_regnum_t", "unw_sigcontext", "unw_fpsimd_context_t", "UNW_TARGET_AARCH64"]
+
+[skip]
+UNW_ARCH_OBJ = "pastes tokens to spell a symbol name; the module has the names it spells"
+UNW_EMPTY_STRUCT = "a member declaration for empty structures, not a value"
+UNW_OBJ = "pastes tokens to spell a symbol name; the module has the names it spells"
+UNW_PASTE = "pastes tokens to spell a symbol name; the module has the names it spells"
+UNW_PASTE2 = "pastes tokens to spell a symbol name; the module has the names it spells"
+UNW_PREFIX = "a token that the renaming macros paste into symbol names, not a value"
+UNW_TARGET = "a token that the renaming macros paste into symbol names, not a value"
+_UCD_add_backing_file_at_segment = "declared by <libunwind-coredump.h> but defined nowhere in the 1.8.3 sources: it cannot link"
+_UCD_add_backing_file_at_vaddr = "declared by <libunwind-coredump.h> but defined nowhere in the 1.8.3 sources: it cannot link"

@@ -1,0 +1,24 @@
+// {{project.name}}: MiniUPnPc through import mcpplibs.mwrap.miniupnpc. A router is found with upnpDiscover()
+// and UPNP_GetValidIGD(); this program reads a description it carries, so it runs without one.
+#include <iostream>
+#include <string_view>
+import mcpplibs.mwrap.miniupnpc;
+
+namespace macros = mcpplibs::mwrap::miniupnpc::macros;
+
+int main() {
+    constexpr std::string_view description =
+        "<root><device><serviceList><service>"
+        "<serviceType>urn:schemas-upnp-org:service:WANIPConnection:1</serviceType>"
+        "<controlURL>/upnp/control/wan</controlURL>"
+        "</service></serviceList></device></root>";
+    IGDdatas data{};
+    parserootdesc(description.data(), static_cast<int>(description.size()), &data);
+    UPNPUrls urls{};
+    GetUPNPUrls(&urls, &data, "http://192.168.1.1:5000/desc.xml", 0);
+    std::cout << "MiniUPnPc " << macros::MINIUPNPC_VERSION << '\n'
+              << "service: " << data.first.servicetype << '\n'
+              << "control: " << urls.controlURL << '\n'
+              << "error 718: " << strupnperror(718) << '\n';
+    FreeUPNPUrls(&urls);
+}

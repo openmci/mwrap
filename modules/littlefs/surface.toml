@@ -1,0 +1,33 @@
+# The export audit (tools/surface.py check littlefs).
+# lfs.h is the interface of the filesystem. lfs_util.h, which it includes, is the porting layer of the
+# library's own sources (a build replaces it with LFS_CONFIG): of it, only lfs_crc is exported, the CRC-32
+# of the disk format, which upstream points block devices to.
+headers  = ["littlefs-2.11.3/lfs.h"]
+include  = ["littlefs-2.11.3"]
+prefixes = ["LFS", "lfs"]
+
+[skip]
+LFS_ASSERT = "the logging and assertions of littlefs's own sources (lfs_util.h), replaced by a port"
+LFS_DEBUG = "the logging and assertions of littlefs's own sources (lfs_util.h), replaced by a port"
+LFS_DEBUG_ = "the logging and assertions of littlefs's own sources (lfs_util.h), replaced by a port"
+LFS_ERROR = "the logging and assertions of littlefs's own sources (lfs_util.h), replaced by a port"
+LFS_ERROR_ = "the logging and assertions of littlefs's own sources (lfs_util.h), replaced by a port"
+LFS_STRINGIZE = "a preprocessor helper of lfs_util.h"
+LFS_STRINGIZE2 = "a preprocessor helper of lfs_util.h"
+LFS_TRACE = "the logging and assertions of littlefs's own sources (lfs_util.h), replaced by a port"
+LFS_WARN = "the logging and assertions of littlefs's own sources (lfs_util.h), replaced by a port"
+LFS_WARN_ = "the logging and assertions of littlefs's own sources (lfs_util.h), replaced by a port"
+lfs_aligndown = "a static inline helper of lfs_util.h, the porting layer of littlefs's own sources"
+lfs_alignup = "a static inline helper of lfs_util.h, the porting layer of littlefs's own sources"
+lfs_ctz = "a static inline helper of lfs_util.h, the porting layer of littlefs's own sources"
+lfs_free = "a static inline helper of lfs_util.h, the porting layer of littlefs's own sources"
+lfs_frombe32 = "a static inline helper of lfs_util.h, the porting layer of littlefs's own sources"
+lfs_fromle32 = "a static inline helper of lfs_util.h, the porting layer of littlefs's own sources"
+lfs_malloc = "a static inline helper of lfs_util.h, the porting layer of littlefs's own sources"
+lfs_max = "a static inline helper of lfs_util.h, the porting layer of littlefs's own sources"
+lfs_min = "a static inline helper of lfs_util.h, the porting layer of littlefs's own sources"
+lfs_npw2 = "a static inline helper of lfs_util.h, the porting layer of littlefs's own sources"
+lfs_popc = "a static inline helper of lfs_util.h, the porting layer of littlefs's own sources"
+lfs_scmp = "a static inline helper of lfs_util.h, the porting layer of littlefs's own sources"
+lfs_tobe32 = "a static inline helper of lfs_util.h, the porting layer of littlefs's own sources"
+lfs_tole32 = "a static inline helper of lfs_util.h, the porting layer of littlefs's own sources"

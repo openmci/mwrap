@@ -1,0 +1,57 @@
+// {{project.name}}: littlefs through import mcpplibs.mwrap.littlefs, over a block device in memory.
+#include <cstdint>
+#include <cstring>
+#include <iostream>
+#include <vector>
+import mcpplibs.mwrap.littlefs;
+
+namespace {
+constexpr lfs_size_t block_size = 512, block_count = 64;
+std::vector<std::uint8_t> flash(block_size * block_count, 0xff);
+
+std::uint8_t* at(lfs_block_t block, lfs_off_t off) { return flash.data() + block * block_size + off; }
+
+int read(const lfs_config*, lfs_block_t block, lfs_off_t off, void* out, lfs_size_t n) {
+    std::memcpy(out, at(block, off), n);
+    return 0;
+}
+int prog(const lfs_config*, lfs_block_t block, lfs_off_t off, const void* in, lfs_size_t n) {
+    std::memcpy(at(block, off), in, n);
+    return 0;
+}
+int erase(const lfs_config*, lfs_block_t block) {
+    std::memset(at(block, 0), 0xff, block_size);
+    return 0;
+}
+int sync(const lfs_config*) { return 0; }
+}  // namespace
+
+int main() {
+    lfs_config config{};
+    config.read = read;
+    config.prog = prog;
+    config.erase = erase;
+    config.sync = sync;
+    config.read_size = config.prog_size = 16;
+    config.block_size = block_size;
+    config.block_count = block_count;
+    config.cache_size = 64;
+    config.lookahead_size = 16;
+    config.block_cycles = 500;
+
+    lfs_t fs;
+    if (lfs_format(&fs, &config) != 0) return 1;
+    for (int boot = 1; boot <= 3; ++boot) {
+        if (lfs_mount(&fs, &config) != 0) return 1;
+        std::uint32_t count = 0;
+        lfs_file_t file;
+        lfs_file_open(&fs, &file, "boot_count", LFS_O_RDWR | LFS_O_CREAT);
+        lfs_file_read(&fs, &file, &count, sizeof count);
+        ++count;
+        lfs_file_rewind(&fs, &file);
+        lfs_file_write(&fs, &file, &count, sizeof count);
+        lfs_file_close(&fs, &file);
+        lfs_unmount(&fs);
+        std::cout << "boot count: " << count << '\n';
+    }
+}

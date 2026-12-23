@@ -1,0 +1,3 @@
+[template]
+description  = "libexif with import mcpplibs.mwrap.libexif: print the EXIF data of an image"
+post_message = "Run `mcpp run -- <photo.jpg>`."

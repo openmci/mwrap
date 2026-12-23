@@ -1,0 +1,22 @@
+# Where modules/libsndfile comes from. tools/check_repo.py checks the documents below.
+name     = "libsndfile"
+version  = "1.2.2"
+license  = "LGPL-2.1-or-later"
+source   = "https://github.com/libsndfile/libsndfile/releases/download/1.2.2/libsndfile-1.2.2.tar.xz"
+sha256   = "3799ca9924d3125038880367bf1468e53a1b7e3686a934f098b7e1d286cdb80e"
+provider = "compat.libsndfile@1.2.2"
+
+[[document]]
+path   = "libsndfile/COPYING"
+source = "https://github.com/libsndfile/libsndfile/releases/download/1.2.2/libsndfile-1.2.2.tar.xz"
+sha256 = "ad01ea5cd2755f6048383c8d54c88459cd6fcb17757c5c8892f8c5ea060f6140"
+
+[[document]]
+path   = "libsndfile/README"
+source = "https://github.com/libsndfile/libsndfile/releases/download/1.2.2/libsndfile-1.2.2.tar.xz"
+sha256 = "1f279a0475740356655768d80a8f19f305927fc47e0d273207103a187f9588fa"
+
+[[document]]
+path   = "libsndfile/AUTHORS"
+source = "https://github.com/libsndfile/libsndfile/releases/download/1.2.2/libsndfile-1.2.2.tar.xz"
+sha256 = "373fb9abaa154db5da8ab692853da32ced8977b817a713913953c63e50eb4499"

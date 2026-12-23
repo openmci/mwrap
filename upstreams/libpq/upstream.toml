@@ -1,0 +1,17 @@
+# Where modules/libpq comes from. tools/check_repo.py checks the documents below.
+name     = "libpq"
+version  = "19.0"
+license  = "PostgreSQL"
+source   = "https://ftp.postgresql.org/pub/source/v19.0/postgresql-19.0.tar.gz"
+sha256   = "763a0da85d78278db309b7fdc63dc7f980b256507a97384f074a6c78dd6d926a"
+provider = "compat.libpq@19.0"
+
+[[document]]
+path   = "libpq/COPYRIGHT"
+source = "https://github.com/postgres/postgres/blob/REL_19_0/COPYRIGHT"
+sha256 = "3d6af92ff8a4c2cdf69afb1cf44edea727922f5cd0cf8b5f72b11cdecac8fdfd"
+
+[[document]]
+path   = "libpq/README.md"
+source = "https://github.com/postgres/postgres/blob/REL_19_0/README.md"
+sha256 = "50faaca40009c439b4e1ac24753465e35f3b62d14c017e026b532e8f0ccffdbd"

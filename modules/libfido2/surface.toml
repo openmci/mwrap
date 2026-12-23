@@ -1,0 +1,9 @@
+# The export audit (tools/surface.py check libfido2).
+# <signal.h> first: fido.h declares fido_dev_set_sigmask only where sigset_t is already known.
+headers  = ["libfido2-1.17.0/src/fido.h", "libfido2-1.17.0/src/fido/bio.h", "libfido2-1.17.0/src/fido/config.h", "libfido2-1.17.0/src/fido/credman.h", "libfido2-1.17.0/src/fido/eddsa.h", "libfido2-1.17.0/src/fido/err.h", "libfido2-1.17.0/src/fido/es256.h", "libfido2-1.17.0/src/fido/es384.h", "libfido2-1.17.0/src/fido/param.h", "libfido2-1.17.0/src/fido/rs256.h", "libfido2-1.17.0/src/fido/types.h"]
+include  = ["libfido2-1.17.0/src", "../../../modules/libfido2/audit"]
+prefixes = ["fido_", "FIDO_", "es256_", "es384_", "rs256_", "eddsa_", "COSE_", "CTAP_", "U2F_", "SW_", "SW1_", "_fido_"]
+defines  = ["_DEFAULT_SOURCE"]
+preinclude = ["signal.h"]
+
+[skip]

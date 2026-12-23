@@ -1,0 +1,17 @@
+# Where modules/pixman comes from. tools/check_repo.py checks the documents below.
+name     = "pixman"
+version  = "0.46.4"
+license  = "MIT"
+source   = "https://gitlab.freedesktop.org/pixman/pixman/-/archive/pixman-0.46.4/pixman-pixman-0.46.4.tar.gz"
+sha256   = "1b8288086e5da0ec5cb95cf174a919cc6fe4548f10dc3cd873b3bb1d9e8fdeab"
+provider = "compat.pixman@0.46.4"
+
+[[document]]
+path   = "pixman/COPYING"
+source = "https://gitlab.freedesktop.org/pixman/pixman/-/raw/pixman-0.46.4/COPYING"
+sha256 = "fac9270f0987b96ff4533fca3548c633e02083cbba4a0172a3b149b2e4019793"
+
+[[document]]
+path   = "pixman/README"
+source = "https://gitlab.freedesktop.org/pixman/pixman/-/raw/pixman-0.46.4/README"
+sha256 = "5edfd5ecb4bda3a5fd3ce4e5ec2be081f887b167b4b0aca2f9dc96c95748b97f"

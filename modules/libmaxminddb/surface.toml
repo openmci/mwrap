@@ -1,0 +1,8 @@
+# The export audit (tools/surface.py check libmaxminddb).
+# audit/ holds the generated maxminddb_config.h, as compat.libmaxminddb writes it.
+headers  = ["libmaxminddb-1.14.1/include/maxminddb.h"]
+include  = ["libmaxminddb-1.14.1/include", "../../../modules/libmaxminddb/audit"]
+prefixes = ["MMDB_", "mmdb_"]
+
+[skip]
+MMDB_LITTLE_ENDIAN = "a property of the target that the header detects for its own use"

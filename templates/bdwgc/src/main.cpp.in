@@ -1,0 +1,15 @@
+// {{project.name}}: garbage collection through import mcpplibs.mwrap.bdwgc.
+#include <cstddef>
+#include <cstdio>
+import mcpplibs.mwrap.bdwgc;
+
+namespace macros = mcpplibs::mwrap::bdwgc::macros;
+
+int main() {
+    macros::GC_INIT();
+    for (int i = 0; i < 100000; ++i) (void)macros::GC_MALLOC(1024);
+    const std::size_t total = GC_get_total_bytes(), heap = GC_get_heap_size();
+    std::printf("allocated %zu KB, the heap holds %zu KB after %lu collections\n", total / 1024, heap / 1024,
+                static_cast<unsigned long>(GC_get_gc_no()));
+    return heap < total ? 0 : 1;
+}

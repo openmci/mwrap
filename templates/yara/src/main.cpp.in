@@ -1,0 +1,28 @@
+// libyara: compile a rule and scan a buffer with it.
+import std;
+import mcpplibs.mwrap.yara;
+
+using namespace mcpplibs::mwrap::yara;
+
+int report(YR_SCAN_CONTEXT*, int message, void* data, void*) {
+    if (message == macros::CALLBACK_MSG_RULE_MATCHING)
+        std::println("matched rule {}", static_cast<YR_RULE*>(data)->identifier);
+    return macros::CALLBACK_CONTINUE;
+}
+
+int main() {
+    yr_initialize();
+    YR_COMPILER* compiler = nullptr;
+    yr_compiler_create(&compiler);
+    yr_compiler_add_string(compiler, "rule needle { strings: $a = \"needle\" condition: $a }", nullptr);
+    YR_RULES* rules = nullptr;
+    yr_compiler_get_rules(compiler, &rules);
+
+    const std::string_view data = "hay hay needle hay";
+    yr_rules_scan_mem(rules, reinterpret_cast<const std::uint8_t*>(data.data()), data.size(), 0, report, nullptr, 0);
+
+    yr_rules_destroy(rules);
+    yr_compiler_destroy(compiler);
+    yr_finalize();
+    return 0;
+}

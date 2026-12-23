@@ -1,0 +1,6 @@
+# The export audit (tools/surface.py check libexif).
+headers  = ["libexif-0.6.26/libexif/exif-byte-order.h", "libexif-0.6.26/libexif/exif-content.h", "libexif-0.6.26/libexif/exif-data.h", "libexif-0.6.26/libexif/exif-data-type.h", "libexif-0.6.26/libexif/exif-entry.h", "libexif-0.6.26/libexif/exif-format.h", "libexif-0.6.26/libexif/exif-ifd.h", "libexif-0.6.26/libexif/exif-loader.h", "libexif-0.6.26/libexif/exif-log.h", "libexif-0.6.26/libexif/exif-mem.h", "libexif-0.6.26/libexif/exif-mnote-data.h", "libexif-0.6.26/libexif/exif-tag.h", "libexif-0.6.26/libexif/exif-utils.h"]
+include  = ["libexif-0.6.26"]
+prefixes = ["exif_", "Exif", "_Exif", "EXIF_", "MIN", "MAX"]
+
+[skip]

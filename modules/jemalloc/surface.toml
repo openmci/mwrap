@@ -1,0 +1,26 @@
+# The export audit (tools/surface.py check jemalloc).
+# jemalloc.h is written by upstream's configure; audit/jemalloc/jemalloc.h is the one of Linux x86_64 with
+# --with-jemalloc-prefix=je_, which compat.jemalloc writes with the platform lines around it.
+headers  = ["../../../modules/jemalloc/audit/jemalloc/jemalloc.h"]
+include  = ["../../../modules/jemalloc/audit"]
+prefixes = ["je_", "JEMALLOC_", "MALLOCX_", "MALLCTL_", "EXTENT_", "extent_", "LG_SIZEOF_"]
+
+[skip]
+JEMALLOC_ALIGNED = "an attribute of the declarations"
+JEMALLOC_ALLOC_SIZE = "an attribute of the declarations"
+JEMALLOC_ALLOC_SIZE2 = "an attribute of the declarations"
+JEMALLOC_ATTR = "an attribute of the declarations"
+JEMALLOC_COLD = "an attribute of the declarations"
+JEMALLOC_EXPORT = "an attribute of the declarations"
+JEMALLOC_FALLTHROUGH = "an attribute of the declarations"
+JEMALLOC_FORMAT_ARG = "an attribute of the declarations"
+JEMALLOC_FORMAT_PRINTF = "an attribute of the declarations"
+JEMALLOC_INFALLIBLE_NEW = "an attribute of the declarations"
+JEMALLOC_NOINLINE = "an attribute of the declarations"
+JEMALLOC_NOTHROW = "an attribute of the declarations"
+JEMALLOC_SECTION = "an attribute of the declarations"
+JEMALLOC_SYS_NOTHROW = "an attribute of the declarations"
+JEMALLOC_VERSION_GID_IDENT = "a token to paste into names, not a value; JEMALLOC_VERSION_GID is the string"
+JEMALLOC_WARN_ON_USAGE = "an attribute of the declarations"
+je_malloc_message = "a function pointer the audit reads as a macro; the module exports it itself"
+je_smallocx_7a34f18502e7b222724097cdcd499b437d189acc = "an experimental function named after the commit that built it"

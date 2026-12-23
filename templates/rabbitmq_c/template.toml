@@ -1,0 +1,3 @@
+[template]
+description  = "rabbitmq-c with import mcpplibs.mwrap.rabbitmq_c: parse an AMQP URL and connect"
+post_message = "Run `mcpp run`, with AMQP_URL for a broker."

@@ -1,0 +1,7 @@
+# The export audit (tools/surface.py check libsndfile).
+headers  = ["libsndfile-1.2.2/include/sndfile.h"]
+include  = ["libsndfile-1.2.2/include"]
+prefixes = ["sf_", "SF_", "SFC_", "SFD_", "SFE_", "SFM_", "SNDFILE"]
+extra    = ["SndfileHandle", "sf_wchar_open"]
+
+[skip]

@@ -1,0 +1,171 @@
+// mcpplibs.mwrap.dav1d — dav1d (AV1 decoding) as a C++ module: the functions, types and enumerators of
+// <dav1d/dav1d.h> are the upstream globals. Its macros are in mcpplibs.mwrap.dav1d.macros, re-exported here.
+module;
+#include <dav1d/dav1d.h>
+#include <dav1d/common.h>
+#include <dav1d/data.h>
+#include <dav1d/headers.h>
+#include <dav1d/picture.h>
+#include <dav1d/version.h>
+
+export module mcpplibs.mwrap.dav1d;
+
+export import mcpplibs.mwrap.dav1d.macros;
+
+// types
+export using ::Dav1dAdaptiveBoolean;
+export using ::Dav1dChromaSamplePosition;
+export using ::Dav1dColorPrimaries;
+export using ::Dav1dContentLightLevel;
+export using ::Dav1dContext;
+export using ::Dav1dData;
+export using ::Dav1dDataProps;
+export using ::Dav1dDecodeFrameType;
+export using ::Dav1dEventFlags;
+export using ::Dav1dFilmGrainData;
+export using ::Dav1dFilterMode;
+export using ::Dav1dFrameHeader;
+export using ::Dav1dFrameType;
+export using ::Dav1dITUTT35;
+export using ::Dav1dInloopFilterType;
+export using ::Dav1dLogger;
+export using ::Dav1dLoopfilterModeRefDeltas;
+export using ::Dav1dMasteringDisplay;
+export using ::Dav1dMatrixCoefficients;
+export using ::Dav1dObuType;
+export using ::Dav1dPicAllocator;
+export using ::Dav1dPicture;
+export using ::Dav1dPictureParameters;
+export using ::Dav1dPixelLayout;
+export using ::Dav1dRef;
+export using ::Dav1dRestorationType;
+export using ::Dav1dSegmentationData;
+export using ::Dav1dSegmentationDataSet;
+export using ::Dav1dSequenceHeader;
+export using ::Dav1dSettings;
+export using ::Dav1dTransferCharacteristics;
+export using ::Dav1dTxfmMode;
+export using ::Dav1dUserData;
+export using ::Dav1dWarpedMotionParams;
+export using ::Dav1dWarpedMotionType;
+
+// enumerators
+export using ::DAV1D_ADAPTIVE;
+export using ::DAV1D_CHR_COLOCATED;
+export using ::DAV1D_CHR_UNKNOWN;
+export using ::DAV1D_CHR_VERTICAL;
+export using ::DAV1D_COLOR_PRI_BT2020;
+export using ::DAV1D_COLOR_PRI_BT470BG;
+export using ::DAV1D_COLOR_PRI_BT470M;
+export using ::DAV1D_COLOR_PRI_BT601;
+export using ::DAV1D_COLOR_PRI_BT709;
+export using ::DAV1D_COLOR_PRI_EBU3213;
+export using ::DAV1D_COLOR_PRI_FILM;
+export using ::DAV1D_COLOR_PRI_RESERVED;
+export using ::DAV1D_COLOR_PRI_SMPTE240;
+export using ::DAV1D_COLOR_PRI_SMPTE431;
+export using ::DAV1D_COLOR_PRI_SMPTE432;
+export using ::DAV1D_COLOR_PRI_UNKNOWN;
+export using ::DAV1D_COLOR_PRI_XYZ;
+export using ::DAV1D_DECODEFRAMETYPE_ALL;
+export using ::DAV1D_DECODEFRAMETYPE_INTRA;
+export using ::DAV1D_DECODEFRAMETYPE_KEY;
+export using ::DAV1D_DECODEFRAMETYPE_REFERENCE;
+export using ::DAV1D_EVENT_FLAG_NEW_OP_PARAMS_INFO;
+export using ::DAV1D_EVENT_FLAG_NEW_SEQUENCE;
+export using ::DAV1D_FILTER_8TAP_REGULAR;
+export using ::DAV1D_FILTER_8TAP_SHARP;
+export using ::DAV1D_FILTER_8TAP_SMOOTH;
+export using ::DAV1D_FILTER_BILINEAR;
+export using ::DAV1D_FILTER_SWITCHABLE;
+export using ::DAV1D_FRAME_TYPE_INTER;
+export using ::DAV1D_FRAME_TYPE_INTRA;
+export using ::DAV1D_FRAME_TYPE_KEY;
+export using ::DAV1D_FRAME_TYPE_SWITCH;
+export using ::DAV1D_INLOOPFILTER_ALL;
+export using ::DAV1D_INLOOPFILTER_CDEF;
+export using ::DAV1D_INLOOPFILTER_DEBLOCK;
+export using ::DAV1D_INLOOPFILTER_NONE;
+export using ::DAV1D_INLOOPFILTER_RESTORATION;
+export using ::DAV1D_MC_BT2020_CL;
+export using ::DAV1D_MC_BT2020_NCL;
+export using ::DAV1D_MC_BT470BG;
+export using ::DAV1D_MC_BT601;
+export using ::DAV1D_MC_BT709;
+export using ::DAV1D_MC_CHROMAT_CL;
+export using ::DAV1D_MC_CHROMAT_NCL;
+export using ::DAV1D_MC_FCC;
+export using ::DAV1D_MC_ICTCP;
+export using ::DAV1D_MC_IDENTITY;
+export using ::DAV1D_MC_RESERVED;
+export using ::DAV1D_MC_SMPTE2085;
+export using ::DAV1D_MC_SMPTE240;
+export using ::DAV1D_MC_SMPTE_YCGCO;
+export using ::DAV1D_MC_UNKNOWN;
+export using ::DAV1D_N_FILTERS;
+export using ::DAV1D_N_SWITCHABLE_FILTERS;
+export using ::DAV1D_N_TX_MODES;
+export using ::DAV1D_OBU_FRAME;
+export using ::DAV1D_OBU_FRAME_HDR;
+export using ::DAV1D_OBU_METADATA;
+export using ::DAV1D_OBU_PADDING;
+export using ::DAV1D_OBU_REDUNDANT_FRAME_HDR;
+export using ::DAV1D_OBU_SEQ_HDR;
+export using ::DAV1D_OBU_TD;
+export using ::DAV1D_OBU_TILE_GRP;
+export using ::DAV1D_OFF;
+export using ::DAV1D_ON;
+export using ::DAV1D_PIXEL_LAYOUT_I400;
+export using ::DAV1D_PIXEL_LAYOUT_I420;
+export using ::DAV1D_PIXEL_LAYOUT_I422;
+export using ::DAV1D_PIXEL_LAYOUT_I444;
+export using ::DAV1D_RESTORATION_NONE;
+export using ::DAV1D_RESTORATION_SGRPROJ;
+export using ::DAV1D_RESTORATION_SWITCHABLE;
+export using ::DAV1D_RESTORATION_WIENER;
+export using ::DAV1D_TRC_BT1361;
+export using ::DAV1D_TRC_BT2020_10BIT;
+export using ::DAV1D_TRC_BT2020_12BIT;
+export using ::DAV1D_TRC_BT470BG;
+export using ::DAV1D_TRC_BT470M;
+export using ::DAV1D_TRC_BT601;
+export using ::DAV1D_TRC_BT709;
+export using ::DAV1D_TRC_HLG;
+export using ::DAV1D_TRC_IEC61966;
+export using ::DAV1D_TRC_LINEAR;
+export using ::DAV1D_TRC_LOG100;
+export using ::DAV1D_TRC_LOG100_SQRT10;
+export using ::DAV1D_TRC_RESERVED;
+export using ::DAV1D_TRC_SMPTE2084;
+export using ::DAV1D_TRC_SMPTE240;
+export using ::DAV1D_TRC_SMPTE428;
+export using ::DAV1D_TRC_SRGB;
+export using ::DAV1D_TRC_UNKNOWN;
+export using ::DAV1D_TX_4X4_ONLY;
+export using ::DAV1D_TX_LARGEST;
+export using ::DAV1D_TX_SWITCHABLE;
+export using ::DAV1D_WM_TYPE_AFFINE;
+export using ::DAV1D_WM_TYPE_IDENTITY;
+export using ::DAV1D_WM_TYPE_ROT_ZOOM;
+export using ::DAV1D_WM_TYPE_TRANSLATION;
+
+// functions
+export using ::dav1d_apply_grain;
+export using ::dav1d_close;
+export using ::dav1d_data_create;
+export using ::dav1d_data_props_unref;
+export using ::dav1d_data_unref;
+export using ::dav1d_data_wrap;
+export using ::dav1d_data_wrap_user_data;
+export using ::dav1d_default_settings;
+export using ::dav1d_flush;
+export using ::dav1d_get_decode_error_data_props;
+export using ::dav1d_get_event_flags;
+export using ::dav1d_get_frame_delay;
+export using ::dav1d_get_picture;
+export using ::dav1d_open;
+export using ::dav1d_parse_sequence_header;
+export using ::dav1d_picture_unref;
+export using ::dav1d_send_data;
+export using ::dav1d_version;
+export using ::dav1d_version_api;

@@ -1,0 +1,22 @@
+# Where modules/libcoap comes from. tools/check_repo.py checks the documents below.
+name     = "libcoap"
+version  = "4.3.5b"
+license  = "BSD-2-Clause"
+source   = "https://github.com/obgm/libcoap/archive/refs/tags/v4.3.5b.tar.gz"
+sha256   = "383a17d8466cee7c1cb1d4dfbffad2651004850b29eb590e9591c7bedd46741d"
+provider = "compat.libcoap@4.3.5.2"
+
+[[document]]
+path   = "libcoap/LICENSE"
+source = "https://github.com/obgm/libcoap/blob/v4.3.5b/LICENSE"
+sha256 = "1ba383ac337111d18334b2e230d02831b60913d137c3b653585d8e8675824111"
+
+[[document]]
+path   = "libcoap/COPYING"
+source = "https://github.com/obgm/libcoap/blob/v4.3.5b/COPYING"
+sha256 = "09dd86a017bad210527085008cbf706609c58210897b69845af14099577e7eb7"
+
+[[document]]
+path   = "libcoap/README.md"
+source = "https://github.com/obgm/libcoap/blob/v4.3.5b/README.md"
+sha256 = "fd06e22718f61c65646dd5eb8e369f8e2fbeedb3721e3df963640274d1f38481"

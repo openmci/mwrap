@@ -1,0 +1,13 @@
+# compat.libfido2 by itself, from this repository (docs/collection.md, "compat descriptors").
+[package]
+name    = "libfido2-compat-tests"
+version = "0.0.0"
+
+[indices]
+compat = { path = "../../../../mcpp/index" }
+
+[dependencies]
+compat.libfido2 = "1.17.0"
+
+[test]
+discover = ["*.cpp"]

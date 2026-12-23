@@ -1,0 +1,10 @@
+# The export audit (tools/surface.py check kcp).
+headers  = ["kcp-2.1.1/ikcp.h"]
+include  = ["kcp-2.1.1"]
+prefixes = ["ikcp", "IKCP", "IUINT", "IINT", "ISTD", "IQUEUE", "iqueue", "IOFFSETOF", "ICONTAINEROF", "IWORDS_", "__iqueue", "INLINE"]
+
+[skip]
+INLINE = "the header's spelling of the compiler's inline keyword, for its own C code"
+IWORDS_BIG_ENDIAN = "a property of the target that the header detects for ikcp.c"
+IWORDS_MUST_ALIGN = "a property of the target that the header detects for ikcp.c"
+__iqueue_splice = "the inner step of iqueue_splice; a name reserved to the implementation in C++"

@@ -1,0 +1,26 @@
+// {{project.name}}: packets framed into Ogg pages through import mcpplibs.mwrap.ogg.
+#include <cstdio>
+#include <string>
+import mcpplibs.mwrap.ogg;
+
+int main() {
+    ogg_stream_state stream;
+    if (ogg_stream_init(&stream, 1) != 0) return 1;
+    const char* lines[] = {"one", "two", "three"};
+    for (int i = 0; i < 3; ++i) {
+        std::string text = lines[i];
+        ogg_packet packet{};
+        packet.packet = reinterpret_cast<unsigned char*>(text.data());
+        packet.bytes = static_cast<long>(text.size());
+        packet.b_o_s = i == 0;
+        packet.e_o_s = i == 2;
+        packet.packetno = i;
+        ogg_stream_packetin(&stream, &packet);
+    }
+    ogg_page page;
+    while (ogg_stream_flush(&stream, &page)) {
+        std::printf("page %ld: %d packet(s), %ld header + %ld body bytes\n", ogg_page_pageno(&page),
+                    ogg_page_packets(&page), page.header_len, page.body_len);
+    }
+    ogg_stream_clear(&stream);
+}

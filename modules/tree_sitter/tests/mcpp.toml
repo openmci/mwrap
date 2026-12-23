@@ -1,0 +1,26 @@
+# The tests of the tree_sitter feature: a consumer of the collection, by path.
+[package]
+name    = "tree_sitter-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["tree_sitter"] }
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+# The grammar the tests parse with (grammar/README).
+[build]
+sources = ["grammar/parser.c"]
+
+[test]
+# The sources are beside this manifest.
+discover = ["*.cpp"]
+
+# compat comes from this repository (docs/collection.md, "compat descriptors"), not from the published index.
+[indices]
+compat = { path = "../../../mcpp/index" }
+
+# The grammar's parser.c is C11, and cl.exe is not given the C standard.
+[target.'cfg(compiler = "msvc")'.build]
+cflags = ["/std:c17"]

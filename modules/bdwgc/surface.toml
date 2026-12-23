@@ -1,0 +1,39 @@
+# The export audit (tools/surface.py check bdwgc).
+# The headers upstream installs. leak_detector.h is not read: it only redirects malloc and free with macros, for a
+# unit that includes it. The C++ names of gc_cpp.h and gc_allocator.h are exported by src/cxx.cppm, which this
+# audit of C names does not read. `extra` are the names declared on Windows or macOS only.
+headers  = ["gc-8.2.12/include/gc.h", "gc-8.2.12/include/gc_typed.h", "gc-8.2.12/include/gc_mark.h", "gc-8.2.12/include/gc_disclaim.h", "gc-8.2.12/include/gc_gcj.h", "gc-8.2.12/include/gc_backptr.h", "gc-8.2.12/include/gc_inline.h", "gc-8.2.12/include/gc_version.h", "gc-8.2.12/include/javaxfc.h", "gc-8.2.12/include/cord.h", "gc-8.2.12/include/cord_pos.h", "gc-8.2.12/include/ec.h"]
+include  = ["gc-8.2.12/include"]
+prefixes = ["GC", "CORD"]
+defines  = ["GC_THREADS", "GC_NOT_DLL", "GC_I_HIDE_POINTERS"]
+extra    = ["GC_CreateThread", "GC_ExitThread", "GC_beginthreadex", "GC_endthreadex", "GC_use_threads_discovery"]
+
+[skip]
+CORD_API = "a qualifier or attribute of the headers' own declarations"
+GC_API = "a qualifier or attribute of the headers' own declarations"
+GC_ASSERT = "internal: a helper of the inline allocation macros of gc_inline.h"
+GC_ATTR_ALLOC_SIZE = "a qualifier or attribute of the headers' own declarations"
+GC_ATTR_CALLOC_SIZE = "a qualifier or attribute of the headers' own declarations"
+GC_ATTR_CONST = "a qualifier or attribute of the headers' own declarations"
+GC_ATTR_DEPRECATED = "a qualifier or attribute of the headers' own declarations"
+GC_ATTR_MALLOC = "a qualifier or attribute of the headers' own declarations"
+GC_ATTR_NONNULL = "a qualifier or attribute of the headers' own declarations"
+GC_CALLBACK = "a qualifier or attribute of the headers' own declarations"
+GC_EXPECT = "internal: a helper of the inline allocation macros of gc_inline.h"
+GC_EXTRAS = "the file and line arguments that the GC_DEBUG macros pass, a part of an argument list"
+GC_EXTRA_PARAMS = "the file and line arguments that the GC_DEBUG macros pass, a part of an argument list"
+GC_FAST_M_AO_STORE = "internal: a helper of the inline allocation macros of gc_inline.h"
+GC_GNUC_PREREQ = "a compiler or version test of the headers themselves"
+GC_PREFETCH_FOR_WRITE = "internal: a helper of the inline allocation macros of gc_inline.h"
+GC_PTHREAD_CREATE_CONST = "a qualifier or attribute of the headers' own declarations"
+GC_PTHREAD_EXIT_ATTRIBUTE = "a qualifier or attribute of the headers' own declarations"
+GC_TMP_VERSION_MAJOR = "a compiler or version test of the headers themselves"
+GC_TMP_VERSION_MICRO = "a compiler or version test of the headers themselves"
+GC_TMP_VERSION_MINOR = "a compiler or version test of the headers themselves"
+GC_generate_random_backtrace = "not built: defined only by a collector with KEEP_BACK_PTRS, which upstream's default build does not set"
+GC_generate_random_heap_address = "not built: defined only by a collector with KEEP_BACK_PTRS, which upstream's default build does not set"
+GC_generate_random_valid_address = "not built: defined only by a collector with KEEP_BACK_PTRS, which upstream's default build does not set"
+GC_get_back_ptr_info = "not built: defined only by a collector with KEEP_BACK_PTRS, which upstream's default build does not set"
+GC_print_backtrace = "not built: defined only by a collector with KEEP_BACK_PTRS, which upstream's default build does not set"
+GC_print_trace = "not built: defined only by a collector with TRACE_BUF, a debugging aid that upstream's default build omits"
+GC_print_trace_inner = "not built: defined only by a collector with TRACE_BUF, a debugging aid that upstream's default build omits"

@@ -1,0 +1,3 @@
+[template]
+description  = "nghttp3 with import mcpplibs.mwrap.nghttp3: encode request fields with QPACK"
+post_message = "Run `mcpp run`."

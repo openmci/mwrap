@@ -1,0 +1,22 @@
+# Where modules/librdkafka comes from. tools/check_repo.py checks the documents below.
+name     = "librdkafka"
+version  = "2.16.0"
+license  = "BSD-2-Clause"
+source   = "https://github.com/confluentinc/librdkafka/archive/refs/tags/v2.16.0.tar.gz"
+sha256   = "e6b61de61d3282879a88e4ee3d9f634a8b05bf78a9198dfc25c4820c0c9ed231"
+provider = "compat.librdkafka@2.16.0"
+
+[[document]]
+path   = "librdkafka/LICENSE"
+source = "https://github.com/confluentinc/librdkafka/blob/v2.16.0/LICENSE"
+sha256 = "c545fe812d514aa0151449062eecfc181b8c9d49b6c0b540593110bf79749eaa"
+
+[[document]]
+path   = "librdkafka/README.md"
+source = "https://github.com/confluentinc/librdkafka/blob/v2.16.0/README.md"
+sha256 = "16bf435b52c5d052d180d211180ed192eef151903231f7384a9dc533f3357f5f"
+
+[[document]]
+path   = "librdkafka/LICENSES.txt"
+source = "https://github.com/confluentinc/librdkafka/blob/v2.16.0/LICENSES.txt"
+sha256 = "b9e4616bb9dd0c9ce3fa52e81c7bfc596e60b8855a1df5dce5fa50732b1ccdec"

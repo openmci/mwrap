@@ -1,0 +1,17 @@
+# Where modules/libffi comes from. tools/check_repo.py checks the documents below.
+name     = "libffi"
+version  = "3.4.8"
+license  = "MIT"
+source   = "https://github.com/libffi/libffi/releases/download/v3.4.8/libffi-3.4.8.tar.gz"
+sha256   = "bc9842a18898bfacb0ed1252c4febcc7e78fa139fd27fdc7a3e30d9d9356119b"
+provider = "compat.libffi@3.4.8"
+
+[[document]]
+path   = "libffi/LICENSE"
+source = "https://github.com/libffi/libffi/blob/v3.4.8/LICENSE"
+sha256 = "67894089811f93fca47a76f85e017da6f8582d4ba0905963c6e0f1ad6df7a195"
+
+[[document]]
+path   = "libffi/README.md"
+source = "https://github.com/libffi/libffi/blob/v3.4.8/README.md"
+sha256 = "bab7e92b26637a763ad1e2a3568677733800044af666cd1885516e89f9b19e98"

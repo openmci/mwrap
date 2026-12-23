@@ -1,0 +1,3 @@
+[template]
+description  = "hwloc with import mcpplibs.mwrap.hwloc: print the topology of this machine"
+post_message = "Run `mcpp run`."

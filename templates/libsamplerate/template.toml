@@ -1,0 +1,3 @@
+[template]
+description  = "libsamplerate with import mcpplibs.mwrap.libsamplerate: a tone from 44.1 kHz to 48 kHz"
+post_message = "Run `mcpp run`."

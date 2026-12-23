@@ -1,0 +1,15 @@
+// {{project.name}}: compressed bitmaps through import mcpplibs.mwrap.croaring.
+#include <cstdint>
+#include <iostream>
+#include <vector>
+import mcpplibs.mwrap.croaring;
+
+int main() {
+    roaring::Roaring evens, threes;
+    for (std::uint32_t i = 0; i < 1'000'000; i += 2) evens.add(i);
+    for (std::uint32_t i = 0; i < 1'000'000; i += 3) threes.add(i);
+    const roaring::Roaring sixes = evens & threes;
+    evens.runOptimize();
+    std::cout << sixes.cardinality() << " multiples of six, stored in " << sixes.getSizeInBytes() << " bytes\n";
+    return sixes.cardinality() == 166667 ? 0 : 1;
+}

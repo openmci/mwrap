@@ -1,0 +1,9 @@
+# The export audit (tools/surface.py check linenoise).
+# linenoise.h declares no macros besides its include guard. `extra` are its three function types, whose
+# parenthesized typedefs the audit does not read.
+headers  = ["linenoise-2.0/linenoise.h"]
+include  = ["linenoise-2.0"]
+prefixes = ["linenoise"]
+extra    = ["linenoiseCompletionCallback", "linenoiseHintsCallback", "linenoiseFreeHintsCallback"]
+
+[skip]

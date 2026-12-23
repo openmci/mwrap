@@ -1,0 +1,27 @@
+# The export audit (tools/surface.py check c_blosc2).
+# `r` and `filesystem` are prefixes only to say, below, that they are not names of the headers.
+headers  = ["c-blosc2-3.10.1/include/blosc2.h", "c-blosc2-3.10.1/include/b2nd.h", "c-blosc2-3.10.1/include/blosc2/blosc2-common.h", "c-blosc2-3.10.1/include/blosc2/blosc2-export.h", "c-blosc2-3.10.1/include/blosc2/blosc2-stdio.h", "c-blosc2-3.10.1/include/blosc2/codecs-registry.h", "c-blosc2-3.10.1/include/blosc2/filters-registry.h", "c-blosc2-3.10.1/include/blosc2/tuners-registry.h"]
+include  = ["c-blosc2-3.10.1/include"]
+prefixes = ["BLOSC", "blosc", "b2nd", "B2ND", "DTYPE_", "codec_info", "filter_info", "tuner_info", "chunk_cache_s", "print_error", "swap_store", "register_", "filesystem", "r"]
+
+[skip]
+B2ND_DEPRECATED = "the attribute that marks the header's own deprecated declarations"
+B2ND_REQUIRE_META_NBYTES = "undefined again by b2nd.h after the inline function that uses it"
+BLOSC2_DPARAMS_DEFAULTS = "static const (internal linkage, not exportable); adapted as mcpplibs::mwrap::c_blosc2::BLOSC2_DPARAMS_DEFAULTS"
+BLOSC2_STDIO_PARAMS_DEFAULTS = "static const (internal linkage, not exportable); adapted as mcpplibs::mwrap::c_blosc2::BLOSC2_STDIO_PARAMS_DEFAULTS"
+BLOSC2_STORAGE_DEFAULTS = "static const (internal linkage, not exportable); adapted as mcpplibs::mwrap::c_blosc2::BLOSC2_STORAGE_DEFAULTS"
+BLOSC_ATTRIBUTE_UNUSED = "silences an unused warning: C++ has [[maybe_unused]]"
+BLOSC_GCC_VERSION = "the version of the compiler that read the header, for the header's own use"
+BLOSC_NO_EXPORT = "a symbol visibility attribute, not an interface"
+BLOSC_UNUSED_PARAM = "silences an unused warning: C++ has [[maybe_unused]]"
+BLOSC_UNUSED_VAR = "silences an unused warning: C++ has [[maybe_unused]]"
+b2nd_deserialize_meta_inline = "static inline (internal linkage, not exportable); adapted as mcpplibs::mwrap::c_blosc2::b2nd_deserialize_meta_inline"
+blosc2_meta_exists = "static inline (internal linkage, not exportable); adapted as mcpplibs::mwrap::c_blosc2::blosc2_meta_exists"
+blosc2_meta_get = "static inline (internal linkage, not exportable); adapted as mcpplibs::mwrap::c_blosc2::blosc2_meta_get"
+filesystem = "not a name: the audit reads a string of the initializer of BLOSC2_IO_DEFAULTS as one"
+print_error = "static inline (internal linkage, not exportable); adapted as mcpplibs::mwrap::c_blosc2::print_error"
+r = "not a name: the audit reads a string of the initializer of BLOSC2_STDIO_MMAP_DEFAULTS as one"
+register_codecs = "called by blosc2_init to fill the plugin registries; a second call registers every plugin again"
+register_filters = "called by blosc2_init to fill the plugin registries; a second call registers every plugin again"
+register_tuners = "called by blosc2_init to fill the plugin registries; a second call registers every plugin again"
+swap_store = "static inline (internal linkage, not exportable); adapted as mcpplibs::mwrap::c_blosc2::swap_store"

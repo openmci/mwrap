@@ -1,0 +1,8 @@
+# The export audit (tools/surface.py check libpq).
+# The headers libpq installs: libpq-fe.h, libpq-events.h, postgres_ext.h and libpq/libpq-fs.h.
+headers  = ["postgresql-19.0/src/interfaces/libpq/libpq-fe.h", "postgresql-19.0/src/interfaces/libpq/libpq-events.h", "postgresql-19.0/src/include/postgres_ext.h", "postgresql-19.0/src/include/libpq/libpq-fs.h"]
+include  = ["postgresql-19.0/src/interfaces/libpq", "postgresql-19.0/src/include"]
+prefixes = [""]
+
+[skip]
+PQ_SOCKTYPE = "a placeholder that libpq-fe.h undefines after its one use"

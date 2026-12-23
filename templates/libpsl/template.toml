@@ -1,0 +1,3 @@
+[template]
+description  = "libpsl with import mcpplibs.mwrap.libpsl: the public suffix and registrable domain of names"
+post_message = "Run `mcpp run -- www.example.co.uk`."

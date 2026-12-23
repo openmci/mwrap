@@ -1,0 +1,17 @@
+# Where modules/libwebsockets comes from. tools/check_repo.py checks the documents below.
+name     = "libwebsockets"
+version  = "5.1.0"
+license  = "MIT"
+source   = "https://github.com/warmcat/libwebsockets/archive/refs/tags/v5.1.0.tar.gz"
+sha256   = "9acbba00aaa9e6178ae09c6f920d95449b527c1417e81d2cdd4103bc6d64d13f"
+provider = "compat.libwebsockets@5.1.0"
+
+[[document]]
+path   = "libwebsockets/LICENSE"
+source = "https://github.com/warmcat/libwebsockets/blob/v5.1.0/LICENSE"
+sha256 = "e98c88a3de53b32c75d8130e29f5f3c4cdd89fb0c002091748e7d2d626dcb914"
+
+[[document]]
+path   = "libwebsockets/README.md"
+source = "https://github.com/warmcat/libwebsockets/blob/v5.1.0/README.md"
+sha256 = "43d2a20d7a247cf7abf38b23e3cfafcf0051419d208cdf464eb0f9e14d243248"

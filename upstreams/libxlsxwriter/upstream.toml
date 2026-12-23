@@ -1,0 +1,17 @@
+# Where modules/libxlsxwriter comes from. tools/check_repo.py checks the documents below.
+name     = "libxlsxwriter"
+version  = "1.2.5"
+license  = "BSD-2-Clause AND MPL-2.0"
+source   = "https://github.com/jmcnamara/libxlsxwriter/archive/refs/tags/v1.2.5.tar.gz"
+sha256   = "41b7d307d7b579dada6a007b97b0b74d2e3068e1cf3f8b4a7774421873477215"
+provider = "compat.libxlsxwriter@1.2.5"
+
+[[document]]
+path   = "libxlsxwriter/License.txt"
+source = "https://github.com/jmcnamara/libxlsxwriter/blob/v1.2.5/License.txt"
+sha256 = "be1d70d4ec6e0388522bdd584e747971c9e1b16960539c7140929d63dd2130bc"
+
+[[document]]
+path   = "libxlsxwriter/Readme.md"
+source = "https://github.com/jmcnamara/libxlsxwriter/blob/v1.2.5/Readme.md"
+sha256 = "54e5b1380865b0332ad60f2bfd15fa7fd4dd29cecc5d439d2a29fb2d171ef4eb"

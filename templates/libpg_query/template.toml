@@ -1,0 +1,3 @@
+[template]
+description  = "Normalize, fingerprint and parse a PostgreSQL query (libpg_query)"
+post_message = "mcpp run"

@@ -1,0 +1,16 @@
+# compat.libharu by itself, through its headers.
+[package]
+name    = "libharu-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.libharu = "2.4.6"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

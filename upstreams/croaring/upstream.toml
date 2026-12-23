@@ -1,0 +1,17 @@
+# Where modules/croaring comes from. tools/check_repo.py checks the documents below.
+name     = "CRoaring"
+version  = "5.7.1"
+license  = "Apache-2.0 OR MIT"
+source   = "https://github.com/RoaringBitmap/CRoaring/archive/refs/tags/v5.7.1.tar.gz"
+sha256   = "3444171b1e924703074c86b2ff7de7f49ef9b860aca1b87b849d80bcf19d9468"
+provider = "compat.croaring@5.7.1"
+
+[[document]]
+path   = "croaring/LICENSE"
+source = "https://github.com/RoaringBitmap/CRoaring/blob/v5.7.1/LICENSE"
+sha256 = "f8e1f16a3f22e001b44ae9b12625420b9a0c4dbb7ec0e9f83b6a3d38a9525411"
+
+[[document]]
+path   = "croaring/README.md"
+source = "https://github.com/RoaringBitmap/CRoaring/blob/v5.7.1/README.md"
+sha256 = "78681356776148e878decf1d643151ed508535a646b8816082141684ff64a10b"

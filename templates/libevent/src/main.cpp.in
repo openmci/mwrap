@@ -1,0 +1,33 @@
+// {{project.name}}: a libevent loop through import mcpplibs.mwrap.libevent.
+#ifdef _WIN32
+#include <winsock2.h>
+#else
+#include <sys/time.h>
+#endif
+#include <cstdio>
+import mcpplibs.mwrap.libevent;
+
+namespace macros = mcpplibs::mwrap::libevent::macros;
+
+struct Ticker {
+    event_base* base;
+    int ticks = 0;
+};
+
+int main() {
+    Ticker ticker{event_base_new()};
+    event* timer = event_new(
+        ticker.base, -1, macros::EV_PERSIST,
+        [](macros::evutil_socket_t, short, void* arg) {
+            auto* state = static_cast<Ticker*>(arg);
+            std::printf("tick %d\n", ++state->ticks);
+            if (state->ticks == 3) event_base_loopbreak(state->base);
+        },
+        &ticker);
+    const timeval interval{0, 100'000};
+    macros::evtimer_add(timer, &interval);
+    event_base_dispatch(ticker.base);
+    event_free(timer);
+    event_base_free(ticker.base);
+    std::printf("libevent %s\n", event_get_version());
+}

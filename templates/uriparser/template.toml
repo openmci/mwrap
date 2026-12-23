@@ -1,0 +1,3 @@
+[template]
+description  = "uriparser with import mcpplibs.mwrap.uriparser: take a URI apart and normalize it"
+post_message = "Run `mcpp run -- <uri>`."

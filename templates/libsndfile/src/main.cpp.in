@@ -1,0 +1,32 @@
+// One second of a 440 Hz tone, written as WAV and as FLAC, then read back.
+#include <cmath>
+#include <cstdio>
+#include <vector>
+
+import mcpplibs.mwrap.libsndfile;
+
+using namespace mcpplibs::mwrap::libsndfile::macros;
+
+int main() {
+    const int rate = 48000;
+    std::vector<short> tone(rate);
+    for (int i = 0; i < rate; ++i)
+        tone[i] = static_cast<short>(12000 * std::sin(6.283185307179586 * 440 * i / rate));
+
+    const struct { const char* path; int format; } outputs[] = {
+        {"tone.wav", SF_FORMAT_WAV | SF_FORMAT_PCM_16},
+        {"tone.flac", SF_FORMAT_FLAC | SF_FORMAT_PCM_16},
+    };
+    for (const auto& output : outputs) {
+        SndfileHandle out(output.path, SFM_WRITE, output.format, 1, rate);
+        if (out.error() != SF_ERR_NO_ERROR || out.write(tone.data(), tone.size()) != rate) {
+            std::fprintf(stderr, "%s: %s\n", output.path, out.strError());
+            return 1;
+        }
+    }
+    for (const auto& output : outputs) {
+        SndfileHandle in(output.path);
+        std::printf("%s: %lld frames at %d Hz\n", output.path, static_cast<long long>(in.frames()),
+                    in.samplerate());
+    }
+}

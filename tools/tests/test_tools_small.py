@@ -1,13 +1,27 @@
 """python3 -m unittest discover -s tools/tests"""
 
+import hashlib
+import io
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from mwrap_repo import has_sources, module_names  # noqa: E402
+import surface  # noqa: E402
+from mwrap_repo import has_sources, module_names, project_not_on  # noqa: E402
 from new_lib import document_url  # noqa: E402
+from umbrella_features import NO_WINDOWS, left_out, outside_group, without  # noqa: E402
+
+
+class Sources(unittest.TestCase):
+    def test_a_source_that_is_a_header_is_kept_as_the_file_it_is(self):
+        data = b"int one(void);\n"
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(surface, "ROOT", Path(tmp)), \
+                mock.patch("urllib.request.urlopen", return_value=io.BytesIO(data)):
+            directory = surface.fetch("https://example.invalid/v1/one.h", hashlib.sha256(data).hexdigest())
+            self.assertEqual((directory / "one.h").read_bytes(), data)
 
 
 class Modules(unittest.TestCase):
@@ -29,6 +43,50 @@ class Modules(unittest.TestCase):
             (root / "modules" / "new" / "tests").mkdir(parents=True)
             (root / "modules" / "new" / "tests" / "mcpp.toml").write_text("x")
             self.assertEqual(module_names(root), ["new"])
+
+
+class Umbrella(unittest.TestCase):
+    def test_a_linux_only_library_is_off_elsewhere_and_on_windows_arm64_the_listed_ones_too(self):
+        features = ["pixman", "zlib", "simdjson", "imgui"]
+        self.assertEqual(left_out(features, features, ("linux",)), [])
+        self.assertEqual(left_out(features, features, ("macos",)), ["pixman"])
+        self.assertEqual(left_out(features, features, ("windows",)), ["pixman"])
+        self.assertEqual(left_out(features, features, ("windows", "windows-arm64")), ["pixman", "simdjson", "imgui"])
+
+    def test_a_library_without_windows_is_off_there_only(self):
+        features = ["posix_only", "zlib"]
+        with mock.patch.dict(NO_WINDOWS, {"posix_only": "no Windows release"}):
+            self.assertEqual(left_out(features, features, ("linux",)), [])
+            self.assertEqual(left_out(features, features, ("macos",)), [])
+            self.assertEqual(left_out(features, features, ("windows",)), ["posix_only"])
+            self.assertEqual(left_out(features, features, ("windows", "windows-arm64")), ["posix_only"])
+
+
+class TestProjects(unittest.TestCase):
+    def test_one_project_is_left_out_where_it_is_listed_and_nowhere_else(self):
+        arm = ("windows", "windows-arm64")
+        self.assertIsNotNone(project_not_on("ngtcp2/tests/openssl-feature", arm))
+        self.assertIsNone(project_not_on("ngtcp2/tests/openssl-feature", ("windows",)))
+        self.assertIsNone(project_not_on("ngtcp2/tests", arm))
+
+
+class UmbrellaParts(unittest.TestCase):
+    def test_a_feature_is_removed_wherever_its_line_holds_it(self):
+        text = 'features = [\n    "a", "b",\n    "c", "d"\n] }\n'
+        for name in ("a", "b", "c", "d"):
+            text = without(text, name)
+        self.assertNotIn('"', text)
+
+    def test_the_parts_share_out_every_library_once_with_its_sub_features(self):
+        features = ["a", "a-extra", "b", "c", "d", "e"]
+        known = ["a", "b", "c", "d", "e"]
+        kept = [[f for f in features if f not in outside_group(features, known, i, 3)] for i in (1, 2, 3)]
+        self.assertEqual(kept, [["a", "a-extra", "b"], ["c", "d"], ["e"]])
+
+    def test_what_the_program_calls_is_in_every_part(self):
+        features = ["a", "b", "zlib"]
+        for i in (1, 2, 3):
+            self.assertNotIn("zlib", outside_group(features, features, i, 3))
 
 
 class Scaffold(unittest.TestCase):

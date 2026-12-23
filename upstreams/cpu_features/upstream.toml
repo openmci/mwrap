@@ -1,0 +1,17 @@
+# Where modules/cpu_features comes from. tools/check_repo.py checks the documents below.
+name     = "cpu_features"
+version  = "0.11.0"
+license  = "Apache-2.0"
+source   = "https://github.com/google/cpu_features/archive/refs/tags/v0.11.0.tar.gz"
+sha256   = "ab2463f2d38fcaff1ce806be8e4c91333449931f5e02009d543b2569a3fa471a"
+provider = "compat.cpu_features@0.11.0"
+
+[[document]]
+path   = "cpu_features/LICENSE"
+source = "https://github.com/google/cpu_features/blob/v0.11.0/LICENSE"
+sha256 = "af272c1b4dd08dd61d43e001d3134119d03ca7a2b057a64f7355fdf27fbea3dd"
+
+[[document]]
+path   = "cpu_features/README.md"
+source = "https://github.com/google/cpu_features/blob/v0.11.0/README.md"
+sha256 = "1419043330162ac69405b00687f8a47a3aa4e3946189bac96f50fad93860d8d0"

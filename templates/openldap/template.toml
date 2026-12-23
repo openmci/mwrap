@@ -1,0 +1,3 @@
+[template]
+description  = "OpenLDAP with import mcpplibs.mwrap.openldap: search a directory server"
+post_message = "Run `mcpp run -- <ldap-url> <base> [filter]`."

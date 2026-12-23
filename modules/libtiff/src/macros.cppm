@@ -1,0 +1,2077 @@
+// mcpplibs.mwrap.libtiff.macros — the macros of the libtiff headers in mcpplibs::mwrap::libtiff::macros (a
+// named module cannot export a macro): the TIFFTAG_*, COMPRESSION_* and other constants, the TIFF_*INT*_T
+// macros as type aliases, and TIFFGetR/G/B/A and TIFFLIB_AT_LEAST as constexpr functions.
+module;
+#include <cstddef>
+#include <cstdint>
+#include <tiff.h>
+#include <tiffio.h>
+#include <tiffvers.h>
+#include <tiffconf.h>
+
+namespace mwrap_libtiff_capture {
+inline constexpr auto value_CCITT_SUPPORT = (CCITT_SUPPORT);
+inline constexpr auto value_CHECK_JPEG_YCBCR_SUBSAMPLING = (CHECK_JPEG_YCBCR_SUBSAMPLING);
+inline constexpr auto value_CIELABTORGB_TABLE_RANGE = (CIELABTORGB_TABLE_RANGE);
+inline constexpr auto value_CLEANFAXDATA_CLEAN = (CLEANFAXDATA_CLEAN);
+inline constexpr auto value_CLEANFAXDATA_REGENERATED = (CLEANFAXDATA_REGENERATED);
+inline constexpr auto value_CLEANFAXDATA_UNCLEAN = (CLEANFAXDATA_UNCLEAN);
+inline constexpr auto value_CODINGMETHODS_T42 = (CODINGMETHODS_T42);
+inline constexpr auto value_CODINGMETHODS_T43 = (CODINGMETHODS_T43);
+inline constexpr auto value_CODINGMETHODS_T4_1D = (CODINGMETHODS_T4_1D);
+inline constexpr auto value_CODINGMETHODS_T4_2D = (CODINGMETHODS_T4_2D);
+inline constexpr auto value_CODINGMETHODS_T6 = (CODINGMETHODS_T6);
+inline constexpr auto value_CODINGMETHODS_T85 = (CODINGMETHODS_T85);
+inline constexpr auto value_COLORRESPONSEUNIT_100000S = (COLORRESPONSEUNIT_100000S);
+inline constexpr auto value_COLORRESPONSEUNIT_10000S = (COLORRESPONSEUNIT_10000S);
+inline constexpr auto value_COLORRESPONSEUNIT_1000S = (COLORRESPONSEUNIT_1000S);
+inline constexpr auto value_COLORRESPONSEUNIT_100S = (COLORRESPONSEUNIT_100S);
+inline constexpr auto value_COLORRESPONSEUNIT_10S = (COLORRESPONSEUNIT_10S);
+inline constexpr auto value_COMPRESSION_ADOBE_DEFLATE = (COMPRESSION_ADOBE_DEFLATE);
+inline constexpr auto value_COMPRESSION_CCITTFAX3 = (COMPRESSION_CCITTFAX3);
+inline constexpr auto value_COMPRESSION_CCITTFAX4 = (COMPRESSION_CCITTFAX4);
+inline constexpr auto value_COMPRESSION_CCITTRLE = (COMPRESSION_CCITTRLE);
+inline constexpr auto value_COMPRESSION_CCITTRLEW = (COMPRESSION_CCITTRLEW);
+inline constexpr auto value_COMPRESSION_CCITT_T4 = (COMPRESSION_CCITT_T4);
+inline constexpr auto value_COMPRESSION_CCITT_T6 = (COMPRESSION_CCITT_T6);
+inline constexpr auto value_COMPRESSION_DCS = (COMPRESSION_DCS);
+inline constexpr auto value_COMPRESSION_DEFLATE = (COMPRESSION_DEFLATE);
+inline constexpr auto value_COMPRESSION_IT8BL = (COMPRESSION_IT8BL);
+inline constexpr auto value_COMPRESSION_IT8CTPAD = (COMPRESSION_IT8CTPAD);
+inline constexpr auto value_COMPRESSION_IT8LW = (COMPRESSION_IT8LW);
+inline constexpr auto value_COMPRESSION_IT8MP = (COMPRESSION_IT8MP);
+inline constexpr auto value_COMPRESSION_JBIG = (COMPRESSION_JBIG);
+inline constexpr auto value_COMPRESSION_JP2000 = (COMPRESSION_JP2000);
+inline constexpr auto value_COMPRESSION_JPEG = (COMPRESSION_JPEG);
+inline constexpr auto value_COMPRESSION_JXL = (COMPRESSION_JXL);
+inline constexpr auto value_COMPRESSION_JXL_DNG_1_7 = (COMPRESSION_JXL_DNG_1_7);
+inline constexpr auto value_COMPRESSION_LERC = (COMPRESSION_LERC);
+inline constexpr auto value_COMPRESSION_LZMA = (COMPRESSION_LZMA);
+inline constexpr auto value_COMPRESSION_LZW = (COMPRESSION_LZW);
+inline constexpr auto value_COMPRESSION_NEXT = (COMPRESSION_NEXT);
+inline constexpr auto value_COMPRESSION_NONE = (COMPRESSION_NONE);
+inline constexpr auto value_COMPRESSION_OJPEG = (COMPRESSION_OJPEG);
+inline constexpr auto value_COMPRESSION_PACKBITS = (COMPRESSION_PACKBITS);
+inline constexpr auto value_COMPRESSION_PIXARFILM = (COMPRESSION_PIXARFILM);
+inline constexpr auto value_COMPRESSION_PIXARLOG = (COMPRESSION_PIXARLOG);
+inline constexpr auto value_COMPRESSION_SGILOG = (COMPRESSION_SGILOG);
+inline constexpr auto value_COMPRESSION_SGILOG24 = (COMPRESSION_SGILOG24);
+inline constexpr auto value_COMPRESSION_T43 = (COMPRESSION_T43);
+inline constexpr auto value_COMPRESSION_T85 = (COMPRESSION_T85);
+inline constexpr auto value_COMPRESSION_THUNDERSCAN = (COMPRESSION_THUNDERSCAN);
+inline constexpr auto value_COMPRESSION_WEBP = (COMPRESSION_WEBP);
+inline constexpr auto value_COMPRESSION_ZSTD = (COMPRESSION_ZSTD);
+inline constexpr auto value_D50_X0 = (D50_X0);
+inline constexpr auto value_D50_Y0 = (D50_Y0);
+inline constexpr auto value_D50_Z0 = (D50_Z0);
+inline constexpr auto value_D65_X0 = (D65_X0);
+inline constexpr auto value_D65_Y0 = (D65_Y0);
+inline constexpr auto value_D65_Z0 = (D65_Z0);
+inline constexpr auto value_DCSIMAGERFILTER_CFA = (DCSIMAGERFILTER_CFA);
+inline constexpr auto value_DCSIMAGERFILTER_IR = (DCSIMAGERFILTER_IR);
+inline constexpr auto value_DCSIMAGERFILTER_MONO = (DCSIMAGERFILTER_MONO);
+inline constexpr auto value_DCSIMAGERFILTER_OTHER = (DCSIMAGERFILTER_OTHER);
+inline constexpr auto value_DCSIMAGERMODEL_M3 = (DCSIMAGERMODEL_M3);
+inline constexpr auto value_DCSIMAGERMODEL_M5 = (DCSIMAGERMODEL_M5);
+inline constexpr auto value_DCSIMAGERMODEL_M6 = (DCSIMAGERMODEL_M6);
+inline constexpr auto value_DCSINTERPMODE_NORMAL = (DCSINTERPMODE_NORMAL);
+inline constexpr auto value_DCSINTERPMODE_PREVIEW = (DCSINTERPMODE_PREVIEW);
+inline constexpr auto value_DEFAULT_EXTRASAMPLE_AS_ALPHA = (DEFAULT_EXTRASAMPLE_AS_ALPHA);
+inline constexpr auto value_DEFLATE_SUBCODEC_LIBDEFLATE = (DEFLATE_SUBCODEC_LIBDEFLATE);
+inline constexpr auto value_DEFLATE_SUBCODEC_ZLIB = (DEFLATE_SUBCODEC_ZLIB);
+inline constexpr auto value_EXIFTAG_ACCELERATION = (EXIFTAG_ACCELERATION);
+inline constexpr auto value_EXIFTAG_APERTUREVALUE = (EXIFTAG_APERTUREVALUE);
+inline constexpr auto value_EXIFTAG_BODYSERIALNUMBER = (EXIFTAG_BODYSERIALNUMBER);
+inline constexpr auto value_EXIFTAG_BRIGHTNESSVALUE = (EXIFTAG_BRIGHTNESSVALUE);
+inline constexpr auto value_EXIFTAG_CAMERAELEVATIONANGLE = (EXIFTAG_CAMERAELEVATIONANGLE);
+inline constexpr auto value_EXIFTAG_CAMERAOWNERNAME = (EXIFTAG_CAMERAOWNERNAME);
+inline constexpr auto value_EXIFTAG_CFAPATTERN = (EXIFTAG_CFAPATTERN);
+inline constexpr auto value_EXIFTAG_COLORSPACE = (EXIFTAG_COLORSPACE);
+inline constexpr auto value_EXIFTAG_COMPONENTSCONFIGURATION = (EXIFTAG_COMPONENTSCONFIGURATION);
+inline constexpr auto value_EXIFTAG_COMPOSITEIMAGE = (EXIFTAG_COMPOSITEIMAGE);
+inline constexpr auto value_EXIFTAG_COMPRESSEDBITSPERPIXEL = (EXIFTAG_COMPRESSEDBITSPERPIXEL);
+inline constexpr auto value_EXIFTAG_CONTRAST = (EXIFTAG_CONTRAST);
+inline constexpr auto value_EXIFTAG_CUSTOMRENDERED = (EXIFTAG_CUSTOMRENDERED);
+inline constexpr auto value_EXIFTAG_DATETIMEDIGITIZED = (EXIFTAG_DATETIMEDIGITIZED);
+inline constexpr auto value_EXIFTAG_DATETIMEORIGINAL = (EXIFTAG_DATETIMEORIGINAL);
+inline constexpr auto value_EXIFTAG_DEVICESETTINGDESCRIPTION = (EXIFTAG_DEVICESETTINGDESCRIPTION);
+inline constexpr auto value_EXIFTAG_DIGITALZOOMRATIO = (EXIFTAG_DIGITALZOOMRATIO);
+inline constexpr auto value_EXIFTAG_EXIFVERSION = (EXIFTAG_EXIFVERSION);
+inline constexpr auto value_EXIFTAG_EXPOSUREBIASVALUE = (EXIFTAG_EXPOSUREBIASVALUE);
+inline constexpr auto value_EXIFTAG_EXPOSUREINDEX = (EXIFTAG_EXPOSUREINDEX);
+inline constexpr auto value_EXIFTAG_EXPOSUREMODE = (EXIFTAG_EXPOSUREMODE);
+inline constexpr auto value_EXIFTAG_EXPOSUREPROGRAM = (EXIFTAG_EXPOSUREPROGRAM);
+inline constexpr auto value_EXIFTAG_EXPOSURETIME = (EXIFTAG_EXPOSURETIME);
+inline constexpr auto value_EXIFTAG_FILESOURCE = (EXIFTAG_FILESOURCE);
+inline constexpr auto value_EXIFTAG_FLASH = (EXIFTAG_FLASH);
+inline constexpr auto value_EXIFTAG_FLASHENERGY = (EXIFTAG_FLASHENERGY);
+inline constexpr auto value_EXIFTAG_FLASHPIXVERSION = (EXIFTAG_FLASHPIXVERSION);
+inline constexpr auto value_EXIFTAG_FNUMBER = (EXIFTAG_FNUMBER);
+inline constexpr auto value_EXIFTAG_FOCALLENGTH = (EXIFTAG_FOCALLENGTH);
+inline constexpr auto value_EXIFTAG_FOCALLENGTHIN35MMFILM = (EXIFTAG_FOCALLENGTHIN35MMFILM);
+inline constexpr auto value_EXIFTAG_FOCALPLANERESOLUTIONUNIT = (EXIFTAG_FOCALPLANERESOLUTIONUNIT);
+inline constexpr auto value_EXIFTAG_FOCALPLANEXRESOLUTION = (EXIFTAG_FOCALPLANEXRESOLUTION);
+inline constexpr auto value_EXIFTAG_FOCALPLANEYRESOLUTION = (EXIFTAG_FOCALPLANEYRESOLUTION);
+inline constexpr auto value_EXIFTAG_GAINCONTROL = (EXIFTAG_GAINCONTROL);
+inline constexpr auto value_EXIFTAG_GAMMA = (EXIFTAG_GAMMA);
+inline constexpr auto value_EXIFTAG_HUMIDITY = (EXIFTAG_HUMIDITY);
+inline constexpr auto value_EXIFTAG_IMAGEUNIQUEID = (EXIFTAG_IMAGEUNIQUEID);
+inline constexpr auto value_EXIFTAG_ISOSPEED = (EXIFTAG_ISOSPEED);
+inline constexpr auto value_EXIFTAG_ISOSPEEDLATITUDEYYY = (EXIFTAG_ISOSPEEDLATITUDEYYY);
+inline constexpr auto value_EXIFTAG_ISOSPEEDLATITUDEZZZ = (EXIFTAG_ISOSPEEDLATITUDEZZZ);
+inline constexpr auto value_EXIFTAG_ISOSPEEDRATINGS = (EXIFTAG_ISOSPEEDRATINGS);
+inline constexpr auto value_EXIFTAG_LENSMAKE = (EXIFTAG_LENSMAKE);
+inline constexpr auto value_EXIFTAG_LENSMODEL = (EXIFTAG_LENSMODEL);
+inline constexpr auto value_EXIFTAG_LENSSERIALNUMBER = (EXIFTAG_LENSSERIALNUMBER);
+inline constexpr auto value_EXIFTAG_LENSSPECIFICATION = (EXIFTAG_LENSSPECIFICATION);
+inline constexpr auto value_EXIFTAG_LIGHTSOURCE = (EXIFTAG_LIGHTSOURCE);
+inline constexpr auto value_EXIFTAG_MAKERNOTE = (EXIFTAG_MAKERNOTE);
+inline constexpr auto value_EXIFTAG_MAXAPERTUREVALUE = (EXIFTAG_MAXAPERTUREVALUE);
+inline constexpr auto value_EXIFTAG_METERINGMODE = (EXIFTAG_METERINGMODE);
+inline constexpr auto value_EXIFTAG_OECF = (EXIFTAG_OECF);
+inline constexpr auto value_EXIFTAG_OFFSETTIME = (EXIFTAG_OFFSETTIME);
+inline constexpr auto value_EXIFTAG_OFFSETTIMEDIGITIZED = (EXIFTAG_OFFSETTIMEDIGITIZED);
+inline constexpr auto value_EXIFTAG_OFFSETTIMEORIGINAL = (EXIFTAG_OFFSETTIMEORIGINAL);
+inline constexpr auto value_EXIFTAG_PHOTOGRAPHICSENSITIVITY = (EXIFTAG_PHOTOGRAPHICSENSITIVITY);
+inline constexpr auto value_EXIFTAG_PIXELXDIMENSION = (EXIFTAG_PIXELXDIMENSION);
+inline constexpr auto value_EXIFTAG_PIXELYDIMENSION = (EXIFTAG_PIXELYDIMENSION);
+inline constexpr auto value_EXIFTAG_PRESSURE = (EXIFTAG_PRESSURE);
+inline constexpr auto value_EXIFTAG_RECOMMENDEDEXPOSUREINDEX = (EXIFTAG_RECOMMENDEDEXPOSUREINDEX);
+inline constexpr auto value_EXIFTAG_RELATEDSOUNDFILE = (EXIFTAG_RELATEDSOUNDFILE);
+inline constexpr auto value_EXIFTAG_SATURATION = (EXIFTAG_SATURATION);
+inline constexpr auto value_EXIFTAG_SCENECAPTURETYPE = (EXIFTAG_SCENECAPTURETYPE);
+inline constexpr auto value_EXIFTAG_SCENETYPE = (EXIFTAG_SCENETYPE);
+inline constexpr auto value_EXIFTAG_SENSINGMETHOD = (EXIFTAG_SENSINGMETHOD);
+inline constexpr auto value_EXIFTAG_SENSITIVITYTYPE = (EXIFTAG_SENSITIVITYTYPE);
+inline constexpr auto value_EXIFTAG_SHARPNESS = (EXIFTAG_SHARPNESS);
+inline constexpr auto value_EXIFTAG_SHUTTERSPEEDVALUE = (EXIFTAG_SHUTTERSPEEDVALUE);
+inline constexpr auto value_EXIFTAG_SOURCEEXPOSURETIMESOFCOMPOSITEIMAGE = (EXIFTAG_SOURCEEXPOSURETIMESOFCOMPOSITEIMAGE);
+inline constexpr auto value_EXIFTAG_SOURCEIMAGENUMBEROFCOMPOSITEIMAGE = (EXIFTAG_SOURCEIMAGENUMBEROFCOMPOSITEIMAGE);
+inline constexpr auto value_EXIFTAG_SPATIALFREQUENCYRESPONSE = (EXIFTAG_SPATIALFREQUENCYRESPONSE);
+inline constexpr auto value_EXIFTAG_SPECTRALSENSITIVITY = (EXIFTAG_SPECTRALSENSITIVITY);
+inline constexpr auto value_EXIFTAG_STANDARDOUTPUTSENSITIVITY = (EXIFTAG_STANDARDOUTPUTSENSITIVITY);
+inline constexpr auto value_EXIFTAG_SUBJECTAREA = (EXIFTAG_SUBJECTAREA);
+inline constexpr auto value_EXIFTAG_SUBJECTDISTANCE = (EXIFTAG_SUBJECTDISTANCE);
+inline constexpr auto value_EXIFTAG_SUBJECTDISTANCERANGE = (EXIFTAG_SUBJECTDISTANCERANGE);
+inline constexpr auto value_EXIFTAG_SUBJECTLOCATION = (EXIFTAG_SUBJECTLOCATION);
+inline constexpr auto value_EXIFTAG_SUBSECTIME = (EXIFTAG_SUBSECTIME);
+inline constexpr auto value_EXIFTAG_SUBSECTIMEDIGITIZED = (EXIFTAG_SUBSECTIMEDIGITIZED);
+inline constexpr auto value_EXIFTAG_SUBSECTIMEORIGINAL = (EXIFTAG_SUBSECTIMEORIGINAL);
+inline constexpr auto value_EXIFTAG_TEMPERATURE = (EXIFTAG_TEMPERATURE);
+inline constexpr auto value_EXIFTAG_USERCOMMENT = (EXIFTAG_USERCOMMENT);
+inline constexpr auto value_EXIFTAG_WATERDEPTH = (EXIFTAG_WATERDEPTH);
+inline constexpr auto value_EXIFTAG_WHITEBALANCE = (EXIFTAG_WHITEBALANCE);
+inline constexpr auto value_EXTRASAMPLE_ASSOCALPHA = (EXTRASAMPLE_ASSOCALPHA);
+inline constexpr auto value_EXTRASAMPLE_UNASSALPHA = (EXTRASAMPLE_UNASSALPHA);
+inline constexpr auto value_EXTRASAMPLE_UNSPECIFIED = (EXTRASAMPLE_UNSPECIFIED);
+inline constexpr auto value_FAXMODE_BYTEALIGN = (FAXMODE_BYTEALIGN);
+inline constexpr auto value_FAXMODE_CLASSF = (FAXMODE_CLASSF);
+inline constexpr auto value_FAXMODE_CLASSIC = (FAXMODE_CLASSIC);
+inline constexpr auto value_FAXMODE_NOEOL = (FAXMODE_NOEOL);
+inline constexpr auto value_FAXMODE_NORTC = (FAXMODE_NORTC);
+inline constexpr auto value_FAXMODE_WORDALIGN = (FAXMODE_WORDALIGN);
+inline constexpr auto value_FAXPROFILE_C = (FAXPROFILE_C);
+inline constexpr auto value_FAXPROFILE_F = (FAXPROFILE_F);
+inline constexpr auto value_FAXPROFILE_J = (FAXPROFILE_J);
+inline constexpr auto value_FAXPROFILE_L = (FAXPROFILE_L);
+inline constexpr auto value_FAXPROFILE_M = (FAXPROFILE_M);
+inline constexpr auto value_FAXPROFILE_S = (FAXPROFILE_S);
+inline constexpr auto value_FIELD_CUSTOM = (FIELD_CUSTOM);
+inline constexpr auto value_FILETYPE_MASK = (FILETYPE_MASK);
+inline constexpr auto value_FILETYPE_PAGE = (FILETYPE_PAGE);
+inline constexpr auto value_FILETYPE_REDUCEDIMAGE = (FILETYPE_REDUCEDIMAGE);
+inline constexpr auto value_FILLORDER_LSB2MSB = (FILLORDER_LSB2MSB);
+inline constexpr auto value_FILLORDER_MSB2LSB = (FILLORDER_MSB2LSB);
+inline constexpr auto value_GPSTAG_ALTITUDE = (GPSTAG_ALTITUDE);
+inline constexpr auto value_GPSTAG_ALTITUDEREF = (GPSTAG_ALTITUDEREF);
+inline constexpr auto value_GPSTAG_AREAINFORMATION = (GPSTAG_AREAINFORMATION);
+inline constexpr auto value_GPSTAG_DATESTAMP = (GPSTAG_DATESTAMP);
+inline constexpr auto value_GPSTAG_DESTBEARING = (GPSTAG_DESTBEARING);
+inline constexpr auto value_GPSTAG_DESTBEARINGREF = (GPSTAG_DESTBEARINGREF);
+inline constexpr auto value_GPSTAG_DESTDISTANCE = (GPSTAG_DESTDISTANCE);
+inline constexpr auto value_GPSTAG_DESTDISTANCEREF = (GPSTAG_DESTDISTANCEREF);
+inline constexpr auto value_GPSTAG_DESTLATITUDE = (GPSTAG_DESTLATITUDE);
+inline constexpr auto value_GPSTAG_DESTLATITUDEREF = (GPSTAG_DESTLATITUDEREF);
+inline constexpr auto value_GPSTAG_DESTLONGITUDE = (GPSTAG_DESTLONGITUDE);
+inline constexpr auto value_GPSTAG_DESTLONGITUDEREF = (GPSTAG_DESTLONGITUDEREF);
+inline constexpr auto value_GPSTAG_DIFFERENTIAL = (GPSTAG_DIFFERENTIAL);
+inline constexpr auto value_GPSTAG_DOP = (GPSTAG_DOP);
+inline constexpr auto value_GPSTAG_GPSHPOSITIONINGERROR = (GPSTAG_GPSHPOSITIONINGERROR);
+inline constexpr auto value_GPSTAG_IMGDIRECTION = (GPSTAG_IMGDIRECTION);
+inline constexpr auto value_GPSTAG_IMGDIRECTIONREF = (GPSTAG_IMGDIRECTIONREF);
+inline constexpr auto value_GPSTAG_LATITUDE = (GPSTAG_LATITUDE);
+inline constexpr auto value_GPSTAG_LATITUDEREF = (GPSTAG_LATITUDEREF);
+inline constexpr auto value_GPSTAG_LONGITUDE = (GPSTAG_LONGITUDE);
+inline constexpr auto value_GPSTAG_LONGITUDEREF = (GPSTAG_LONGITUDEREF);
+inline constexpr auto value_GPSTAG_MAPDATUM = (GPSTAG_MAPDATUM);
+inline constexpr auto value_GPSTAG_MEASUREMODE = (GPSTAG_MEASUREMODE);
+inline constexpr auto value_GPSTAG_PROCESSINGMETHOD = (GPSTAG_PROCESSINGMETHOD);
+inline constexpr auto value_GPSTAG_SATELLITES = (GPSTAG_SATELLITES);
+inline constexpr auto value_GPSTAG_SPEED = (GPSTAG_SPEED);
+inline constexpr auto value_GPSTAG_SPEEDREF = (GPSTAG_SPEEDREF);
+inline constexpr auto value_GPSTAG_STATUS = (GPSTAG_STATUS);
+inline constexpr auto value_GPSTAG_TIMESTAMP = (GPSTAG_TIMESTAMP);
+inline constexpr auto value_GPSTAG_TRACK = (GPSTAG_TRACK);
+inline constexpr auto value_GPSTAG_TRACKREF = (GPSTAG_TRACKREF);
+inline constexpr auto value_GPSTAG_VERSIONID = (GPSTAG_VERSIONID);
+inline constexpr auto value_GRAYRESPONSEUNIT_100000S = (GRAYRESPONSEUNIT_100000S);
+inline constexpr auto value_GRAYRESPONSEUNIT_10000S = (GRAYRESPONSEUNIT_10000S);
+inline constexpr auto value_GRAYRESPONSEUNIT_1000S = (GRAYRESPONSEUNIT_1000S);
+inline constexpr auto value_GRAYRESPONSEUNIT_100S = (GRAYRESPONSEUNIT_100S);
+inline constexpr auto value_GRAYRESPONSEUNIT_10S = (GRAYRESPONSEUNIT_10S);
+inline constexpr auto value_GROUP3OPT_2DENCODING = (GROUP3OPT_2DENCODING);
+inline constexpr auto value_GROUP3OPT_FILLBITS = (GROUP3OPT_FILLBITS);
+inline constexpr auto value_GROUP3OPT_UNCOMPRESSED = (GROUP3OPT_UNCOMPRESSED);
+inline constexpr auto value_GROUP4OPT_UNCOMPRESSED = (GROUP4OPT_UNCOMPRESSED);
+inline constexpr auto value_HAVE_IEEEFP = (HAVE_IEEEFP);
+inline constexpr auto value_HOST_BIGENDIAN = (HOST_BIGENDIAN);
+inline constexpr auto value_HOST_FILLORDER = (HOST_FILLORDER);
+inline constexpr auto value_INKSET_CMYK = (INKSET_CMYK);
+inline constexpr auto value_INKSET_MULTIINK = (INKSET_MULTIINK);
+inline constexpr auto value_JPEGCOLORMODE_RAW = (JPEGCOLORMODE_RAW);
+inline constexpr auto value_JPEGCOLORMODE_RGB = (JPEGCOLORMODE_RGB);
+inline constexpr auto value_JPEGPROC_BASELINE = (JPEGPROC_BASELINE);
+inline constexpr auto value_JPEGPROC_LOSSLESS = (JPEGPROC_LOSSLESS);
+inline constexpr auto value_JPEGTABLESMODE_HUFF = (JPEGTABLESMODE_HUFF);
+inline constexpr auto value_JPEGTABLESMODE_QUANT = (JPEGTABLESMODE_QUANT);
+inline constexpr auto value_LERC_ADD_COMPRESSION_DEFLATE = (LERC_ADD_COMPRESSION_DEFLATE);
+inline constexpr auto value_LERC_ADD_COMPRESSION_NONE = (LERC_ADD_COMPRESSION_NONE);
+inline constexpr auto value_LERC_ADD_COMPRESSION_ZSTD = (LERC_ADD_COMPRESSION_ZSTD);
+inline constexpr auto value_LERC_VERSION_2_4 = (LERC_VERSION_2_4);
+inline constexpr auto value_LOGLUV_PUBLIC = (LOGLUV_PUBLIC);
+inline constexpr auto value_LOGLUV_SUPPORT = (LOGLUV_SUPPORT);
+inline constexpr auto value_LZW_SUPPORT = (LZW_SUPPORT);
+inline constexpr auto value_MDI_BIGENDIAN = (MDI_BIGENDIAN);
+inline constexpr auto value_MDI_LITTLEENDIAN = (MDI_LITTLEENDIAN);
+inline constexpr auto value_MDI_SUPPORT = (MDI_SUPPORT);
+inline constexpr auto value_NEXT_SUPPORT = (NEXT_SUPPORT);
+inline constexpr auto value_OFILETYPE_IMAGE = (OFILETYPE_IMAGE);
+inline constexpr auto value_OFILETYPE_PAGE = (OFILETYPE_PAGE);
+inline constexpr auto value_OFILETYPE_REDUCEDIMAGE = (OFILETYPE_REDUCEDIMAGE);
+inline constexpr auto value_ORIENTATION_BOTLEFT = (ORIENTATION_BOTLEFT);
+inline constexpr auto value_ORIENTATION_BOTRIGHT = (ORIENTATION_BOTRIGHT);
+inline constexpr auto value_ORIENTATION_LEFTBOT = (ORIENTATION_LEFTBOT);
+inline constexpr auto value_ORIENTATION_LEFTTOP = (ORIENTATION_LEFTTOP);
+inline constexpr auto value_ORIENTATION_RIGHTBOT = (ORIENTATION_RIGHTBOT);
+inline constexpr auto value_ORIENTATION_RIGHTTOP = (ORIENTATION_RIGHTTOP);
+inline constexpr auto value_ORIENTATION_TOPLEFT = (ORIENTATION_TOPLEFT);
+inline constexpr auto value_ORIENTATION_TOPRIGHT = (ORIENTATION_TOPRIGHT);
+inline constexpr auto value_PACKBITS_SUPPORT = (PACKBITS_SUPPORT);
+inline constexpr auto value_PERSAMPLE_MERGED = (PERSAMPLE_MERGED);
+inline constexpr auto value_PERSAMPLE_MULTI = (PERSAMPLE_MULTI);
+inline constexpr auto value_PHOTOMETRIC_CFA = (PHOTOMETRIC_CFA);
+inline constexpr auto value_PHOTOMETRIC_CIELAB = (PHOTOMETRIC_CIELAB);
+inline constexpr auto value_PHOTOMETRIC_ICCLAB = (PHOTOMETRIC_ICCLAB);
+inline constexpr auto value_PHOTOMETRIC_ITULAB = (PHOTOMETRIC_ITULAB);
+inline constexpr auto value_PHOTOMETRIC_LOGL = (PHOTOMETRIC_LOGL);
+inline constexpr auto value_PHOTOMETRIC_LOGLUV = (PHOTOMETRIC_LOGLUV);
+inline constexpr auto value_PHOTOMETRIC_MASK = (PHOTOMETRIC_MASK);
+inline constexpr auto value_PHOTOMETRIC_MINISBLACK = (PHOTOMETRIC_MINISBLACK);
+inline constexpr auto value_PHOTOMETRIC_MINISWHITE = (PHOTOMETRIC_MINISWHITE);
+inline constexpr auto value_PHOTOMETRIC_PALETTE = (PHOTOMETRIC_PALETTE);
+inline constexpr auto value_PHOTOMETRIC_RGB = (PHOTOMETRIC_RGB);
+inline constexpr auto value_PHOTOMETRIC_SEPARATED = (PHOTOMETRIC_SEPARATED);
+inline constexpr auto value_PHOTOMETRIC_YCBCR = (PHOTOMETRIC_YCBCR);
+inline constexpr auto value_PIXARLOGDATAFMT_11BITLOG = (PIXARLOGDATAFMT_11BITLOG);
+inline constexpr auto value_PIXARLOGDATAFMT_12BITPICIO = (PIXARLOGDATAFMT_12BITPICIO);
+inline constexpr auto value_PIXARLOGDATAFMT_16BIT = (PIXARLOGDATAFMT_16BIT);
+inline constexpr auto value_PIXARLOGDATAFMT_8BIT = (PIXARLOGDATAFMT_8BIT);
+inline constexpr auto value_PIXARLOGDATAFMT_8BITABGR = (PIXARLOGDATAFMT_8BITABGR);
+inline constexpr auto value_PIXARLOGDATAFMT_FLOAT = (PIXARLOGDATAFMT_FLOAT);
+inline constexpr auto value_PIXARLOG_SUPPORT = (PIXARLOG_SUPPORT);
+inline constexpr auto value_PLANARCONFIG_CONTIG = (PLANARCONFIG_CONTIG);
+inline constexpr auto value_PLANARCONFIG_SEPARATE = (PLANARCONFIG_SEPARATE);
+inline constexpr auto value_PREDICTOR_FLOATINGPOINT = (PREDICTOR_FLOATINGPOINT);
+inline constexpr auto value_PREDICTOR_HORIZONTAL = (PREDICTOR_HORIZONTAL);
+inline constexpr auto value_PREDICTOR_NONE = (PREDICTOR_NONE);
+inline constexpr auto value_PROFILETYPE_G3_FAX = (PROFILETYPE_G3_FAX);
+inline constexpr auto value_PROFILETYPE_UNSPECIFIED = (PROFILETYPE_UNSPECIFIED);
+inline constexpr auto value_RESUNIT_CENTIMETER = (RESUNIT_CENTIMETER);
+inline constexpr auto value_RESUNIT_INCH = (RESUNIT_INCH);
+inline constexpr auto value_RESUNIT_NONE = (RESUNIT_NONE);
+inline constexpr auto value_SAMPLEFORMAT_COMPLEXIEEEFP = (SAMPLEFORMAT_COMPLEXIEEEFP);
+inline constexpr auto value_SAMPLEFORMAT_COMPLEXINT = (SAMPLEFORMAT_COMPLEXINT);
+inline constexpr auto value_SAMPLEFORMAT_IEEEFP = (SAMPLEFORMAT_IEEEFP);
+inline constexpr auto value_SAMPLEFORMAT_INT = (SAMPLEFORMAT_INT);
+inline constexpr auto value_SAMPLEFORMAT_UINT = (SAMPLEFORMAT_UINT);
+inline constexpr auto value_SAMPLEFORMAT_VOID = (SAMPLEFORMAT_VOID);
+inline constexpr auto value_SGILOGDATAFMT_16BIT = (SGILOGDATAFMT_16BIT);
+inline constexpr auto value_SGILOGDATAFMT_8BIT = (SGILOGDATAFMT_8BIT);
+inline constexpr auto value_SGILOGDATAFMT_FLOAT = (SGILOGDATAFMT_FLOAT);
+inline constexpr auto value_SGILOGDATAFMT_RAW = (SGILOGDATAFMT_RAW);
+inline constexpr auto value_SGILOGENCODE_NODITHER = (SGILOGENCODE_NODITHER);
+inline constexpr auto value_SGILOGENCODE_RANDITHER = (SGILOGENCODE_RANDITHER);
+inline constexpr auto value_SUBIFD_SUPPORT = (SUBIFD_SUPPORT);
+inline constexpr auto value_THRESHHOLD_BILEVEL = (THRESHHOLD_BILEVEL);
+inline constexpr auto value_THRESHHOLD_ERRORDIFFUSE = (THRESHHOLD_ERRORDIFFUSE);
+inline constexpr auto value_THRESHHOLD_HALFTONE = (THRESHHOLD_HALFTONE);
+inline constexpr auto value_THUNDER_SUPPORT = (THUNDER_SUPPORT);
+inline constexpr auto value_TIFFLIB_MAJOR_VERSION = (TIFFLIB_MAJOR_VERSION);
+inline constexpr auto value_TIFFLIB_MICRO_VERSION = (TIFFLIB_MICRO_VERSION);
+inline constexpr auto value_TIFFLIB_MINOR_VERSION = (TIFFLIB_MINOR_VERSION);
+inline constexpr auto value_TIFFLIB_VERSION = (TIFFLIB_VERSION);
+inline constexpr auto value_TIFFLIB_VERSION_STR = (TIFFLIB_VERSION_STR);
+inline constexpr auto value_TIFFLIB_VERSION_STR_MAJ_MIN_MIC = (TIFFLIB_VERSION_STR_MAJ_MIN_MIC);
+inline constexpr auto value_TIFFPRINT_COLORMAP = (TIFFPRINT_COLORMAP);
+inline constexpr auto value_TIFFPRINT_CURVES = (TIFFPRINT_CURVES);
+inline constexpr auto value_TIFFPRINT_JPEGACTABLES = (TIFFPRINT_JPEGACTABLES);
+inline constexpr auto value_TIFFPRINT_JPEGDCTABLES = (TIFFPRINT_JPEGDCTABLES);
+inline constexpr auto value_TIFFPRINT_JPEGQTABLES = (TIFFPRINT_JPEGQTABLES);
+inline constexpr auto value_TIFFPRINT_NONE = (TIFFPRINT_NONE);
+inline constexpr auto value_TIFFPRINT_STRIPS = (TIFFPRINT_STRIPS);
+inline constexpr auto value_TIFFTAG_ACTIVEAREA = (TIFFTAG_ACTIVEAREA);
+inline constexpr auto value_TIFFTAG_ALIAS_LAYER_METADATA = (TIFFTAG_ALIAS_LAYER_METADATA);
+inline constexpr auto value_TIFFTAG_ANALOGBALANCE = (TIFFTAG_ANALOGBALANCE);
+inline constexpr auto value_TIFFTAG_ANTIALIASSTRENGTH = (TIFFTAG_ANTIALIASSTRENGTH);
+inline constexpr auto value_TIFFTAG_ARTIST = (TIFFTAG_ARTIST);
+inline constexpr auto value_TIFFTAG_ASSHOTICCPROFILE = (TIFFTAG_ASSHOTICCPROFILE);
+inline constexpr auto value_TIFFTAG_ASSHOTNEUTRAL = (TIFFTAG_ASSHOTNEUTRAL);
+inline constexpr auto value_TIFFTAG_ASSHOTPREPROFILEMATRIX = (TIFFTAG_ASSHOTPREPROFILEMATRIX);
+inline constexpr auto value_TIFFTAG_ASSHOTPROFILENAME = (TIFFTAG_ASSHOTPROFILENAME);
+inline constexpr auto value_TIFFTAG_ASSHOTWHITEXY = (TIFFTAG_ASSHOTWHITEXY);
+inline constexpr auto value_TIFFTAG_BADFAXLINES = (TIFFTAG_BADFAXLINES);
+inline constexpr auto value_TIFFTAG_BASELINEEXPOSURE = (TIFFTAG_BASELINEEXPOSURE);
+inline constexpr auto value_TIFFTAG_BASELINEEXPOSUREOFFSET = (TIFFTAG_BASELINEEXPOSUREOFFSET);
+inline constexpr auto value_TIFFTAG_BASELINENOISE = (TIFFTAG_BASELINENOISE);
+inline constexpr auto value_TIFFTAG_BASELINESHARPNESS = (TIFFTAG_BASELINESHARPNESS);
+inline constexpr auto value_TIFFTAG_BATTERYLEVEL = (TIFFTAG_BATTERYLEVEL);
+inline constexpr auto value_TIFFTAG_BAYERGREENSPLIT = (TIFFTAG_BAYERGREENSPLIT);
+inline constexpr auto value_TIFFTAG_BESTQUALITYSCALE = (TIFFTAG_BESTQUALITYSCALE);
+inline constexpr auto value_TIFFTAG_BITSPERSAMPLE = (TIFFTAG_BITSPERSAMPLE);
+inline constexpr auto value_TIFFTAG_BLACKLEVEL = (TIFFTAG_BLACKLEVEL);
+inline constexpr auto value_TIFFTAG_BLACKLEVELDELTAH = (TIFFTAG_BLACKLEVELDELTAH);
+inline constexpr auto value_TIFFTAG_BLACKLEVELDELTAV = (TIFFTAG_BLACKLEVELDELTAV);
+inline constexpr auto value_TIFFTAG_BLACKLEVELREPEATDIM = (TIFFTAG_BLACKLEVELREPEATDIM);
+inline constexpr auto value_TIFFTAG_CALIBRATIONILLUMINANT1 = (TIFFTAG_CALIBRATIONILLUMINANT1);
+inline constexpr auto value_TIFFTAG_CALIBRATIONILLUMINANT2 = (TIFFTAG_CALIBRATIONILLUMINANT2);
+inline constexpr auto value_TIFFTAG_CALIBRATIONILLUMINANT3 = (TIFFTAG_CALIBRATIONILLUMINANT3);
+inline constexpr auto value_TIFFTAG_CAMERACALIBRATION1 = (TIFFTAG_CAMERACALIBRATION1);
+inline constexpr auto value_TIFFTAG_CAMERACALIBRATION2 = (TIFFTAG_CAMERACALIBRATION2);
+inline constexpr auto value_TIFFTAG_CAMERACALIBRATION3 = (TIFFTAG_CAMERACALIBRATION3);
+inline constexpr auto value_TIFFTAG_CAMERACALIBRATIONSIGNATURE = (TIFFTAG_CAMERACALIBRATIONSIGNATURE);
+inline constexpr auto value_TIFFTAG_CAMERASERIALNUMBER = (TIFFTAG_CAMERASERIALNUMBER);
+inline constexpr auto value_TIFFTAG_CELLLENGTH = (TIFFTAG_CELLLENGTH);
+inline constexpr auto value_TIFFTAG_CELLWIDTH = (TIFFTAG_CELLWIDTH);
+inline constexpr auto value_TIFFTAG_CFALAYOUT = (TIFFTAG_CFALAYOUT);
+inline constexpr auto value_TIFFTAG_CFAPATTERN = (TIFFTAG_CFAPATTERN);
+inline constexpr auto value_TIFFTAG_CFAPLANECOLOR = (TIFFTAG_CFAPLANECOLOR);
+inline constexpr auto value_TIFFTAG_CFAREPEATPATTERNDIM = (TIFFTAG_CFAREPEATPATTERNDIM);
+inline constexpr auto value_TIFFTAG_CHROMABLURRADIUS = (TIFFTAG_CHROMABLURRADIUS);
+inline constexpr auto value_TIFFTAG_CLEANFAXDATA = (TIFFTAG_CLEANFAXDATA);
+inline constexpr auto value_TIFFTAG_CLIPPATH = (TIFFTAG_CLIPPATH);
+inline constexpr auto value_TIFFTAG_CODINGMETHODS = (TIFFTAG_CODINGMETHODS);
+inline constexpr auto value_TIFFTAG_COLORIMETRICREFERENCE = (TIFFTAG_COLORIMETRICREFERENCE);
+inline constexpr auto value_TIFFTAG_COLORMAP = (TIFFTAG_COLORMAP);
+inline constexpr auto value_TIFFTAG_COLORMATRIX1 = (TIFFTAG_COLORMATRIX1);
+inline constexpr auto value_TIFFTAG_COLORMATRIX2 = (TIFFTAG_COLORMATRIX2);
+inline constexpr auto value_TIFFTAG_COLORMATRIX3 = (TIFFTAG_COLORMATRIX3);
+inline constexpr auto value_TIFFTAG_COLORRESPONSEUNIT = (TIFFTAG_COLORRESPONSEUNIT);
+inline constexpr auto value_TIFFTAG_COMPRESSION = (TIFFTAG_COMPRESSION);
+inline constexpr auto value_TIFFTAG_CONSECUTIVEBADFAXLINES = (TIFFTAG_CONSECUTIVEBADFAXLINES);
+inline constexpr auto value_TIFFTAG_COPYRIGHT = (TIFFTAG_COPYRIGHT);
+inline constexpr auto value_TIFFTAG_CURRENTICCPROFILE = (TIFFTAG_CURRENTICCPROFILE);
+inline constexpr auto value_TIFFTAG_CURRENTPREPROFILEMATRIX = (TIFFTAG_CURRENTPREPROFILEMATRIX);
+inline constexpr auto value_TIFFTAG_DATATYPE = (TIFFTAG_DATATYPE);
+inline constexpr auto value_TIFFTAG_DATETIME = (TIFFTAG_DATETIME);
+inline constexpr auto value_TIFFTAG_DCSBALANCEARRAY = (TIFFTAG_DCSBALANCEARRAY);
+inline constexpr auto value_TIFFTAG_DCSCALIBRATIONFD = (TIFFTAG_DCSCALIBRATIONFD);
+inline constexpr auto value_TIFFTAG_DCSCLIPRECTANGLE = (TIFFTAG_DCSCLIPRECTANGLE);
+inline constexpr auto value_TIFFTAG_DCSCORRECTMATRIX = (TIFFTAG_DCSCORRECTMATRIX);
+inline constexpr auto value_TIFFTAG_DCSGAMMA = (TIFFTAG_DCSGAMMA);
+inline constexpr auto value_TIFFTAG_DCSHUESHIFTVALUES = (TIFFTAG_DCSHUESHIFTVALUES);
+inline constexpr auto value_TIFFTAG_DCSIMAGERTYPE = (TIFFTAG_DCSIMAGERTYPE);
+inline constexpr auto value_TIFFTAG_DCSINTERPMODE = (TIFFTAG_DCSINTERPMODE);
+inline constexpr auto value_TIFFTAG_DCSTOESHOULDERPTS = (TIFFTAG_DCSTOESHOULDERPTS);
+inline constexpr auto value_TIFFTAG_DECODE = (TIFFTAG_DECODE);
+inline constexpr auto value_TIFFTAG_DEFAULTBLACKRENDER = (TIFFTAG_DEFAULTBLACKRENDER);
+inline constexpr auto value_TIFFTAG_DEFAULTCROPORIGIN = (TIFFTAG_DEFAULTCROPORIGIN);
+inline constexpr auto value_TIFFTAG_DEFAULTCROPSIZE = (TIFFTAG_DEFAULTCROPSIZE);
+inline constexpr auto value_TIFFTAG_DEFAULTSCALE = (TIFFTAG_DEFAULTSCALE);
+inline constexpr auto value_TIFFTAG_DEFAULTUSERCROP = (TIFFTAG_DEFAULTUSERCROP);
+inline constexpr auto value_TIFFTAG_DEFLATE_SUBCODEC = (TIFFTAG_DEFLATE_SUBCODEC);
+inline constexpr auto value_TIFFTAG_DEPTHFAR = (TIFFTAG_DEPTHFAR);
+inline constexpr auto value_TIFFTAG_DEPTHFORMAT = (TIFFTAG_DEPTHFORMAT);
+inline constexpr auto value_TIFFTAG_DEPTHMEASURETYPE = (TIFFTAG_DEPTHMEASURETYPE);
+inline constexpr auto value_TIFFTAG_DEPTHNEAR = (TIFFTAG_DEPTHNEAR);
+inline constexpr auto value_TIFFTAG_DEPTHUNITS = (TIFFTAG_DEPTHUNITS);
+inline constexpr auto value_TIFFTAG_DNGBACKWARDVERSION = (TIFFTAG_DNGBACKWARDVERSION);
+inline constexpr auto value_TIFFTAG_DNGPRIVATEDATA = (TIFFTAG_DNGPRIVATEDATA);
+inline constexpr auto value_TIFFTAG_DNGVERSION = (TIFFTAG_DNGVERSION);
+inline constexpr auto value_TIFFTAG_DOCUMENTNAME = (TIFFTAG_DOCUMENTNAME);
+inline constexpr auto value_TIFFTAG_DOTRANGE = (TIFFTAG_DOTRANGE);
+inline constexpr auto value_TIFFTAG_ENHANCEPARAMS = (TIFFTAG_ENHANCEPARAMS);
+inline constexpr auto value_TIFFTAG_EP_APERTUREVALUE = (TIFFTAG_EP_APERTUREVALUE);
+inline constexpr auto value_TIFFTAG_EP_BATTERYLEVEL = (TIFFTAG_EP_BATTERYLEVEL);
+inline constexpr auto value_TIFFTAG_EP_BRIGHTNESSVALUE = (TIFFTAG_EP_BRIGHTNESSVALUE);
+inline constexpr auto value_TIFFTAG_EP_CFAPATTERN = (TIFFTAG_EP_CFAPATTERN);
+inline constexpr auto value_TIFFTAG_EP_CFAREPEATPATTERNDIM = (TIFFTAG_EP_CFAREPEATPATTERNDIM);
+inline constexpr auto value_TIFFTAG_EP_COMPRESSEDBITSPERPIXEL = (TIFFTAG_EP_COMPRESSEDBITSPERPIXEL);
+inline constexpr auto value_TIFFTAG_EP_DATETIMEORIGINAL = (TIFFTAG_EP_DATETIMEORIGINAL);
+inline constexpr auto value_TIFFTAG_EP_EXPOSUREBIASVALUE = (TIFFTAG_EP_EXPOSUREBIASVALUE);
+inline constexpr auto value_TIFFTAG_EP_EXPOSUREINDEX = (TIFFTAG_EP_EXPOSUREINDEX);
+inline constexpr auto value_TIFFTAG_EP_EXPOSUREPROGRAM = (TIFFTAG_EP_EXPOSUREPROGRAM);
+inline constexpr auto value_TIFFTAG_EP_EXPOSURETIME = (TIFFTAG_EP_EXPOSURETIME);
+inline constexpr auto value_TIFFTAG_EP_FLASH = (TIFFTAG_EP_FLASH);
+inline constexpr auto value_TIFFTAG_EP_FLASHENERGY = (TIFFTAG_EP_FLASHENERGY);
+inline constexpr auto value_TIFFTAG_EP_FNUMBER = (TIFFTAG_EP_FNUMBER);
+inline constexpr auto value_TIFFTAG_EP_FOCALLENGTH = (TIFFTAG_EP_FOCALLENGTH);
+inline constexpr auto value_TIFFTAG_EP_FOCALPLANERESOLUTIONUNIT = (TIFFTAG_EP_FOCALPLANERESOLUTIONUNIT);
+inline constexpr auto value_TIFFTAG_EP_FOCALPLANEXRESOLUTION = (TIFFTAG_EP_FOCALPLANEXRESOLUTION);
+inline constexpr auto value_TIFFTAG_EP_FOCALPLANEYRESOLUTION = (TIFFTAG_EP_FOCALPLANEYRESOLUTION);
+inline constexpr auto value_TIFFTAG_EP_IMAGEHISTORY = (TIFFTAG_EP_IMAGEHISTORY);
+inline constexpr auto value_TIFFTAG_EP_IMAGENUMBER = (TIFFTAG_EP_IMAGENUMBER);
+inline constexpr auto value_TIFFTAG_EP_INTERLACE = (TIFFTAG_EP_INTERLACE);
+inline constexpr auto value_TIFFTAG_EP_IPTC_NAA = (TIFFTAG_EP_IPTC_NAA);
+inline constexpr auto value_TIFFTAG_EP_ISOSPEEDRATINGS = (TIFFTAG_EP_ISOSPEEDRATINGS);
+inline constexpr auto value_TIFFTAG_EP_LIGHTSOURCE = (TIFFTAG_EP_LIGHTSOURCE);
+inline constexpr auto value_TIFFTAG_EP_MAXAPERTUREVALUE = (TIFFTAG_EP_MAXAPERTUREVALUE);
+inline constexpr auto value_TIFFTAG_EP_METERINGMODE = (TIFFTAG_EP_METERINGMODE);
+inline constexpr auto value_TIFFTAG_EP_NOISE = (TIFFTAG_EP_NOISE);
+inline constexpr auto value_TIFFTAG_EP_OECF = (TIFFTAG_EP_OECF);
+inline constexpr auto value_TIFFTAG_EP_SECURITYCLASSIFICATION = (TIFFTAG_EP_SECURITYCLASSIFICATION);
+inline constexpr auto value_TIFFTAG_EP_SELFTIMERMODE = (TIFFTAG_EP_SELFTIMERMODE);
+inline constexpr auto value_TIFFTAG_EP_SENSINGMETHOD = (TIFFTAG_EP_SENSINGMETHOD);
+inline constexpr auto value_TIFFTAG_EP_SHUTTERSPEEDVALUE = (TIFFTAG_EP_SHUTTERSPEEDVALUE);
+inline constexpr auto value_TIFFTAG_EP_SPATIALFREQUENCYRESPONSE = (TIFFTAG_EP_SPATIALFREQUENCYRESPONSE);
+inline constexpr auto value_TIFFTAG_EP_SPECTRALSENSITIVITY = (TIFFTAG_EP_SPECTRALSENSITIVITY);
+inline constexpr auto value_TIFFTAG_EP_STANDARDID = (TIFFTAG_EP_STANDARDID);
+inline constexpr auto value_TIFFTAG_EP_SUBJECTDISTANCE = (TIFFTAG_EP_SUBJECTDISTANCE);
+inline constexpr auto value_TIFFTAG_EP_SUBJECTLOCATION = (TIFFTAG_EP_SUBJECTLOCATION);
+inline constexpr auto value_TIFFTAG_EP_TIMEZONEOFFSET = (TIFFTAG_EP_TIMEZONEOFFSET);
+inline constexpr auto value_TIFFTAG_EXIFIFD = (TIFFTAG_EXIFIFD);
+inline constexpr auto value_TIFFTAG_EXTRACAMERAPROFILES = (TIFFTAG_EXTRACAMERAPROFILES);
+inline constexpr auto value_TIFFTAG_EXTRASAMPLES = (TIFFTAG_EXTRASAMPLES);
+inline constexpr auto value_TIFFTAG_FAXDCS = (TIFFTAG_FAXDCS);
+inline constexpr auto value_TIFFTAG_FAXFILLFUNC = (TIFFTAG_FAXFILLFUNC);
+inline constexpr auto value_TIFFTAG_FAXMODE = (TIFFTAG_FAXMODE);
+inline constexpr auto value_TIFFTAG_FAXPROFILE = (TIFFTAG_FAXPROFILE);
+inline constexpr auto value_TIFFTAG_FAXRECVPARAMS = (TIFFTAG_FAXRECVPARAMS);
+inline constexpr auto value_TIFFTAG_FAXRECVTIME = (TIFFTAG_FAXRECVTIME);
+inline constexpr auto value_TIFFTAG_FAXSUBADDRESS = (TIFFTAG_FAXSUBADDRESS);
+inline constexpr auto value_TIFFTAG_FEDEX_EDR = (TIFFTAG_FEDEX_EDR);
+inline constexpr auto value_TIFFTAG_FILLORDER = (TIFFTAG_FILLORDER);
+inline constexpr auto value_TIFFTAG_FORWARDMATRIX1 = (TIFFTAG_FORWARDMATRIX1);
+inline constexpr auto value_TIFFTAG_FORWARDMATRIX2 = (TIFFTAG_FORWARDMATRIX2);
+inline constexpr auto value_TIFFTAG_FORWARDMATRIX3 = (TIFFTAG_FORWARDMATRIX3);
+inline constexpr auto value_TIFFTAG_FRAMECOUNT = (TIFFTAG_FRAMECOUNT);
+inline constexpr auto value_TIFFTAG_FREEBYTECOUNTS = (TIFFTAG_FREEBYTECOUNTS);
+inline constexpr auto value_TIFFTAG_FREEOFFSETS = (TIFFTAG_FREEOFFSETS);
+inline constexpr auto value_TIFFTAG_GDAL_METADATA = (TIFFTAG_GDAL_METADATA);
+inline constexpr auto value_TIFFTAG_GDAL_NODATA = (TIFFTAG_GDAL_NODATA);
+inline constexpr auto value_TIFFTAG_GEO_METADATA = (TIFFTAG_GEO_METADATA);
+inline constexpr auto value_TIFFTAG_GLOBALPARAMETERSIFD = (TIFFTAG_GLOBALPARAMETERSIFD);
+inline constexpr auto value_TIFFTAG_GPSIFD = (TIFFTAG_GPSIFD);
+inline constexpr auto value_TIFFTAG_GRAYRESPONSECURVE = (TIFFTAG_GRAYRESPONSECURVE);
+inline constexpr auto value_TIFFTAG_GRAYRESPONSEUNIT = (TIFFTAG_GRAYRESPONSEUNIT);
+inline constexpr auto value_TIFFTAG_GROUP3OPTIONS = (TIFFTAG_GROUP3OPTIONS);
+inline constexpr auto value_TIFFTAG_GROUP4OPTIONS = (TIFFTAG_GROUP4OPTIONS);
+inline constexpr auto value_TIFFTAG_HALFTONEHINTS = (TIFFTAG_HALFTONEHINTS);
+inline constexpr auto value_TIFFTAG_HOSTCOMPUTER = (TIFFTAG_HOSTCOMPUTER);
+inline constexpr auto value_TIFFTAG_ICCPROFILE = (TIFFTAG_ICCPROFILE);
+inline constexpr auto value_TIFFTAG_ILLUMINANTDATA1 = (TIFFTAG_ILLUMINANTDATA1);
+inline constexpr auto value_TIFFTAG_ILLUMINANTDATA2 = (TIFFTAG_ILLUMINANTDATA2);
+inline constexpr auto value_TIFFTAG_ILLUMINANTDATA3 = (TIFFTAG_ILLUMINANTDATA3);
+inline constexpr auto value_TIFFTAG_IMAGEBASECOLOR = (TIFFTAG_IMAGEBASECOLOR);
+inline constexpr auto value_TIFFTAG_IMAGEDEPTH = (TIFFTAG_IMAGEDEPTH);
+inline constexpr auto value_TIFFTAG_IMAGEDESCRIPTION = (TIFFTAG_IMAGEDESCRIPTION);
+inline constexpr auto value_TIFFTAG_IMAGELAYER = (TIFFTAG_IMAGELAYER);
+inline constexpr auto value_TIFFTAG_IMAGELENGTH = (TIFFTAG_IMAGELENGTH);
+inline constexpr auto value_TIFFTAG_IMAGESOURCEDATA = (TIFFTAG_IMAGESOURCEDATA);
+inline constexpr auto value_TIFFTAG_IMAGEWIDTH = (TIFFTAG_IMAGEWIDTH);
+inline constexpr auto value_TIFFTAG_INDEXED = (TIFFTAG_INDEXED);
+inline constexpr auto value_TIFFTAG_INGR_FLAG_REGISTERS = (TIFFTAG_INGR_FLAG_REGISTERS);
+inline constexpr auto value_TIFFTAG_INGR_PACKET_DATA_TAG = (TIFFTAG_INGR_PACKET_DATA_TAG);
+inline constexpr auto value_TIFFTAG_INKNAMES = (TIFFTAG_INKNAMES);
+inline constexpr auto value_TIFFTAG_INKSET = (TIFFTAG_INKSET);
+inline constexpr auto value_TIFFTAG_INTEROPERABILITYIFD = (TIFFTAG_INTEROPERABILITYIFD);
+inline constexpr auto value_TIFFTAG_IRASB_TRANSORMATION_MATRIX = (TIFFTAG_IRASB_TRANSORMATION_MATRIX);
+inline constexpr auto value_TIFFTAG_IT8BITSPEREXTENDEDRUNLENGTH = (TIFFTAG_IT8BITSPEREXTENDEDRUNLENGTH);
+inline constexpr auto value_TIFFTAG_IT8BITSPERRUNLENGTH = (TIFFTAG_IT8BITSPERRUNLENGTH);
+inline constexpr auto value_TIFFTAG_IT8BKGCOLORINDICATOR = (TIFFTAG_IT8BKGCOLORINDICATOR);
+inline constexpr auto value_TIFFTAG_IT8BKGCOLORVALUE = (TIFFTAG_IT8BKGCOLORVALUE);
+inline constexpr auto value_TIFFTAG_IT8CMYKEQUIVALENT = (TIFFTAG_IT8CMYKEQUIVALENT);
+inline constexpr auto value_TIFFTAG_IT8COLORCHARACTERIZATION = (TIFFTAG_IT8COLORCHARACTERIZATION);
+inline constexpr auto value_TIFFTAG_IT8COLORSEQUENCE = (TIFFTAG_IT8COLORSEQUENCE);
+inline constexpr auto value_TIFFTAG_IT8COLORTABLE = (TIFFTAG_IT8COLORTABLE);
+inline constexpr auto value_TIFFTAG_IT8HCUSAGE = (TIFFTAG_IT8HCUSAGE);
+inline constexpr auto value_TIFFTAG_IT8HEADER = (TIFFTAG_IT8HEADER);
+inline constexpr auto value_TIFFTAG_IT8IMAGECOLORINDICATOR = (TIFFTAG_IT8IMAGECOLORINDICATOR);
+inline constexpr auto value_TIFFTAG_IT8IMAGECOLORVALUE = (TIFFTAG_IT8IMAGECOLORVALUE);
+inline constexpr auto value_TIFFTAG_IT8PIXELINTENSITYRANGE = (TIFFTAG_IT8PIXELINTENSITYRANGE);
+inline constexpr auto value_TIFFTAG_IT8RASTERPADDING = (TIFFTAG_IT8RASTERPADDING);
+inline constexpr auto value_TIFFTAG_IT8SITE = (TIFFTAG_IT8SITE);
+inline constexpr auto value_TIFFTAG_IT8TRANSPARENCYINDICATOR = (TIFFTAG_IT8TRANSPARENCYINDICATOR);
+inline constexpr auto value_TIFFTAG_IT8TRAPINDICATOR = (TIFFTAG_IT8TRAPINDICATOR);
+inline constexpr auto value_TIFFTAG_JBIGOPTIONS = (TIFFTAG_JBIGOPTIONS);
+inline constexpr auto value_TIFFTAG_JPEGACTABLES = (TIFFTAG_JPEGACTABLES);
+inline constexpr auto value_TIFFTAG_JPEGCOLORMODE = (TIFFTAG_JPEGCOLORMODE);
+inline constexpr auto value_TIFFTAG_JPEGDCTABLES = (TIFFTAG_JPEGDCTABLES);
+inline constexpr auto value_TIFFTAG_JPEGIFBYTECOUNT = (TIFFTAG_JPEGIFBYTECOUNT);
+inline constexpr auto value_TIFFTAG_JPEGIFOFFSET = (TIFFTAG_JPEGIFOFFSET);
+inline constexpr auto value_TIFFTAG_JPEGLOSSLESSPREDICTORS = (TIFFTAG_JPEGLOSSLESSPREDICTORS);
+inline constexpr auto value_TIFFTAG_JPEGPOINTTRANSFORM = (TIFFTAG_JPEGPOINTTRANSFORM);
+inline constexpr auto value_TIFFTAG_JPEGPROC = (TIFFTAG_JPEGPROC);
+inline constexpr auto value_TIFFTAG_JPEGQTABLES = (TIFFTAG_JPEGQTABLES);
+inline constexpr auto value_TIFFTAG_JPEGQUALITY = (TIFFTAG_JPEGQUALITY);
+inline constexpr auto value_TIFFTAG_JPEGRESTARTINTERVAL = (TIFFTAG_JPEGRESTARTINTERVAL);
+inline constexpr auto value_TIFFTAG_JPEGTABLES = (TIFFTAG_JPEGTABLES);
+inline constexpr auto value_TIFFTAG_JPEGTABLESMODE = (TIFFTAG_JPEGTABLESMODE);
+inline constexpr auto value_TIFFTAG_LENSINFO = (TIFFTAG_LENSINFO);
+inline constexpr auto value_TIFFTAG_LERC_ADD_COMPRESSION = (TIFFTAG_LERC_ADD_COMPRESSION);
+inline constexpr auto value_TIFFTAG_LERC_MAXZERROR = (TIFFTAG_LERC_MAXZERROR);
+inline constexpr auto value_TIFFTAG_LERC_PARAMETERS = (TIFFTAG_LERC_PARAMETERS);
+inline constexpr auto value_TIFFTAG_LERC_VERSION = (TIFFTAG_LERC_VERSION);
+inline constexpr auto value_TIFFTAG_LINEARIZATIONTABLE = (TIFFTAG_LINEARIZATIONTABLE);
+inline constexpr auto value_TIFFTAG_LINEARRESPONSELIMIT = (TIFFTAG_LINEARRESPONSELIMIT);
+inline constexpr auto value_TIFFTAG_LOCALIZEDCAMERAMODEL = (TIFFTAG_LOCALIZEDCAMERAMODEL);
+inline constexpr auto value_TIFFTAG_LZMAPRESET = (TIFFTAG_LZMAPRESET);
+inline constexpr auto value_TIFFTAG_MAKE = (TIFFTAG_MAKE);
+inline constexpr auto value_TIFFTAG_MAKERNOTESAFETY = (TIFFTAG_MAKERNOTESAFETY);
+inline constexpr auto value_TIFFTAG_MASKEDAREAS = (TIFFTAG_MASKEDAREAS);
+inline constexpr auto value_TIFFTAG_MASKSUBAREA = (TIFFTAG_MASKSUBAREA);
+inline constexpr auto value_TIFFTAG_MATTEING = (TIFFTAG_MATTEING);
+inline constexpr auto value_TIFFTAG_MAXSAMPLEVALUE = (TIFFTAG_MAXSAMPLEVALUE);
+inline constexpr auto value_TIFFTAG_MD_COLORTABLE = (TIFFTAG_MD_COLORTABLE);
+inline constexpr auto value_TIFFTAG_MD_FILETAG = (TIFFTAG_MD_FILETAG);
+inline constexpr auto value_TIFFTAG_MD_FILEUNITS = (TIFFTAG_MD_FILEUNITS);
+inline constexpr auto value_TIFFTAG_MD_LABNAME = (TIFFTAG_MD_LABNAME);
+inline constexpr auto value_TIFFTAG_MD_PREPDATE = (TIFFTAG_MD_PREPDATE);
+inline constexpr auto value_TIFFTAG_MD_PREPTIME = (TIFFTAG_MD_PREPTIME);
+inline constexpr auto value_TIFFTAG_MD_SAMPLEINFO = (TIFFTAG_MD_SAMPLEINFO);
+inline constexpr auto value_TIFFTAG_MD_SCALEPIXEL = (TIFFTAG_MD_SCALEPIXEL);
+inline constexpr auto value_TIFFTAG_MINSAMPLEVALUE = (TIFFTAG_MINSAMPLEVALUE);
+inline constexpr auto value_TIFFTAG_MODEL = (TIFFTAG_MODEL);
+inline constexpr auto value_TIFFTAG_MODELTIEPOINTTAG = (TIFFTAG_MODELTIEPOINTTAG);
+inline constexpr auto value_TIFFTAG_MODELTRANSFORMATIONTAG = (TIFFTAG_MODELTRANSFORMATIONTAG);
+inline constexpr auto value_TIFFTAG_MODENUMBER = (TIFFTAG_MODENUMBER);
+inline constexpr auto value_TIFFTAG_NEWRAWIMAGEDIGEST = (TIFFTAG_NEWRAWIMAGEDIGEST);
+inline constexpr auto value_TIFFTAG_NOISEPROFILE = (TIFFTAG_NOISEPROFILE);
+inline constexpr auto value_TIFFTAG_NOISEREDUCTIONAPPLIED = (TIFFTAG_NOISEREDUCTIONAPPLIED);
+inline constexpr auto value_TIFFTAG_NUMBEROFINKS = (TIFFTAG_NUMBEROFINKS);
+inline constexpr auto value_TIFFTAG_OCE_APPLICATION_SELECTOR = (TIFFTAG_OCE_APPLICATION_SELECTOR);
+inline constexpr auto value_TIFFTAG_OCE_IDENTIFICATION_NUMBER = (TIFFTAG_OCE_IDENTIFICATION_NUMBER);
+inline constexpr auto value_TIFFTAG_OCE_IMAGELOGIC_CHARACTERISTICS = (TIFFTAG_OCE_IMAGELOGIC_CHARACTERISTICS);
+inline constexpr auto value_TIFFTAG_OCE_SCANJOB_DESCRIPTION = (TIFFTAG_OCE_SCANJOB_DESCRIPTION);
+inline constexpr auto value_TIFFTAG_OPCODELIST1 = (TIFFTAG_OPCODELIST1);
+inline constexpr auto value_TIFFTAG_OPCODELIST2 = (TIFFTAG_OPCODELIST2);
+inline constexpr auto value_TIFFTAG_OPCODELIST3 = (TIFFTAG_OPCODELIST3);
+inline constexpr auto value_TIFFTAG_OPIIMAGEID = (TIFFTAG_OPIIMAGEID);
+inline constexpr auto value_TIFFTAG_OPIPROXY = (TIFFTAG_OPIPROXY);
+inline constexpr auto value_TIFFTAG_ORIENTATION = (TIFFTAG_ORIENTATION);
+inline constexpr auto value_TIFFTAG_ORIGINALBESTQUALITYFINALSIZE = (TIFFTAG_ORIGINALBESTQUALITYFINALSIZE);
+inline constexpr auto value_TIFFTAG_ORIGINALDEFAULTCROPSIZE = (TIFFTAG_ORIGINALDEFAULTCROPSIZE);
+inline constexpr auto value_TIFFTAG_ORIGINALDEFAULTFINALSIZE = (TIFFTAG_ORIGINALDEFAULTFINALSIZE);
+inline constexpr auto value_TIFFTAG_ORIGINALRAWFILEDATA = (TIFFTAG_ORIGINALRAWFILEDATA);
+inline constexpr auto value_TIFFTAG_ORIGINALRAWFILEDIGEST = (TIFFTAG_ORIGINALRAWFILEDIGEST);
+inline constexpr auto value_TIFFTAG_ORIGINALRAWFILENAME = (TIFFTAG_ORIGINALRAWFILENAME);
+inline constexpr auto value_TIFFTAG_OSUBFILETYPE = (TIFFTAG_OSUBFILETYPE);
+inline constexpr auto value_TIFFTAG_PAGENAME = (TIFFTAG_PAGENAME);
+inline constexpr auto value_TIFFTAG_PAGENUMBER = (TIFFTAG_PAGENUMBER);
+inline constexpr auto value_TIFFTAG_PERSAMPLE = (TIFFTAG_PERSAMPLE);
+inline constexpr auto value_TIFFTAG_PHOTOMETRIC = (TIFFTAG_PHOTOMETRIC);
+inline constexpr auto value_TIFFTAG_PHOTOSHOP = (TIFFTAG_PHOTOSHOP);
+inline constexpr auto value_TIFFTAG_PIXARLOGDATAFMT = (TIFFTAG_PIXARLOGDATAFMT);
+inline constexpr auto value_TIFFTAG_PIXARLOGQUALITY = (TIFFTAG_PIXARLOGQUALITY);
+inline constexpr auto value_TIFFTAG_PIXAR_FOVCOT = (TIFFTAG_PIXAR_FOVCOT);
+inline constexpr auto value_TIFFTAG_PIXAR_IMAGEFULLLENGTH = (TIFFTAG_PIXAR_IMAGEFULLLENGTH);
+inline constexpr auto value_TIFFTAG_PIXAR_IMAGEFULLWIDTH = (TIFFTAG_PIXAR_IMAGEFULLWIDTH);
+inline constexpr auto value_TIFFTAG_PIXAR_MATRIX_WORLDTOCAMERA = (TIFFTAG_PIXAR_MATRIX_WORLDTOCAMERA);
+inline constexpr auto value_TIFFTAG_PIXAR_MATRIX_WORLDTOSCREEN = (TIFFTAG_PIXAR_MATRIX_WORLDTOSCREEN);
+inline constexpr auto value_TIFFTAG_PIXAR_TEXTUREFORMAT = (TIFFTAG_PIXAR_TEXTUREFORMAT);
+inline constexpr auto value_TIFFTAG_PIXAR_WRAPMODES = (TIFFTAG_PIXAR_WRAPMODES);
+inline constexpr auto value_TIFFTAG_PLANARCONFIG = (TIFFTAG_PLANARCONFIG);
+inline constexpr auto value_TIFFTAG_PREDICTOR = (TIFFTAG_PREDICTOR);
+inline constexpr auto value_TIFFTAG_PREVIEWAPPLICATIONNAME = (TIFFTAG_PREVIEWAPPLICATIONNAME);
+inline constexpr auto value_TIFFTAG_PREVIEWAPPLICATIONVERSION = (TIFFTAG_PREVIEWAPPLICATIONVERSION);
+inline constexpr auto value_TIFFTAG_PREVIEWCOLORSPACE = (TIFFTAG_PREVIEWCOLORSPACE);
+inline constexpr auto value_TIFFTAG_PREVIEWDATETIME = (TIFFTAG_PREVIEWDATETIME);
+inline constexpr auto value_TIFFTAG_PREVIEWSETTINGSDIGEST = (TIFFTAG_PREVIEWSETTINGSDIGEST);
+inline constexpr auto value_TIFFTAG_PREVIEWSETTINGSNAME = (TIFFTAG_PREVIEWSETTINGSNAME);
+inline constexpr auto value_TIFFTAG_PRIMARYCHROMATICITIES = (TIFFTAG_PRIMARYCHROMATICITIES);
+inline constexpr auto value_TIFFTAG_PROFILECALIBRATIONSIGNATURE = (TIFFTAG_PROFILECALIBRATIONSIGNATURE);
+inline constexpr auto value_TIFFTAG_PROFILECOPYRIGHT = (TIFFTAG_PROFILECOPYRIGHT);
+inline constexpr auto value_TIFFTAG_PROFILEEMBEDPOLICY = (TIFFTAG_PROFILEEMBEDPOLICY);
+inline constexpr auto value_TIFFTAG_PROFILEGAINTABLEMAP = (TIFFTAG_PROFILEGAINTABLEMAP);
+inline constexpr auto value_TIFFTAG_PROFILEHUESATMAPDATA1 = (TIFFTAG_PROFILEHUESATMAPDATA1);
+inline constexpr auto value_TIFFTAG_PROFILEHUESATMAPDATA2 = (TIFFTAG_PROFILEHUESATMAPDATA2);
+inline constexpr auto value_TIFFTAG_PROFILEHUESATMAPDATA3 = (TIFFTAG_PROFILEHUESATMAPDATA3);
+inline constexpr auto value_TIFFTAG_PROFILEHUESATMAPDIMS = (TIFFTAG_PROFILEHUESATMAPDIMS);
+inline constexpr auto value_TIFFTAG_PROFILEHUESATMAPENCODING = (TIFFTAG_PROFILEHUESATMAPENCODING);
+inline constexpr auto value_TIFFTAG_PROFILELOOKTABLEDATA = (TIFFTAG_PROFILELOOKTABLEDATA);
+inline constexpr auto value_TIFFTAG_PROFILELOOKTABLEDIMS = (TIFFTAG_PROFILELOOKTABLEDIMS);
+inline constexpr auto value_TIFFTAG_PROFILELOOKTABLEENCODING = (TIFFTAG_PROFILELOOKTABLEENCODING);
+inline constexpr auto value_TIFFTAG_PROFILENAME = (TIFFTAG_PROFILENAME);
+inline constexpr auto value_TIFFTAG_PROFILETONECURVE = (TIFFTAG_PROFILETONECURVE);
+inline constexpr auto value_TIFFTAG_PROFILETYPE = (TIFFTAG_PROFILETYPE);
+inline constexpr auto value_TIFFTAG_RAWDATAUNIQUEID = (TIFFTAG_RAWDATAUNIQUEID);
+inline constexpr auto value_TIFFTAG_RAWIMAGEDIGEST = (TIFFTAG_RAWIMAGEDIGEST);
+inline constexpr auto value_TIFFTAG_RAWTOPREVIEWGAIN = (TIFFTAG_RAWTOPREVIEWGAIN);
+inline constexpr auto value_TIFFTAG_REDUCTIONMATRIX1 = (TIFFTAG_REDUCTIONMATRIX1);
+inline constexpr auto value_TIFFTAG_REDUCTIONMATRIX2 = (TIFFTAG_REDUCTIONMATRIX2);
+inline constexpr auto value_TIFFTAG_REDUCTIONMATRIX3 = (TIFFTAG_REDUCTIONMATRIX3);
+inline constexpr auto value_TIFFTAG_REFERENCEBLACKWHITE = (TIFFTAG_REFERENCEBLACKWHITE);
+inline constexpr auto value_TIFFTAG_REFPTS = (TIFFTAG_REFPTS);
+inline constexpr auto value_TIFFTAG_REGIONAFFINE = (TIFFTAG_REGIONAFFINE);
+inline constexpr auto value_TIFFTAG_REGIONTACKPOINT = (TIFFTAG_REGIONTACKPOINT);
+inline constexpr auto value_TIFFTAG_REGIONWARPCORNERS = (TIFFTAG_REGIONWARPCORNERS);
+inline constexpr auto value_TIFFTAG_RESOLUTIONUNIT = (TIFFTAG_RESOLUTIONUNIT);
+inline constexpr auto value_TIFFTAG_RGBTABLES = (TIFFTAG_RGBTABLES);
+inline constexpr auto value_TIFFTAG_RICHTIFFIPTC = (TIFFTAG_RICHTIFFIPTC);
+inline constexpr auto value_TIFFTAG_ROWINTERLEAVEFACTOR = (TIFFTAG_ROWINTERLEAVEFACTOR);
+inline constexpr auto value_TIFFTAG_ROWSPERSTRIP = (TIFFTAG_ROWSPERSTRIP);
+inline constexpr auto value_TIFFTAG_RPCCOEFFICIENT = (TIFFTAG_RPCCOEFFICIENT);
+inline constexpr auto value_TIFFTAG_SAMPLEFORMAT = (TIFFTAG_SAMPLEFORMAT);
+inline constexpr auto value_TIFFTAG_SAMPLESPERPIXEL = (TIFFTAG_SAMPLESPERPIXEL);
+inline constexpr auto value_TIFFTAG_SEMANTICINSTANCEID = (TIFFTAG_SEMANTICINSTANCEID);
+inline constexpr auto value_TIFFTAG_SEMANTICNAME = (TIFFTAG_SEMANTICNAME);
+inline constexpr auto value_TIFFTAG_SGILOGDATAFMT = (TIFFTAG_SGILOGDATAFMT);
+inline constexpr auto value_TIFFTAG_SGILOGENCODE = (TIFFTAG_SGILOGENCODE);
+inline constexpr auto value_TIFFTAG_SHADOWSCALE = (TIFFTAG_SHADOWSCALE);
+inline constexpr auto value_TIFFTAG_SMAXSAMPLEVALUE = (TIFFTAG_SMAXSAMPLEVALUE);
+inline constexpr auto value_TIFFTAG_SMINSAMPLEVALUE = (TIFFTAG_SMINSAMPLEVALUE);
+inline constexpr auto value_TIFFTAG_SOFTWARE = (TIFFTAG_SOFTWARE);
+inline constexpr auto value_TIFFTAG_STONITS = (TIFFTAG_STONITS);
+inline constexpr auto value_TIFFTAG_STRIPBYTECOUNTS = (TIFFTAG_STRIPBYTECOUNTS);
+inline constexpr auto value_TIFFTAG_STRIPOFFSETS = (TIFFTAG_STRIPOFFSETS);
+inline constexpr auto value_TIFFTAG_STRIPROWCOUNTS = (TIFFTAG_STRIPROWCOUNTS);
+inline constexpr auto value_TIFFTAG_SUBFILETYPE = (TIFFTAG_SUBFILETYPE);
+inline constexpr auto value_TIFFTAG_SUBIFD = (TIFFTAG_SUBIFD);
+inline constexpr auto value_TIFFTAG_SUBTILEBLOCKSIZE = (TIFFTAG_SUBTILEBLOCKSIZE);
+inline constexpr auto value_TIFFTAG_T4OPTIONS = (TIFFTAG_T4OPTIONS);
+inline constexpr auto value_TIFFTAG_T6OPTIONS = (TIFFTAG_T6OPTIONS);
+inline constexpr auto value_TIFFTAG_T82OPTIONS = (TIFFTAG_T82OPTIONS);
+inline constexpr auto value_TIFFTAG_TARGETPRINTER = (TIFFTAG_TARGETPRINTER);
+inline constexpr auto value_TIFFTAG_THRESHHOLDING = (TIFFTAG_THRESHHOLDING);
+inline constexpr auto value_TIFFTAG_TIFFANNOTATIONDATA = (TIFFTAG_TIFFANNOTATIONDATA);
+inline constexpr auto value_TIFFTAG_TIFF_RSID = (TIFFTAG_TIFF_RSID);
+inline constexpr auto value_TIFFTAG_TILEBYTECOUNTS = (TIFFTAG_TILEBYTECOUNTS);
+inline constexpr auto value_TIFFTAG_TILEDEPTH = (TIFFTAG_TILEDEPTH);
+inline constexpr auto value_TIFFTAG_TILELENGTH = (TIFFTAG_TILELENGTH);
+inline constexpr auto value_TIFFTAG_TILEOFFSETS = (TIFFTAG_TILEOFFSETS);
+inline constexpr auto value_TIFFTAG_TILEWIDTH = (TIFFTAG_TILEWIDTH);
+inline constexpr auto value_TIFFTAG_TRANSFERFUNCTION = (TIFFTAG_TRANSFERFUNCTION);
+inline constexpr auto value_TIFFTAG_UNIQUECAMERAMODEL = (TIFFTAG_UNIQUECAMERAMODEL);
+inline constexpr auto value_TIFFTAG_VERSIONYEAR = (TIFFTAG_VERSIONYEAR);
+inline constexpr auto value_TIFFTAG_WEBP_LEVEL = (TIFFTAG_WEBP_LEVEL);
+inline constexpr auto value_TIFFTAG_WEBP_LOSSLESS = (TIFFTAG_WEBP_LOSSLESS);
+inline constexpr auto value_TIFFTAG_WEBP_LOSSLESS_EXACT = (TIFFTAG_WEBP_LOSSLESS_EXACT);
+inline constexpr auto value_TIFFTAG_WHITELEVEL = (TIFFTAG_WHITELEVEL);
+inline constexpr auto value_TIFFTAG_WHITEPOINT = (TIFFTAG_WHITEPOINT);
+inline constexpr auto value_TIFFTAG_WRITERSERIALNUMBER = (TIFFTAG_WRITERSERIALNUMBER);
+inline constexpr auto value_TIFFTAG_XCLIPPATHUNITS = (TIFFTAG_XCLIPPATHUNITS);
+inline constexpr auto value_TIFFTAG_XMLPACKET = (TIFFTAG_XMLPACKET);
+inline constexpr auto value_TIFFTAG_XPOSITION = (TIFFTAG_XPOSITION);
+inline constexpr auto value_TIFFTAG_XRESOLUTION = (TIFFTAG_XRESOLUTION);
+inline constexpr auto value_TIFFTAG_YCBCRCOEFFICIENTS = (TIFFTAG_YCBCRCOEFFICIENTS);
+inline constexpr auto value_TIFFTAG_YCBCRPOSITIONING = (TIFFTAG_YCBCRPOSITIONING);
+inline constexpr auto value_TIFFTAG_YCBCRSUBSAMPLING = (TIFFTAG_YCBCRSUBSAMPLING);
+inline constexpr auto value_TIFFTAG_YCLIPPATHUNITS = (TIFFTAG_YCLIPPATHUNITS);
+inline constexpr auto value_TIFFTAG_YPOSITION = (TIFFTAG_YPOSITION);
+inline constexpr auto value_TIFFTAG_YRESOLUTION = (TIFFTAG_YRESOLUTION);
+inline constexpr auto value_TIFFTAG_ZIPQUALITY = (TIFFTAG_ZIPQUALITY);
+inline constexpr auto value_TIFFTAG_ZSTD_LEVEL = (TIFFTAG_ZSTD_LEVEL);
+inline constexpr auto value_TIFF_ANY = (TIFF_ANY);
+inline constexpr auto value_TIFF_BIGENDIAN = (TIFF_BIGENDIAN);
+inline constexpr auto value_TIFF_LITTLEENDIAN = (TIFF_LITTLEENDIAN);
+inline constexpr auto value_TIFF_SPP = (TIFF_SPP);
+inline constexpr auto value_TIFF_TMSIZE_T_MAX = (TIFF_TMSIZE_T_MAX);
+inline constexpr auto value_TIFF_VARIABLE = (TIFF_VARIABLE);
+inline constexpr auto value_TIFF_VARIABLE2 = (TIFF_VARIABLE2);
+inline constexpr auto value_TIFF_VERSION_BIG = (TIFF_VERSION_BIG);
+inline constexpr auto value_TIFF_VERSION_CLASSIC = (TIFF_VERSION_CLASSIC);
+inline constexpr auto value_UVSCALE = (UVSCALE);
+inline constexpr auto value_U_NEU = (U_NEU);
+inline constexpr auto value_V_NEU = (V_NEU);
+inline constexpr auto value_YCBCRPOSITION_CENTERED = (YCBCRPOSITION_CENTERED);
+inline constexpr auto value_YCBCRPOSITION_COSITED = (YCBCRPOSITION_COSITED);
+inline constexpr auto value_ZIP_SUPPORT = (ZIP_SUPPORT);
+}  // namespace mwrap_libtiff_capture
+
+#undef CCITT_SUPPORT
+#undef CHECK_JPEG_YCBCR_SUBSAMPLING
+#undef CIELABTORGB_TABLE_RANGE
+#undef CLEANFAXDATA_CLEAN
+#undef CLEANFAXDATA_REGENERATED
+#undef CLEANFAXDATA_UNCLEAN
+#undef CODINGMETHODS_T42
+#undef CODINGMETHODS_T43
+#undef CODINGMETHODS_T4_1D
+#undef CODINGMETHODS_T4_2D
+#undef CODINGMETHODS_T6
+#undef CODINGMETHODS_T85
+#undef COLORRESPONSEUNIT_100000S
+#undef COLORRESPONSEUNIT_10000S
+#undef COLORRESPONSEUNIT_1000S
+#undef COLORRESPONSEUNIT_100S
+#undef COLORRESPONSEUNIT_10S
+#undef COMPRESSION_ADOBE_DEFLATE
+#undef COMPRESSION_CCITTFAX3
+#undef COMPRESSION_CCITTFAX4
+#undef COMPRESSION_CCITTRLE
+#undef COMPRESSION_CCITTRLEW
+#undef COMPRESSION_CCITT_T4
+#undef COMPRESSION_CCITT_T6
+#undef COMPRESSION_DCS
+#undef COMPRESSION_DEFLATE
+#undef COMPRESSION_IT8BL
+#undef COMPRESSION_IT8CTPAD
+#undef COMPRESSION_IT8LW
+#undef COMPRESSION_IT8MP
+#undef COMPRESSION_JBIG
+#undef COMPRESSION_JP2000
+#undef COMPRESSION_JPEG
+#undef COMPRESSION_JXL
+#undef COMPRESSION_JXL_DNG_1_7
+#undef COMPRESSION_LERC
+#undef COMPRESSION_LZMA
+#undef COMPRESSION_LZW
+#undef COMPRESSION_NEXT
+#undef COMPRESSION_NONE
+#undef COMPRESSION_OJPEG
+#undef COMPRESSION_PACKBITS
+#undef COMPRESSION_PIXARFILM
+#undef COMPRESSION_PIXARLOG
+#undef COMPRESSION_SGILOG
+#undef COMPRESSION_SGILOG24
+#undef COMPRESSION_T43
+#undef COMPRESSION_T85
+#undef COMPRESSION_THUNDERSCAN
+#undef COMPRESSION_WEBP
+#undef COMPRESSION_ZSTD
+#undef D50_X0
+#undef D50_Y0
+#undef D50_Z0
+#undef D65_X0
+#undef D65_Y0
+#undef D65_Z0
+#undef DCSIMAGERFILTER_CFA
+#undef DCSIMAGERFILTER_IR
+#undef DCSIMAGERFILTER_MONO
+#undef DCSIMAGERFILTER_OTHER
+#undef DCSIMAGERMODEL_M3
+#undef DCSIMAGERMODEL_M5
+#undef DCSIMAGERMODEL_M6
+#undef DCSINTERPMODE_NORMAL
+#undef DCSINTERPMODE_PREVIEW
+#undef DEFAULT_EXTRASAMPLE_AS_ALPHA
+#undef DEFLATE_SUBCODEC_LIBDEFLATE
+#undef DEFLATE_SUBCODEC_ZLIB
+#undef EXIFTAG_ACCELERATION
+#undef EXIFTAG_APERTUREVALUE
+#undef EXIFTAG_BODYSERIALNUMBER
+#undef EXIFTAG_BRIGHTNESSVALUE
+#undef EXIFTAG_CAMERAELEVATIONANGLE
+#undef EXIFTAG_CAMERAOWNERNAME
+#undef EXIFTAG_CFAPATTERN
+#undef EXIFTAG_COLORSPACE
+#undef EXIFTAG_COMPONENTSCONFIGURATION
+#undef EXIFTAG_COMPOSITEIMAGE
+#undef EXIFTAG_COMPRESSEDBITSPERPIXEL
+#undef EXIFTAG_CONTRAST
+#undef EXIFTAG_CUSTOMRENDERED
+#undef EXIFTAG_DATETIMEDIGITIZED
+#undef EXIFTAG_DATETIMEORIGINAL
+#undef EXIFTAG_DEVICESETTINGDESCRIPTION
+#undef EXIFTAG_DIGITALZOOMRATIO
+#undef EXIFTAG_EXIFVERSION
+#undef EXIFTAG_EXPOSUREBIASVALUE
+#undef EXIFTAG_EXPOSUREINDEX
+#undef EXIFTAG_EXPOSUREMODE
+#undef EXIFTAG_EXPOSUREPROGRAM
+#undef EXIFTAG_EXPOSURETIME
+#undef EXIFTAG_FILESOURCE
+#undef EXIFTAG_FLASH
+#undef EXIFTAG_FLASHENERGY
+#undef EXIFTAG_FLASHPIXVERSION
+#undef EXIFTAG_FNUMBER
+#undef EXIFTAG_FOCALLENGTH
+#undef EXIFTAG_FOCALLENGTHIN35MMFILM
+#undef EXIFTAG_FOCALPLANERESOLUTIONUNIT
+#undef EXIFTAG_FOCALPLANEXRESOLUTION
+#undef EXIFTAG_FOCALPLANEYRESOLUTION
+#undef EXIFTAG_GAINCONTROL
+#undef EXIFTAG_GAMMA
+#undef EXIFTAG_HUMIDITY
+#undef EXIFTAG_IMAGEUNIQUEID
+#undef EXIFTAG_ISOSPEED
+#undef EXIFTAG_ISOSPEEDLATITUDEYYY
+#undef EXIFTAG_ISOSPEEDLATITUDEZZZ
+#undef EXIFTAG_ISOSPEEDRATINGS
+#undef EXIFTAG_LENSMAKE
+#undef EXIFTAG_LENSMODEL
+#undef EXIFTAG_LENSSERIALNUMBER
+#undef EXIFTAG_LENSSPECIFICATION
+#undef EXIFTAG_LIGHTSOURCE
+#undef EXIFTAG_MAKERNOTE
+#undef EXIFTAG_MAXAPERTUREVALUE
+#undef EXIFTAG_METERINGMODE
+#undef EXIFTAG_OECF
+#undef EXIFTAG_OFFSETTIME
+#undef EXIFTAG_OFFSETTIMEDIGITIZED
+#undef EXIFTAG_OFFSETTIMEORIGINAL
+#undef EXIFTAG_PHOTOGRAPHICSENSITIVITY
+#undef EXIFTAG_PIXELXDIMENSION
+#undef EXIFTAG_PIXELYDIMENSION
+#undef EXIFTAG_PRESSURE
+#undef EXIFTAG_RECOMMENDEDEXPOSUREINDEX
+#undef EXIFTAG_RELATEDSOUNDFILE
+#undef EXIFTAG_SATURATION
+#undef EXIFTAG_SCENECAPTURETYPE
+#undef EXIFTAG_SCENETYPE
+#undef EXIFTAG_SENSINGMETHOD
+#undef EXIFTAG_SENSITIVITYTYPE
+#undef EXIFTAG_SHARPNESS
+#undef EXIFTAG_SHUTTERSPEEDVALUE
+#undef EXIFTAG_SOURCEEXPOSURETIMESOFCOMPOSITEIMAGE
+#undef EXIFTAG_SOURCEIMAGENUMBEROFCOMPOSITEIMAGE
+#undef EXIFTAG_SPATIALFREQUENCYRESPONSE
+#undef EXIFTAG_SPECTRALSENSITIVITY
+#undef EXIFTAG_STANDARDOUTPUTSENSITIVITY
+#undef EXIFTAG_SUBJECTAREA
+#undef EXIFTAG_SUBJECTDISTANCE
+#undef EXIFTAG_SUBJECTDISTANCERANGE
+#undef EXIFTAG_SUBJECTLOCATION
+#undef EXIFTAG_SUBSECTIME
+#undef EXIFTAG_SUBSECTIMEDIGITIZED
+#undef EXIFTAG_SUBSECTIMEORIGINAL
+#undef EXIFTAG_TEMPERATURE
+#undef EXIFTAG_USERCOMMENT
+#undef EXIFTAG_WATERDEPTH
+#undef EXIFTAG_WHITEBALANCE
+#undef EXTRASAMPLE_ASSOCALPHA
+#undef EXTRASAMPLE_UNASSALPHA
+#undef EXTRASAMPLE_UNSPECIFIED
+#undef FAXMODE_BYTEALIGN
+#undef FAXMODE_CLASSF
+#undef FAXMODE_CLASSIC
+#undef FAXMODE_NOEOL
+#undef FAXMODE_NORTC
+#undef FAXMODE_WORDALIGN
+#undef FAXPROFILE_C
+#undef FAXPROFILE_F
+#undef FAXPROFILE_J
+#undef FAXPROFILE_L
+#undef FAXPROFILE_M
+#undef FAXPROFILE_S
+#undef FIELD_CUSTOM
+#undef FILETYPE_MASK
+#undef FILETYPE_PAGE
+#undef FILETYPE_REDUCEDIMAGE
+#undef FILLORDER_LSB2MSB
+#undef FILLORDER_MSB2LSB
+#undef GPSTAG_ALTITUDE
+#undef GPSTAG_ALTITUDEREF
+#undef GPSTAG_AREAINFORMATION
+#undef GPSTAG_DATESTAMP
+#undef GPSTAG_DESTBEARING
+#undef GPSTAG_DESTBEARINGREF
+#undef GPSTAG_DESTDISTANCE
+#undef GPSTAG_DESTDISTANCEREF
+#undef GPSTAG_DESTLATITUDE
+#undef GPSTAG_DESTLATITUDEREF
+#undef GPSTAG_DESTLONGITUDE
+#undef GPSTAG_DESTLONGITUDEREF
+#undef GPSTAG_DIFFERENTIAL
+#undef GPSTAG_DOP
+#undef GPSTAG_GPSHPOSITIONINGERROR
+#undef GPSTAG_IMGDIRECTION
+#undef GPSTAG_IMGDIRECTIONREF
+#undef GPSTAG_LATITUDE
+#undef GPSTAG_LATITUDEREF
+#undef GPSTAG_LONGITUDE
+#undef GPSTAG_LONGITUDEREF
+#undef GPSTAG_MAPDATUM
+#undef GPSTAG_MEASUREMODE
+#undef GPSTAG_PROCESSINGMETHOD
+#undef GPSTAG_SATELLITES
+#undef GPSTAG_SPEED
+#undef GPSTAG_SPEEDREF
+#undef GPSTAG_STATUS
+#undef GPSTAG_TIMESTAMP
+#undef GPSTAG_TRACK
+#undef GPSTAG_TRACKREF
+#undef GPSTAG_VERSIONID
+#undef GRAYRESPONSEUNIT_100000S
+#undef GRAYRESPONSEUNIT_10000S
+#undef GRAYRESPONSEUNIT_1000S
+#undef GRAYRESPONSEUNIT_100S
+#undef GRAYRESPONSEUNIT_10S
+#undef GROUP3OPT_2DENCODING
+#undef GROUP3OPT_FILLBITS
+#undef GROUP3OPT_UNCOMPRESSED
+#undef GROUP4OPT_UNCOMPRESSED
+#undef HAVE_IEEEFP
+#undef HOST_BIGENDIAN
+#undef HOST_FILLORDER
+#undef INKSET_CMYK
+#undef INKSET_MULTIINK
+#undef JPEGCOLORMODE_RAW
+#undef JPEGCOLORMODE_RGB
+#undef JPEGPROC_BASELINE
+#undef JPEGPROC_LOSSLESS
+#undef JPEGTABLESMODE_HUFF
+#undef JPEGTABLESMODE_QUANT
+#undef LERC_ADD_COMPRESSION_DEFLATE
+#undef LERC_ADD_COMPRESSION_NONE
+#undef LERC_ADD_COMPRESSION_ZSTD
+#undef LERC_VERSION_2_4
+#undef LOGLUV_PUBLIC
+#undef LOGLUV_SUPPORT
+#undef LZW_SUPPORT
+#undef MDI_BIGENDIAN
+#undef MDI_LITTLEENDIAN
+#undef MDI_SUPPORT
+#undef NEXT_SUPPORT
+#undef OFILETYPE_IMAGE
+#undef OFILETYPE_PAGE
+#undef OFILETYPE_REDUCEDIMAGE
+#undef ORIENTATION_BOTLEFT
+#undef ORIENTATION_BOTRIGHT
+#undef ORIENTATION_LEFTBOT
+#undef ORIENTATION_LEFTTOP
+#undef ORIENTATION_RIGHTBOT
+#undef ORIENTATION_RIGHTTOP
+#undef ORIENTATION_TOPLEFT
+#undef ORIENTATION_TOPRIGHT
+#undef PACKBITS_SUPPORT
+#undef PERSAMPLE_MERGED
+#undef PERSAMPLE_MULTI
+#undef PHOTOMETRIC_CFA
+#undef PHOTOMETRIC_CIELAB
+#undef PHOTOMETRIC_ICCLAB
+#undef PHOTOMETRIC_ITULAB
+#undef PHOTOMETRIC_LOGL
+#undef PHOTOMETRIC_LOGLUV
+#undef PHOTOMETRIC_MASK
+#undef PHOTOMETRIC_MINISBLACK
+#undef PHOTOMETRIC_MINISWHITE
+#undef PHOTOMETRIC_PALETTE
+#undef PHOTOMETRIC_RGB
+#undef PHOTOMETRIC_SEPARATED
+#undef PHOTOMETRIC_YCBCR
+#undef PIXARLOGDATAFMT_11BITLOG
+#undef PIXARLOGDATAFMT_12BITPICIO
+#undef PIXARLOGDATAFMT_16BIT
+#undef PIXARLOGDATAFMT_8BIT
+#undef PIXARLOGDATAFMT_8BITABGR
+#undef PIXARLOGDATAFMT_FLOAT
+#undef PIXARLOG_SUPPORT
+#undef PLANARCONFIG_CONTIG
+#undef PLANARCONFIG_SEPARATE
+#undef PREDICTOR_FLOATINGPOINT
+#undef PREDICTOR_HORIZONTAL
+#undef PREDICTOR_NONE
+#undef PROFILETYPE_G3_FAX
+#undef PROFILETYPE_UNSPECIFIED
+#undef RESUNIT_CENTIMETER
+#undef RESUNIT_INCH
+#undef RESUNIT_NONE
+#undef SAMPLEFORMAT_COMPLEXIEEEFP
+#undef SAMPLEFORMAT_COMPLEXINT
+#undef SAMPLEFORMAT_IEEEFP
+#undef SAMPLEFORMAT_INT
+#undef SAMPLEFORMAT_UINT
+#undef SAMPLEFORMAT_VOID
+#undef SGILOGDATAFMT_16BIT
+#undef SGILOGDATAFMT_8BIT
+#undef SGILOGDATAFMT_FLOAT
+#undef SGILOGDATAFMT_RAW
+#undef SGILOGENCODE_NODITHER
+#undef SGILOGENCODE_RANDITHER
+#undef SUBIFD_SUPPORT
+#undef THRESHHOLD_BILEVEL
+#undef THRESHHOLD_ERRORDIFFUSE
+#undef THRESHHOLD_HALFTONE
+#undef THUNDER_SUPPORT
+#undef TIFFLIB_MAJOR_VERSION
+#undef TIFFLIB_MICRO_VERSION
+#undef TIFFLIB_MINOR_VERSION
+#undef TIFFLIB_VERSION
+#undef TIFFLIB_VERSION_STR
+#undef TIFFLIB_VERSION_STR_MAJ_MIN_MIC
+#undef TIFFPRINT_COLORMAP
+#undef TIFFPRINT_CURVES
+#undef TIFFPRINT_JPEGACTABLES
+#undef TIFFPRINT_JPEGDCTABLES
+#undef TIFFPRINT_JPEGQTABLES
+#undef TIFFPRINT_NONE
+#undef TIFFPRINT_STRIPS
+#undef TIFFTAG_ACTIVEAREA
+#undef TIFFTAG_ALIAS_LAYER_METADATA
+#undef TIFFTAG_ANALOGBALANCE
+#undef TIFFTAG_ANTIALIASSTRENGTH
+#undef TIFFTAG_ARTIST
+#undef TIFFTAG_ASSHOTICCPROFILE
+#undef TIFFTAG_ASSHOTNEUTRAL
+#undef TIFFTAG_ASSHOTPREPROFILEMATRIX
+#undef TIFFTAG_ASSHOTPROFILENAME
+#undef TIFFTAG_ASSHOTWHITEXY
+#undef TIFFTAG_BADFAXLINES
+#undef TIFFTAG_BASELINEEXPOSURE
+#undef TIFFTAG_BASELINEEXPOSUREOFFSET
+#undef TIFFTAG_BASELINENOISE
+#undef TIFFTAG_BASELINESHARPNESS
+#undef TIFFTAG_BATTERYLEVEL
+#undef TIFFTAG_BAYERGREENSPLIT
+#undef TIFFTAG_BESTQUALITYSCALE
+#undef TIFFTAG_BITSPERSAMPLE
+#undef TIFFTAG_BLACKLEVEL
+#undef TIFFTAG_BLACKLEVELDELTAH
+#undef TIFFTAG_BLACKLEVELDELTAV
+#undef TIFFTAG_BLACKLEVELREPEATDIM
+#undef TIFFTAG_CALIBRATIONILLUMINANT1
+#undef TIFFTAG_CALIBRATIONILLUMINANT2
+#undef TIFFTAG_CALIBRATIONILLUMINANT3
+#undef TIFFTAG_CAMERACALIBRATION1
+#undef TIFFTAG_CAMERACALIBRATION2
+#undef TIFFTAG_CAMERACALIBRATION3
+#undef TIFFTAG_CAMERACALIBRATIONSIGNATURE
+#undef TIFFTAG_CAMERASERIALNUMBER
+#undef TIFFTAG_CELLLENGTH
+#undef TIFFTAG_CELLWIDTH
+#undef TIFFTAG_CFALAYOUT
+#undef TIFFTAG_CFAPATTERN
+#undef TIFFTAG_CFAPLANECOLOR
+#undef TIFFTAG_CFAREPEATPATTERNDIM
+#undef TIFFTAG_CHROMABLURRADIUS
+#undef TIFFTAG_CLEANFAXDATA
+#undef TIFFTAG_CLIPPATH
+#undef TIFFTAG_CODINGMETHODS
+#undef TIFFTAG_COLORIMETRICREFERENCE
+#undef TIFFTAG_COLORMAP
+#undef TIFFTAG_COLORMATRIX1
+#undef TIFFTAG_COLORMATRIX2
+#undef TIFFTAG_COLORMATRIX3
+#undef TIFFTAG_COLORRESPONSEUNIT
+#undef TIFFTAG_COMPRESSION
+#undef TIFFTAG_CONSECUTIVEBADFAXLINES
+#undef TIFFTAG_COPYRIGHT
+#undef TIFFTAG_CURRENTICCPROFILE
+#undef TIFFTAG_CURRENTPREPROFILEMATRIX
+#undef TIFFTAG_DATATYPE
+#undef TIFFTAG_DATETIME
+#undef TIFFTAG_DCSBALANCEARRAY
+#undef TIFFTAG_DCSCALIBRATIONFD
+#undef TIFFTAG_DCSCLIPRECTANGLE
+#undef TIFFTAG_DCSCORRECTMATRIX
+#undef TIFFTAG_DCSGAMMA
+#undef TIFFTAG_DCSHUESHIFTVALUES
+#undef TIFFTAG_DCSIMAGERTYPE
+#undef TIFFTAG_DCSINTERPMODE
+#undef TIFFTAG_DCSTOESHOULDERPTS
+#undef TIFFTAG_DECODE
+#undef TIFFTAG_DEFAULTBLACKRENDER
+#undef TIFFTAG_DEFAULTCROPORIGIN
+#undef TIFFTAG_DEFAULTCROPSIZE
+#undef TIFFTAG_DEFAULTSCALE
+#undef TIFFTAG_DEFAULTUSERCROP
+#undef TIFFTAG_DEFLATE_SUBCODEC
+#undef TIFFTAG_DEPTHFAR
+#undef TIFFTAG_DEPTHFORMAT
+#undef TIFFTAG_DEPTHMEASURETYPE
+#undef TIFFTAG_DEPTHNEAR
+#undef TIFFTAG_DEPTHUNITS
+#undef TIFFTAG_DNGBACKWARDVERSION
+#undef TIFFTAG_DNGPRIVATEDATA
+#undef TIFFTAG_DNGVERSION
+#undef TIFFTAG_DOCUMENTNAME
+#undef TIFFTAG_DOTRANGE
+#undef TIFFTAG_ENHANCEPARAMS
+#undef TIFFTAG_EP_APERTUREVALUE
+#undef TIFFTAG_EP_BATTERYLEVEL
+#undef TIFFTAG_EP_BRIGHTNESSVALUE
+#undef TIFFTAG_EP_CFAPATTERN
+#undef TIFFTAG_EP_CFAREPEATPATTERNDIM
+#undef TIFFTAG_EP_COMPRESSEDBITSPERPIXEL
+#undef TIFFTAG_EP_DATETIMEORIGINAL
+#undef TIFFTAG_EP_EXPOSUREBIASVALUE
+#undef TIFFTAG_EP_EXPOSUREINDEX
+#undef TIFFTAG_EP_EXPOSUREPROGRAM
+#undef TIFFTAG_EP_EXPOSURETIME
+#undef TIFFTAG_EP_FLASH
+#undef TIFFTAG_EP_FLASHENERGY
+#undef TIFFTAG_EP_FNUMBER
+#undef TIFFTAG_EP_FOCALLENGTH
+#undef TIFFTAG_EP_FOCALPLANERESOLUTIONUNIT
+#undef TIFFTAG_EP_FOCALPLANEXRESOLUTION
+#undef TIFFTAG_EP_FOCALPLANEYRESOLUTION
+#undef TIFFTAG_EP_IMAGEHISTORY
+#undef TIFFTAG_EP_IMAGENUMBER
+#undef TIFFTAG_EP_INTERLACE
+#undef TIFFTAG_EP_IPTC_NAA
+#undef TIFFTAG_EP_ISOSPEEDRATINGS
+#undef TIFFTAG_EP_LIGHTSOURCE
+#undef TIFFTAG_EP_MAXAPERTUREVALUE
+#undef TIFFTAG_EP_METERINGMODE
+#undef TIFFTAG_EP_NOISE
+#undef TIFFTAG_EP_OECF
+#undef TIFFTAG_EP_SECURITYCLASSIFICATION
+#undef TIFFTAG_EP_SELFTIMERMODE
+#undef TIFFTAG_EP_SENSINGMETHOD
+#undef TIFFTAG_EP_SHUTTERSPEEDVALUE
+#undef TIFFTAG_EP_SPATIALFREQUENCYRESPONSE
+#undef TIFFTAG_EP_SPECTRALSENSITIVITY
+#undef TIFFTAG_EP_STANDARDID
+#undef TIFFTAG_EP_SUBJECTDISTANCE
+#undef TIFFTAG_EP_SUBJECTLOCATION
+#undef TIFFTAG_EP_TIMEZONEOFFSET
+#undef TIFFTAG_EXIFIFD
+#undef TIFFTAG_EXTRACAMERAPROFILES
+#undef TIFFTAG_EXTRASAMPLES
+#undef TIFFTAG_FAXDCS
+#undef TIFFTAG_FAXFILLFUNC
+#undef TIFFTAG_FAXMODE
+#undef TIFFTAG_FAXPROFILE
+#undef TIFFTAG_FAXRECVPARAMS
+#undef TIFFTAG_FAXRECVTIME
+#undef TIFFTAG_FAXSUBADDRESS
+#undef TIFFTAG_FEDEX_EDR
+#undef TIFFTAG_FILLORDER
+#undef TIFFTAG_FORWARDMATRIX1
+#undef TIFFTAG_FORWARDMATRIX2
+#undef TIFFTAG_FORWARDMATRIX3
+#undef TIFFTAG_FRAMECOUNT
+#undef TIFFTAG_FREEBYTECOUNTS
+#undef TIFFTAG_FREEOFFSETS
+#undef TIFFTAG_GDAL_METADATA
+#undef TIFFTAG_GDAL_NODATA
+#undef TIFFTAG_GEO_METADATA
+#undef TIFFTAG_GLOBALPARAMETERSIFD
+#undef TIFFTAG_GPSIFD
+#undef TIFFTAG_GRAYRESPONSECURVE
+#undef TIFFTAG_GRAYRESPONSEUNIT
+#undef TIFFTAG_GROUP3OPTIONS
+#undef TIFFTAG_GROUP4OPTIONS
+#undef TIFFTAG_HALFTONEHINTS
+#undef TIFFTAG_HOSTCOMPUTER
+#undef TIFFTAG_ICCPROFILE
+#undef TIFFTAG_ILLUMINANTDATA1
+#undef TIFFTAG_ILLUMINANTDATA2
+#undef TIFFTAG_ILLUMINANTDATA3
+#undef TIFFTAG_IMAGEBASECOLOR
+#undef TIFFTAG_IMAGEDEPTH
+#undef TIFFTAG_IMAGEDESCRIPTION
+#undef TIFFTAG_IMAGELAYER
+#undef TIFFTAG_IMAGELENGTH
+#undef TIFFTAG_IMAGESOURCEDATA
+#undef TIFFTAG_IMAGEWIDTH
+#undef TIFFTAG_INDEXED
+#undef TIFFTAG_INGR_FLAG_REGISTERS
+#undef TIFFTAG_INGR_PACKET_DATA_TAG
+#undef TIFFTAG_INKNAMES
+#undef TIFFTAG_INKSET
+#undef TIFFTAG_INTEROPERABILITYIFD
+#undef TIFFTAG_IRASB_TRANSORMATION_MATRIX
+#undef TIFFTAG_IT8BITSPEREXTENDEDRUNLENGTH
+#undef TIFFTAG_IT8BITSPERRUNLENGTH
+#undef TIFFTAG_IT8BKGCOLORINDICATOR
+#undef TIFFTAG_IT8BKGCOLORVALUE
+#undef TIFFTAG_IT8CMYKEQUIVALENT
+#undef TIFFTAG_IT8COLORCHARACTERIZATION
+#undef TIFFTAG_IT8COLORSEQUENCE
+#undef TIFFTAG_IT8COLORTABLE
+#undef TIFFTAG_IT8HCUSAGE
+#undef TIFFTAG_IT8HEADER
+#undef TIFFTAG_IT8IMAGECOLORINDICATOR
+#undef TIFFTAG_IT8IMAGECOLORVALUE
+#undef TIFFTAG_IT8PIXELINTENSITYRANGE
+#undef TIFFTAG_IT8RASTERPADDING
+#undef TIFFTAG_IT8SITE
+#undef TIFFTAG_IT8TRANSPARENCYINDICATOR
+#undef TIFFTAG_IT8TRAPINDICATOR
+#undef TIFFTAG_JBIGOPTIONS
+#undef TIFFTAG_JPEGACTABLES
+#undef TIFFTAG_JPEGCOLORMODE
+#undef TIFFTAG_JPEGDCTABLES
+#undef TIFFTAG_JPEGIFBYTECOUNT
+#undef TIFFTAG_JPEGIFOFFSET
+#undef TIFFTAG_JPEGLOSSLESSPREDICTORS
+#undef TIFFTAG_JPEGPOINTTRANSFORM
+#undef TIFFTAG_JPEGPROC
+#undef TIFFTAG_JPEGQTABLES
+#undef TIFFTAG_JPEGQUALITY
+#undef TIFFTAG_JPEGRESTARTINTERVAL
+#undef TIFFTAG_JPEGTABLES
+#undef TIFFTAG_JPEGTABLESMODE
+#undef TIFFTAG_LENSINFO
+#undef TIFFTAG_LERC_ADD_COMPRESSION
+#undef TIFFTAG_LERC_MAXZERROR
+#undef TIFFTAG_LERC_PARAMETERS
+#undef TIFFTAG_LERC_VERSION
+#undef TIFFTAG_LINEARIZATIONTABLE
+#undef TIFFTAG_LINEARRESPONSELIMIT
+#undef TIFFTAG_LOCALIZEDCAMERAMODEL
+#undef TIFFTAG_LZMAPRESET
+#undef TIFFTAG_MAKE
+#undef TIFFTAG_MAKERNOTESAFETY
+#undef TIFFTAG_MASKEDAREAS
+#undef TIFFTAG_MASKSUBAREA
+#undef TIFFTAG_MATTEING
+#undef TIFFTAG_MAXSAMPLEVALUE
+#undef TIFFTAG_MD_COLORTABLE
+#undef TIFFTAG_MD_FILETAG
+#undef TIFFTAG_MD_FILEUNITS
+#undef TIFFTAG_MD_LABNAME
+#undef TIFFTAG_MD_PREPDATE
+#undef TIFFTAG_MD_PREPTIME
+#undef TIFFTAG_MD_SAMPLEINFO
+#undef TIFFTAG_MD_SCALEPIXEL
+#undef TIFFTAG_MINSAMPLEVALUE
+#undef TIFFTAG_MODEL
+#undef TIFFTAG_MODELTIEPOINTTAG
+#undef TIFFTAG_MODELTRANSFORMATIONTAG
+#undef TIFFTAG_MODENUMBER
+#undef TIFFTAG_NEWRAWIMAGEDIGEST
+#undef TIFFTAG_NOISEPROFILE
+#undef TIFFTAG_NOISEREDUCTIONAPPLIED
+#undef TIFFTAG_NUMBEROFINKS
+#undef TIFFTAG_OCE_APPLICATION_SELECTOR
+#undef TIFFTAG_OCE_IDENTIFICATION_NUMBER
+#undef TIFFTAG_OCE_IMAGELOGIC_CHARACTERISTICS
+#undef TIFFTAG_OCE_SCANJOB_DESCRIPTION
+#undef TIFFTAG_OPCODELIST1
+#undef TIFFTAG_OPCODELIST2
+#undef TIFFTAG_OPCODELIST3
+#undef TIFFTAG_OPIIMAGEID
+#undef TIFFTAG_OPIPROXY
+#undef TIFFTAG_ORIENTATION
+#undef TIFFTAG_ORIGINALBESTQUALITYFINALSIZE
+#undef TIFFTAG_ORIGINALDEFAULTCROPSIZE
+#undef TIFFTAG_ORIGINALDEFAULTFINALSIZE
+#undef TIFFTAG_ORIGINALRAWFILEDATA
+#undef TIFFTAG_ORIGINALRAWFILEDIGEST
+#undef TIFFTAG_ORIGINALRAWFILENAME
+#undef TIFFTAG_OSUBFILETYPE
+#undef TIFFTAG_PAGENAME
+#undef TIFFTAG_PAGENUMBER
+#undef TIFFTAG_PERSAMPLE
+#undef TIFFTAG_PHOTOMETRIC
+#undef TIFFTAG_PHOTOSHOP
+#undef TIFFTAG_PIXARLOGDATAFMT
+#undef TIFFTAG_PIXARLOGQUALITY
+#undef TIFFTAG_PIXAR_FOVCOT
+#undef TIFFTAG_PIXAR_IMAGEFULLLENGTH
+#undef TIFFTAG_PIXAR_IMAGEFULLWIDTH
+#undef TIFFTAG_PIXAR_MATRIX_WORLDTOCAMERA
+#undef TIFFTAG_PIXAR_MATRIX_WORLDTOSCREEN
+#undef TIFFTAG_PIXAR_TEXTUREFORMAT
+#undef TIFFTAG_PIXAR_WRAPMODES
+#undef TIFFTAG_PLANARCONFIG
+#undef TIFFTAG_PREDICTOR
+#undef TIFFTAG_PREVIEWAPPLICATIONNAME
+#undef TIFFTAG_PREVIEWAPPLICATIONVERSION
+#undef TIFFTAG_PREVIEWCOLORSPACE
+#undef TIFFTAG_PREVIEWDATETIME
+#undef TIFFTAG_PREVIEWSETTINGSDIGEST
+#undef TIFFTAG_PREVIEWSETTINGSNAME
+#undef TIFFTAG_PRIMARYCHROMATICITIES
+#undef TIFFTAG_PROFILECALIBRATIONSIGNATURE
+#undef TIFFTAG_PROFILECOPYRIGHT
+#undef TIFFTAG_PROFILEEMBEDPOLICY
+#undef TIFFTAG_PROFILEGAINTABLEMAP
+#undef TIFFTAG_PROFILEHUESATMAPDATA1
+#undef TIFFTAG_PROFILEHUESATMAPDATA2
+#undef TIFFTAG_PROFILEHUESATMAPDATA3
+#undef TIFFTAG_PROFILEHUESATMAPDIMS
+#undef TIFFTAG_PROFILEHUESATMAPENCODING
+#undef TIFFTAG_PROFILELOOKTABLEDATA
+#undef TIFFTAG_PROFILELOOKTABLEDIMS
+#undef TIFFTAG_PROFILELOOKTABLEENCODING
+#undef TIFFTAG_PROFILENAME
+#undef TIFFTAG_PROFILETONECURVE
+#undef TIFFTAG_PROFILETYPE
+#undef TIFFTAG_RAWDATAUNIQUEID
+#undef TIFFTAG_RAWIMAGEDIGEST
+#undef TIFFTAG_RAWTOPREVIEWGAIN
+#undef TIFFTAG_REDUCTIONMATRIX1
+#undef TIFFTAG_REDUCTIONMATRIX2
+#undef TIFFTAG_REDUCTIONMATRIX3
+#undef TIFFTAG_REFERENCEBLACKWHITE
+#undef TIFFTAG_REFPTS
+#undef TIFFTAG_REGIONAFFINE
+#undef TIFFTAG_REGIONTACKPOINT
+#undef TIFFTAG_REGIONWARPCORNERS
+#undef TIFFTAG_RESOLUTIONUNIT
+#undef TIFFTAG_RGBTABLES
+#undef TIFFTAG_RICHTIFFIPTC
+#undef TIFFTAG_ROWINTERLEAVEFACTOR
+#undef TIFFTAG_ROWSPERSTRIP
+#undef TIFFTAG_RPCCOEFFICIENT
+#undef TIFFTAG_SAMPLEFORMAT
+#undef TIFFTAG_SAMPLESPERPIXEL
+#undef TIFFTAG_SEMANTICINSTANCEID
+#undef TIFFTAG_SEMANTICNAME
+#undef TIFFTAG_SGILOGDATAFMT
+#undef TIFFTAG_SGILOGENCODE
+#undef TIFFTAG_SHADOWSCALE
+#undef TIFFTAG_SMAXSAMPLEVALUE
+#undef TIFFTAG_SMINSAMPLEVALUE
+#undef TIFFTAG_SOFTWARE
+#undef TIFFTAG_STONITS
+#undef TIFFTAG_STRIPBYTECOUNTS
+#undef TIFFTAG_STRIPOFFSETS
+#undef TIFFTAG_STRIPROWCOUNTS
+#undef TIFFTAG_SUBFILETYPE
+#undef TIFFTAG_SUBIFD
+#undef TIFFTAG_SUBTILEBLOCKSIZE
+#undef TIFFTAG_T4OPTIONS
+#undef TIFFTAG_T6OPTIONS
+#undef TIFFTAG_T82OPTIONS
+#undef TIFFTAG_TARGETPRINTER
+#undef TIFFTAG_THRESHHOLDING
+#undef TIFFTAG_TIFFANNOTATIONDATA
+#undef TIFFTAG_TIFF_RSID
+#undef TIFFTAG_TILEBYTECOUNTS
+#undef TIFFTAG_TILEDEPTH
+#undef TIFFTAG_TILELENGTH
+#undef TIFFTAG_TILEOFFSETS
+#undef TIFFTAG_TILEWIDTH
+#undef TIFFTAG_TRANSFERFUNCTION
+#undef TIFFTAG_UNIQUECAMERAMODEL
+#undef TIFFTAG_VERSIONYEAR
+#undef TIFFTAG_WEBP_LEVEL
+#undef TIFFTAG_WEBP_LOSSLESS
+#undef TIFFTAG_WEBP_LOSSLESS_EXACT
+#undef TIFFTAG_WHITELEVEL
+#undef TIFFTAG_WHITEPOINT
+#undef TIFFTAG_WRITERSERIALNUMBER
+#undef TIFFTAG_XCLIPPATHUNITS
+#undef TIFFTAG_XMLPACKET
+#undef TIFFTAG_XPOSITION
+#undef TIFFTAG_XRESOLUTION
+#undef TIFFTAG_YCBCRCOEFFICIENTS
+#undef TIFFTAG_YCBCRPOSITIONING
+#undef TIFFTAG_YCBCRSUBSAMPLING
+#undef TIFFTAG_YCLIPPATHUNITS
+#undef TIFFTAG_YPOSITION
+#undef TIFFTAG_YRESOLUTION
+#undef TIFFTAG_ZIPQUALITY
+#undef TIFFTAG_ZSTD_LEVEL
+#undef TIFF_ANY
+#undef TIFF_BIGENDIAN
+#undef TIFF_INT16_T
+#undef TIFF_INT32_T
+#undef TIFF_INT64_T
+#undef TIFF_INT8_T
+#undef TIFF_LITTLEENDIAN
+#undef TIFF_SPP
+#undef TIFF_SSIZE_T
+#undef TIFF_TMSIZE_T_MAX
+#undef TIFF_UINT16_T
+#undef TIFF_UINT32_T
+#undef TIFF_UINT64_T
+#undef TIFF_UINT8_T
+#undef TIFF_VARIABLE
+#undef TIFF_VARIABLE2
+#undef TIFF_VERSION_BIG
+#undef TIFF_VERSION_CLASSIC
+#undef UVSCALE
+#undef U_NEU
+#undef V_NEU
+#undef YCBCRPOSITION_CENTERED
+#undef YCBCRPOSITION_COSITED
+#undef ZIP_SUPPORT
+
+#undef TIFFGetA
+#undef TIFFGetB
+#undef TIFFGetG
+#undef TIFFGetR
+#undef TIFFLIB_AT_LEAST
+
+export module mcpplibs.mwrap.libtiff.macros;
+
+export namespace mcpplibs::mwrap::libtiff::macros {
+inline constexpr auto CCITT_SUPPORT = mwrap_libtiff_capture::value_CCITT_SUPPORT;
+inline constexpr auto CHECK_JPEG_YCBCR_SUBSAMPLING = mwrap_libtiff_capture::value_CHECK_JPEG_YCBCR_SUBSAMPLING;
+inline constexpr auto CIELABTORGB_TABLE_RANGE = mwrap_libtiff_capture::value_CIELABTORGB_TABLE_RANGE;
+inline constexpr auto CLEANFAXDATA_CLEAN = mwrap_libtiff_capture::value_CLEANFAXDATA_CLEAN;
+inline constexpr auto CLEANFAXDATA_REGENERATED = mwrap_libtiff_capture::value_CLEANFAXDATA_REGENERATED;
+inline constexpr auto CLEANFAXDATA_UNCLEAN = mwrap_libtiff_capture::value_CLEANFAXDATA_UNCLEAN;
+inline constexpr auto CODINGMETHODS_T42 = mwrap_libtiff_capture::value_CODINGMETHODS_T42;
+inline constexpr auto CODINGMETHODS_T43 = mwrap_libtiff_capture::value_CODINGMETHODS_T43;
+inline constexpr auto CODINGMETHODS_T4_1D = mwrap_libtiff_capture::value_CODINGMETHODS_T4_1D;
+inline constexpr auto CODINGMETHODS_T4_2D = mwrap_libtiff_capture::value_CODINGMETHODS_T4_2D;
+inline constexpr auto CODINGMETHODS_T6 = mwrap_libtiff_capture::value_CODINGMETHODS_T6;
+inline constexpr auto CODINGMETHODS_T85 = mwrap_libtiff_capture::value_CODINGMETHODS_T85;
+inline constexpr auto COLORRESPONSEUNIT_100000S = mwrap_libtiff_capture::value_COLORRESPONSEUNIT_100000S;
+inline constexpr auto COLORRESPONSEUNIT_10000S = mwrap_libtiff_capture::value_COLORRESPONSEUNIT_10000S;
+inline constexpr auto COLORRESPONSEUNIT_1000S = mwrap_libtiff_capture::value_COLORRESPONSEUNIT_1000S;
+inline constexpr auto COLORRESPONSEUNIT_100S = mwrap_libtiff_capture::value_COLORRESPONSEUNIT_100S;
+inline constexpr auto COLORRESPONSEUNIT_10S = mwrap_libtiff_capture::value_COLORRESPONSEUNIT_10S;
+inline constexpr auto COMPRESSION_ADOBE_DEFLATE = mwrap_libtiff_capture::value_COMPRESSION_ADOBE_DEFLATE;
+inline constexpr auto COMPRESSION_CCITTFAX3 = mwrap_libtiff_capture::value_COMPRESSION_CCITTFAX3;
+inline constexpr auto COMPRESSION_CCITTFAX4 = mwrap_libtiff_capture::value_COMPRESSION_CCITTFAX4;
+inline constexpr auto COMPRESSION_CCITTRLE = mwrap_libtiff_capture::value_COMPRESSION_CCITTRLE;
+inline constexpr auto COMPRESSION_CCITTRLEW = mwrap_libtiff_capture::value_COMPRESSION_CCITTRLEW;
+inline constexpr auto COMPRESSION_CCITT_T4 = mwrap_libtiff_capture::value_COMPRESSION_CCITT_T4;
+inline constexpr auto COMPRESSION_CCITT_T6 = mwrap_libtiff_capture::value_COMPRESSION_CCITT_T6;
+inline constexpr auto COMPRESSION_DCS = mwrap_libtiff_capture::value_COMPRESSION_DCS;
+inline constexpr auto COMPRESSION_DEFLATE = mwrap_libtiff_capture::value_COMPRESSION_DEFLATE;
+inline constexpr auto COMPRESSION_IT8BL = mwrap_libtiff_capture::value_COMPRESSION_IT8BL;
+inline constexpr auto COMPRESSION_IT8CTPAD = mwrap_libtiff_capture::value_COMPRESSION_IT8CTPAD;
+inline constexpr auto COMPRESSION_IT8LW = mwrap_libtiff_capture::value_COMPRESSION_IT8LW;
+inline constexpr auto COMPRESSION_IT8MP = mwrap_libtiff_capture::value_COMPRESSION_IT8MP;
+inline constexpr auto COMPRESSION_JBIG = mwrap_libtiff_capture::value_COMPRESSION_JBIG;
+inline constexpr auto COMPRESSION_JP2000 = mwrap_libtiff_capture::value_COMPRESSION_JP2000;
+inline constexpr auto COMPRESSION_JPEG = mwrap_libtiff_capture::value_COMPRESSION_JPEG;
+inline constexpr auto COMPRESSION_JXL = mwrap_libtiff_capture::value_COMPRESSION_JXL;
+inline constexpr auto COMPRESSION_JXL_DNG_1_7 = mwrap_libtiff_capture::value_COMPRESSION_JXL_DNG_1_7;
+inline constexpr auto COMPRESSION_LERC = mwrap_libtiff_capture::value_COMPRESSION_LERC;
+inline constexpr auto COMPRESSION_LZMA = mwrap_libtiff_capture::value_COMPRESSION_LZMA;
+inline constexpr auto COMPRESSION_LZW = mwrap_libtiff_capture::value_COMPRESSION_LZW;
+inline constexpr auto COMPRESSION_NEXT = mwrap_libtiff_capture::value_COMPRESSION_NEXT;
+inline constexpr auto COMPRESSION_NONE = mwrap_libtiff_capture::value_COMPRESSION_NONE;
+inline constexpr auto COMPRESSION_OJPEG = mwrap_libtiff_capture::value_COMPRESSION_OJPEG;
+inline constexpr auto COMPRESSION_PACKBITS = mwrap_libtiff_capture::value_COMPRESSION_PACKBITS;
+inline constexpr auto COMPRESSION_PIXARFILM = mwrap_libtiff_capture::value_COMPRESSION_PIXARFILM;
+inline constexpr auto COMPRESSION_PIXARLOG = mwrap_libtiff_capture::value_COMPRESSION_PIXARLOG;
+inline constexpr auto COMPRESSION_SGILOG = mwrap_libtiff_capture::value_COMPRESSION_SGILOG;
+inline constexpr auto COMPRESSION_SGILOG24 = mwrap_libtiff_capture::value_COMPRESSION_SGILOG24;
+inline constexpr auto COMPRESSION_T43 = mwrap_libtiff_capture::value_COMPRESSION_T43;
+inline constexpr auto COMPRESSION_T85 = mwrap_libtiff_capture::value_COMPRESSION_T85;
+inline constexpr auto COMPRESSION_THUNDERSCAN = mwrap_libtiff_capture::value_COMPRESSION_THUNDERSCAN;
+inline constexpr auto COMPRESSION_WEBP = mwrap_libtiff_capture::value_COMPRESSION_WEBP;
+inline constexpr auto COMPRESSION_ZSTD = mwrap_libtiff_capture::value_COMPRESSION_ZSTD;
+inline constexpr auto D50_X0 = mwrap_libtiff_capture::value_D50_X0;
+inline constexpr auto D50_Y0 = mwrap_libtiff_capture::value_D50_Y0;
+inline constexpr auto D50_Z0 = mwrap_libtiff_capture::value_D50_Z0;
+inline constexpr auto D65_X0 = mwrap_libtiff_capture::value_D65_X0;
+inline constexpr auto D65_Y0 = mwrap_libtiff_capture::value_D65_Y0;
+inline constexpr auto D65_Z0 = mwrap_libtiff_capture::value_D65_Z0;
+inline constexpr auto DCSIMAGERFILTER_CFA = mwrap_libtiff_capture::value_DCSIMAGERFILTER_CFA;
+inline constexpr auto DCSIMAGERFILTER_IR = mwrap_libtiff_capture::value_DCSIMAGERFILTER_IR;
+inline constexpr auto DCSIMAGERFILTER_MONO = mwrap_libtiff_capture::value_DCSIMAGERFILTER_MONO;
+inline constexpr auto DCSIMAGERFILTER_OTHER = mwrap_libtiff_capture::value_DCSIMAGERFILTER_OTHER;
+inline constexpr auto DCSIMAGERMODEL_M3 = mwrap_libtiff_capture::value_DCSIMAGERMODEL_M3;
+inline constexpr auto DCSIMAGERMODEL_M5 = mwrap_libtiff_capture::value_DCSIMAGERMODEL_M5;
+inline constexpr auto DCSIMAGERMODEL_M6 = mwrap_libtiff_capture::value_DCSIMAGERMODEL_M6;
+inline constexpr auto DCSINTERPMODE_NORMAL = mwrap_libtiff_capture::value_DCSINTERPMODE_NORMAL;
+inline constexpr auto DCSINTERPMODE_PREVIEW = mwrap_libtiff_capture::value_DCSINTERPMODE_PREVIEW;
+inline constexpr auto DEFAULT_EXTRASAMPLE_AS_ALPHA = mwrap_libtiff_capture::value_DEFAULT_EXTRASAMPLE_AS_ALPHA;
+inline constexpr auto DEFLATE_SUBCODEC_LIBDEFLATE = mwrap_libtiff_capture::value_DEFLATE_SUBCODEC_LIBDEFLATE;
+inline constexpr auto DEFLATE_SUBCODEC_ZLIB = mwrap_libtiff_capture::value_DEFLATE_SUBCODEC_ZLIB;
+inline constexpr auto EXIFTAG_ACCELERATION = mwrap_libtiff_capture::value_EXIFTAG_ACCELERATION;
+inline constexpr auto EXIFTAG_APERTUREVALUE = mwrap_libtiff_capture::value_EXIFTAG_APERTUREVALUE;
+inline constexpr auto EXIFTAG_BODYSERIALNUMBER = mwrap_libtiff_capture::value_EXIFTAG_BODYSERIALNUMBER;
+inline constexpr auto EXIFTAG_BRIGHTNESSVALUE = mwrap_libtiff_capture::value_EXIFTAG_BRIGHTNESSVALUE;
+inline constexpr auto EXIFTAG_CAMERAELEVATIONANGLE = mwrap_libtiff_capture::value_EXIFTAG_CAMERAELEVATIONANGLE;
+inline constexpr auto EXIFTAG_CAMERAOWNERNAME = mwrap_libtiff_capture::value_EXIFTAG_CAMERAOWNERNAME;
+inline constexpr auto EXIFTAG_CFAPATTERN = mwrap_libtiff_capture::value_EXIFTAG_CFAPATTERN;
+inline constexpr auto EXIFTAG_COLORSPACE = mwrap_libtiff_capture::value_EXIFTAG_COLORSPACE;
+inline constexpr auto EXIFTAG_COMPONENTSCONFIGURATION = mwrap_libtiff_capture::value_EXIFTAG_COMPONENTSCONFIGURATION;
+inline constexpr auto EXIFTAG_COMPOSITEIMAGE = mwrap_libtiff_capture::value_EXIFTAG_COMPOSITEIMAGE;
+inline constexpr auto EXIFTAG_COMPRESSEDBITSPERPIXEL = mwrap_libtiff_capture::value_EXIFTAG_COMPRESSEDBITSPERPIXEL;
+inline constexpr auto EXIFTAG_CONTRAST = mwrap_libtiff_capture::value_EXIFTAG_CONTRAST;
+inline constexpr auto EXIFTAG_CUSTOMRENDERED = mwrap_libtiff_capture::value_EXIFTAG_CUSTOMRENDERED;
+inline constexpr auto EXIFTAG_DATETIMEDIGITIZED = mwrap_libtiff_capture::value_EXIFTAG_DATETIMEDIGITIZED;
+inline constexpr auto EXIFTAG_DATETIMEORIGINAL = mwrap_libtiff_capture::value_EXIFTAG_DATETIMEORIGINAL;
+inline constexpr auto EXIFTAG_DEVICESETTINGDESCRIPTION = mwrap_libtiff_capture::value_EXIFTAG_DEVICESETTINGDESCRIPTION;
+inline constexpr auto EXIFTAG_DIGITALZOOMRATIO = mwrap_libtiff_capture::value_EXIFTAG_DIGITALZOOMRATIO;
+inline constexpr auto EXIFTAG_EXIFVERSION = mwrap_libtiff_capture::value_EXIFTAG_EXIFVERSION;
+inline constexpr auto EXIFTAG_EXPOSUREBIASVALUE = mwrap_libtiff_capture::value_EXIFTAG_EXPOSUREBIASVALUE;
+inline constexpr auto EXIFTAG_EXPOSUREINDEX = mwrap_libtiff_capture::value_EXIFTAG_EXPOSUREINDEX;
+inline constexpr auto EXIFTAG_EXPOSUREMODE = mwrap_libtiff_capture::value_EXIFTAG_EXPOSUREMODE;
+inline constexpr auto EXIFTAG_EXPOSUREPROGRAM = mwrap_libtiff_capture::value_EXIFTAG_EXPOSUREPROGRAM;
+inline constexpr auto EXIFTAG_EXPOSURETIME = mwrap_libtiff_capture::value_EXIFTAG_EXPOSURETIME;
+inline constexpr auto EXIFTAG_FILESOURCE = mwrap_libtiff_capture::value_EXIFTAG_FILESOURCE;
+inline constexpr auto EXIFTAG_FLASH = mwrap_libtiff_capture::value_EXIFTAG_FLASH;
+inline constexpr auto EXIFTAG_FLASHENERGY = mwrap_libtiff_capture::value_EXIFTAG_FLASHENERGY;
+inline constexpr auto EXIFTAG_FLASHPIXVERSION = mwrap_libtiff_capture::value_EXIFTAG_FLASHPIXVERSION;
+inline constexpr auto EXIFTAG_FNUMBER = mwrap_libtiff_capture::value_EXIFTAG_FNUMBER;
+inline constexpr auto EXIFTAG_FOCALLENGTH = mwrap_libtiff_capture::value_EXIFTAG_FOCALLENGTH;
+inline constexpr auto EXIFTAG_FOCALLENGTHIN35MMFILM = mwrap_libtiff_capture::value_EXIFTAG_FOCALLENGTHIN35MMFILM;
+inline constexpr auto EXIFTAG_FOCALPLANERESOLUTIONUNIT = mwrap_libtiff_capture::value_EXIFTAG_FOCALPLANERESOLUTIONUNIT;
+inline constexpr auto EXIFTAG_FOCALPLANEXRESOLUTION = mwrap_libtiff_capture::value_EXIFTAG_FOCALPLANEXRESOLUTION;
+inline constexpr auto EXIFTAG_FOCALPLANEYRESOLUTION = mwrap_libtiff_capture::value_EXIFTAG_FOCALPLANEYRESOLUTION;
+inline constexpr auto EXIFTAG_GAINCONTROL = mwrap_libtiff_capture::value_EXIFTAG_GAINCONTROL;
+inline constexpr auto EXIFTAG_GAMMA = mwrap_libtiff_capture::value_EXIFTAG_GAMMA;
+inline constexpr auto EXIFTAG_HUMIDITY = mwrap_libtiff_capture::value_EXIFTAG_HUMIDITY;
+inline constexpr auto EXIFTAG_IMAGEUNIQUEID = mwrap_libtiff_capture::value_EXIFTAG_IMAGEUNIQUEID;
+inline constexpr auto EXIFTAG_ISOSPEED = mwrap_libtiff_capture::value_EXIFTAG_ISOSPEED;
+inline constexpr auto EXIFTAG_ISOSPEEDLATITUDEYYY = mwrap_libtiff_capture::value_EXIFTAG_ISOSPEEDLATITUDEYYY;
+inline constexpr auto EXIFTAG_ISOSPEEDLATITUDEZZZ = mwrap_libtiff_capture::value_EXIFTAG_ISOSPEEDLATITUDEZZZ;
+inline constexpr auto EXIFTAG_ISOSPEEDRATINGS = mwrap_libtiff_capture::value_EXIFTAG_ISOSPEEDRATINGS;
+inline constexpr auto EXIFTAG_LENSMAKE = mwrap_libtiff_capture::value_EXIFTAG_LENSMAKE;
+inline constexpr auto EXIFTAG_LENSMODEL = mwrap_libtiff_capture::value_EXIFTAG_LENSMODEL;
+inline constexpr auto EXIFTAG_LENSSERIALNUMBER = mwrap_libtiff_capture::value_EXIFTAG_LENSSERIALNUMBER;
+inline constexpr auto EXIFTAG_LENSSPECIFICATION = mwrap_libtiff_capture::value_EXIFTAG_LENSSPECIFICATION;
+inline constexpr auto EXIFTAG_LIGHTSOURCE = mwrap_libtiff_capture::value_EXIFTAG_LIGHTSOURCE;
+inline constexpr auto EXIFTAG_MAKERNOTE = mwrap_libtiff_capture::value_EXIFTAG_MAKERNOTE;
+inline constexpr auto EXIFTAG_MAXAPERTUREVALUE = mwrap_libtiff_capture::value_EXIFTAG_MAXAPERTUREVALUE;
+inline constexpr auto EXIFTAG_METERINGMODE = mwrap_libtiff_capture::value_EXIFTAG_METERINGMODE;
+inline constexpr auto EXIFTAG_OECF = mwrap_libtiff_capture::value_EXIFTAG_OECF;
+inline constexpr auto EXIFTAG_OFFSETTIME = mwrap_libtiff_capture::value_EXIFTAG_OFFSETTIME;
+inline constexpr auto EXIFTAG_OFFSETTIMEDIGITIZED = mwrap_libtiff_capture::value_EXIFTAG_OFFSETTIMEDIGITIZED;
+inline constexpr auto EXIFTAG_OFFSETTIMEORIGINAL = mwrap_libtiff_capture::value_EXIFTAG_OFFSETTIMEORIGINAL;
+inline constexpr auto EXIFTAG_PHOTOGRAPHICSENSITIVITY = mwrap_libtiff_capture::value_EXIFTAG_PHOTOGRAPHICSENSITIVITY;
+inline constexpr auto EXIFTAG_PIXELXDIMENSION = mwrap_libtiff_capture::value_EXIFTAG_PIXELXDIMENSION;
+inline constexpr auto EXIFTAG_PIXELYDIMENSION = mwrap_libtiff_capture::value_EXIFTAG_PIXELYDIMENSION;
+inline constexpr auto EXIFTAG_PRESSURE = mwrap_libtiff_capture::value_EXIFTAG_PRESSURE;
+inline constexpr auto EXIFTAG_RECOMMENDEDEXPOSUREINDEX = mwrap_libtiff_capture::value_EXIFTAG_RECOMMENDEDEXPOSUREINDEX;
+inline constexpr auto EXIFTAG_RELATEDSOUNDFILE = mwrap_libtiff_capture::value_EXIFTAG_RELATEDSOUNDFILE;
+inline constexpr auto EXIFTAG_SATURATION = mwrap_libtiff_capture::value_EXIFTAG_SATURATION;
+inline constexpr auto EXIFTAG_SCENECAPTURETYPE = mwrap_libtiff_capture::value_EXIFTAG_SCENECAPTURETYPE;
+inline constexpr auto EXIFTAG_SCENETYPE = mwrap_libtiff_capture::value_EXIFTAG_SCENETYPE;
+inline constexpr auto EXIFTAG_SENSINGMETHOD = mwrap_libtiff_capture::value_EXIFTAG_SENSINGMETHOD;
+inline constexpr auto EXIFTAG_SENSITIVITYTYPE = mwrap_libtiff_capture::value_EXIFTAG_SENSITIVITYTYPE;
+inline constexpr auto EXIFTAG_SHARPNESS = mwrap_libtiff_capture::value_EXIFTAG_SHARPNESS;
+inline constexpr auto EXIFTAG_SHUTTERSPEEDVALUE = mwrap_libtiff_capture::value_EXIFTAG_SHUTTERSPEEDVALUE;
+inline constexpr auto EXIFTAG_SOURCEEXPOSURETIMESOFCOMPOSITEIMAGE = mwrap_libtiff_capture::value_EXIFTAG_SOURCEEXPOSURETIMESOFCOMPOSITEIMAGE;
+inline constexpr auto EXIFTAG_SOURCEIMAGENUMBEROFCOMPOSITEIMAGE = mwrap_libtiff_capture::value_EXIFTAG_SOURCEIMAGENUMBEROFCOMPOSITEIMAGE;
+inline constexpr auto EXIFTAG_SPATIALFREQUENCYRESPONSE = mwrap_libtiff_capture::value_EXIFTAG_SPATIALFREQUENCYRESPONSE;
+inline constexpr auto EXIFTAG_SPECTRALSENSITIVITY = mwrap_libtiff_capture::value_EXIFTAG_SPECTRALSENSITIVITY;
+inline constexpr auto EXIFTAG_STANDARDOUTPUTSENSITIVITY = mwrap_libtiff_capture::value_EXIFTAG_STANDARDOUTPUTSENSITIVITY;
+inline constexpr auto EXIFTAG_SUBJECTAREA = mwrap_libtiff_capture::value_EXIFTAG_SUBJECTAREA;
+inline constexpr auto EXIFTAG_SUBJECTDISTANCE = mwrap_libtiff_capture::value_EXIFTAG_SUBJECTDISTANCE;
+inline constexpr auto EXIFTAG_SUBJECTDISTANCERANGE = mwrap_libtiff_capture::value_EXIFTAG_SUBJECTDISTANCERANGE;
+inline constexpr auto EXIFTAG_SUBJECTLOCATION = mwrap_libtiff_capture::value_EXIFTAG_SUBJECTLOCATION;
+inline constexpr auto EXIFTAG_SUBSECTIME = mwrap_libtiff_capture::value_EXIFTAG_SUBSECTIME;
+inline constexpr auto EXIFTAG_SUBSECTIMEDIGITIZED = mwrap_libtiff_capture::value_EXIFTAG_SUBSECTIMEDIGITIZED;
+inline constexpr auto EXIFTAG_SUBSECTIMEORIGINAL = mwrap_libtiff_capture::value_EXIFTAG_SUBSECTIMEORIGINAL;
+inline constexpr auto EXIFTAG_TEMPERATURE = mwrap_libtiff_capture::value_EXIFTAG_TEMPERATURE;
+inline constexpr auto EXIFTAG_USERCOMMENT = mwrap_libtiff_capture::value_EXIFTAG_USERCOMMENT;
+inline constexpr auto EXIFTAG_WATERDEPTH = mwrap_libtiff_capture::value_EXIFTAG_WATERDEPTH;
+inline constexpr auto EXIFTAG_WHITEBALANCE = mwrap_libtiff_capture::value_EXIFTAG_WHITEBALANCE;
+inline constexpr auto EXTRASAMPLE_ASSOCALPHA = mwrap_libtiff_capture::value_EXTRASAMPLE_ASSOCALPHA;
+inline constexpr auto EXTRASAMPLE_UNASSALPHA = mwrap_libtiff_capture::value_EXTRASAMPLE_UNASSALPHA;
+inline constexpr auto EXTRASAMPLE_UNSPECIFIED = mwrap_libtiff_capture::value_EXTRASAMPLE_UNSPECIFIED;
+inline constexpr auto FAXMODE_BYTEALIGN = mwrap_libtiff_capture::value_FAXMODE_BYTEALIGN;
+inline constexpr auto FAXMODE_CLASSF = mwrap_libtiff_capture::value_FAXMODE_CLASSF;
+inline constexpr auto FAXMODE_CLASSIC = mwrap_libtiff_capture::value_FAXMODE_CLASSIC;
+inline constexpr auto FAXMODE_NOEOL = mwrap_libtiff_capture::value_FAXMODE_NOEOL;
+inline constexpr auto FAXMODE_NORTC = mwrap_libtiff_capture::value_FAXMODE_NORTC;
+inline constexpr auto FAXMODE_WORDALIGN = mwrap_libtiff_capture::value_FAXMODE_WORDALIGN;
+inline constexpr auto FAXPROFILE_C = mwrap_libtiff_capture::value_FAXPROFILE_C;
+inline constexpr auto FAXPROFILE_F = mwrap_libtiff_capture::value_FAXPROFILE_F;
+inline constexpr auto FAXPROFILE_J = mwrap_libtiff_capture::value_FAXPROFILE_J;
+inline constexpr auto FAXPROFILE_L = mwrap_libtiff_capture::value_FAXPROFILE_L;
+inline constexpr auto FAXPROFILE_M = mwrap_libtiff_capture::value_FAXPROFILE_M;
+inline constexpr auto FAXPROFILE_S = mwrap_libtiff_capture::value_FAXPROFILE_S;
+inline constexpr auto FIELD_CUSTOM = mwrap_libtiff_capture::value_FIELD_CUSTOM;
+inline constexpr auto FILETYPE_MASK = mwrap_libtiff_capture::value_FILETYPE_MASK;
+inline constexpr auto FILETYPE_PAGE = mwrap_libtiff_capture::value_FILETYPE_PAGE;
+inline constexpr auto FILETYPE_REDUCEDIMAGE = mwrap_libtiff_capture::value_FILETYPE_REDUCEDIMAGE;
+inline constexpr auto FILLORDER_LSB2MSB = mwrap_libtiff_capture::value_FILLORDER_LSB2MSB;
+inline constexpr auto FILLORDER_MSB2LSB = mwrap_libtiff_capture::value_FILLORDER_MSB2LSB;
+inline constexpr auto GPSTAG_ALTITUDE = mwrap_libtiff_capture::value_GPSTAG_ALTITUDE;
+inline constexpr auto GPSTAG_ALTITUDEREF = mwrap_libtiff_capture::value_GPSTAG_ALTITUDEREF;
+inline constexpr auto GPSTAG_AREAINFORMATION = mwrap_libtiff_capture::value_GPSTAG_AREAINFORMATION;
+inline constexpr auto GPSTAG_DATESTAMP = mwrap_libtiff_capture::value_GPSTAG_DATESTAMP;
+inline constexpr auto GPSTAG_DESTBEARING = mwrap_libtiff_capture::value_GPSTAG_DESTBEARING;
+inline constexpr auto GPSTAG_DESTBEARINGREF = mwrap_libtiff_capture::value_GPSTAG_DESTBEARINGREF;
+inline constexpr auto GPSTAG_DESTDISTANCE = mwrap_libtiff_capture::value_GPSTAG_DESTDISTANCE;
+inline constexpr auto GPSTAG_DESTDISTANCEREF = mwrap_libtiff_capture::value_GPSTAG_DESTDISTANCEREF;
+inline constexpr auto GPSTAG_DESTLATITUDE = mwrap_libtiff_capture::value_GPSTAG_DESTLATITUDE;
+inline constexpr auto GPSTAG_DESTLATITUDEREF = mwrap_libtiff_capture::value_GPSTAG_DESTLATITUDEREF;
+inline constexpr auto GPSTAG_DESTLONGITUDE = mwrap_libtiff_capture::value_GPSTAG_DESTLONGITUDE;
+inline constexpr auto GPSTAG_DESTLONGITUDEREF = mwrap_libtiff_capture::value_GPSTAG_DESTLONGITUDEREF;
+inline constexpr auto GPSTAG_DIFFERENTIAL = mwrap_libtiff_capture::value_GPSTAG_DIFFERENTIAL;
+inline constexpr auto GPSTAG_DOP = mwrap_libtiff_capture::value_GPSTAG_DOP;
+inline constexpr auto GPSTAG_GPSHPOSITIONINGERROR = mwrap_libtiff_capture::value_GPSTAG_GPSHPOSITIONINGERROR;
+inline constexpr auto GPSTAG_IMGDIRECTION = mwrap_libtiff_capture::value_GPSTAG_IMGDIRECTION;
+inline constexpr auto GPSTAG_IMGDIRECTIONREF = mwrap_libtiff_capture::value_GPSTAG_IMGDIRECTIONREF;
+inline constexpr auto GPSTAG_LATITUDE = mwrap_libtiff_capture::value_GPSTAG_LATITUDE;
+inline constexpr auto GPSTAG_LATITUDEREF = mwrap_libtiff_capture::value_GPSTAG_LATITUDEREF;
+inline constexpr auto GPSTAG_LONGITUDE = mwrap_libtiff_capture::value_GPSTAG_LONGITUDE;
+inline constexpr auto GPSTAG_LONGITUDEREF = mwrap_libtiff_capture::value_GPSTAG_LONGITUDEREF;
+inline constexpr auto GPSTAG_MAPDATUM = mwrap_libtiff_capture::value_GPSTAG_MAPDATUM;
+inline constexpr auto GPSTAG_MEASUREMODE = mwrap_libtiff_capture::value_GPSTAG_MEASUREMODE;
+inline constexpr auto GPSTAG_PROCESSINGMETHOD = mwrap_libtiff_capture::value_GPSTAG_PROCESSINGMETHOD;
+inline constexpr auto GPSTAG_SATELLITES = mwrap_libtiff_capture::value_GPSTAG_SATELLITES;
+inline constexpr auto GPSTAG_SPEED = mwrap_libtiff_capture::value_GPSTAG_SPEED;
+inline constexpr auto GPSTAG_SPEEDREF = mwrap_libtiff_capture::value_GPSTAG_SPEEDREF;
+inline constexpr auto GPSTAG_STATUS = mwrap_libtiff_capture::value_GPSTAG_STATUS;
+inline constexpr auto GPSTAG_TIMESTAMP = mwrap_libtiff_capture::value_GPSTAG_TIMESTAMP;
+inline constexpr auto GPSTAG_TRACK = mwrap_libtiff_capture::value_GPSTAG_TRACK;
+inline constexpr auto GPSTAG_TRACKREF = mwrap_libtiff_capture::value_GPSTAG_TRACKREF;
+inline constexpr auto GPSTAG_VERSIONID = mwrap_libtiff_capture::value_GPSTAG_VERSIONID;
+inline constexpr auto GRAYRESPONSEUNIT_100000S = mwrap_libtiff_capture::value_GRAYRESPONSEUNIT_100000S;
+inline constexpr auto GRAYRESPONSEUNIT_10000S = mwrap_libtiff_capture::value_GRAYRESPONSEUNIT_10000S;
+inline constexpr auto GRAYRESPONSEUNIT_1000S = mwrap_libtiff_capture::value_GRAYRESPONSEUNIT_1000S;
+inline constexpr auto GRAYRESPONSEUNIT_100S = mwrap_libtiff_capture::value_GRAYRESPONSEUNIT_100S;
+inline constexpr auto GRAYRESPONSEUNIT_10S = mwrap_libtiff_capture::value_GRAYRESPONSEUNIT_10S;
+inline constexpr auto GROUP3OPT_2DENCODING = mwrap_libtiff_capture::value_GROUP3OPT_2DENCODING;
+inline constexpr auto GROUP3OPT_FILLBITS = mwrap_libtiff_capture::value_GROUP3OPT_FILLBITS;
+inline constexpr auto GROUP3OPT_UNCOMPRESSED = mwrap_libtiff_capture::value_GROUP3OPT_UNCOMPRESSED;
+inline constexpr auto GROUP4OPT_UNCOMPRESSED = mwrap_libtiff_capture::value_GROUP4OPT_UNCOMPRESSED;
+inline constexpr auto HAVE_IEEEFP = mwrap_libtiff_capture::value_HAVE_IEEEFP;
+inline constexpr auto HOST_BIGENDIAN = mwrap_libtiff_capture::value_HOST_BIGENDIAN;
+inline constexpr auto HOST_FILLORDER = mwrap_libtiff_capture::value_HOST_FILLORDER;
+inline constexpr auto INKSET_CMYK = mwrap_libtiff_capture::value_INKSET_CMYK;
+inline constexpr auto INKSET_MULTIINK = mwrap_libtiff_capture::value_INKSET_MULTIINK;
+inline constexpr auto JPEGCOLORMODE_RAW = mwrap_libtiff_capture::value_JPEGCOLORMODE_RAW;
+inline constexpr auto JPEGCOLORMODE_RGB = mwrap_libtiff_capture::value_JPEGCOLORMODE_RGB;
+inline constexpr auto JPEGPROC_BASELINE = mwrap_libtiff_capture::value_JPEGPROC_BASELINE;
+inline constexpr auto JPEGPROC_LOSSLESS = mwrap_libtiff_capture::value_JPEGPROC_LOSSLESS;
+inline constexpr auto JPEGTABLESMODE_HUFF = mwrap_libtiff_capture::value_JPEGTABLESMODE_HUFF;
+inline constexpr auto JPEGTABLESMODE_QUANT = mwrap_libtiff_capture::value_JPEGTABLESMODE_QUANT;
+inline constexpr auto LERC_ADD_COMPRESSION_DEFLATE = mwrap_libtiff_capture::value_LERC_ADD_COMPRESSION_DEFLATE;
+inline constexpr auto LERC_ADD_COMPRESSION_NONE = mwrap_libtiff_capture::value_LERC_ADD_COMPRESSION_NONE;
+inline constexpr auto LERC_ADD_COMPRESSION_ZSTD = mwrap_libtiff_capture::value_LERC_ADD_COMPRESSION_ZSTD;
+inline constexpr auto LERC_VERSION_2_4 = mwrap_libtiff_capture::value_LERC_VERSION_2_4;
+inline constexpr auto LOGLUV_PUBLIC = mwrap_libtiff_capture::value_LOGLUV_PUBLIC;
+inline constexpr auto LOGLUV_SUPPORT = mwrap_libtiff_capture::value_LOGLUV_SUPPORT;
+inline constexpr auto LZW_SUPPORT = mwrap_libtiff_capture::value_LZW_SUPPORT;
+inline constexpr auto MDI_BIGENDIAN = mwrap_libtiff_capture::value_MDI_BIGENDIAN;
+inline constexpr auto MDI_LITTLEENDIAN = mwrap_libtiff_capture::value_MDI_LITTLEENDIAN;
+inline constexpr auto MDI_SUPPORT = mwrap_libtiff_capture::value_MDI_SUPPORT;
+inline constexpr auto NEXT_SUPPORT = mwrap_libtiff_capture::value_NEXT_SUPPORT;
+inline constexpr auto OFILETYPE_IMAGE = mwrap_libtiff_capture::value_OFILETYPE_IMAGE;
+inline constexpr auto OFILETYPE_PAGE = mwrap_libtiff_capture::value_OFILETYPE_PAGE;
+inline constexpr auto OFILETYPE_REDUCEDIMAGE = mwrap_libtiff_capture::value_OFILETYPE_REDUCEDIMAGE;
+inline constexpr auto ORIENTATION_BOTLEFT = mwrap_libtiff_capture::value_ORIENTATION_BOTLEFT;
+inline constexpr auto ORIENTATION_BOTRIGHT = mwrap_libtiff_capture::value_ORIENTATION_BOTRIGHT;
+inline constexpr auto ORIENTATION_LEFTBOT = mwrap_libtiff_capture::value_ORIENTATION_LEFTBOT;
+inline constexpr auto ORIENTATION_LEFTTOP = mwrap_libtiff_capture::value_ORIENTATION_LEFTTOP;
+inline constexpr auto ORIENTATION_RIGHTBOT = mwrap_libtiff_capture::value_ORIENTATION_RIGHTBOT;
+inline constexpr auto ORIENTATION_RIGHTTOP = mwrap_libtiff_capture::value_ORIENTATION_RIGHTTOP;
+inline constexpr auto ORIENTATION_TOPLEFT = mwrap_libtiff_capture::value_ORIENTATION_TOPLEFT;
+inline constexpr auto ORIENTATION_TOPRIGHT = mwrap_libtiff_capture::value_ORIENTATION_TOPRIGHT;
+inline constexpr auto PACKBITS_SUPPORT = mwrap_libtiff_capture::value_PACKBITS_SUPPORT;
+inline constexpr auto PERSAMPLE_MERGED = mwrap_libtiff_capture::value_PERSAMPLE_MERGED;
+inline constexpr auto PERSAMPLE_MULTI = mwrap_libtiff_capture::value_PERSAMPLE_MULTI;
+inline constexpr auto PHOTOMETRIC_CFA = mwrap_libtiff_capture::value_PHOTOMETRIC_CFA;
+inline constexpr auto PHOTOMETRIC_CIELAB = mwrap_libtiff_capture::value_PHOTOMETRIC_CIELAB;
+inline constexpr auto PHOTOMETRIC_ICCLAB = mwrap_libtiff_capture::value_PHOTOMETRIC_ICCLAB;
+inline constexpr auto PHOTOMETRIC_ITULAB = mwrap_libtiff_capture::value_PHOTOMETRIC_ITULAB;
+inline constexpr auto PHOTOMETRIC_LOGL = mwrap_libtiff_capture::value_PHOTOMETRIC_LOGL;
+inline constexpr auto PHOTOMETRIC_LOGLUV = mwrap_libtiff_capture::value_PHOTOMETRIC_LOGLUV;
+inline constexpr auto PHOTOMETRIC_MASK = mwrap_libtiff_capture::value_PHOTOMETRIC_MASK;
+inline constexpr auto PHOTOMETRIC_MINISBLACK = mwrap_libtiff_capture::value_PHOTOMETRIC_MINISBLACK;
+inline constexpr auto PHOTOMETRIC_MINISWHITE = mwrap_libtiff_capture::value_PHOTOMETRIC_MINISWHITE;
+inline constexpr auto PHOTOMETRIC_PALETTE = mwrap_libtiff_capture::value_PHOTOMETRIC_PALETTE;
+inline constexpr auto PHOTOMETRIC_RGB = mwrap_libtiff_capture::value_PHOTOMETRIC_RGB;
+inline constexpr auto PHOTOMETRIC_SEPARATED = mwrap_libtiff_capture::value_PHOTOMETRIC_SEPARATED;
+inline constexpr auto PHOTOMETRIC_YCBCR = mwrap_libtiff_capture::value_PHOTOMETRIC_YCBCR;
+inline constexpr auto PIXARLOGDATAFMT_11BITLOG = mwrap_libtiff_capture::value_PIXARLOGDATAFMT_11BITLOG;
+inline constexpr auto PIXARLOGDATAFMT_12BITPICIO = mwrap_libtiff_capture::value_PIXARLOGDATAFMT_12BITPICIO;
+inline constexpr auto PIXARLOGDATAFMT_16BIT = mwrap_libtiff_capture::value_PIXARLOGDATAFMT_16BIT;
+inline constexpr auto PIXARLOGDATAFMT_8BIT = mwrap_libtiff_capture::value_PIXARLOGDATAFMT_8BIT;
+inline constexpr auto PIXARLOGDATAFMT_8BITABGR = mwrap_libtiff_capture::value_PIXARLOGDATAFMT_8BITABGR;
+inline constexpr auto PIXARLOGDATAFMT_FLOAT = mwrap_libtiff_capture::value_PIXARLOGDATAFMT_FLOAT;
+inline constexpr auto PIXARLOG_SUPPORT = mwrap_libtiff_capture::value_PIXARLOG_SUPPORT;
+inline constexpr auto PLANARCONFIG_CONTIG = mwrap_libtiff_capture::value_PLANARCONFIG_CONTIG;
+inline constexpr auto PLANARCONFIG_SEPARATE = mwrap_libtiff_capture::value_PLANARCONFIG_SEPARATE;
+inline constexpr auto PREDICTOR_FLOATINGPOINT = mwrap_libtiff_capture::value_PREDICTOR_FLOATINGPOINT;
+inline constexpr auto PREDICTOR_HORIZONTAL = mwrap_libtiff_capture::value_PREDICTOR_HORIZONTAL;
+inline constexpr auto PREDICTOR_NONE = mwrap_libtiff_capture::value_PREDICTOR_NONE;
+inline constexpr auto PROFILETYPE_G3_FAX = mwrap_libtiff_capture::value_PROFILETYPE_G3_FAX;
+inline constexpr auto PROFILETYPE_UNSPECIFIED = mwrap_libtiff_capture::value_PROFILETYPE_UNSPECIFIED;
+inline constexpr auto RESUNIT_CENTIMETER = mwrap_libtiff_capture::value_RESUNIT_CENTIMETER;
+inline constexpr auto RESUNIT_INCH = mwrap_libtiff_capture::value_RESUNIT_INCH;
+inline constexpr auto RESUNIT_NONE = mwrap_libtiff_capture::value_RESUNIT_NONE;
+inline constexpr auto SAMPLEFORMAT_COMPLEXIEEEFP = mwrap_libtiff_capture::value_SAMPLEFORMAT_COMPLEXIEEEFP;
+inline constexpr auto SAMPLEFORMAT_COMPLEXINT = mwrap_libtiff_capture::value_SAMPLEFORMAT_COMPLEXINT;
+inline constexpr auto SAMPLEFORMAT_IEEEFP = mwrap_libtiff_capture::value_SAMPLEFORMAT_IEEEFP;
+inline constexpr auto SAMPLEFORMAT_INT = mwrap_libtiff_capture::value_SAMPLEFORMAT_INT;
+inline constexpr auto SAMPLEFORMAT_UINT = mwrap_libtiff_capture::value_SAMPLEFORMAT_UINT;
+inline constexpr auto SAMPLEFORMAT_VOID = mwrap_libtiff_capture::value_SAMPLEFORMAT_VOID;
+inline constexpr auto SGILOGDATAFMT_16BIT = mwrap_libtiff_capture::value_SGILOGDATAFMT_16BIT;
+inline constexpr auto SGILOGDATAFMT_8BIT = mwrap_libtiff_capture::value_SGILOGDATAFMT_8BIT;
+inline constexpr auto SGILOGDATAFMT_FLOAT = mwrap_libtiff_capture::value_SGILOGDATAFMT_FLOAT;
+inline constexpr auto SGILOGDATAFMT_RAW = mwrap_libtiff_capture::value_SGILOGDATAFMT_RAW;
+inline constexpr auto SGILOGENCODE_NODITHER = mwrap_libtiff_capture::value_SGILOGENCODE_NODITHER;
+inline constexpr auto SGILOGENCODE_RANDITHER = mwrap_libtiff_capture::value_SGILOGENCODE_RANDITHER;
+inline constexpr auto SUBIFD_SUPPORT = mwrap_libtiff_capture::value_SUBIFD_SUPPORT;
+inline constexpr auto THRESHHOLD_BILEVEL = mwrap_libtiff_capture::value_THRESHHOLD_BILEVEL;
+inline constexpr auto THRESHHOLD_ERRORDIFFUSE = mwrap_libtiff_capture::value_THRESHHOLD_ERRORDIFFUSE;
+inline constexpr auto THRESHHOLD_HALFTONE = mwrap_libtiff_capture::value_THRESHHOLD_HALFTONE;
+inline constexpr auto THUNDER_SUPPORT = mwrap_libtiff_capture::value_THUNDER_SUPPORT;
+inline constexpr auto TIFFLIB_MAJOR_VERSION = mwrap_libtiff_capture::value_TIFFLIB_MAJOR_VERSION;
+inline constexpr auto TIFFLIB_MICRO_VERSION = mwrap_libtiff_capture::value_TIFFLIB_MICRO_VERSION;
+inline constexpr auto TIFFLIB_MINOR_VERSION = mwrap_libtiff_capture::value_TIFFLIB_MINOR_VERSION;
+inline constexpr auto TIFFLIB_VERSION = mwrap_libtiff_capture::value_TIFFLIB_VERSION;
+inline constexpr auto TIFFLIB_VERSION_STR = mwrap_libtiff_capture::value_TIFFLIB_VERSION_STR;
+inline constexpr auto TIFFLIB_VERSION_STR_MAJ_MIN_MIC = mwrap_libtiff_capture::value_TIFFLIB_VERSION_STR_MAJ_MIN_MIC;
+inline constexpr auto TIFFPRINT_COLORMAP = mwrap_libtiff_capture::value_TIFFPRINT_COLORMAP;
+inline constexpr auto TIFFPRINT_CURVES = mwrap_libtiff_capture::value_TIFFPRINT_CURVES;
+inline constexpr auto TIFFPRINT_JPEGACTABLES = mwrap_libtiff_capture::value_TIFFPRINT_JPEGACTABLES;
+inline constexpr auto TIFFPRINT_JPEGDCTABLES = mwrap_libtiff_capture::value_TIFFPRINT_JPEGDCTABLES;
+inline constexpr auto TIFFPRINT_JPEGQTABLES = mwrap_libtiff_capture::value_TIFFPRINT_JPEGQTABLES;
+inline constexpr auto TIFFPRINT_NONE = mwrap_libtiff_capture::value_TIFFPRINT_NONE;
+inline constexpr auto TIFFPRINT_STRIPS = mwrap_libtiff_capture::value_TIFFPRINT_STRIPS;
+inline constexpr auto TIFFTAG_ACTIVEAREA = mwrap_libtiff_capture::value_TIFFTAG_ACTIVEAREA;
+inline constexpr auto TIFFTAG_ALIAS_LAYER_METADATA = mwrap_libtiff_capture::value_TIFFTAG_ALIAS_LAYER_METADATA;
+inline constexpr auto TIFFTAG_ANALOGBALANCE = mwrap_libtiff_capture::value_TIFFTAG_ANALOGBALANCE;
+inline constexpr auto TIFFTAG_ANTIALIASSTRENGTH = mwrap_libtiff_capture::value_TIFFTAG_ANTIALIASSTRENGTH;
+inline constexpr auto TIFFTAG_ARTIST = mwrap_libtiff_capture::value_TIFFTAG_ARTIST;
+inline constexpr auto TIFFTAG_ASSHOTICCPROFILE = mwrap_libtiff_capture::value_TIFFTAG_ASSHOTICCPROFILE;
+inline constexpr auto TIFFTAG_ASSHOTNEUTRAL = mwrap_libtiff_capture::value_TIFFTAG_ASSHOTNEUTRAL;
+inline constexpr auto TIFFTAG_ASSHOTPREPROFILEMATRIX = mwrap_libtiff_capture::value_TIFFTAG_ASSHOTPREPROFILEMATRIX;
+inline constexpr auto TIFFTAG_ASSHOTPROFILENAME = mwrap_libtiff_capture::value_TIFFTAG_ASSHOTPROFILENAME;
+inline constexpr auto TIFFTAG_ASSHOTWHITEXY = mwrap_libtiff_capture::value_TIFFTAG_ASSHOTWHITEXY;
+inline constexpr auto TIFFTAG_BADFAXLINES = mwrap_libtiff_capture::value_TIFFTAG_BADFAXLINES;
+inline constexpr auto TIFFTAG_BASELINEEXPOSURE = mwrap_libtiff_capture::value_TIFFTAG_BASELINEEXPOSURE;
+inline constexpr auto TIFFTAG_BASELINEEXPOSUREOFFSET = mwrap_libtiff_capture::value_TIFFTAG_BASELINEEXPOSUREOFFSET;
+inline constexpr auto TIFFTAG_BASELINENOISE = mwrap_libtiff_capture::value_TIFFTAG_BASELINENOISE;
+inline constexpr auto TIFFTAG_BASELINESHARPNESS = mwrap_libtiff_capture::value_TIFFTAG_BASELINESHARPNESS;
+inline constexpr auto TIFFTAG_BATTERYLEVEL = mwrap_libtiff_capture::value_TIFFTAG_BATTERYLEVEL;
+inline constexpr auto TIFFTAG_BAYERGREENSPLIT = mwrap_libtiff_capture::value_TIFFTAG_BAYERGREENSPLIT;
+inline constexpr auto TIFFTAG_BESTQUALITYSCALE = mwrap_libtiff_capture::value_TIFFTAG_BESTQUALITYSCALE;
+inline constexpr auto TIFFTAG_BITSPERSAMPLE = mwrap_libtiff_capture::value_TIFFTAG_BITSPERSAMPLE;
+inline constexpr auto TIFFTAG_BLACKLEVEL = mwrap_libtiff_capture::value_TIFFTAG_BLACKLEVEL;
+inline constexpr auto TIFFTAG_BLACKLEVELDELTAH = mwrap_libtiff_capture::value_TIFFTAG_BLACKLEVELDELTAH;
+inline constexpr auto TIFFTAG_BLACKLEVELDELTAV = mwrap_libtiff_capture::value_TIFFTAG_BLACKLEVELDELTAV;
+inline constexpr auto TIFFTAG_BLACKLEVELREPEATDIM = mwrap_libtiff_capture::value_TIFFTAG_BLACKLEVELREPEATDIM;
+inline constexpr auto TIFFTAG_CALIBRATIONILLUMINANT1 = mwrap_libtiff_capture::value_TIFFTAG_CALIBRATIONILLUMINANT1;
+inline constexpr auto TIFFTAG_CALIBRATIONILLUMINANT2 = mwrap_libtiff_capture::value_TIFFTAG_CALIBRATIONILLUMINANT2;
+inline constexpr auto TIFFTAG_CALIBRATIONILLUMINANT3 = mwrap_libtiff_capture::value_TIFFTAG_CALIBRATIONILLUMINANT3;
+inline constexpr auto TIFFTAG_CAMERACALIBRATION1 = mwrap_libtiff_capture::value_TIFFTAG_CAMERACALIBRATION1;
+inline constexpr auto TIFFTAG_CAMERACALIBRATION2 = mwrap_libtiff_capture::value_TIFFTAG_CAMERACALIBRATION2;
+inline constexpr auto TIFFTAG_CAMERACALIBRATION3 = mwrap_libtiff_capture::value_TIFFTAG_CAMERACALIBRATION3;
+inline constexpr auto TIFFTAG_CAMERACALIBRATIONSIGNATURE = mwrap_libtiff_capture::value_TIFFTAG_CAMERACALIBRATIONSIGNATURE;
+inline constexpr auto TIFFTAG_CAMERASERIALNUMBER = mwrap_libtiff_capture::value_TIFFTAG_CAMERASERIALNUMBER;
+inline constexpr auto TIFFTAG_CELLLENGTH = mwrap_libtiff_capture::value_TIFFTAG_CELLLENGTH;
+inline constexpr auto TIFFTAG_CELLWIDTH = mwrap_libtiff_capture::value_TIFFTAG_CELLWIDTH;
+inline constexpr auto TIFFTAG_CFALAYOUT = mwrap_libtiff_capture::value_TIFFTAG_CFALAYOUT;
+inline constexpr auto TIFFTAG_CFAPATTERN = mwrap_libtiff_capture::value_TIFFTAG_CFAPATTERN;
+inline constexpr auto TIFFTAG_CFAPLANECOLOR = mwrap_libtiff_capture::value_TIFFTAG_CFAPLANECOLOR;
+inline constexpr auto TIFFTAG_CFAREPEATPATTERNDIM = mwrap_libtiff_capture::value_TIFFTAG_CFAREPEATPATTERNDIM;
+inline constexpr auto TIFFTAG_CHROMABLURRADIUS = mwrap_libtiff_capture::value_TIFFTAG_CHROMABLURRADIUS;
+inline constexpr auto TIFFTAG_CLEANFAXDATA = mwrap_libtiff_capture::value_TIFFTAG_CLEANFAXDATA;
+inline constexpr auto TIFFTAG_CLIPPATH = mwrap_libtiff_capture::value_TIFFTAG_CLIPPATH;
+inline constexpr auto TIFFTAG_CODINGMETHODS = mwrap_libtiff_capture::value_TIFFTAG_CODINGMETHODS;
+inline constexpr auto TIFFTAG_COLORIMETRICREFERENCE = mwrap_libtiff_capture::value_TIFFTAG_COLORIMETRICREFERENCE;
+inline constexpr auto TIFFTAG_COLORMAP = mwrap_libtiff_capture::value_TIFFTAG_COLORMAP;
+inline constexpr auto TIFFTAG_COLORMATRIX1 = mwrap_libtiff_capture::value_TIFFTAG_COLORMATRIX1;
+inline constexpr auto TIFFTAG_COLORMATRIX2 = mwrap_libtiff_capture::value_TIFFTAG_COLORMATRIX2;
+inline constexpr auto TIFFTAG_COLORMATRIX3 = mwrap_libtiff_capture::value_TIFFTAG_COLORMATRIX3;
+inline constexpr auto TIFFTAG_COLORRESPONSEUNIT = mwrap_libtiff_capture::value_TIFFTAG_COLORRESPONSEUNIT;
+inline constexpr auto TIFFTAG_COMPRESSION = mwrap_libtiff_capture::value_TIFFTAG_COMPRESSION;
+inline constexpr auto TIFFTAG_CONSECUTIVEBADFAXLINES = mwrap_libtiff_capture::value_TIFFTAG_CONSECUTIVEBADFAXLINES;
+inline constexpr auto TIFFTAG_COPYRIGHT = mwrap_libtiff_capture::value_TIFFTAG_COPYRIGHT;
+inline constexpr auto TIFFTAG_CURRENTICCPROFILE = mwrap_libtiff_capture::value_TIFFTAG_CURRENTICCPROFILE;
+inline constexpr auto TIFFTAG_CURRENTPREPROFILEMATRIX = mwrap_libtiff_capture::value_TIFFTAG_CURRENTPREPROFILEMATRIX;
+inline constexpr auto TIFFTAG_DATATYPE = mwrap_libtiff_capture::value_TIFFTAG_DATATYPE;
+inline constexpr auto TIFFTAG_DATETIME = mwrap_libtiff_capture::value_TIFFTAG_DATETIME;
+inline constexpr auto TIFFTAG_DCSBALANCEARRAY = mwrap_libtiff_capture::value_TIFFTAG_DCSBALANCEARRAY;
+inline constexpr auto TIFFTAG_DCSCALIBRATIONFD = mwrap_libtiff_capture::value_TIFFTAG_DCSCALIBRATIONFD;
+inline constexpr auto TIFFTAG_DCSCLIPRECTANGLE = mwrap_libtiff_capture::value_TIFFTAG_DCSCLIPRECTANGLE;
+inline constexpr auto TIFFTAG_DCSCORRECTMATRIX = mwrap_libtiff_capture::value_TIFFTAG_DCSCORRECTMATRIX;
+inline constexpr auto TIFFTAG_DCSGAMMA = mwrap_libtiff_capture::value_TIFFTAG_DCSGAMMA;
+inline constexpr auto TIFFTAG_DCSHUESHIFTVALUES = mwrap_libtiff_capture::value_TIFFTAG_DCSHUESHIFTVALUES;
+inline constexpr auto TIFFTAG_DCSIMAGERTYPE = mwrap_libtiff_capture::value_TIFFTAG_DCSIMAGERTYPE;
+inline constexpr auto TIFFTAG_DCSINTERPMODE = mwrap_libtiff_capture::value_TIFFTAG_DCSINTERPMODE;
+inline constexpr auto TIFFTAG_DCSTOESHOULDERPTS = mwrap_libtiff_capture::value_TIFFTAG_DCSTOESHOULDERPTS;
+inline constexpr auto TIFFTAG_DECODE = mwrap_libtiff_capture::value_TIFFTAG_DECODE;
+inline constexpr auto TIFFTAG_DEFAULTBLACKRENDER = mwrap_libtiff_capture::value_TIFFTAG_DEFAULTBLACKRENDER;
+inline constexpr auto TIFFTAG_DEFAULTCROPORIGIN = mwrap_libtiff_capture::value_TIFFTAG_DEFAULTCROPORIGIN;
+inline constexpr auto TIFFTAG_DEFAULTCROPSIZE = mwrap_libtiff_capture::value_TIFFTAG_DEFAULTCROPSIZE;
+inline constexpr auto TIFFTAG_DEFAULTSCALE = mwrap_libtiff_capture::value_TIFFTAG_DEFAULTSCALE;
+inline constexpr auto TIFFTAG_DEFAULTUSERCROP = mwrap_libtiff_capture::value_TIFFTAG_DEFAULTUSERCROP;
+inline constexpr auto TIFFTAG_DEFLATE_SUBCODEC = mwrap_libtiff_capture::value_TIFFTAG_DEFLATE_SUBCODEC;
+inline constexpr auto TIFFTAG_DEPTHFAR = mwrap_libtiff_capture::value_TIFFTAG_DEPTHFAR;
+inline constexpr auto TIFFTAG_DEPTHFORMAT = mwrap_libtiff_capture::value_TIFFTAG_DEPTHFORMAT;
+inline constexpr auto TIFFTAG_DEPTHMEASURETYPE = mwrap_libtiff_capture::value_TIFFTAG_DEPTHMEASURETYPE;
+inline constexpr auto TIFFTAG_DEPTHNEAR = mwrap_libtiff_capture::value_TIFFTAG_DEPTHNEAR;
+inline constexpr auto TIFFTAG_DEPTHUNITS = mwrap_libtiff_capture::value_TIFFTAG_DEPTHUNITS;
+inline constexpr auto TIFFTAG_DNGBACKWARDVERSION = mwrap_libtiff_capture::value_TIFFTAG_DNGBACKWARDVERSION;
+inline constexpr auto TIFFTAG_DNGPRIVATEDATA = mwrap_libtiff_capture::value_TIFFTAG_DNGPRIVATEDATA;
+inline constexpr auto TIFFTAG_DNGVERSION = mwrap_libtiff_capture::value_TIFFTAG_DNGVERSION;
+inline constexpr auto TIFFTAG_DOCUMENTNAME = mwrap_libtiff_capture::value_TIFFTAG_DOCUMENTNAME;
+inline constexpr auto TIFFTAG_DOTRANGE = mwrap_libtiff_capture::value_TIFFTAG_DOTRANGE;
+inline constexpr auto TIFFTAG_ENHANCEPARAMS = mwrap_libtiff_capture::value_TIFFTAG_ENHANCEPARAMS;
+inline constexpr auto TIFFTAG_EP_APERTUREVALUE = mwrap_libtiff_capture::value_TIFFTAG_EP_APERTUREVALUE;
+inline constexpr auto TIFFTAG_EP_BATTERYLEVEL = mwrap_libtiff_capture::value_TIFFTAG_EP_BATTERYLEVEL;
+inline constexpr auto TIFFTAG_EP_BRIGHTNESSVALUE = mwrap_libtiff_capture::value_TIFFTAG_EP_BRIGHTNESSVALUE;
+inline constexpr auto TIFFTAG_EP_CFAPATTERN = mwrap_libtiff_capture::value_TIFFTAG_EP_CFAPATTERN;
+inline constexpr auto TIFFTAG_EP_CFAREPEATPATTERNDIM = mwrap_libtiff_capture::value_TIFFTAG_EP_CFAREPEATPATTERNDIM;
+inline constexpr auto TIFFTAG_EP_COMPRESSEDBITSPERPIXEL = mwrap_libtiff_capture::value_TIFFTAG_EP_COMPRESSEDBITSPERPIXEL;
+inline constexpr auto TIFFTAG_EP_DATETIMEORIGINAL = mwrap_libtiff_capture::value_TIFFTAG_EP_DATETIMEORIGINAL;
+inline constexpr auto TIFFTAG_EP_EXPOSUREBIASVALUE = mwrap_libtiff_capture::value_TIFFTAG_EP_EXPOSUREBIASVALUE;
+inline constexpr auto TIFFTAG_EP_EXPOSUREINDEX = mwrap_libtiff_capture::value_TIFFTAG_EP_EXPOSUREINDEX;
+inline constexpr auto TIFFTAG_EP_EXPOSUREPROGRAM = mwrap_libtiff_capture::value_TIFFTAG_EP_EXPOSUREPROGRAM;
+inline constexpr auto TIFFTAG_EP_EXPOSURETIME = mwrap_libtiff_capture::value_TIFFTAG_EP_EXPOSURETIME;
+inline constexpr auto TIFFTAG_EP_FLASH = mwrap_libtiff_capture::value_TIFFTAG_EP_FLASH;
+inline constexpr auto TIFFTAG_EP_FLASHENERGY = mwrap_libtiff_capture::value_TIFFTAG_EP_FLASHENERGY;
+inline constexpr auto TIFFTAG_EP_FNUMBER = mwrap_libtiff_capture::value_TIFFTAG_EP_FNUMBER;
+inline constexpr auto TIFFTAG_EP_FOCALLENGTH = mwrap_libtiff_capture::value_TIFFTAG_EP_FOCALLENGTH;
+inline constexpr auto TIFFTAG_EP_FOCALPLANERESOLUTIONUNIT = mwrap_libtiff_capture::value_TIFFTAG_EP_FOCALPLANERESOLUTIONUNIT;
+inline constexpr auto TIFFTAG_EP_FOCALPLANEXRESOLUTION = mwrap_libtiff_capture::value_TIFFTAG_EP_FOCALPLANEXRESOLUTION;
+inline constexpr auto TIFFTAG_EP_FOCALPLANEYRESOLUTION = mwrap_libtiff_capture::value_TIFFTAG_EP_FOCALPLANEYRESOLUTION;
+inline constexpr auto TIFFTAG_EP_IMAGEHISTORY = mwrap_libtiff_capture::value_TIFFTAG_EP_IMAGEHISTORY;
+inline constexpr auto TIFFTAG_EP_IMAGENUMBER = mwrap_libtiff_capture::value_TIFFTAG_EP_IMAGENUMBER;
+inline constexpr auto TIFFTAG_EP_INTERLACE = mwrap_libtiff_capture::value_TIFFTAG_EP_INTERLACE;
+inline constexpr auto TIFFTAG_EP_IPTC_NAA = mwrap_libtiff_capture::value_TIFFTAG_EP_IPTC_NAA;
+inline constexpr auto TIFFTAG_EP_ISOSPEEDRATINGS = mwrap_libtiff_capture::value_TIFFTAG_EP_ISOSPEEDRATINGS;
+inline constexpr auto TIFFTAG_EP_LIGHTSOURCE = mwrap_libtiff_capture::value_TIFFTAG_EP_LIGHTSOURCE;
+inline constexpr auto TIFFTAG_EP_MAXAPERTUREVALUE = mwrap_libtiff_capture::value_TIFFTAG_EP_MAXAPERTUREVALUE;
+inline constexpr auto TIFFTAG_EP_METERINGMODE = mwrap_libtiff_capture::value_TIFFTAG_EP_METERINGMODE;
+inline constexpr auto TIFFTAG_EP_NOISE = mwrap_libtiff_capture::value_TIFFTAG_EP_NOISE;
+inline constexpr auto TIFFTAG_EP_OECF = mwrap_libtiff_capture::value_TIFFTAG_EP_OECF;
+inline constexpr auto TIFFTAG_EP_SECURITYCLASSIFICATION = mwrap_libtiff_capture::value_TIFFTAG_EP_SECURITYCLASSIFICATION;
+inline constexpr auto TIFFTAG_EP_SELFTIMERMODE = mwrap_libtiff_capture::value_TIFFTAG_EP_SELFTIMERMODE;
+inline constexpr auto TIFFTAG_EP_SENSINGMETHOD = mwrap_libtiff_capture::value_TIFFTAG_EP_SENSINGMETHOD;
+inline constexpr auto TIFFTAG_EP_SHUTTERSPEEDVALUE = mwrap_libtiff_capture::value_TIFFTAG_EP_SHUTTERSPEEDVALUE;
+inline constexpr auto TIFFTAG_EP_SPATIALFREQUENCYRESPONSE = mwrap_libtiff_capture::value_TIFFTAG_EP_SPATIALFREQUENCYRESPONSE;
+inline constexpr auto TIFFTAG_EP_SPECTRALSENSITIVITY = mwrap_libtiff_capture::value_TIFFTAG_EP_SPECTRALSENSITIVITY;
+inline constexpr auto TIFFTAG_EP_STANDARDID = mwrap_libtiff_capture::value_TIFFTAG_EP_STANDARDID;
+inline constexpr auto TIFFTAG_EP_SUBJECTDISTANCE = mwrap_libtiff_capture::value_TIFFTAG_EP_SUBJECTDISTANCE;
+inline constexpr auto TIFFTAG_EP_SUBJECTLOCATION = mwrap_libtiff_capture::value_TIFFTAG_EP_SUBJECTLOCATION;
+inline constexpr auto TIFFTAG_EP_TIMEZONEOFFSET = mwrap_libtiff_capture::value_TIFFTAG_EP_TIMEZONEOFFSET;
+inline constexpr auto TIFFTAG_EXIFIFD = mwrap_libtiff_capture::value_TIFFTAG_EXIFIFD;
+inline constexpr auto TIFFTAG_EXTRACAMERAPROFILES = mwrap_libtiff_capture::value_TIFFTAG_EXTRACAMERAPROFILES;
+inline constexpr auto TIFFTAG_EXTRASAMPLES = mwrap_libtiff_capture::value_TIFFTAG_EXTRASAMPLES;
+inline constexpr auto TIFFTAG_FAXDCS = mwrap_libtiff_capture::value_TIFFTAG_FAXDCS;
+inline constexpr auto TIFFTAG_FAXFILLFUNC = mwrap_libtiff_capture::value_TIFFTAG_FAXFILLFUNC;
+inline constexpr auto TIFFTAG_FAXMODE = mwrap_libtiff_capture::value_TIFFTAG_FAXMODE;
+inline constexpr auto TIFFTAG_FAXPROFILE = mwrap_libtiff_capture::value_TIFFTAG_FAXPROFILE;
+inline constexpr auto TIFFTAG_FAXRECVPARAMS = mwrap_libtiff_capture::value_TIFFTAG_FAXRECVPARAMS;
+inline constexpr auto TIFFTAG_FAXRECVTIME = mwrap_libtiff_capture::value_TIFFTAG_FAXRECVTIME;
+inline constexpr auto TIFFTAG_FAXSUBADDRESS = mwrap_libtiff_capture::value_TIFFTAG_FAXSUBADDRESS;
+inline constexpr auto TIFFTAG_FEDEX_EDR = mwrap_libtiff_capture::value_TIFFTAG_FEDEX_EDR;
+inline constexpr auto TIFFTAG_FILLORDER = mwrap_libtiff_capture::value_TIFFTAG_FILLORDER;
+inline constexpr auto TIFFTAG_FORWARDMATRIX1 = mwrap_libtiff_capture::value_TIFFTAG_FORWARDMATRIX1;
+inline constexpr auto TIFFTAG_FORWARDMATRIX2 = mwrap_libtiff_capture::value_TIFFTAG_FORWARDMATRIX2;
+inline constexpr auto TIFFTAG_FORWARDMATRIX3 = mwrap_libtiff_capture::value_TIFFTAG_FORWARDMATRIX3;
+inline constexpr auto TIFFTAG_FRAMECOUNT = mwrap_libtiff_capture::value_TIFFTAG_FRAMECOUNT;
+inline constexpr auto TIFFTAG_FREEBYTECOUNTS = mwrap_libtiff_capture::value_TIFFTAG_FREEBYTECOUNTS;
+inline constexpr auto TIFFTAG_FREEOFFSETS = mwrap_libtiff_capture::value_TIFFTAG_FREEOFFSETS;
+inline constexpr auto TIFFTAG_GDAL_METADATA = mwrap_libtiff_capture::value_TIFFTAG_GDAL_METADATA;
+inline constexpr auto TIFFTAG_GDAL_NODATA = mwrap_libtiff_capture::value_TIFFTAG_GDAL_NODATA;
+inline constexpr auto TIFFTAG_GEO_METADATA = mwrap_libtiff_capture::value_TIFFTAG_GEO_METADATA;
+inline constexpr auto TIFFTAG_GLOBALPARAMETERSIFD = mwrap_libtiff_capture::value_TIFFTAG_GLOBALPARAMETERSIFD;
+inline constexpr auto TIFFTAG_GPSIFD = mwrap_libtiff_capture::value_TIFFTAG_GPSIFD;
+inline constexpr auto TIFFTAG_GRAYRESPONSECURVE = mwrap_libtiff_capture::value_TIFFTAG_GRAYRESPONSECURVE;
+inline constexpr auto TIFFTAG_GRAYRESPONSEUNIT = mwrap_libtiff_capture::value_TIFFTAG_GRAYRESPONSEUNIT;
+inline constexpr auto TIFFTAG_GROUP3OPTIONS = mwrap_libtiff_capture::value_TIFFTAG_GROUP3OPTIONS;
+inline constexpr auto TIFFTAG_GROUP4OPTIONS = mwrap_libtiff_capture::value_TIFFTAG_GROUP4OPTIONS;
+inline constexpr auto TIFFTAG_HALFTONEHINTS = mwrap_libtiff_capture::value_TIFFTAG_HALFTONEHINTS;
+inline constexpr auto TIFFTAG_HOSTCOMPUTER = mwrap_libtiff_capture::value_TIFFTAG_HOSTCOMPUTER;
+inline constexpr auto TIFFTAG_ICCPROFILE = mwrap_libtiff_capture::value_TIFFTAG_ICCPROFILE;
+inline constexpr auto TIFFTAG_ILLUMINANTDATA1 = mwrap_libtiff_capture::value_TIFFTAG_ILLUMINANTDATA1;
+inline constexpr auto TIFFTAG_ILLUMINANTDATA2 = mwrap_libtiff_capture::value_TIFFTAG_ILLUMINANTDATA2;
+inline constexpr auto TIFFTAG_ILLUMINANTDATA3 = mwrap_libtiff_capture::value_TIFFTAG_ILLUMINANTDATA3;
+inline constexpr auto TIFFTAG_IMAGEBASECOLOR = mwrap_libtiff_capture::value_TIFFTAG_IMAGEBASECOLOR;
+inline constexpr auto TIFFTAG_IMAGEDEPTH = mwrap_libtiff_capture::value_TIFFTAG_IMAGEDEPTH;
+inline constexpr auto TIFFTAG_IMAGEDESCRIPTION = mwrap_libtiff_capture::value_TIFFTAG_IMAGEDESCRIPTION;
+inline constexpr auto TIFFTAG_IMAGELAYER = mwrap_libtiff_capture::value_TIFFTAG_IMAGELAYER;
+inline constexpr auto TIFFTAG_IMAGELENGTH = mwrap_libtiff_capture::value_TIFFTAG_IMAGELENGTH;
+inline constexpr auto TIFFTAG_IMAGESOURCEDATA = mwrap_libtiff_capture::value_TIFFTAG_IMAGESOURCEDATA;
+inline constexpr auto TIFFTAG_IMAGEWIDTH = mwrap_libtiff_capture::value_TIFFTAG_IMAGEWIDTH;
+inline constexpr auto TIFFTAG_INDEXED = mwrap_libtiff_capture::value_TIFFTAG_INDEXED;
+inline constexpr auto TIFFTAG_INGR_FLAG_REGISTERS = mwrap_libtiff_capture::value_TIFFTAG_INGR_FLAG_REGISTERS;
+inline constexpr auto TIFFTAG_INGR_PACKET_DATA_TAG = mwrap_libtiff_capture::value_TIFFTAG_INGR_PACKET_DATA_TAG;
+inline constexpr auto TIFFTAG_INKNAMES = mwrap_libtiff_capture::value_TIFFTAG_INKNAMES;
+inline constexpr auto TIFFTAG_INKSET = mwrap_libtiff_capture::value_TIFFTAG_INKSET;
+inline constexpr auto TIFFTAG_INTEROPERABILITYIFD = mwrap_libtiff_capture::value_TIFFTAG_INTEROPERABILITYIFD;
+inline constexpr auto TIFFTAG_IRASB_TRANSORMATION_MATRIX = mwrap_libtiff_capture::value_TIFFTAG_IRASB_TRANSORMATION_MATRIX;
+inline constexpr auto TIFFTAG_IT8BITSPEREXTENDEDRUNLENGTH = mwrap_libtiff_capture::value_TIFFTAG_IT8BITSPEREXTENDEDRUNLENGTH;
+inline constexpr auto TIFFTAG_IT8BITSPERRUNLENGTH = mwrap_libtiff_capture::value_TIFFTAG_IT8BITSPERRUNLENGTH;
+inline constexpr auto TIFFTAG_IT8BKGCOLORINDICATOR = mwrap_libtiff_capture::value_TIFFTAG_IT8BKGCOLORINDICATOR;
+inline constexpr auto TIFFTAG_IT8BKGCOLORVALUE = mwrap_libtiff_capture::value_TIFFTAG_IT8BKGCOLORVALUE;
+inline constexpr auto TIFFTAG_IT8CMYKEQUIVALENT = mwrap_libtiff_capture::value_TIFFTAG_IT8CMYKEQUIVALENT;
+inline constexpr auto TIFFTAG_IT8COLORCHARACTERIZATION = mwrap_libtiff_capture::value_TIFFTAG_IT8COLORCHARACTERIZATION;
+inline constexpr auto TIFFTAG_IT8COLORSEQUENCE = mwrap_libtiff_capture::value_TIFFTAG_IT8COLORSEQUENCE;
+inline constexpr auto TIFFTAG_IT8COLORTABLE = mwrap_libtiff_capture::value_TIFFTAG_IT8COLORTABLE;
+inline constexpr auto TIFFTAG_IT8HCUSAGE = mwrap_libtiff_capture::value_TIFFTAG_IT8HCUSAGE;
+inline constexpr auto TIFFTAG_IT8HEADER = mwrap_libtiff_capture::value_TIFFTAG_IT8HEADER;
+inline constexpr auto TIFFTAG_IT8IMAGECOLORINDICATOR = mwrap_libtiff_capture::value_TIFFTAG_IT8IMAGECOLORINDICATOR;
+inline constexpr auto TIFFTAG_IT8IMAGECOLORVALUE = mwrap_libtiff_capture::value_TIFFTAG_IT8IMAGECOLORVALUE;
+inline constexpr auto TIFFTAG_IT8PIXELINTENSITYRANGE = mwrap_libtiff_capture::value_TIFFTAG_IT8PIXELINTENSITYRANGE;
+inline constexpr auto TIFFTAG_IT8RASTERPADDING = mwrap_libtiff_capture::value_TIFFTAG_IT8RASTERPADDING;
+inline constexpr auto TIFFTAG_IT8SITE = mwrap_libtiff_capture::value_TIFFTAG_IT8SITE;
+inline constexpr auto TIFFTAG_IT8TRANSPARENCYINDICATOR = mwrap_libtiff_capture::value_TIFFTAG_IT8TRANSPARENCYINDICATOR;
+inline constexpr auto TIFFTAG_IT8TRAPINDICATOR = mwrap_libtiff_capture::value_TIFFTAG_IT8TRAPINDICATOR;
+inline constexpr auto TIFFTAG_JBIGOPTIONS = mwrap_libtiff_capture::value_TIFFTAG_JBIGOPTIONS;
+inline constexpr auto TIFFTAG_JPEGACTABLES = mwrap_libtiff_capture::value_TIFFTAG_JPEGACTABLES;
+inline constexpr auto TIFFTAG_JPEGCOLORMODE = mwrap_libtiff_capture::value_TIFFTAG_JPEGCOLORMODE;
+inline constexpr auto TIFFTAG_JPEGDCTABLES = mwrap_libtiff_capture::value_TIFFTAG_JPEGDCTABLES;
+inline constexpr auto TIFFTAG_JPEGIFBYTECOUNT = mwrap_libtiff_capture::value_TIFFTAG_JPEGIFBYTECOUNT;
+inline constexpr auto TIFFTAG_JPEGIFOFFSET = mwrap_libtiff_capture::value_TIFFTAG_JPEGIFOFFSET;
+inline constexpr auto TIFFTAG_JPEGLOSSLESSPREDICTORS = mwrap_libtiff_capture::value_TIFFTAG_JPEGLOSSLESSPREDICTORS;
+inline constexpr auto TIFFTAG_JPEGPOINTTRANSFORM = mwrap_libtiff_capture::value_TIFFTAG_JPEGPOINTTRANSFORM;
+inline constexpr auto TIFFTAG_JPEGPROC = mwrap_libtiff_capture::value_TIFFTAG_JPEGPROC;
+inline constexpr auto TIFFTAG_JPEGQTABLES = mwrap_libtiff_capture::value_TIFFTAG_JPEGQTABLES;
+inline constexpr auto TIFFTAG_JPEGQUALITY = mwrap_libtiff_capture::value_TIFFTAG_JPEGQUALITY;
+inline constexpr auto TIFFTAG_JPEGRESTARTINTERVAL = mwrap_libtiff_capture::value_TIFFTAG_JPEGRESTARTINTERVAL;
+inline constexpr auto TIFFTAG_JPEGTABLES = mwrap_libtiff_capture::value_TIFFTAG_JPEGTABLES;
+inline constexpr auto TIFFTAG_JPEGTABLESMODE = mwrap_libtiff_capture::value_TIFFTAG_JPEGTABLESMODE;
+inline constexpr auto TIFFTAG_LENSINFO = mwrap_libtiff_capture::value_TIFFTAG_LENSINFO;
+inline constexpr auto TIFFTAG_LERC_ADD_COMPRESSION = mwrap_libtiff_capture::value_TIFFTAG_LERC_ADD_COMPRESSION;
+inline constexpr auto TIFFTAG_LERC_MAXZERROR = mwrap_libtiff_capture::value_TIFFTAG_LERC_MAXZERROR;
+inline constexpr auto TIFFTAG_LERC_PARAMETERS = mwrap_libtiff_capture::value_TIFFTAG_LERC_PARAMETERS;
+inline constexpr auto TIFFTAG_LERC_VERSION = mwrap_libtiff_capture::value_TIFFTAG_LERC_VERSION;
+inline constexpr auto TIFFTAG_LINEARIZATIONTABLE = mwrap_libtiff_capture::value_TIFFTAG_LINEARIZATIONTABLE;
+inline constexpr auto TIFFTAG_LINEARRESPONSELIMIT = mwrap_libtiff_capture::value_TIFFTAG_LINEARRESPONSELIMIT;
+inline constexpr auto TIFFTAG_LOCALIZEDCAMERAMODEL = mwrap_libtiff_capture::value_TIFFTAG_LOCALIZEDCAMERAMODEL;
+inline constexpr auto TIFFTAG_LZMAPRESET = mwrap_libtiff_capture::value_TIFFTAG_LZMAPRESET;
+inline constexpr auto TIFFTAG_MAKE = mwrap_libtiff_capture::value_TIFFTAG_MAKE;
+inline constexpr auto TIFFTAG_MAKERNOTESAFETY = mwrap_libtiff_capture::value_TIFFTAG_MAKERNOTESAFETY;
+inline constexpr auto TIFFTAG_MASKEDAREAS = mwrap_libtiff_capture::value_TIFFTAG_MASKEDAREAS;
+inline constexpr auto TIFFTAG_MASKSUBAREA = mwrap_libtiff_capture::value_TIFFTAG_MASKSUBAREA;
+inline constexpr auto TIFFTAG_MATTEING = mwrap_libtiff_capture::value_TIFFTAG_MATTEING;
+inline constexpr auto TIFFTAG_MAXSAMPLEVALUE = mwrap_libtiff_capture::value_TIFFTAG_MAXSAMPLEVALUE;
+inline constexpr auto TIFFTAG_MD_COLORTABLE = mwrap_libtiff_capture::value_TIFFTAG_MD_COLORTABLE;
+inline constexpr auto TIFFTAG_MD_FILETAG = mwrap_libtiff_capture::value_TIFFTAG_MD_FILETAG;
+inline constexpr auto TIFFTAG_MD_FILEUNITS = mwrap_libtiff_capture::value_TIFFTAG_MD_FILEUNITS;
+inline constexpr auto TIFFTAG_MD_LABNAME = mwrap_libtiff_capture::value_TIFFTAG_MD_LABNAME;
+inline constexpr auto TIFFTAG_MD_PREPDATE = mwrap_libtiff_capture::value_TIFFTAG_MD_PREPDATE;
+inline constexpr auto TIFFTAG_MD_PREPTIME = mwrap_libtiff_capture::value_TIFFTAG_MD_PREPTIME;
+inline constexpr auto TIFFTAG_MD_SAMPLEINFO = mwrap_libtiff_capture::value_TIFFTAG_MD_SAMPLEINFO;
+inline constexpr auto TIFFTAG_MD_SCALEPIXEL = mwrap_libtiff_capture::value_TIFFTAG_MD_SCALEPIXEL;
+inline constexpr auto TIFFTAG_MINSAMPLEVALUE = mwrap_libtiff_capture::value_TIFFTAG_MINSAMPLEVALUE;
+inline constexpr auto TIFFTAG_MODEL = mwrap_libtiff_capture::value_TIFFTAG_MODEL;
+inline constexpr auto TIFFTAG_MODELTIEPOINTTAG = mwrap_libtiff_capture::value_TIFFTAG_MODELTIEPOINTTAG;
+inline constexpr auto TIFFTAG_MODELTRANSFORMATIONTAG = mwrap_libtiff_capture::value_TIFFTAG_MODELTRANSFORMATIONTAG;
+inline constexpr auto TIFFTAG_MODENUMBER = mwrap_libtiff_capture::value_TIFFTAG_MODENUMBER;
+inline constexpr auto TIFFTAG_NEWRAWIMAGEDIGEST = mwrap_libtiff_capture::value_TIFFTAG_NEWRAWIMAGEDIGEST;
+inline constexpr auto TIFFTAG_NOISEPROFILE = mwrap_libtiff_capture::value_TIFFTAG_NOISEPROFILE;
+inline constexpr auto TIFFTAG_NOISEREDUCTIONAPPLIED = mwrap_libtiff_capture::value_TIFFTAG_NOISEREDUCTIONAPPLIED;
+inline constexpr auto TIFFTAG_NUMBEROFINKS = mwrap_libtiff_capture::value_TIFFTAG_NUMBEROFINKS;
+inline constexpr auto TIFFTAG_OCE_APPLICATION_SELECTOR = mwrap_libtiff_capture::value_TIFFTAG_OCE_APPLICATION_SELECTOR;
+inline constexpr auto TIFFTAG_OCE_IDENTIFICATION_NUMBER = mwrap_libtiff_capture::value_TIFFTAG_OCE_IDENTIFICATION_NUMBER;
+inline constexpr auto TIFFTAG_OCE_IMAGELOGIC_CHARACTERISTICS = mwrap_libtiff_capture::value_TIFFTAG_OCE_IMAGELOGIC_CHARACTERISTICS;
+inline constexpr auto TIFFTAG_OCE_SCANJOB_DESCRIPTION = mwrap_libtiff_capture::value_TIFFTAG_OCE_SCANJOB_DESCRIPTION;
+inline constexpr auto TIFFTAG_OPCODELIST1 = mwrap_libtiff_capture::value_TIFFTAG_OPCODELIST1;
+inline constexpr auto TIFFTAG_OPCODELIST2 = mwrap_libtiff_capture::value_TIFFTAG_OPCODELIST2;
+inline constexpr auto TIFFTAG_OPCODELIST3 = mwrap_libtiff_capture::value_TIFFTAG_OPCODELIST3;
+inline constexpr auto TIFFTAG_OPIIMAGEID = mwrap_libtiff_capture::value_TIFFTAG_OPIIMAGEID;
+inline constexpr auto TIFFTAG_OPIPROXY = mwrap_libtiff_capture::value_TIFFTAG_OPIPROXY;
+inline constexpr auto TIFFTAG_ORIENTATION = mwrap_libtiff_capture::value_TIFFTAG_ORIENTATION;
+inline constexpr auto TIFFTAG_ORIGINALBESTQUALITYFINALSIZE = mwrap_libtiff_capture::value_TIFFTAG_ORIGINALBESTQUALITYFINALSIZE;
+inline constexpr auto TIFFTAG_ORIGINALDEFAULTCROPSIZE = mwrap_libtiff_capture::value_TIFFTAG_ORIGINALDEFAULTCROPSIZE;
+inline constexpr auto TIFFTAG_ORIGINALDEFAULTFINALSIZE = mwrap_libtiff_capture::value_TIFFTAG_ORIGINALDEFAULTFINALSIZE;
+inline constexpr auto TIFFTAG_ORIGINALRAWFILEDATA = mwrap_libtiff_capture::value_TIFFTAG_ORIGINALRAWFILEDATA;
+inline constexpr auto TIFFTAG_ORIGINALRAWFILEDIGEST = mwrap_libtiff_capture::value_TIFFTAG_ORIGINALRAWFILEDIGEST;
+inline constexpr auto TIFFTAG_ORIGINALRAWFILENAME = mwrap_libtiff_capture::value_TIFFTAG_ORIGINALRAWFILENAME;
+inline constexpr auto TIFFTAG_OSUBFILETYPE = mwrap_libtiff_capture::value_TIFFTAG_OSUBFILETYPE;
+inline constexpr auto TIFFTAG_PAGENAME = mwrap_libtiff_capture::value_TIFFTAG_PAGENAME;
+inline constexpr auto TIFFTAG_PAGENUMBER = mwrap_libtiff_capture::value_TIFFTAG_PAGENUMBER;
+inline constexpr auto TIFFTAG_PERSAMPLE = mwrap_libtiff_capture::value_TIFFTAG_PERSAMPLE;
+inline constexpr auto TIFFTAG_PHOTOMETRIC = mwrap_libtiff_capture::value_TIFFTAG_PHOTOMETRIC;
+inline constexpr auto TIFFTAG_PHOTOSHOP = mwrap_libtiff_capture::value_TIFFTAG_PHOTOSHOP;
+inline constexpr auto TIFFTAG_PIXARLOGDATAFMT = mwrap_libtiff_capture::value_TIFFTAG_PIXARLOGDATAFMT;
+inline constexpr auto TIFFTAG_PIXARLOGQUALITY = mwrap_libtiff_capture::value_TIFFTAG_PIXARLOGQUALITY;
+inline constexpr auto TIFFTAG_PIXAR_FOVCOT = mwrap_libtiff_capture::value_TIFFTAG_PIXAR_FOVCOT;
+inline constexpr auto TIFFTAG_PIXAR_IMAGEFULLLENGTH = mwrap_libtiff_capture::value_TIFFTAG_PIXAR_IMAGEFULLLENGTH;
+inline constexpr auto TIFFTAG_PIXAR_IMAGEFULLWIDTH = mwrap_libtiff_capture::value_TIFFTAG_PIXAR_IMAGEFULLWIDTH;
+inline constexpr auto TIFFTAG_PIXAR_MATRIX_WORLDTOCAMERA = mwrap_libtiff_capture::value_TIFFTAG_PIXAR_MATRIX_WORLDTOCAMERA;
+inline constexpr auto TIFFTAG_PIXAR_MATRIX_WORLDTOSCREEN = mwrap_libtiff_capture::value_TIFFTAG_PIXAR_MATRIX_WORLDTOSCREEN;
+inline constexpr auto TIFFTAG_PIXAR_TEXTUREFORMAT = mwrap_libtiff_capture::value_TIFFTAG_PIXAR_TEXTUREFORMAT;
+inline constexpr auto TIFFTAG_PIXAR_WRAPMODES = mwrap_libtiff_capture::value_TIFFTAG_PIXAR_WRAPMODES;
+inline constexpr auto TIFFTAG_PLANARCONFIG = mwrap_libtiff_capture::value_TIFFTAG_PLANARCONFIG;
+inline constexpr auto TIFFTAG_PREDICTOR = mwrap_libtiff_capture::value_TIFFTAG_PREDICTOR;
+inline constexpr auto TIFFTAG_PREVIEWAPPLICATIONNAME = mwrap_libtiff_capture::value_TIFFTAG_PREVIEWAPPLICATIONNAME;
+inline constexpr auto TIFFTAG_PREVIEWAPPLICATIONVERSION = mwrap_libtiff_capture::value_TIFFTAG_PREVIEWAPPLICATIONVERSION;
+inline constexpr auto TIFFTAG_PREVIEWCOLORSPACE = mwrap_libtiff_capture::value_TIFFTAG_PREVIEWCOLORSPACE;
+inline constexpr auto TIFFTAG_PREVIEWDATETIME = mwrap_libtiff_capture::value_TIFFTAG_PREVIEWDATETIME;
+inline constexpr auto TIFFTAG_PREVIEWSETTINGSDIGEST = mwrap_libtiff_capture::value_TIFFTAG_PREVIEWSETTINGSDIGEST;
+inline constexpr auto TIFFTAG_PREVIEWSETTINGSNAME = mwrap_libtiff_capture::value_TIFFTAG_PREVIEWSETTINGSNAME;
+inline constexpr auto TIFFTAG_PRIMARYCHROMATICITIES = mwrap_libtiff_capture::value_TIFFTAG_PRIMARYCHROMATICITIES;
+inline constexpr auto TIFFTAG_PROFILECALIBRATIONSIGNATURE = mwrap_libtiff_capture::value_TIFFTAG_PROFILECALIBRATIONSIGNATURE;
+inline constexpr auto TIFFTAG_PROFILECOPYRIGHT = mwrap_libtiff_capture::value_TIFFTAG_PROFILECOPYRIGHT;
+inline constexpr auto TIFFTAG_PROFILEEMBEDPOLICY = mwrap_libtiff_capture::value_TIFFTAG_PROFILEEMBEDPOLICY;
+inline constexpr auto TIFFTAG_PROFILEGAINTABLEMAP = mwrap_libtiff_capture::value_TIFFTAG_PROFILEGAINTABLEMAP;
+inline constexpr auto TIFFTAG_PROFILEHUESATMAPDATA1 = mwrap_libtiff_capture::value_TIFFTAG_PROFILEHUESATMAPDATA1;
+inline constexpr auto TIFFTAG_PROFILEHUESATMAPDATA2 = mwrap_libtiff_capture::value_TIFFTAG_PROFILEHUESATMAPDATA2;
+inline constexpr auto TIFFTAG_PROFILEHUESATMAPDATA3 = mwrap_libtiff_capture::value_TIFFTAG_PROFILEHUESATMAPDATA3;
+inline constexpr auto TIFFTAG_PROFILEHUESATMAPDIMS = mwrap_libtiff_capture::value_TIFFTAG_PROFILEHUESATMAPDIMS;
+inline constexpr auto TIFFTAG_PROFILEHUESATMAPENCODING = mwrap_libtiff_capture::value_TIFFTAG_PROFILEHUESATMAPENCODING;
+inline constexpr auto TIFFTAG_PROFILELOOKTABLEDATA = mwrap_libtiff_capture::value_TIFFTAG_PROFILELOOKTABLEDATA;
+inline constexpr auto TIFFTAG_PROFILELOOKTABLEDIMS = mwrap_libtiff_capture::value_TIFFTAG_PROFILELOOKTABLEDIMS;
+inline constexpr auto TIFFTAG_PROFILELOOKTABLEENCODING = mwrap_libtiff_capture::value_TIFFTAG_PROFILELOOKTABLEENCODING;
+inline constexpr auto TIFFTAG_PROFILENAME = mwrap_libtiff_capture::value_TIFFTAG_PROFILENAME;
+inline constexpr auto TIFFTAG_PROFILETONECURVE = mwrap_libtiff_capture::value_TIFFTAG_PROFILETONECURVE;
+inline constexpr auto TIFFTAG_PROFILETYPE = mwrap_libtiff_capture::value_TIFFTAG_PROFILETYPE;
+inline constexpr auto TIFFTAG_RAWDATAUNIQUEID = mwrap_libtiff_capture::value_TIFFTAG_RAWDATAUNIQUEID;
+inline constexpr auto TIFFTAG_RAWIMAGEDIGEST = mwrap_libtiff_capture::value_TIFFTAG_RAWIMAGEDIGEST;
+inline constexpr auto TIFFTAG_RAWTOPREVIEWGAIN = mwrap_libtiff_capture::value_TIFFTAG_RAWTOPREVIEWGAIN;
+inline constexpr auto TIFFTAG_REDUCTIONMATRIX1 = mwrap_libtiff_capture::value_TIFFTAG_REDUCTIONMATRIX1;
+inline constexpr auto TIFFTAG_REDUCTIONMATRIX2 = mwrap_libtiff_capture::value_TIFFTAG_REDUCTIONMATRIX2;
+inline constexpr auto TIFFTAG_REDUCTIONMATRIX3 = mwrap_libtiff_capture::value_TIFFTAG_REDUCTIONMATRIX3;
+inline constexpr auto TIFFTAG_REFERENCEBLACKWHITE = mwrap_libtiff_capture::value_TIFFTAG_REFERENCEBLACKWHITE;
+inline constexpr auto TIFFTAG_REFPTS = mwrap_libtiff_capture::value_TIFFTAG_REFPTS;
+inline constexpr auto TIFFTAG_REGIONAFFINE = mwrap_libtiff_capture::value_TIFFTAG_REGIONAFFINE;
+inline constexpr auto TIFFTAG_REGIONTACKPOINT = mwrap_libtiff_capture::value_TIFFTAG_REGIONTACKPOINT;
+inline constexpr auto TIFFTAG_REGIONWARPCORNERS = mwrap_libtiff_capture::value_TIFFTAG_REGIONWARPCORNERS;
+inline constexpr auto TIFFTAG_RESOLUTIONUNIT = mwrap_libtiff_capture::value_TIFFTAG_RESOLUTIONUNIT;
+inline constexpr auto TIFFTAG_RGBTABLES = mwrap_libtiff_capture::value_TIFFTAG_RGBTABLES;
+inline constexpr auto TIFFTAG_RICHTIFFIPTC = mwrap_libtiff_capture::value_TIFFTAG_RICHTIFFIPTC;
+inline constexpr auto TIFFTAG_ROWINTERLEAVEFACTOR = mwrap_libtiff_capture::value_TIFFTAG_ROWINTERLEAVEFACTOR;
+inline constexpr auto TIFFTAG_ROWSPERSTRIP = mwrap_libtiff_capture::value_TIFFTAG_ROWSPERSTRIP;
+inline constexpr auto TIFFTAG_RPCCOEFFICIENT = mwrap_libtiff_capture::value_TIFFTAG_RPCCOEFFICIENT;
+inline constexpr auto TIFFTAG_SAMPLEFORMAT = mwrap_libtiff_capture::value_TIFFTAG_SAMPLEFORMAT;
+inline constexpr auto TIFFTAG_SAMPLESPERPIXEL = mwrap_libtiff_capture::value_TIFFTAG_SAMPLESPERPIXEL;
+inline constexpr auto TIFFTAG_SEMANTICINSTANCEID = mwrap_libtiff_capture::value_TIFFTAG_SEMANTICINSTANCEID;
+inline constexpr auto TIFFTAG_SEMANTICNAME = mwrap_libtiff_capture::value_TIFFTAG_SEMANTICNAME;
+inline constexpr auto TIFFTAG_SGILOGDATAFMT = mwrap_libtiff_capture::value_TIFFTAG_SGILOGDATAFMT;
+inline constexpr auto TIFFTAG_SGILOGENCODE = mwrap_libtiff_capture::value_TIFFTAG_SGILOGENCODE;
+inline constexpr auto TIFFTAG_SHADOWSCALE = mwrap_libtiff_capture::value_TIFFTAG_SHADOWSCALE;
+inline constexpr auto TIFFTAG_SMAXSAMPLEVALUE = mwrap_libtiff_capture::value_TIFFTAG_SMAXSAMPLEVALUE;
+inline constexpr auto TIFFTAG_SMINSAMPLEVALUE = mwrap_libtiff_capture::value_TIFFTAG_SMINSAMPLEVALUE;
+inline constexpr auto TIFFTAG_SOFTWARE = mwrap_libtiff_capture::value_TIFFTAG_SOFTWARE;
+inline constexpr auto TIFFTAG_STONITS = mwrap_libtiff_capture::value_TIFFTAG_STONITS;
+inline constexpr auto TIFFTAG_STRIPBYTECOUNTS = mwrap_libtiff_capture::value_TIFFTAG_STRIPBYTECOUNTS;
+inline constexpr auto TIFFTAG_STRIPOFFSETS = mwrap_libtiff_capture::value_TIFFTAG_STRIPOFFSETS;
+inline constexpr auto TIFFTAG_STRIPROWCOUNTS = mwrap_libtiff_capture::value_TIFFTAG_STRIPROWCOUNTS;
+inline constexpr auto TIFFTAG_SUBFILETYPE = mwrap_libtiff_capture::value_TIFFTAG_SUBFILETYPE;
+inline constexpr auto TIFFTAG_SUBIFD = mwrap_libtiff_capture::value_TIFFTAG_SUBIFD;
+inline constexpr auto TIFFTAG_SUBTILEBLOCKSIZE = mwrap_libtiff_capture::value_TIFFTAG_SUBTILEBLOCKSIZE;
+inline constexpr auto TIFFTAG_T4OPTIONS = mwrap_libtiff_capture::value_TIFFTAG_T4OPTIONS;
+inline constexpr auto TIFFTAG_T6OPTIONS = mwrap_libtiff_capture::value_TIFFTAG_T6OPTIONS;
+inline constexpr auto TIFFTAG_T82OPTIONS = mwrap_libtiff_capture::value_TIFFTAG_T82OPTIONS;
+inline constexpr auto TIFFTAG_TARGETPRINTER = mwrap_libtiff_capture::value_TIFFTAG_TARGETPRINTER;
+inline constexpr auto TIFFTAG_THRESHHOLDING = mwrap_libtiff_capture::value_TIFFTAG_THRESHHOLDING;
+inline constexpr auto TIFFTAG_TIFFANNOTATIONDATA = mwrap_libtiff_capture::value_TIFFTAG_TIFFANNOTATIONDATA;
+inline constexpr auto TIFFTAG_TIFF_RSID = mwrap_libtiff_capture::value_TIFFTAG_TIFF_RSID;
+inline constexpr auto TIFFTAG_TILEBYTECOUNTS = mwrap_libtiff_capture::value_TIFFTAG_TILEBYTECOUNTS;
+inline constexpr auto TIFFTAG_TILEDEPTH = mwrap_libtiff_capture::value_TIFFTAG_TILEDEPTH;
+inline constexpr auto TIFFTAG_TILELENGTH = mwrap_libtiff_capture::value_TIFFTAG_TILELENGTH;
+inline constexpr auto TIFFTAG_TILEOFFSETS = mwrap_libtiff_capture::value_TIFFTAG_TILEOFFSETS;
+inline constexpr auto TIFFTAG_TILEWIDTH = mwrap_libtiff_capture::value_TIFFTAG_TILEWIDTH;
+inline constexpr auto TIFFTAG_TRANSFERFUNCTION = mwrap_libtiff_capture::value_TIFFTAG_TRANSFERFUNCTION;
+inline constexpr auto TIFFTAG_UNIQUECAMERAMODEL = mwrap_libtiff_capture::value_TIFFTAG_UNIQUECAMERAMODEL;
+inline constexpr auto TIFFTAG_VERSIONYEAR = mwrap_libtiff_capture::value_TIFFTAG_VERSIONYEAR;
+inline constexpr auto TIFFTAG_WEBP_LEVEL = mwrap_libtiff_capture::value_TIFFTAG_WEBP_LEVEL;
+inline constexpr auto TIFFTAG_WEBP_LOSSLESS = mwrap_libtiff_capture::value_TIFFTAG_WEBP_LOSSLESS;
+inline constexpr auto TIFFTAG_WEBP_LOSSLESS_EXACT = mwrap_libtiff_capture::value_TIFFTAG_WEBP_LOSSLESS_EXACT;
+inline constexpr auto TIFFTAG_WHITELEVEL = mwrap_libtiff_capture::value_TIFFTAG_WHITELEVEL;
+inline constexpr auto TIFFTAG_WHITEPOINT = mwrap_libtiff_capture::value_TIFFTAG_WHITEPOINT;
+inline constexpr auto TIFFTAG_WRITERSERIALNUMBER = mwrap_libtiff_capture::value_TIFFTAG_WRITERSERIALNUMBER;
+inline constexpr auto TIFFTAG_XCLIPPATHUNITS = mwrap_libtiff_capture::value_TIFFTAG_XCLIPPATHUNITS;
+inline constexpr auto TIFFTAG_XMLPACKET = mwrap_libtiff_capture::value_TIFFTAG_XMLPACKET;
+inline constexpr auto TIFFTAG_XPOSITION = mwrap_libtiff_capture::value_TIFFTAG_XPOSITION;
+inline constexpr auto TIFFTAG_XRESOLUTION = mwrap_libtiff_capture::value_TIFFTAG_XRESOLUTION;
+inline constexpr auto TIFFTAG_YCBCRCOEFFICIENTS = mwrap_libtiff_capture::value_TIFFTAG_YCBCRCOEFFICIENTS;
+inline constexpr auto TIFFTAG_YCBCRPOSITIONING = mwrap_libtiff_capture::value_TIFFTAG_YCBCRPOSITIONING;
+inline constexpr auto TIFFTAG_YCBCRSUBSAMPLING = mwrap_libtiff_capture::value_TIFFTAG_YCBCRSUBSAMPLING;
+inline constexpr auto TIFFTAG_YCLIPPATHUNITS = mwrap_libtiff_capture::value_TIFFTAG_YCLIPPATHUNITS;
+inline constexpr auto TIFFTAG_YPOSITION = mwrap_libtiff_capture::value_TIFFTAG_YPOSITION;
+inline constexpr auto TIFFTAG_YRESOLUTION = mwrap_libtiff_capture::value_TIFFTAG_YRESOLUTION;
+inline constexpr auto TIFFTAG_ZIPQUALITY = mwrap_libtiff_capture::value_TIFFTAG_ZIPQUALITY;
+inline constexpr auto TIFFTAG_ZSTD_LEVEL = mwrap_libtiff_capture::value_TIFFTAG_ZSTD_LEVEL;
+inline constexpr auto TIFF_ANY = mwrap_libtiff_capture::value_TIFF_ANY;
+inline constexpr auto TIFF_BIGENDIAN = mwrap_libtiff_capture::value_TIFF_BIGENDIAN;
+using TIFF_INT16_T = std::int16_t;
+using TIFF_INT32_T = std::int32_t;
+using TIFF_INT64_T = std::int64_t;
+using TIFF_INT8_T = std::int8_t;
+inline constexpr auto TIFF_LITTLEENDIAN = mwrap_libtiff_capture::value_TIFF_LITTLEENDIAN;
+inline constexpr auto TIFF_SPP = mwrap_libtiff_capture::value_TIFF_SPP;
+using TIFF_SSIZE_T = std::ptrdiff_t;
+inline constexpr auto TIFF_TMSIZE_T_MAX = mwrap_libtiff_capture::value_TIFF_TMSIZE_T_MAX;
+using TIFF_UINT16_T = std::uint16_t;
+using TIFF_UINT32_T = std::uint32_t;
+using TIFF_UINT64_T = std::uint64_t;
+using TIFF_UINT8_T = std::uint8_t;
+inline constexpr auto TIFF_VARIABLE = mwrap_libtiff_capture::value_TIFF_VARIABLE;
+inline constexpr auto TIFF_VARIABLE2 = mwrap_libtiff_capture::value_TIFF_VARIABLE2;
+inline constexpr auto TIFF_VERSION_BIG = mwrap_libtiff_capture::value_TIFF_VERSION_BIG;
+inline constexpr auto TIFF_VERSION_CLASSIC = mwrap_libtiff_capture::value_TIFF_VERSION_CLASSIC;
+inline constexpr auto UVSCALE = mwrap_libtiff_capture::value_UVSCALE;
+inline constexpr auto U_NEU = mwrap_libtiff_capture::value_U_NEU;
+inline constexpr auto V_NEU = mwrap_libtiff_capture::value_V_NEU;
+inline constexpr auto YCBCRPOSITION_CENTERED = mwrap_libtiff_capture::value_YCBCRPOSITION_CENTERED;
+inline constexpr auto YCBCRPOSITION_COSITED = mwrap_libtiff_capture::value_YCBCRPOSITION_COSITED;
+inline constexpr auto ZIP_SUPPORT = mwrap_libtiff_capture::value_ZIP_SUPPORT;
+
+constexpr std::uint32_t TIFFGetR(std::uint32_t abgr) { return (abgr >> 0) & 0xffu; }
+constexpr std::uint32_t TIFFGetG(std::uint32_t abgr) { return (abgr >> 8) & 0xffu; }
+constexpr std::uint32_t TIFFGetB(std::uint32_t abgr) { return (abgr >> 16) & 0xffu; }
+constexpr std::uint32_t TIFFGetA(std::uint32_t abgr) { return (abgr >> 24) & 0xffu; }
+constexpr bool TIFFLIB_AT_LEAST(int major, int minor, int micro) {
+    return TIFFLIB_MAJOR_VERSION > major || (TIFFLIB_MAJOR_VERSION == major && TIFFLIB_MINOR_VERSION > minor) ||
+           (TIFFLIB_MAJOR_VERSION == major && TIFFLIB_MINOR_VERSION == minor && TIFFLIB_MICRO_VERSION >= micro);
+}
+}  // namespace mcpplibs::mwrap::libtiff::macros

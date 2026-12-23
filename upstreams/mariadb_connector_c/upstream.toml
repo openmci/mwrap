@@ -1,0 +1,17 @@
+# Where modules/mariadb_connector_c comes from. tools/check_repo.py checks the documents below.
+name     = "MariaDB Connector/C"
+version  = "3.4.11"
+license  = "LGPL-2.1-or-later"
+source   = "https://github.com/mariadb-corporation/mariadb-connector-c/archive/refs/tags/v3.4.11.tar.gz"
+sha256   = "7cdb35c571dd0c187f806f569285829d31b4aba4feb93957a034b0b1e887e276"
+provider = "compat.mariadb-connector-c@3.4.11"
+
+[[document]]
+path   = "mariadb_connector_c/COPYING.LIB"
+source = "https://github.com/mariadb-corporation/mariadb-connector-c/blob/v3.4.11/COPYING.LIB"
+sha256 = "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+
+[[document]]
+path   = "mariadb_connector_c/README"
+source = "https://github.com/mariadb-corporation/mariadb-connector-c/blob/v3.4.11/README"
+sha256 = "deaf1e8bf176221fea1f55cf14849a30e535af81abf50545f6fe09441de88c20"

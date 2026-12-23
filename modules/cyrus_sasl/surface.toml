@@ -1,0 +1,16 @@
+# The export audit (tools/surface.py check cyrus_sasl).
+# <sasl.h>, <saslutil.h>, <saslplug.h> and <prop.h>; audit/md5global.h is the one compat.cyrus-sasl writes.
+headers  = ["cyrus-sasl-2.1.28/include/sasl.h", "cyrus-sasl-2.1.28/include/saslutil.h", "cyrus-sasl-2.1.28/include/saslplug.h", "cyrus-sasl-2.1.28/include/prop.h"]
+include  = ["cyrus-sasl-2.1.28/include", "../../../modules/cyrus_sasl/audit"]
+prefixes = [""]
+
+[skip]
+HMAC_MD5_H = "an include guard"
+LIBSASL_API = "the linkage and export attributes of the declarations"
+LIBSASL_VAR = "the linkage and export attributes of the declarations"
+PROP_H = "an include guard"
+PROTOTYPES = "a configuration switch of md5global.h"
+PROTO_LIST = "a declaration helper of md5global.h"
+SASLPLUG_H = "an include guard"
+SASLUTIL_H = "an include guard"
+SASL_H = "an include guard"

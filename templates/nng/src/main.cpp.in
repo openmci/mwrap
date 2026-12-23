@@ -1,0 +1,30 @@
+// {{project.name}}: NNG through import mcpplibs.mwrap.nng. A request and its reply over inproc, in one
+// program; over a network the same calls use tcp://host:port.
+#include <cstddef>
+#include <iostream>
+#include <string_view>
+import mcpplibs.mwrap.nng;
+
+int main() {
+    if (nng_init(nullptr) != 0) return 1;
+    nng_socket replier{};
+    nng_socket requester{};
+    nng_rep0_open(&replier);
+    nng_req0_open(&requester);
+    nng_listen(replier, "inproc://{{project.name}}", nullptr, 0);
+    nng_dial(requester, "inproc://{{project.name}}", nullptr, 0);
+
+    nng_send(requester, "ping", 4, 0);
+    char buffer[16]{};
+    std::size_t size = sizeof(buffer);
+    nng_recv(replier, buffer, &size, 0);
+    nng_send(replier, "pong", 4, 0);
+    size = sizeof(buffer);
+    const int status = nng_recv(requester, buffer, &size, 0);
+    std::cout << "NNG " << nng_version() << ": " << std::string_view(buffer, size) << '\n';
+
+    nng_socket_close(requester);
+    nng_socket_close(replier);
+    nng_fini();
+    return status == 0 ? 0 : 1;
+}

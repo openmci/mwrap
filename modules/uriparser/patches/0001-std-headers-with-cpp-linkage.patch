@@ -1,0 +1,21 @@
+diff -ruN a/include/uriparser/UriBase.h b/include/uriparser/UriBase.h
+--- a/include/uriparser/UriBase.h	2026-12-23 12:04:29.846734118 +0900
++++ b/include/uriparser/UriBase.h	2026-12-23 12:04:29.859734274 +0900
+@@ -152,10 +152,17 @@
+       15 /* [>=0.9.9] The %URI given does have a port set */
+ 
+ #  ifndef URI_DOXYGEN
++/* Uri.h includes this file inside extern "C"; the standard headers keep C++ linkage. */
++#    ifdef __cplusplus
++extern "C++" {
++#    endif
+ #    include <stdio.h> /* For NULL, snprintf */
+ #    include <ctype.h> /* For wchar_t */
+ #    include <string.h> /* For strlen, memset, memcpy */
+ #    include <stdlib.h> /* For malloc */
++#    ifdef __cplusplus
++}
++#    endif
+ #  endif /* URI_DOXYGEN */
+ 
+ /**

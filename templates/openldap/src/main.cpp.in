@@ -1,0 +1,31 @@
+// {{project.name}}: an anonymous search through import mcpplibs.mwrap.openldap.
+#include <cstdio>
+import mcpplibs.mwrap.openldap;
+
+using namespace mcpplibs::mwrap::openldap::macros;
+
+int main(int argc, char** argv) {
+    if (argc < 3) {
+        std::printf("usage: <ldap-url> <base> [filter]\n");
+        return 0;
+    }
+    LDAP* ld = nullptr;
+    int status = ldap_initialize(&ld, argv[1]);
+    const int version = LDAP_VERSION3;
+    ldap_set_option(ld, LDAP_OPT_PROTOCOL_VERSION, &version);
+    LDAPMessage* result = nullptr;
+    if (status == LDAP_SUCCESS)
+        status = ldap_search_ext_s(ld, argv[2], LDAP_SCOPE_SUBTREE, argc > 3 ? argv[3] : "(objectClass=*)",
+                                   nullptr, 0, nullptr, nullptr, nullptr, LDAP_NO_LIMIT, &result);
+    if (status != LDAP_SUCCESS) {
+        std::printf("%s\n", ldap_err2string(status));
+        return 1;
+    }
+    for (LDAPMessage* entry = ldap_first_entry(ld, result); entry; entry = ldap_next_entry(ld, entry)) {
+        char* name = ldap_get_dn(ld, entry);
+        std::printf("%s\n", name);
+        ldap_memfree(name);
+    }
+    ldap_msgfree(result);
+    ldap_unbind_ext_s(ld, nullptr, nullptr);
+}

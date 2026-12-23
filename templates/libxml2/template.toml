@@ -1,0 +1,3 @@
+[template]
+description  = "libxml2 with import mcpplibs.mwrap.libxml2: parse a document and query it with XPath"
+post_message = "Run `mcpp run`."

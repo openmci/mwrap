@@ -1,0 +1,23 @@
+// {{project.name}}: UUIDs through import mcpplibs.mwrap.libuuid.
+#include <iostream>
+import mcpplibs.mwrap.libuuid;
+
+namespace macros = mcpplibs::mwrap::libuuid::macros;
+
+namespace {
+void print(const char* kind, const uuid_t id) {
+    char text[macros::UUID_STR_LEN];
+    uuid_unparse(id, text);
+    std::cout << kind << ": " << text << '\n';
+}
+}  // namespace
+
+int main() {
+    uuid_t id;
+    uuid_generate_random(id);
+    print("random (v4)", id);
+    uuid_generate_time_v7(id);
+    print("time-ordered (v7)", id);
+    uuid_generate_sha1(id, *uuid_get_template("url"), "https://example.org/", 20);
+    print("name (v5)", id);
+}

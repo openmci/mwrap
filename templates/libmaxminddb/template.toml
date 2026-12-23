@@ -1,0 +1,3 @@
+[template]
+description  = "libmaxminddb with import mcpplibs.mwrap.libmaxminddb: look an address up in a .mmdb file"
+post_message = "Run `mcpp run -- <database.mmdb> <address>`."

@@ -1,0 +1,3 @@
+[template]
+description  = "pixman with import mcpplibs.mwrap.pixman: blend two layers in memory and print the pixels"
+post_message = "Run `mcpp run`. Linux only."

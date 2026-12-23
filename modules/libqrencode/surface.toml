@@ -1,0 +1,6 @@
+# The export audit (tools/surface.py check libqrencode).
+headers  = ["libqrencode-4.1.1/qrencode.h"]
+include  = ["libqrencode-4.1.1"]
+prefixes = ["QR", "MQR"]
+
+[skip]

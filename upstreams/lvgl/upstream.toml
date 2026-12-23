@@ -1,0 +1,17 @@
+# Where modules/lvgl comes from. tools/check_repo.py checks the documents below.
+name     = "LVGL"
+version  = "9.6.1"
+license  = "MIT"
+source   = "https://github.com/lvgl/lvgl/archive/refs/tags/v9.6.1.tar.gz"
+sha256   = "5ceff62b9d773b9c7b6e4f5ff062433c38283a5cc902ebff31dcc8ff19d9d7b8"
+provider = "compat.lvgl@9.6.1"
+
+[[document]]
+path   = "lvgl/LICENCE.txt"
+source = "https://github.com/lvgl/lvgl/blob/v9.6.1/LICENCE.txt"
+sha256 = "27a80bd36832ab42d35ad60c08b2b230a807a9bc0d58e94ec1531543dc49cbe8"
+
+[[document]]
+path   = "lvgl/README.md"
+source = "https://github.com/lvgl/lvgl/blob/v9.6.1/README.md"
+sha256 = "ff919cb83452608c076f410e45f538da5b75302ef3d38bf39a02a6c4a40f87cb"

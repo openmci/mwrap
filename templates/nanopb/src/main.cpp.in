@@ -1,0 +1,29 @@
+// {{project.name}}: a Protocol Buffers message through import mcpplibs.mwrap.nanopb. The struct and the
+// field list are what nanopb's generator writes for  message Greeting { required uint32 number = 1; }
+#include <mwrap/nanopb/macros.hpp>
+#include <cstddef>
+#include <cstdio>
+import mcpplibs.mwrap.nanopb;
+
+typedef struct _Greeting {
+    uint32_t number;
+} Greeting;
+#define Greeting_FIELDLIST(X, a) \
+X(a, STATIC,   REQUIRED, UINT32,   number,            1)
+#define Greeting_CALLBACK NULL
+#define Greeting_DEFAULT NULL
+extern const pb_msgdesc_t Greeting_msg;
+PB_BIND(Greeting, Greeting, AUTO)
+
+int main() {
+    const Greeting greeting{150};
+    pb_byte_t buffer[16];
+    pb_ostream_t out = pb_ostream_from_buffer(buffer, sizeof buffer);
+    if (!pb_encode(&out, &Greeting_msg, &greeting)) return 1;
+    for (std::size_t i = 0; i < out.bytes_written; ++i) std::printf("%02x ", buffer[i]);
+
+    Greeting decoded{};
+    pb_istream_t in = pb_istream_from_buffer(buffer, out.bytes_written);
+    if (!pb_decode(&in, &Greeting_msg, &decoded)) return 1;
+    std::printf("-> %u\n", static_cast<unsigned>(decoded.number));
+}

@@ -1,0 +1,31 @@
+#include <cstdio>
+
+import mcpplibs.mwrap.glfw;
+
+namespace macros = mcpplibs::mwrap::glfw::macros;
+
+int main() {
+    const bool display = glfwInit() == macros::GLFW_TRUE;
+    if (!display) {
+        glfwInitHint(macros::GLFW_PLATFORM, macros::GLFW_PLATFORM_NULL);
+        if (!glfwInit()) return 1;
+        std::puts("no display: using the null platform");
+    }
+    std::printf("GLFW %s\n", glfwGetVersionString());
+
+    int count = 0;
+    GLFWmonitor** monitors = glfwGetMonitors(&count);
+    for (int i = 0; i < count; ++i) {
+        const GLFWvidmode* mode = glfwGetVideoMode(monitors[i]);
+        std::printf("%s: %dx%d\n", glfwGetMonitorName(monitors[i]), mode->width, mode->height);
+    }
+
+    glfwWindowHint(macros::GLFW_CLIENT_API, macros::GLFW_NO_API);
+    GLFWwindow* window = glfwCreateWindow(640, 480, "hello", nullptr, nullptr);
+    if (!window) return 1;
+    const double until = glfwGetTime() + (display ? 2.0 : 0.0);
+    while (!glfwWindowShouldClose(window) && glfwGetTime() < until) glfwWaitEventsTimeout(0.1);
+    glfwDestroyWindow(window);
+    glfwTerminate();
+    return 0;
+}

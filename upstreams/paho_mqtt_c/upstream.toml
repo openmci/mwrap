@@ -1,0 +1,27 @@
+# Where modules/paho_mqtt_c comes from. tools/check_repo.py checks the documents below.
+name     = "Eclipse Paho MQTT C"
+version  = "1.3.17"
+license  = "EPL-2.0 OR BSD-3-Clause"
+source   = "https://github.com/eclipse-paho/paho.mqtt.c/archive/refs/tags/v1.3.17.tar.gz"
+sha256   = "514d7a689ff22b2c026d404af10d49dfad27886a00c77b024eab2c0b7f89a65d"
+provider = "compat.paho-mqtt-c@1.3.17"
+
+[[document]]
+path   = "paho_mqtt_c/LICENSE"
+source = "https://github.com/eclipse-paho/paho.mqtt.c/blob/v1.3.17/LICENSE"
+sha256 = "bc0f3f447097eb82a29ad6c2f4929572bb548b6bd4c9e38fde1bf131a771b7a0"
+
+[[document]]
+path   = "paho_mqtt_c/epl-v20"
+source = "https://github.com/eclipse-paho/paho.mqtt.c/blob/v1.3.17/epl-v20"
+sha256 = "0becf16567beb77fa252b7664631dd177c8f9a1889e48995b45379c7130e5303"
+
+[[document]]
+path   = "paho_mqtt_c/edl-v10"
+source = "https://github.com/eclipse-paho/paho.mqtt.c/blob/v1.3.17/edl-v10"
+sha256 = "83bbba033dc985487e321b6dfde111772affb73460be48726299fed3da684b1c"
+
+[[document]]
+path   = "paho_mqtt_c/README.md"
+source = "https://github.com/eclipse-paho/paho.mqtt.c/blob/v1.3.17/README.md"
+sha256 = "97efe61a1665c59e554c02e721ed5d421eaf54e4729e05f04909d38bfd1e6fba"

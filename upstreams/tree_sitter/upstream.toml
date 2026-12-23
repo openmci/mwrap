@@ -1,0 +1,22 @@
+# Where modules/tree_sitter comes from. tools/check_repo.py checks the documents below.
+name     = "tree-sitter"
+version  = "0.27.3"
+license  = "MIT AND Unicode-DFS-2016"
+source   = "https://github.com/tree-sitter/tree-sitter/archive/refs/tags/v0.27.3.tar.gz"
+sha256   = "4aa0c32f52ea3088a26e96caded6c663ff8f10069a0e11011f15f320c0e0e0d7"
+provider = "compat.tree-sitter@0.27.3"
+
+[[document]]
+path   = "tree_sitter/LICENSE"
+source = "https://github.com/tree-sitter/tree-sitter/blob/v0.27.3/LICENSE"
+sha256 = "c5cfb43042b6b72045f4ba997834d0a7786d2793d91680868b5815b39f14fc78"
+
+[[document]]
+path   = "tree_sitter/lib/src/unicode/LICENSE"
+source = "https://github.com/tree-sitter/tree-sitter/blob/v0.27.3/lib/src/unicode/LICENSE"
+sha256 = "6a18c5fac70d7860b57f5b72b4e2c9a1ba6b3d2741eef7ff9767c5379364f10d"
+
+[[document]]
+path   = "tree_sitter/README.md"
+source = "https://github.com/tree-sitter/tree-sitter/blob/v0.27.3/README.md"
+sha256 = "7984c7c2f775cd08f470431af058b5523886888daa8ef6443c0dbd8c2afe3bcc"

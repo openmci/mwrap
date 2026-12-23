@@ -1,0 +1,16 @@
+# compat.paho-mqtt-c by itself, through its headers.
+[package]
+name    = "paho_mqtt_c-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.paho-mqtt-c = { version = "1.3.17", features = ["async"] }
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

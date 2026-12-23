@@ -1,0 +1,34 @@
+// A small table with a bold header, a sum and a column chart, written to sales.xlsx.
+#include <cstdio>
+
+import mcpplibs.mwrap.libxlsxwriter;
+
+using namespace mcpplibs::mwrap::libxlsxwriter::macros;
+
+int main() {
+    lxw_workbook* workbook = workbook_new("sales.xlsx");
+    lxw_worksheet* sheet = workbook_add_worksheet(workbook, "Sales");
+    lxw_format* bold = workbook_add_format(workbook);
+    format_set_bold(bold);
+
+    const char* months[] = {"January", "February", "March"};
+    const double sales[] = {1200, 1900, 1650};
+    worksheet_write_string(sheet, 0, 0, "Month", bold);
+    worksheet_write_string(sheet, 0, 1, "Sales", bold);
+    for (int row = 0; row < 3; ++row) {
+        worksheet_write_string(sheet, row + 1, 0, months[row], nullptr);
+        worksheet_write_number(sheet, row + 1, 1, sales[row], nullptr);
+    }
+    worksheet_write_formula(sheet, 4, 1, "=SUM(B2:B4)", bold);
+
+    lxw_chart* chart = workbook_add_chart(workbook, LXW_CHART_COLUMN);
+    chart_add_series(chart, "=Sales!$A$2:$A$4", "=Sales!$B$2:$B$4");
+    worksheet_insert_chart(sheet, 1, 3, chart);
+
+    const lxw_error status = workbook_close(workbook);
+    if (status != LXW_NO_ERROR) {
+        std::fprintf(stderr, "sales.xlsx: %s\n", lxw_strerror(status));
+        return 1;
+    }
+    std::puts("wrote sales.xlsx");
+}

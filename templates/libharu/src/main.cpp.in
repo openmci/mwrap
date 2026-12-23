@@ -1,0 +1,21 @@
+// {{project.name}}: a one-page PDF written through import mcpplibs.mwrap.libharu.
+#include <cstdio>
+import mcpplibs.mwrap.libharu;
+
+using namespace mcpplibs::mwrap::libharu::macros;
+
+int main() {
+    HPDF_Doc pdf = HPDF_New(nullptr, nullptr);
+    if (pdf == nullptr) return 1;
+    HPDF_SetCompressionMode(pdf, HPDF_COMP_ALL);
+    HPDF_Page page = HPDF_AddPage(pdf);
+    HPDF_Page_SetSize(page, HPDF_PAGE_SIZE_A4, HPDF_PAGE_PORTRAIT);
+    HPDF_Page_BeginText(page);
+    HPDF_Page_SetFontAndSize(page, HPDF_GetFont(pdf, "Helvetica", nullptr), 24);
+    HPDF_Page_TextOut(page, 60, 760, "Written with libHaru");
+    HPDF_Page_EndText(page);
+    const bool saved = HPDF_SaveToFile(pdf, "hello.pdf") == HPDF_OK;
+    HPDF_Free(pdf);
+    std::printf("libHaru %s: %s\n", HPDF_VERSION_TEXT, saved ? "wrote hello.pdf" : "could not write hello.pdf");
+    return saved ? 0 : 1;
+}

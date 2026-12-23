@@ -1,0 +1,25 @@
+// {{project.name}}: the network interfaces of this system, through import mcpplibs.mwrap.libnl.
+#include <iostream>
+#include <linux/netlink.h>
+#include <sys/socket.h>
+import mcpplibs.mwrap.libnl;
+
+int main() {
+    nl_sock* sk = nl_socket_alloc();
+    if (const int error = nl_connect(sk, NETLINK_ROUTE); error < 0) {
+        std::cerr << "netlink: " << nl_geterror(error) << '\n';
+        return 1;
+    }
+    nl_cache* links = nullptr;
+    if (const int error = rtnl_link_alloc_cache(sk, AF_UNSPEC, &links); error < 0) {
+        std::cerr << "links: " << nl_geterror(error) << '\n';
+        return 1;
+    }
+    for (nl_object* o = nl_cache_get_first(links); o; o = nl_cache_get_next(o)) {
+        rtnl_link* link = reinterpret_cast<rtnl_link*>(o);
+        std::cout << rtnl_link_get_ifindex(link) << ": " << rtnl_link_get_name(link) << " mtu "
+                  << rtnl_link_get_mtu(link) << '\n';
+    }
+    nl_cache_free(links);
+    nl_socket_free(sk);
+}

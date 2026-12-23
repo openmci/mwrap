@@ -1,0 +1,179 @@
+// mcpplibs.mwrap.librdkafka.macros — the constants of <librdkafka/rdkafka.h> under their original names in
+// mcpplibs::mwrap::librdkafka::macros (a named module cannot export a macro). RD_KAFKA_OFFSET_TAIL is a
+// function. The vararg macros RD_KAFKA_V_* are in <mwrap/librdkafka/macros.hpp>.
+module;
+#include <librdkafka/rdkafka.h>
+#include <librdkafka/rdkafka_mock.h>
+
+namespace mwrap_librdkafka_capture {
+inline constexpr auto value_RD_KAFKA_DEBUG_CONTEXTS = (RD_KAFKA_DEBUG_CONTEXTS);
+inline constexpr auto value_RD_KAFKA_DESTROY_F_NO_CONSUMER_CLOSE = (RD_KAFKA_DESTROY_F_NO_CONSUMER_CLOSE);
+inline constexpr auto value_RD_KAFKA_EVENT_ALTERCONFIGS_RESULT = (RD_KAFKA_EVENT_ALTERCONFIGS_RESULT);
+inline constexpr auto value_RD_KAFKA_EVENT_ALTERCONSUMERGROUPOFFSETS_RESULT = (RD_KAFKA_EVENT_ALTERCONSUMERGROUPOFFSETS_RESULT);
+inline constexpr auto value_RD_KAFKA_EVENT_ALTERUSERSCRAMCREDENTIALS_RESULT = (RD_KAFKA_EVENT_ALTERUSERSCRAMCREDENTIALS_RESULT);
+inline constexpr auto value_RD_KAFKA_EVENT_BACKGROUND = (RD_KAFKA_EVENT_BACKGROUND);
+inline constexpr auto value_RD_KAFKA_EVENT_CREATEACLS_RESULT = (RD_KAFKA_EVENT_CREATEACLS_RESULT);
+inline constexpr auto value_RD_KAFKA_EVENT_CREATEPARTITIONS_RESULT = (RD_KAFKA_EVENT_CREATEPARTITIONS_RESULT);
+inline constexpr auto value_RD_KAFKA_EVENT_CREATETOPICS_RESULT = (RD_KAFKA_EVENT_CREATETOPICS_RESULT);
+inline constexpr auto value_RD_KAFKA_EVENT_DELETEACLS_RESULT = (RD_KAFKA_EVENT_DELETEACLS_RESULT);
+inline constexpr auto value_RD_KAFKA_EVENT_DELETECONSUMERGROUPOFFSETS_RESULT = (RD_KAFKA_EVENT_DELETECONSUMERGROUPOFFSETS_RESULT);
+inline constexpr auto value_RD_KAFKA_EVENT_DELETEGROUPS_RESULT = (RD_KAFKA_EVENT_DELETEGROUPS_RESULT);
+inline constexpr auto value_RD_KAFKA_EVENT_DELETERECORDS_RESULT = (RD_KAFKA_EVENT_DELETERECORDS_RESULT);
+inline constexpr auto value_RD_KAFKA_EVENT_DELETETOPICS_RESULT = (RD_KAFKA_EVENT_DELETETOPICS_RESULT);
+inline constexpr auto value_RD_KAFKA_EVENT_DESCRIBEACLS_RESULT = (RD_KAFKA_EVENT_DESCRIBEACLS_RESULT);
+inline constexpr auto value_RD_KAFKA_EVENT_DESCRIBECLUSTER_RESULT = (RD_KAFKA_EVENT_DESCRIBECLUSTER_RESULT);
+inline constexpr auto value_RD_KAFKA_EVENT_DESCRIBECONFIGS_RESULT = (RD_KAFKA_EVENT_DESCRIBECONFIGS_RESULT);
+inline constexpr auto value_RD_KAFKA_EVENT_DESCRIBECONSUMERGROUPS_RESULT = (RD_KAFKA_EVENT_DESCRIBECONSUMERGROUPS_RESULT);
+inline constexpr auto value_RD_KAFKA_EVENT_DESCRIBETOPICS_RESULT = (RD_KAFKA_EVENT_DESCRIBETOPICS_RESULT);
+inline constexpr auto value_RD_KAFKA_EVENT_DESCRIBEUSERSCRAMCREDENTIALS_RESULT = (RD_KAFKA_EVENT_DESCRIBEUSERSCRAMCREDENTIALS_RESULT);
+inline constexpr auto value_RD_KAFKA_EVENT_DR = (RD_KAFKA_EVENT_DR);
+inline constexpr auto value_RD_KAFKA_EVENT_ELECTLEADERS_RESULT = (RD_KAFKA_EVENT_ELECTLEADERS_RESULT);
+inline constexpr auto value_RD_KAFKA_EVENT_ERROR = (RD_KAFKA_EVENT_ERROR);
+inline constexpr auto value_RD_KAFKA_EVENT_FETCH = (RD_KAFKA_EVENT_FETCH);
+inline constexpr auto value_RD_KAFKA_EVENT_INCREMENTALALTERCONFIGS_RESULT = (RD_KAFKA_EVENT_INCREMENTALALTERCONFIGS_RESULT);
+inline constexpr auto value_RD_KAFKA_EVENT_LISTCONSUMERGROUPOFFSETS_RESULT = (RD_KAFKA_EVENT_LISTCONSUMERGROUPOFFSETS_RESULT);
+inline constexpr auto value_RD_KAFKA_EVENT_LISTCONSUMERGROUPS_RESULT = (RD_KAFKA_EVENT_LISTCONSUMERGROUPS_RESULT);
+inline constexpr auto value_RD_KAFKA_EVENT_LISTOFFSETS_RESULT = (RD_KAFKA_EVENT_LISTOFFSETS_RESULT);
+inline constexpr auto value_RD_KAFKA_EVENT_LOG = (RD_KAFKA_EVENT_LOG);
+inline constexpr auto value_RD_KAFKA_EVENT_NONE = (RD_KAFKA_EVENT_NONE);
+inline constexpr auto value_RD_KAFKA_EVENT_OAUTHBEARER_TOKEN_REFRESH = (RD_KAFKA_EVENT_OAUTHBEARER_TOKEN_REFRESH);
+inline constexpr auto value_RD_KAFKA_EVENT_OFFSET_COMMIT = (RD_KAFKA_EVENT_OFFSET_COMMIT);
+inline constexpr auto value_RD_KAFKA_EVENT_REBALANCE = (RD_KAFKA_EVENT_REBALANCE);
+inline constexpr auto value_RD_KAFKA_EVENT_STATS = (RD_KAFKA_EVENT_STATS);
+inline constexpr auto value_RD_KAFKA_MSG_F_BLOCK = (RD_KAFKA_MSG_F_BLOCK);
+inline constexpr auto value_RD_KAFKA_MSG_F_COPY = (RD_KAFKA_MSG_F_COPY);
+inline constexpr auto value_RD_KAFKA_MSG_F_FREE = (RD_KAFKA_MSG_F_FREE);
+inline constexpr auto value_RD_KAFKA_MSG_F_PARTITION = (RD_KAFKA_MSG_F_PARTITION);
+inline constexpr auto value_RD_KAFKA_OFFSET_BEGINNING = (RD_KAFKA_OFFSET_BEGINNING);
+inline constexpr auto value_RD_KAFKA_OFFSET_END = (RD_KAFKA_OFFSET_END);
+inline constexpr auto value_RD_KAFKA_OFFSET_INVALID = (RD_KAFKA_OFFSET_INVALID);
+inline constexpr auto value_RD_KAFKA_OFFSET_STORED = (RD_KAFKA_OFFSET_STORED);
+inline constexpr auto value_RD_KAFKA_OFFSET_TAIL_BASE = (RD_KAFKA_OFFSET_TAIL_BASE);
+inline constexpr auto value_RD_KAFKA_PARTITION_UA = (RD_KAFKA_PARTITION_UA);
+inline constexpr auto value_RD_KAFKA_PURGE_F_INFLIGHT = (RD_KAFKA_PURGE_F_INFLIGHT);
+inline constexpr auto value_RD_KAFKA_PURGE_F_NON_BLOCKING = (RD_KAFKA_PURGE_F_NON_BLOCKING);
+inline constexpr auto value_RD_KAFKA_PURGE_F_QUEUE = (RD_KAFKA_PURGE_F_QUEUE);
+inline constexpr auto value_RD_KAFKA_RESP_ERR_GROUP_COORDINATOR_NOT_AVAILABLE = (RD_KAFKA_RESP_ERR_GROUP_COORDINATOR_NOT_AVAILABLE);
+inline constexpr auto value_RD_KAFKA_RESP_ERR_GROUP_LOAD_IN_PROGRESS = (RD_KAFKA_RESP_ERR_GROUP_LOAD_IN_PROGRESS);
+inline constexpr auto value_RD_KAFKA_RESP_ERR_NOT_COORDINATOR_FOR_GROUP = (RD_KAFKA_RESP_ERR_NOT_COORDINATOR_FOR_GROUP);
+inline constexpr auto value_RD_KAFKA_RESP_ERR_NOT_LEADER_OR_FOLLOWER = (RD_KAFKA_RESP_ERR_NOT_LEADER_OR_FOLLOWER);
+inline constexpr auto value_RD_KAFKA_VERSION = (RD_KAFKA_VERSION);
+inline constexpr auto value_RD_KAFKA_V_END = (RD_KAFKA_V_END);
+}  // namespace mwrap_librdkafka_capture
+
+#undef RD_KAFKA_DEBUG_CONTEXTS
+#undef RD_KAFKA_DESTROY_F_NO_CONSUMER_CLOSE
+#undef RD_KAFKA_EVENT_ALTERCONFIGS_RESULT
+#undef RD_KAFKA_EVENT_ALTERCONSUMERGROUPOFFSETS_RESULT
+#undef RD_KAFKA_EVENT_ALTERUSERSCRAMCREDENTIALS_RESULT
+#undef RD_KAFKA_EVENT_BACKGROUND
+#undef RD_KAFKA_EVENT_CREATEACLS_RESULT
+#undef RD_KAFKA_EVENT_CREATEPARTITIONS_RESULT
+#undef RD_KAFKA_EVENT_CREATETOPICS_RESULT
+#undef RD_KAFKA_EVENT_DELETEACLS_RESULT
+#undef RD_KAFKA_EVENT_DELETECONSUMERGROUPOFFSETS_RESULT
+#undef RD_KAFKA_EVENT_DELETEGROUPS_RESULT
+#undef RD_KAFKA_EVENT_DELETERECORDS_RESULT
+#undef RD_KAFKA_EVENT_DELETETOPICS_RESULT
+#undef RD_KAFKA_EVENT_DESCRIBEACLS_RESULT
+#undef RD_KAFKA_EVENT_DESCRIBECLUSTER_RESULT
+#undef RD_KAFKA_EVENT_DESCRIBECONFIGS_RESULT
+#undef RD_KAFKA_EVENT_DESCRIBECONSUMERGROUPS_RESULT
+#undef RD_KAFKA_EVENT_DESCRIBETOPICS_RESULT
+#undef RD_KAFKA_EVENT_DESCRIBEUSERSCRAMCREDENTIALS_RESULT
+#undef RD_KAFKA_EVENT_DR
+#undef RD_KAFKA_EVENT_ELECTLEADERS_RESULT
+#undef RD_KAFKA_EVENT_ERROR
+#undef RD_KAFKA_EVENT_FETCH
+#undef RD_KAFKA_EVENT_INCREMENTALALTERCONFIGS_RESULT
+#undef RD_KAFKA_EVENT_LISTCONSUMERGROUPOFFSETS_RESULT
+#undef RD_KAFKA_EVENT_LISTCONSUMERGROUPS_RESULT
+#undef RD_KAFKA_EVENT_LISTOFFSETS_RESULT
+#undef RD_KAFKA_EVENT_LOG
+#undef RD_KAFKA_EVENT_NONE
+#undef RD_KAFKA_EVENT_OAUTHBEARER_TOKEN_REFRESH
+#undef RD_KAFKA_EVENT_OFFSET_COMMIT
+#undef RD_KAFKA_EVENT_REBALANCE
+#undef RD_KAFKA_EVENT_STATS
+#undef RD_KAFKA_MSG_F_BLOCK
+#undef RD_KAFKA_MSG_F_COPY
+#undef RD_KAFKA_MSG_F_FREE
+#undef RD_KAFKA_MSG_F_PARTITION
+#undef RD_KAFKA_OFFSET_BEGINNING
+#undef RD_KAFKA_OFFSET_END
+#undef RD_KAFKA_OFFSET_INVALID
+#undef RD_KAFKA_OFFSET_STORED
+#undef RD_KAFKA_OFFSET_TAIL_BASE
+#undef RD_KAFKA_PARTITION_UA
+#undef RD_KAFKA_PURGE_F_INFLIGHT
+#undef RD_KAFKA_PURGE_F_NON_BLOCKING
+#undef RD_KAFKA_PURGE_F_QUEUE
+#undef RD_KAFKA_RESP_ERR_GROUP_COORDINATOR_NOT_AVAILABLE
+#undef RD_KAFKA_RESP_ERR_GROUP_LOAD_IN_PROGRESS
+#undef RD_KAFKA_RESP_ERR_NOT_COORDINATOR_FOR_GROUP
+#undef RD_KAFKA_RESP_ERR_NOT_LEADER_OR_FOLLOWER
+#undef RD_KAFKA_VERSION
+#undef RD_KAFKA_V_END
+
+#undef RD_KAFKA_OFFSET_TAIL
+
+export module mcpplibs.mwrap.librdkafka.macros;
+
+export namespace mcpplibs::mwrap::librdkafka::macros {
+inline constexpr auto RD_KAFKA_DEBUG_CONTEXTS = mwrap_librdkafka_capture::value_RD_KAFKA_DEBUG_CONTEXTS;
+inline constexpr auto RD_KAFKA_DESTROY_F_NO_CONSUMER_CLOSE = mwrap_librdkafka_capture::value_RD_KAFKA_DESTROY_F_NO_CONSUMER_CLOSE;
+inline constexpr auto RD_KAFKA_EVENT_ALTERCONFIGS_RESULT = mwrap_librdkafka_capture::value_RD_KAFKA_EVENT_ALTERCONFIGS_RESULT;
+inline constexpr auto RD_KAFKA_EVENT_ALTERCONSUMERGROUPOFFSETS_RESULT = mwrap_librdkafka_capture::value_RD_KAFKA_EVENT_ALTERCONSUMERGROUPOFFSETS_RESULT;
+inline constexpr auto RD_KAFKA_EVENT_ALTERUSERSCRAMCREDENTIALS_RESULT = mwrap_librdkafka_capture::value_RD_KAFKA_EVENT_ALTERUSERSCRAMCREDENTIALS_RESULT;
+inline constexpr auto RD_KAFKA_EVENT_BACKGROUND = mwrap_librdkafka_capture::value_RD_KAFKA_EVENT_BACKGROUND;
+inline constexpr auto RD_KAFKA_EVENT_CREATEACLS_RESULT = mwrap_librdkafka_capture::value_RD_KAFKA_EVENT_CREATEACLS_RESULT;
+inline constexpr auto RD_KAFKA_EVENT_CREATEPARTITIONS_RESULT = mwrap_librdkafka_capture::value_RD_KAFKA_EVENT_CREATEPARTITIONS_RESULT;
+inline constexpr auto RD_KAFKA_EVENT_CREATETOPICS_RESULT = mwrap_librdkafka_capture::value_RD_KAFKA_EVENT_CREATETOPICS_RESULT;
+inline constexpr auto RD_KAFKA_EVENT_DELETEACLS_RESULT = mwrap_librdkafka_capture::value_RD_KAFKA_EVENT_DELETEACLS_RESULT;
+inline constexpr auto RD_KAFKA_EVENT_DELETECONSUMERGROUPOFFSETS_RESULT = mwrap_librdkafka_capture::value_RD_KAFKA_EVENT_DELETECONSUMERGROUPOFFSETS_RESULT;
+inline constexpr auto RD_KAFKA_EVENT_DELETEGROUPS_RESULT = mwrap_librdkafka_capture::value_RD_KAFKA_EVENT_DELETEGROUPS_RESULT;
+inline constexpr auto RD_KAFKA_EVENT_DELETERECORDS_RESULT = mwrap_librdkafka_capture::value_RD_KAFKA_EVENT_DELETERECORDS_RESULT;
+inline constexpr auto RD_KAFKA_EVENT_DELETETOPICS_RESULT = mwrap_librdkafka_capture::value_RD_KAFKA_EVENT_DELETETOPICS_RESULT;
+inline constexpr auto RD_KAFKA_EVENT_DESCRIBEACLS_RESULT = mwrap_librdkafka_capture::value_RD_KAFKA_EVENT_DESCRIBEACLS_RESULT;
+inline constexpr auto RD_KAFKA_EVENT_DESCRIBECLUSTER_RESULT = mwrap_librdkafka_capture::value_RD_KAFKA_EVENT_DESCRIBECLUSTER_RESULT;
+inline constexpr auto RD_KAFKA_EVENT_DESCRIBECONFIGS_RESULT = mwrap_librdkafka_capture::value_RD_KAFKA_EVENT_DESCRIBECONFIGS_RESULT;
+inline constexpr auto RD_KAFKA_EVENT_DESCRIBECONSUMERGROUPS_RESULT = mwrap_librdkafka_capture::value_RD_KAFKA_EVENT_DESCRIBECONSUMERGROUPS_RESULT;
+inline constexpr auto RD_KAFKA_EVENT_DESCRIBETOPICS_RESULT = mwrap_librdkafka_capture::value_RD_KAFKA_EVENT_DESCRIBETOPICS_RESULT;
+inline constexpr auto RD_KAFKA_EVENT_DESCRIBEUSERSCRAMCREDENTIALS_RESULT = mwrap_librdkafka_capture::value_RD_KAFKA_EVENT_DESCRIBEUSERSCRAMCREDENTIALS_RESULT;
+inline constexpr auto RD_KAFKA_EVENT_DR = mwrap_librdkafka_capture::value_RD_KAFKA_EVENT_DR;
+inline constexpr auto RD_KAFKA_EVENT_ELECTLEADERS_RESULT = mwrap_librdkafka_capture::value_RD_KAFKA_EVENT_ELECTLEADERS_RESULT;
+inline constexpr auto RD_KAFKA_EVENT_ERROR = mwrap_librdkafka_capture::value_RD_KAFKA_EVENT_ERROR;
+inline constexpr auto RD_KAFKA_EVENT_FETCH = mwrap_librdkafka_capture::value_RD_KAFKA_EVENT_FETCH;
+inline constexpr auto RD_KAFKA_EVENT_INCREMENTALALTERCONFIGS_RESULT = mwrap_librdkafka_capture::value_RD_KAFKA_EVENT_INCREMENTALALTERCONFIGS_RESULT;
+inline constexpr auto RD_KAFKA_EVENT_LISTCONSUMERGROUPOFFSETS_RESULT = mwrap_librdkafka_capture::value_RD_KAFKA_EVENT_LISTCONSUMERGROUPOFFSETS_RESULT;
+inline constexpr auto RD_KAFKA_EVENT_LISTCONSUMERGROUPS_RESULT = mwrap_librdkafka_capture::value_RD_KAFKA_EVENT_LISTCONSUMERGROUPS_RESULT;
+inline constexpr auto RD_KAFKA_EVENT_LISTOFFSETS_RESULT = mwrap_librdkafka_capture::value_RD_KAFKA_EVENT_LISTOFFSETS_RESULT;
+inline constexpr auto RD_KAFKA_EVENT_LOG = mwrap_librdkafka_capture::value_RD_KAFKA_EVENT_LOG;
+inline constexpr auto RD_KAFKA_EVENT_NONE = mwrap_librdkafka_capture::value_RD_KAFKA_EVENT_NONE;
+inline constexpr auto RD_KAFKA_EVENT_OAUTHBEARER_TOKEN_REFRESH = mwrap_librdkafka_capture::value_RD_KAFKA_EVENT_OAUTHBEARER_TOKEN_REFRESH;
+inline constexpr auto RD_KAFKA_EVENT_OFFSET_COMMIT = mwrap_librdkafka_capture::value_RD_KAFKA_EVENT_OFFSET_COMMIT;
+inline constexpr auto RD_KAFKA_EVENT_REBALANCE = mwrap_librdkafka_capture::value_RD_KAFKA_EVENT_REBALANCE;
+inline constexpr auto RD_KAFKA_EVENT_STATS = mwrap_librdkafka_capture::value_RD_KAFKA_EVENT_STATS;
+inline constexpr auto RD_KAFKA_MSG_F_BLOCK = mwrap_librdkafka_capture::value_RD_KAFKA_MSG_F_BLOCK;
+inline constexpr auto RD_KAFKA_MSG_F_COPY = mwrap_librdkafka_capture::value_RD_KAFKA_MSG_F_COPY;
+inline constexpr auto RD_KAFKA_MSG_F_FREE = mwrap_librdkafka_capture::value_RD_KAFKA_MSG_F_FREE;
+inline constexpr auto RD_KAFKA_MSG_F_PARTITION = mwrap_librdkafka_capture::value_RD_KAFKA_MSG_F_PARTITION;
+inline constexpr auto RD_KAFKA_OFFSET_BEGINNING = mwrap_librdkafka_capture::value_RD_KAFKA_OFFSET_BEGINNING;
+inline constexpr auto RD_KAFKA_OFFSET_END = mwrap_librdkafka_capture::value_RD_KAFKA_OFFSET_END;
+inline constexpr auto RD_KAFKA_OFFSET_INVALID = mwrap_librdkafka_capture::value_RD_KAFKA_OFFSET_INVALID;
+inline constexpr auto RD_KAFKA_OFFSET_STORED = mwrap_librdkafka_capture::value_RD_KAFKA_OFFSET_STORED;
+inline constexpr auto RD_KAFKA_OFFSET_TAIL_BASE = mwrap_librdkafka_capture::value_RD_KAFKA_OFFSET_TAIL_BASE;
+inline constexpr auto RD_KAFKA_PARTITION_UA = mwrap_librdkafka_capture::value_RD_KAFKA_PARTITION_UA;
+inline constexpr auto RD_KAFKA_PURGE_F_INFLIGHT = mwrap_librdkafka_capture::value_RD_KAFKA_PURGE_F_INFLIGHT;
+inline constexpr auto RD_KAFKA_PURGE_F_NON_BLOCKING = mwrap_librdkafka_capture::value_RD_KAFKA_PURGE_F_NON_BLOCKING;
+inline constexpr auto RD_KAFKA_PURGE_F_QUEUE = mwrap_librdkafka_capture::value_RD_KAFKA_PURGE_F_QUEUE;
+inline constexpr auto RD_KAFKA_RESP_ERR_GROUP_COORDINATOR_NOT_AVAILABLE = mwrap_librdkafka_capture::value_RD_KAFKA_RESP_ERR_GROUP_COORDINATOR_NOT_AVAILABLE;
+inline constexpr auto RD_KAFKA_RESP_ERR_GROUP_LOAD_IN_PROGRESS = mwrap_librdkafka_capture::value_RD_KAFKA_RESP_ERR_GROUP_LOAD_IN_PROGRESS;
+inline constexpr auto RD_KAFKA_RESP_ERR_NOT_COORDINATOR_FOR_GROUP = mwrap_librdkafka_capture::value_RD_KAFKA_RESP_ERR_NOT_COORDINATOR_FOR_GROUP;
+inline constexpr auto RD_KAFKA_RESP_ERR_NOT_LEADER_OR_FOLLOWER = mwrap_librdkafka_capture::value_RD_KAFKA_RESP_ERR_NOT_LEADER_OR_FOLLOWER;
+inline constexpr auto RD_KAFKA_VERSION = mwrap_librdkafka_capture::value_RD_KAFKA_VERSION;
+inline constexpr auto RD_KAFKA_V_END = mwrap_librdkafka_capture::value_RD_KAFKA_V_END;
+
+// The logical offset `count` messages before the end of a partition.
+constexpr ::int64_t RD_KAFKA_OFFSET_TAIL(::int64_t count) { return -2000 - count; }
+}  // namespace mcpplibs::mwrap::librdkafka::macros

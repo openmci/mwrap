@@ -1,0 +1,3 @@
+[template]
+description  = "inih with import mcpplibs.mwrap.inih: print the names and values of an INI file"
+post_message = "Run `mcpp run -- <file.ini>`."

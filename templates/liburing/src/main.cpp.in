@@ -1,0 +1,36 @@
+// {{project.name}}: a file written and read back with io_uring, through import mcpplibs.mwrap.liburing.
+#include <cstring>
+#include <iostream>
+#include <string_view>
+#include <sys/mman.h>
+#include <unistd.h>
+import mcpplibs.mwrap.liburing;
+
+namespace macros = mcpplibs::mwrap::liburing::macros;
+
+int main() {
+    io_uring ring;
+    if (const int error = io_uring_queue_init(4, &ring, 0); error < 0) {
+        std::cerr << "no io_uring here: " << std::strerror(-error) << '\n';
+        return 0;
+    }
+    const int fd = memfd_create("example", 0);
+    const char text[] = "hello from io_uring";
+    char back[sizeof text] = {};
+
+    io_uring_sqe* sqe = io_uring_get_sqe(&ring);
+    io_uring_prep_write(sqe, fd, text, sizeof text, 0);
+    io_uring_sqe_set_flags(sqe, macros::IOSQE_IO_LINK);  // the read follows the write
+    io_uring_prep_read(io_uring_get_sqe(&ring), fd, back, sizeof back, 0);
+    io_uring_submit_and_wait(&ring, 2);
+
+    for (int i = 0; i < 2; ++i) {
+        io_uring_cqe* cqe = nullptr;
+        io_uring_wait_cqe(&ring, &cqe);
+        std::cout << (i == 0 ? "wrote " : "read ") << cqe->res << " bytes\n";
+        io_uring_cqe_seen(&ring, cqe);
+    }
+    std::cout << std::string_view{back} << '\n';
+    close(fd);
+    io_uring_queue_exit(&ring);
+}

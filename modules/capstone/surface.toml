@@ -1,0 +1,9 @@
+# The export audit (tools/surface.py check capstone).
+# An empty prefix: every name that the headers under include/capstone declare.
+headers  = ["capstone-5.0.9/include/capstone/capstone.h"]
+include  = ["capstone-5.0.9/include"]
+prefixes = [""]
+
+[skip]
+CAPSTONE_DEPRECATED = "an attribute of the header's declarations, nothing a program uses"
+CAPSTONE_EXPORT = "an attribute of the header's declarations, nothing a program uses"

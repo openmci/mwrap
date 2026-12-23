@@ -1,0 +1,17 @@
+# Where modules/curl comes from. tools/check_repo.py checks the documents below.
+name     = "libcurl"
+version  = "8.21.0"
+license  = "curl"
+source   = "https://github.com/curl/curl/archive/refs/tags/curl-8_21_0.tar.gz"
+sha256   = "ec753aa6f408a3ca9f0d6d5f7a77417aecd1544db13c03ae5d443612bf367364"
+provider = "compat.curl@8.21.0"
+
+[[document]]
+path   = "curl/COPYING"
+source = "https://github.com/curl/curl/blob/curl-8_21_0/COPYING"
+sha256 = "82f2f4427d6545ee5aaac4f0b80428da6cc8ba41c2cf5da3a03680ec327b9681"
+
+[[document]]
+path   = "curl/README.md"
+source = "https://github.com/curl/curl/blob/curl-8_21_0/README.md"
+sha256 = "11d1ca2946f112e83bf72cc611ca01598daa003539988c064256772b23f33cc2"

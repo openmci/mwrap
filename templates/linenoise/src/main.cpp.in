@@ -1,0 +1,31 @@
+// {{project.name}}: a prompt with history and completion through import mcpplibs.mwrap.linenoise.
+#include <unistd.h>
+
+#include <iostream>
+#include <string_view>
+import mcpplibs.mwrap.linenoise;
+
+namespace {
+void complete(const char* typed, linenoiseCompletions* completions) {
+    for (const char* command : {"help", "hello", "quit"})
+        if (std::string_view{command}.starts_with(typed)) linenoiseAddCompletion(completions, command);
+}
+}  // namespace
+
+int main() {
+    if (!isatty(STDIN_FILENO)) {
+        std::cout << "linenoise edits lines in a terminal: run this program in one\n";
+        return 0;
+    }
+    linenoiseSetCompletionCallback(complete);
+    std::cout << "Tab completes; type quit to leave.\n";
+    while (char* line = linenoise("linenoise> ")) {
+        const bool quit = std::string_view{line} == "quit";
+        if (!quit && *line) {
+            linenoiseHistoryAdd(line);
+            std::cout << "you typed: " << line << '\n';
+        }
+        linenoiseFree(line);
+        if (quit) break;
+    }
+}

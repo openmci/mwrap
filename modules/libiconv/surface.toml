@@ -1,0 +1,8 @@
+# The export audit (tools/surface.py check libiconv).
+# iconv.h, localcharset.h and libcharset.h are generated at libiconv's configure; audit/ holds the ones
+# compat.libiconv writes (its generated_files), which the build uses.
+headers  = ["../../../modules/libiconv/audit/iconv.h", "../../../modules/libiconv/audit/libcharset.h", "../../../modules/libiconv/audit/localcharset.h"]
+include  = ["../../../modules/libiconv/audit"]
+prefixes = ["iconv", "ICONV_", "libiconv", "_libiconv", "_LIBICONV", "locale_charset", "libcharset"]
+
+[skip]

@@ -199,11 +199,12 @@ def main() -> int:
         if not wanted or wanted == ["all"]:
             selection = {"core": True, "modules": modules, "spec": True}
         else:
-            unknown = sorted(set(wanted) - set(modules))
+            # `core` names the core package and the umbrella, alone or beside libraries.
+            unknown = sorted(set(wanted) - set(modules) - {"core"})
             if unknown:
                 print(f"no such library under modules/: {' '.join(unknown)}", file=sys.stderr)
                 return 2
-            selection = {"core": False, "modules": sorted(set(wanted)), "spec": False}
+            selection = {"core": "core" in wanted, "modules": sorted(set(wanted) - {"core"}), "spec": False}
     else:
         diff = _git("diff", "--name-only", arguments.base, "HEAD") if arguments.base else None
         changed_paths = diff.split() if diff is not None else None

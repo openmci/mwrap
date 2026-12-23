@@ -1,0 +1,29 @@
+// Read an AVIF file (still or animated) and report its size and frames.
+import std;
+import mcpplibs.mwrap.libavif;
+
+int main(int argc, char** argv) {
+    if (argc < 2) {
+        std::println("libavif {}; give the name of an .avif file to decode it", avifVersion());
+        return 0;
+    }
+    const avif::DecoderPtr decoder{avifDecoderCreate()};
+    avifResult result = avifDecoderSetIOFile(decoder.get(), argv[1]);
+    if (result == AVIF_RESULT_OK) result = avifDecoderParse(decoder.get());
+    if (result != AVIF_RESULT_OK) {
+        std::println(std::cerr, "{}: {}", argv[1], avifResultToString(result));
+        return 1;
+    }
+    const avifImage& image = *decoder->image;
+    std::println("{}x{}, {} bits, {} frame(s)", image.width, image.height, image.depth, decoder->imageCount);
+
+    for (int frame = 1; (result = avifDecoderNextImage(decoder.get())) == AVIF_RESULT_OK; ++frame) {
+        avifRGBImage rgb;
+        avifRGBImageSetDefaults(&rgb, decoder->image);
+        if (avifRGBImageAllocatePixels(&rgb) != AVIF_RESULT_OK) return 1;
+        const avif::RGBImageCleanup cleanup{&rgb};
+        if (avifImageYUVToRGB(decoder->image, &rgb) != AVIF_RESULT_OK) return 1;
+        std::println("frame {}: first pixel {} {} {}", frame, rgb.pixels[0], rgb.pixels[1], rgb.pixels[2]);
+    }
+    return result == AVIF_RESULT_NO_IMAGES_REMAINING ? 0 : 1;
+}

@@ -1,0 +1,30 @@
+// {{project.name}}: lines of at most `width` code points, broken where UAX #14 allows.
+#include <cstddef>
+#include <cstdio>
+#include <string_view>
+#include <vector>
+import mcpplibs.mwrap.libunibreak;
+
+namespace macros = mcpplibs::mwrap::libunibreak::macros;
+
+int main() {
+    const std::string_view text = "Unicode says where a line may be broken: after a space, after a "
+                                  "hyphen-like mark, and between two ideographs.";
+    const int width = 24;
+    init_linebreak();
+    std::vector<char> breaks(text.size());
+    set_linebreaks_utf8(reinterpret_cast<const utf8_t*>(text.data()), text.size(), "en", breaks.data());
+
+    std::size_t start = 0, allowed = 0;  // the line's first byte, the last place it may end
+    int columns = 0;
+    for (std::size_t i = 0; i < text.size(); ++i) {
+        if ((static_cast<unsigned char>(text[i]) & 0xC0) != 0x80) ++columns;
+        if (columns > width && allowed > start) {
+            std::printf("%.*s\n", static_cast<int>(allowed - start), text.data() + start);
+            start = allowed;
+            columns = static_cast<int>(i + 1 - start);
+        }
+        if (breaks[i] == macros::LINEBREAK_ALLOWBREAK) allowed = i + 1;
+    }
+    std::printf("%.*s\n", static_cast<int>(text.size() - start), text.data() + start);
+}

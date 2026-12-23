@@ -1,0 +1,8 @@
+# The export audit (tools/surface.py check libass).
+headers  = ["libass-0.17.5/libass/ass.h", "libass-0.17.5/libass/ass_types.h"]
+include  = ["libass-0.17.5/libass"]
+prefixes = ["ass_", "ASS_", "ASS", "YCBCR_", "VALIGN_", "HALIGN_", "LIBASS_", "FONT_", "IMAGE_TYPE"]
+
+[skip]
+ASS_DEPRECATED = "deprecation attributes of libass's own declarations"
+ASS_DEPRECATED_ENUM = "deprecation attributes of libass's own declarations"

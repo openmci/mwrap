@@ -1,0 +1,12 @@
+# The export audit (tools/surface.py check libidn2).
+# idn2.h is generated at libidn2's configure; audit/ holds the one compat.libidn2 writes (its generated_files),
+# which the build uses.
+headers  = ["../../../modules/libidn2/audit/idn2.h"]
+include  = ["../../../modules/libidn2/audit"]
+prefixes = ["idn2_", "IDN2_", "idna_", "IDNA_", "Idna_", "idn_", "G_GNUC_", "GCC_VERSION"]
+
+[skip]
+GCC_VERSION_AT_LEAST = "a helper of the header for GCC attributes"
+G_GNUC_IDN2_ATTRIBUTE_CONST = "a helper of the header for GCC attributes"
+G_GNUC_IDN2_ATTRIBUTE_PURE = "a helper of the header for GCC attributes"
+G_GNUC_UNUSED = "a helper of the header for GCC attributes"

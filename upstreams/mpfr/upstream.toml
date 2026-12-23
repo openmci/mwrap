@@ -1,0 +1,27 @@
+# Where modules/mpfr comes from. tools/check_repo.py checks the documents below.
+name     = "MPFR"
+version  = "4.2.2"
+license  = "LGPL-3.0-or-later"
+source   = "https://ftp.gnu.org/gnu/mpfr/mpfr-4.2.2.tar.gz"
+sha256   = "826cbb24610bd193f36fde172233fb8c009f3f5c2ad99f644d0dea2e16a20e42"
+provider = "compat.mpfr@4.2.2"
+
+[[document]]
+path   = "mpfr/COPYING"
+source = "https://ftp.gnu.org/gnu/mpfr/mpfr-4.2.2.tar.gz"
+sha256 = "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+
+[[document]]
+path   = "mpfr/COPYING.LESSER"
+source = "https://ftp.gnu.org/gnu/mpfr/mpfr-4.2.2.tar.gz"
+sha256 = "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
+
+[[document]]
+path   = "mpfr/AUTHORS"
+source = "https://ftp.gnu.org/gnu/mpfr/mpfr-4.2.2.tar.gz"
+sha256 = "dc8a7d86b688287ea3f6f20b3d7aa1f6f757253c1b9dc100d7e5dc5eb7b0058d"
+
+[[document]]
+path   = "mpfr/README"
+source = "https://ftp.gnu.org/gnu/mpfr/mpfr-4.2.2.tar.gz"
+sha256 = "74e733d2cfa1a6f4e6530326ed460f13ac9e4a5d79bb0f682ab67db2c9dc4d5b"

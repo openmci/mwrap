@@ -1,0 +1,3 @@
+[template]
+description  = "libelf with import mcpplibs.mwrap.libelf: list the sections of an ELF file"
+post_message = "Run `mcpp run` (Linux); pass a file after `--`, or it reads itself."

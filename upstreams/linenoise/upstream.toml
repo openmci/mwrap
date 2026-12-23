@@ -1,0 +1,17 @@
+# Where modules/linenoise comes from. tools/check_repo.py checks the documents below.
+name     = "linenoise"
+version  = "2.0"
+license  = "BSD-2-Clause"
+source   = "https://github.com/antirez/linenoise/archive/refs/tags/2.0.tar.gz"
+sha256   = "97ad7d4041e11d7fa395819fd773c1892dea89e5292342378a8345692ce89c29"
+provider = "compat.linenoise@2.0"
+
+[[document]]
+path   = "linenoise/LICENSE"
+source = "https://github.com/antirez/linenoise/blob/2.0/LICENSE"
+sha256 = "efe1692aa5b869edaa0ac88f95eb0276c1125304ffc636a299db3ebbab47f62b"
+
+[[document]]
+path   = "linenoise/README.markdown"
+source = "https://github.com/antirez/linenoise/blob/2.0/README.markdown"
+sha256 = "1d0ba09433647e1e40630498f6226e76248a7d58bfd1cc766eeb9cac74b28822"

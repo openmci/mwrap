@@ -1,0 +1,27 @@
+# The export audit (tools/surface.py check uriparser).
+headers  = ["uriparser-1.0.3/include/uriparser/Uri.h", "uriparser-1.0.3/include/uriparser/UriIp4.h", "uriparser-1.0.3/include/uriparser/UriBase.h", "uriparser-1.0.3/include/uriparser/UriDefsConfig.h", "uriparser-1.0.3/include/uriparser/UriDefsAnsi.h", "uriparser-1.0.3/include/uriparser/UriDefsUnicode.h"]
+include  = ["uriparser-1.0.3/include"]
+prefixes = ["uri", "Uri", "URI_", "_UT"]
+defines  = ["URI_STATIC_BUILD"]
+
+[skip]
+URI_BASE_H = "an include guard, or the headers' flag for which of the two character types is being declared"
+URI_CHAR = "the header's own machinery, which declares every function once for char and once for wchar_t; after <uriparser/Uri.h> it holds the wchar_t pass"
+URI_DEFS_CONFIG_H = "an include guard, or the headers' flag for which of the two character types is being declared"
+URI_ENABLE_ANSI = "internal switches of the headers (the public ones are URI_NO_ANSI and URI_NO_UNICODE, and this build has both character types)"
+URI_ENABLE_UNICODE = "internal switches of the headers (the public ones are URI_NO_ANSI and URI_NO_UNICODE, and this build has both character types)"
+URI_FUNC = "the header's own machinery, which declares every function once for char and once for wchar_t; after <uriparser/Uri.h> it holds the wchar_t pass"
+URI_H_ANSI = "an include guard, or the headers' flag for which of the two character types is being declared"
+URI_H_UNICODE = "an include guard, or the headers' flag for which of the two character types is being declared"
+URI_INLINE = "the header's spelling of the compiler's forced-inline keyword, for its own sources"
+URI_IP4_TWICE_H_ANSI = "an include guard, or the headers' flag for which of the two character types is being declared"
+URI_IP4_TWICE_H_UNICODE = "an include guard, or the headers' flag for which of the two character types is being declared"
+URI_PASS_ANSI = "an include guard, or the headers' flag for which of the two character types is being declared"
+URI_PASS_UNICODE = "an include guard, or the headers' flag for which of the two character types is being declared"
+URI_SNPRINTF = "the header's own machinery, which declares every function once for char and once for wchar_t; after <uriparser/Uri.h> it holds the wchar_t pass"
+URI_STRCMP = "the header's own machinery, which declares every function once for char and once for wchar_t; after <uriparser/Uri.h> it holds the wchar_t pass"
+URI_STRCPY = "the header's own machinery, which declares every function once for char and once for wchar_t; after <uriparser/Uri.h> it holds the wchar_t pass"
+URI_STRLEN = "the header's own machinery, which declares every function once for char and once for wchar_t; after <uriparser/Uri.h> it holds the wchar_t pass"
+URI_STRNCMP = "the header's own machinery, which declares every function once for char and once for wchar_t; after <uriparser/Uri.h> it holds the wchar_t pass"
+URI_TYPE = "the header's own machinery, which declares every function once for char and once for wchar_t; after <uriparser/Uri.h> it holds the wchar_t pass"
+_UT = "the header's own machinery, which declares every function once for char and once for wchar_t; after <uriparser/Uri.h> it holds the wchar_t pass"

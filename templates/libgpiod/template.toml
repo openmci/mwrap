@@ -1,0 +1,3 @@
+[template]
+description  = "libgpiod with import mcpplibs.mwrap.libgpiod: list the lines of a GPIO chip"
+post_message = "Run `mcpp run` (Linux; it needs a GPIO chip the program may open)."

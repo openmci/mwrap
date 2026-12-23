@@ -1,0 +1,27 @@
+// {{project.name}}: chunk compression through import mcpplibs.mwrap.c_blosc2.
+#include <cstdint>
+#include <cstdio>
+#include <vector>
+import mcpplibs.mwrap.c_blosc2;
+
+namespace blosc = mcpplibs::mwrap::c_blosc2;
+
+int main() {
+    blosc2_init();
+    std::vector<float> data(1'000'000);
+    for (std::size_t i = 0; i < data.size(); ++i) data[i] = static_cast<float>(i) * 0.5f;
+    const auto bytes = static_cast<std::int32_t>(data.size() * sizeof(float));
+    std::vector<std::uint8_t> packed(bytes + BLOSC2_MAX_OVERHEAD);
+    for (const char* codec : {"blosclz", "lz4", "zlib", "zstd"}) {
+        blosc2_cparams cparams = blosc::BLOSC2_CPARAMS_DEFAULTS;
+        cparams.typesize = sizeof(float);
+        cparams.compcode = static_cast<std::uint8_t>(blosc2_compname_to_compcode(codec));
+        blosc2_context* context = blosc2_create_cctx(cparams);
+        const int size = blosc2_compress_ctx(context, data.data(), bytes, packed.data(),
+                                             static_cast<std::int32_t>(packed.size()));
+        std::printf("%-8s %d -> %d bytes\n", codec, bytes, size);
+        blosc2_free_ctx(context);
+    }
+    std::printf("c-blosc2 %s\n", blosc2_get_version_string());
+    blosc2_destroy();
+}

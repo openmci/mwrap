@@ -1,0 +1,8 @@
+# The export audit (tools/surface.py check miniupnpc).
+# The headers upstream installs, as <miniupnpc/...>.
+headers  = ["miniupnpc-2.3.5/include/igd_desc_parse.h", "miniupnpc-2.3.5/include/miniupnpc.h", "miniupnpc-2.3.5/include/miniupnpc_declspec.h", "miniupnpc-2.3.5/include/miniupnpctypes.h", "miniupnpc-2.3.5/include/miniwget.h", "miniupnpc-2.3.5/include/portlistingparse.h", "miniupnpc-2.3.5/include/upnpcommands.h", "miniupnpc-2.3.5/include/upnpdev.h", "miniupnpc-2.3.5/include/upnperrors.h", "miniupnpc-2.3.5/include/upnpreplyparse.h"]
+include  = ["miniupnpc-2.3.5/include"]
+prefixes = [""]
+
+[skip]
+MINIUPNP_LIBSPEC = "the import and visibility attribute of the declarations, not an interface"

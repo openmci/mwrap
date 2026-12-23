@@ -1,0 +1,6 @@
+# The export audit (tools/surface.py check libpsl).
+headers  = ["libpsl-0.23.3/include/libpsl.h"]
+include  = ["libpsl-0.23.3/include"]
+prefixes = ["psl_", "PSL_"]
+
+[skip]

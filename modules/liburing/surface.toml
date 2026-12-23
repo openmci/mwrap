@@ -1,0 +1,14 @@
+# The export audit (tools/surface.py check liburing).
+# The installed headers: <liburing.h>, <liburing/io_uring.h>, <liburing/io_uring/query.h> and
+# bpf_filter.h, <liburing/barrier.h>, and the two that configure writes, which audit/ holds as
+# compat.liburing generates them (io_uring_version.h is audited; compat.h declares system names only).
+# extra: struct __kernel_timespec is the kernel's, and every timeout function takes it.
+headers  = ["liburing-liburing-2.15/src/include/liburing.h", "liburing-liburing-2.15/src/include/liburing/io_uring.h", "liburing-liburing-2.15/src/include/liburing/io_uring/query.h", "liburing-liburing-2.15/src/include/liburing/io_uring/bpf_filter.h", "liburing-liburing-2.15/src/include/liburing/barrier.h", "../../../modules/liburing/audit/liburing/io_uring_version.h"]
+include  = ["liburing-liburing-2.15/src/include", "../../../modules/liburing/audit"]
+prefixes = ["io_uring", "_io_uring", "__io_uring", "IORING_", "IOSQE_", "IO_URING_", "__IO_URING", "IOU_", "IO_WQ_", "LIBURING_", "SPLICE_F_", "SOCKET_URING_", "zcrx_", "ZCRX_", "__ZCRX", "uring_", "__NR_io_uring", "IOURINGINLINE", "_LOCAL_INLINE"]
+defines  = ["_GNU_SOURCE"]
+extra    = ["__kernel_timespec"]
+
+[skip]
+IOURINGINLINE = "a declaration helper that liburing.h undefines again at its end"
+_LOCAL_INLINE = "a declaration helper that liburing.h undefines again at its end"

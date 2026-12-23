@@ -1,0 +1,11 @@
+# The export audit (tools/surface.py check libcap).
+# <sys/capability.h> is the header libcap installs; it includes <linux/capability.h>, and a program sets the
+# secure bits with the constants of <linux/securebits.h>. The two kernel headers are read from libcap's own
+# copy; the module takes them from the toolchain, which declares the same names (and newer secure bits).
+headers  = ["libcap-2.78/libcap/include/sys/capability.h", "libcap-2.78/libcap/include/uapi/linux/capability.h", "libcap-2.78/libcap/include/uapi/linux/securebits.h"]
+include  = ["libcap-2.78/libcap/include", "libcap-2.78/libcap/include/uapi"]
+prefixes = ["cap_", "CAP_", "LIBCAP_", "capget", "capset", "__user_cap", "vfs_", "VFS_", "XATTR_", "_LINUX_CAPABILITY", "_VFS_", "SECBIT_", "SECURE_", "SECUREBITS_", "issecure"]
+defines  = ["_GNU_SOURCE"]
+
+[skip]
+_VFS_CAP_DATA_HEAD = "a member list used inside the two file capability structures, not a value, and not in the kernel's installed header"

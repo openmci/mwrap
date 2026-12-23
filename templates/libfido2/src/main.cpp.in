@@ -1,0 +1,24 @@
+// libfido2: list the security keys of this machine.
+import std;
+import mcpplibs.mwrap.libfido2;
+
+using namespace mcpplibs::mwrap::libfido2;
+
+int main() {
+    fido_init(0);
+    fido_dev_info_t* list = fido_dev_info_new(16);
+    std::size_t found = 0;
+    const int result = fido_dev_info_manifest(list, 16, &found);
+    if (result != macros::FIDO_OK) {
+        std::println("cannot list devices: {}", fido_strerr(result));
+        return 1;
+    }
+    std::println("{} security key(s)", found);
+    for (std::size_t i = 0; i < found; ++i) {
+        const fido_dev_info_t* device = fido_dev_info_ptr(list, i);
+        std::println("  {}: {} {}", fido_dev_info_path(device), fido_dev_info_manufacturer_string(device),
+                     fido_dev_info_product_string(device));
+    }
+    fido_dev_info_free(&list, 16);
+    return 0;
+}

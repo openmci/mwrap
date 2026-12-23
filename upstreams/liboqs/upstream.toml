@@ -1,0 +1,17 @@
+# Where modules/liboqs comes from. tools/check_repo.py checks the documents below.
+name     = "liboqs"
+version  = "0.17.0"
+license  = "MIT"
+source   = "https://github.com/open-quantum-safe/liboqs/archive/refs/tags/0.17.0.tar.gz"
+sha256   = "1f80061524a1db057e18197492cb5dc7aeea6210d24050fb314e2c94c22e11e7"
+provider = "compat.liboqs@0.17.0"
+
+[[document]]
+path   = "liboqs/LICENSE.txt"
+source = "https://github.com/open-quantum-safe/liboqs/blob/0.17.0/LICENSE.txt"
+sha256 = "12f2f1491b92248ad4d1c1042cdc72bc3391b1237c2829b031c0a44408d2cf77"
+
+[[document]]
+path   = "liboqs/README.md"
+source = "https://github.com/open-quantum-safe/liboqs/blob/0.17.0/README.md"
+sha256 = "0df393e6c53a331cdc967b0e90e4d342714a6726490ac0590ea48310b7a3dc40"

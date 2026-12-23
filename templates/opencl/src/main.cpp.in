@@ -1,0 +1,27 @@
+// {{project.name}}: the OpenCL platforms and devices through import mcpplibs.mwrap.opencl.
+#include <cstdio>
+import mcpplibs.mwrap.opencl;
+
+using namespace mcpplibs::mwrap::opencl::macros;
+namespace macros = mcpplibs::mwrap::opencl::macros;
+
+int main() {
+    cl_platform_id platforms[8];
+    cl_uint count = 0;
+    if (clGetPlatformIDs(8, platforms, &count) != CL_SUCCESS || count == 0) {
+        std::puts("no OpenCL platform: install a driver");
+        return 0;
+    }
+    for (cl_uint p = 0; p < count && p < 8; ++p) {
+        char name[256] = {};
+        clGetPlatformInfo(platforms[p], CL_PLATFORM_NAME, sizeof name - 1, name, nullptr);
+        std::printf("platform: %s\n", name);
+        cl_device_id devices[8];
+        cl_uint found = 0;
+        if (clGetDeviceIDs(platforms[p], macros::CL_DEVICE_TYPE_ALL, 8, devices, &found) != CL_SUCCESS) continue;
+        for (cl_uint d = 0; d < found && d < 8; ++d) {
+            clGetDeviceInfo(devices[d], CL_DEVICE_NAME, sizeof name - 1, name, nullptr);
+            std::printf("  device: %s\n", name);
+        }
+    }
+}

@@ -1,0 +1,58 @@
+# The export audit (tools/surface.py check libevent).
+# audit/ holds a Linux event2/event-config.h with what the public headers read; the build takes the one
+# compat.libevent configures. bufferevent_ssl.h is left out: that build has no OpenSSL.
+# extra: declared on Windows only.
+headers  = ["libevent-release-2.1.13-stable/include/event2/buffer.h", "libevent-release-2.1.13-stable/include/event2/buffer_compat.h", "libevent-release-2.1.13-stable/include/event2/bufferevent.h", "libevent-release-2.1.13-stable/include/event2/bufferevent_compat.h", "libevent-release-2.1.13-stable/include/event2/bufferevent_struct.h", "libevent-release-2.1.13-stable/include/event2/dns.h", "libevent-release-2.1.13-stable/include/event2/dns_compat.h", "libevent-release-2.1.13-stable/include/event2/dns_struct.h", "libevent-release-2.1.13-stable/include/event2/event.h", "libevent-release-2.1.13-stable/include/event2/event_compat.h", "libevent-release-2.1.13-stable/include/event2/event_struct.h", "libevent-release-2.1.13-stable/include/event2/http.h", "libevent-release-2.1.13-stable/include/event2/http_compat.h", "libevent-release-2.1.13-stable/include/event2/http_struct.h", "libevent-release-2.1.13-stable/include/event2/keyvalq_struct.h", "libevent-release-2.1.13-stable/include/event2/listener.h", "libevent-release-2.1.13-stable/include/event2/rpc.h", "libevent-release-2.1.13-stable/include/event2/rpc_compat.h", "libevent-release-2.1.13-stable/include/event2/rpc_struct.h", "libevent-release-2.1.13-stable/include/event2/tag.h", "libevent-release-2.1.13-stable/include/event2/tag_compat.h", "libevent-release-2.1.13-stable/include/event2/thread.h", "libevent-release-2.1.13-stable/include/event2/util.h"]
+include  = ["libevent-release-2.1.13-stable/include", "../../../modules/libevent/audit"]
+prefixes = ["ev", "EV", "bufferevent", "BEV_", "DNS_", "dns_", "HTTP_", "LEV_", "LIBEVENT_", "_EVENT_", "encode_int", "decode_", "signal_", "timeout_"]
+extra    = ["evdns_base_config_windows_nameservers", "evdns_config_windows_nameservers", "evthread_use_windows_threads"]
+
+[skip]
+EVBUFFER_DATA = "the libevent 1.x spelling of an accessor function (event_get_fd, evbuffer_get_length, ...)"
+EVBUFFER_INPUT = "the libevent 1.x spelling of an accessor function (event_get_fd, evbuffer_get_length, ...)"
+EVBUFFER_LENGTH = "the libevent 1.x spelling of an accessor function (event_get_fd, evbuffer_get_length, ...)"
+EVBUFFER_OUTPUT = "the libevent 1.x spelling of an accessor function (event_get_fd, evbuffer_get_length, ...)"
+EVENT2_CORE_EXPORT_SYMBOL = "a symbol visibility attribute, not an interface"
+EVENT_FD = "the libevent 1.x spelling of an accessor function (event_get_fd, evbuffer_get_length, ...)"
+EVENT_SIGNAL = "the libevent 1.x spelling of an accessor function (event_get_fd, evbuffer_get_length, ...)"
+EVRPC_GENERATE = "builds declarations from a caller's names, for code event_rpcgen.py generates (it includes the headers)"
+EVRPC_HEADER = "builds declarations from a caller's names, for code event_rpcgen.py generates (it includes the headers)"
+EVRPC_MAKE_CTX = "builds declarations from a caller's names, for code event_rpcgen.py generates (it includes the headers)"
+EVRPC_MAKE_REQUEST = "builds declarations from a caller's names, for code event_rpcgen.py generates (it includes the headers)"
+EVRPC_REGISTER = "builds declarations from a caller's names, for code event_rpcgen.py generates (it includes the headers)"
+EVRPC_REQUEST_DONE = "builds declarations from a caller's names, for code event_rpcgen.py generates (it includes the headers)"
+EVRPC_REQUEST_HTTP = "builds declarations from a caller's names, for code event_rpcgen.py generates (it includes the headers)"
+EVRPC_STRUCT = "builds declarations from a caller's names, for code event_rpcgen.py generates (it includes the headers)"
+EVRPC_UNREGISTER = "builds declarations from a caller's names, for code event_rpcgen.py generates (it includes the headers)"
+EVTAG_ARRAY_ADD = "reaches into a struct event_rpcgen.py generates, by member name"
+EVTAG_ARRAY_ADD_VALUE = "reaches into a struct event_rpcgen.py generates, by member name"
+EVTAG_ARRAY_GET = "reaches into a struct event_rpcgen.py generates, by member name"
+EVTAG_ARRAY_LEN = "reaches into a struct event_rpcgen.py generates, by member name"
+EVTAG_ASSIGN = "reaches into a struct event_rpcgen.py generates, by member name"
+EVTAG_ASSIGN_WITH_LEN = "reaches into a struct event_rpcgen.py generates, by member name"
+EVTAG_GET = "reaches into a struct event_rpcgen.py generates, by member name"
+EVTAG_GET_WITH_LEN = "reaches into a struct event_rpcgen.py generates, by member name"
+EVTAG_HAS = "reaches into a struct event_rpcgen.py generates, by member name"
+EVTAG_LEN = "reaches into a struct event_rpcgen.py generates, by member name"
+EVTHREAD_USE_PTHREADS_IMPLEMENTED = "a marker telling the preprocessor that a function exists, not a value"
+_EVENT_LOG_DEBUG = "the libevent 1.4 spelling of EVENT_LOG_*, a reserved identifier in C++"
+_EVENT_LOG_ERR = "the libevent 1.4 spelling of EVENT_LOG_*, a reserved identifier in C++"
+_EVENT_LOG_MSG = "the libevent 1.4 spelling of EVENT_LOG_*, a reserved identifier in C++"
+_EVENT_LOG_WARN = "the libevent 1.4 spelling of EVENT_LOG_*, a reserved identifier in C++"
+dns_question_class = "names the field `class` of evdns_server_question for C: a keyword in C++"
+encode_int = "the libevent 1.x spelling of evtag_encode_int and evtag_encode_int64"
+encode_int64 = "the libevent 1.x spelling of evtag_encode_int and evtag_encode_int64"
+evsignal_set = "the libevent 1.x spelling of evtimer_* and evsignal_*, which take the event base"
+evtimer_set = "the libevent 1.x spelling of evtimer_* and evsignal_*, which take the event base"
+evutil_offsetof = "takes a type and a member name: use offsetof of <cstddef>"
+evutil_timercmp = "takes an operator token; it stays a macro in <mwrap/libevent/macros.hpp>"
+signal_add = "the libevent 1.x spelling of evtimer_* and evsignal_*, which take the event base"
+signal_del = "the libevent 1.x spelling of evtimer_* and evsignal_*, which take the event base"
+signal_initialized = "the libevent 1.x spelling of evtimer_* and evsignal_*, which take the event base"
+signal_pending = "the libevent 1.x spelling of evtimer_* and evsignal_*, which take the event base"
+signal_set = "the libevent 1.x spelling of evtimer_* and evsignal_*, which take the event base"
+timeout_add = "the libevent 1.x spelling of evtimer_* and evsignal_*, which take the event base"
+timeout_del = "the libevent 1.x spelling of evtimer_* and evsignal_*, which take the event base"
+timeout_initialized = "the libevent 1.x spelling of evtimer_* and evsignal_*, which take the event base"
+timeout_pending = "the libevent 1.x spelling of evtimer_* and evsignal_*, which take the event base"
+timeout_set = "the libevent 1.x spelling of evtimer_* and evsignal_*, which take the event base"

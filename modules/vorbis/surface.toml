@@ -1,0 +1,13 @@
+# The export audit (tools/surface.py check vorbis).
+# Every name of the three headers is audited (prefixes holds the empty string). audit/ogg/ogg.h stands
+# for compat.ogg's header, whose names are the ogg feature's.
+headers  = ["libvorbis-1.3.7/include/vorbis/codec.h", "libvorbis-1.3.7/include/vorbis/vorbisenc.h", "libvorbis-1.3.7/include/vorbis/vorbisfile.h"]
+include  = ["libvorbis-1.3.7/include", "../../../modules/vorbis/audit"]
+prefixes = [""]
+
+[skip]
+OV_CALLBACKS_DEFAULT = "a static table of <vorbis/vorbisfile.h> (internal linkage, which a module cannot export); mcpplibs.mwrap.vorbis.macros has a constant of the same name and value"
+OV_CALLBACKS_NOCLOSE = "a static table of <vorbis/vorbisfile.h> (internal linkage, which a module cannot export); mcpplibs.mwrap.vorbis.macros has a constant of the same name and value"
+OV_CALLBACKS_STREAMONLY = "a static table of <vorbis/vorbisfile.h> (internal linkage, which a module cannot export); mcpplibs.mwrap.vorbis.macros has a constant of the same name and value"
+OV_CALLBACKS_STREAMONLY_NOCLOSE = "a static table of <vorbis/vorbisfile.h> (internal linkage, which a module cannot export); mcpplibs.mwrap.vorbis.macros has a constant of the same name and value"
+_ov_header_fseek_wrap = "the static helper through which the OV_CALLBACKS_* tables seek; each unit has its own"

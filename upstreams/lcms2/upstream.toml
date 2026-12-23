@@ -1,0 +1,17 @@
+# Where modules/lcms2 comes from. tools/check_repo.py checks the documents below.
+name     = "Little CMS"
+version  = "2.20"
+license  = "MIT"
+source   = "https://github.com/mm2/Little-CMS/releases/download/lcms2.20/lcms2-2.20.tar.gz"
+sha256   = "18ff5504fa9cc8a2b1f3591180d90ead16c8a2ea78e530523b46eab70e1ca6b9"
+provider = "compat.lcms2@2.20"
+
+[[document]]
+path   = "lcms2/LICENSE"
+source = "https://github.com/mm2/Little-CMS/blob/lcms2.20/LICENSE"
+sha256 = "6dbd60437f8ef91d8de1f08ad75882547fd4931bfcc3566a0735f28db1484d31"
+
+[[document]]
+path   = "lcms2/README.md"
+source = "https://github.com/mm2/Little-CMS/blob/lcms2.20/README.md"
+sha256 = "cb96825e32b2f40d034aff0644b5f21075663510043a72ede1243db76ca8bf18"

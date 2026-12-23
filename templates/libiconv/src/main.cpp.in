@@ -1,0 +1,28 @@
+// {{project.name}}: character set conversion through import mcpplibs.mwrap.libiconv.
+#include <cstddef>
+#include <cstdio>
+#include <cstring>
+import mcpplibs.mwrap.libiconv;
+
+using namespace mcpplibs::mwrap::libiconv::macros;
+
+int main(int argc, char** argv) {
+    const char* from = argc > 3 ? argv[1] : "UTF-8";
+    const char* to = argc > 3 ? argv[2] : "UTF-16LE";
+    const char* text = argc > 3 ? argv[3] : "hello";
+    const iconv_t cd = iconv_open(to, from);
+    if (cd == reinterpret_cast<iconv_t>(-1)) {
+        std::printf("no conversion from %s to %s\n", from, to);
+        return 1;
+    }
+    char output[1024];
+    char* in = const_cast<char*>(text);
+    char* out = output;
+    std::size_t in_left = std::strlen(text);
+    std::size_t out_left = sizeof output;
+    const bool ok = iconv(cd, &in, &in_left, &out, &out_left) != static_cast<std::size_t>(-1);
+    iconv_close(cd);
+    for (const char* p = output; p < out; ++p) std::printf("%02x ", static_cast<unsigned char>(*p));
+    std::printf("\n");
+    return ok ? 0 : 1;
+}

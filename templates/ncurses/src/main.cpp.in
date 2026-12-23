@@ -1,0 +1,40 @@
+// A box with a greeting, until a key is pressed. Where the output is not a terminal, the library's version.
+#include <unistd.h>
+
+#include <clocale>
+
+import std;
+import mcpplibs.mwrap.ncurses;
+
+using namespace mcpplibs::mwrap::ncurses::macros;
+
+int main() {
+    if (!::isatty(1)) {
+        std::println("{}; run me in a terminal", curses_version());
+        return 0;
+    }
+    std::setlocale(LC_ALL, "");
+    initscr();
+    cbreak();
+    noecho();
+    keypad(stdscr, true);
+    curs_set(0);
+    if (has_colors()) {
+        start_color();
+        init_pair(1, COLOR_CYAN, COLOR_BLACK);
+    }
+
+    int rows, columns;
+    getmaxyx(stdscr, rows, columns);
+    WINDOW* window = newwin(5, 30, (rows - 5) / 2, (columns - 30) / 2);
+    refresh();
+    box(window, 0, 0);
+    wattron(window, COLOR_PAIR(1) | A_BOLD);
+    mvwaddstr(window, 2, 3, "hello from ncurses");
+    wattroff(window, COLOR_PAIR(1) | A_BOLD);
+    wrefresh(window);
+
+    getch();
+    delwin(window);
+    endwin();
+}

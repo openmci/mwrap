@@ -1,0 +1,3 @@
+[template]
+description  = "littlefs with import mcpplibs.mwrap.littlefs: a filesystem in memory that counts boots"
+post_message = "Run `mcpp run`."

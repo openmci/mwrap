@@ -162,7 +162,8 @@ UTest round_trip{"a round trip", tag{"api"}, [] {
 
 mcpp 在 Windows ARM64 上用 cl.exe（`msvc@system`）构建；在 x86_64 上它是用户可选的工具链之一。用它构建不了、或上游没有 ARM64
 构建的库，在 `NOT_ON`（`tools/mwrap_repo.py`，键 `windows-arm64`）里写明原因：这就是在那里不可用的 feature 清单，CI 的伞模块
-作业会关掉它们（`tools/umbrella_features.py`）。原因消失后删掉条目。
+作业会关掉它们（`tools/umbrella_features.py`）。如果一个库只有某个测试项目跑不了（它打开了别的包里在那里构建不了的 feature），
+只在 `PROJECTS_NOT_ON` 里列这一个项目。原因消失后删掉条目。
 
 描述符或清单里要为 cl.exe 多写的内容（别的编译器不需要）：
 
@@ -173,6 +174,19 @@ mcpp 在 Windows ARM64 上用 cl.exe（`msvc@system`）构建；在 x86_64 上�
 | 强制先包含的头文件 | `/FI<header>`；`-include` 会被忽略 |
 | C 标准 | `c_standard` 不会传给 cl.exe：给 `/std:c17` |
 | `__cplusplus`、可变参数宏 | `/Zc:__cplusplus`（否则是 199711）、`/Zc:preprocessor` |
+
+## 只支持 Linux 的库
+
+`compat.<lib>` 包只有 Linux 版本的库，和其他库一样内置：feature 和 `[feature-deps.<lib>]` 不加平台条件，所以在别的平台打开它，
+会在解析依赖时被拒绝——这就是没有该库的平台应给出的明确错误。在 `LINUX_ONLY`（`tools/mwrap_repo.py`）里写明原因：它的测试和
+模板就不在 macOS、Windows 上运行，那里的伞模块 CI 作业会关掉它（`tools/umbrella_features.py`）。它仍在 `tests/all-features`
+里，README 写明支持的平台。
+
+## 不支持 Windows 的库
+
+`compat.<lib>` 包有 Linux 和 macOS 版本但没有 Windows 版本的库（源码面向 POSIX 编写），处理方式相同：在 `NO_WINDOWS`
+（`tools/mwrap_repo.py`）里写明原因。它的测试和模板就不在 Windows 上运行，那里的伞模块 CI 作业会关掉它。README 写明支持的
+平台。
 
 ## 把 mwrap 新版本提交到 mcpp-index
 
@@ -261,6 +275,8 @@ PR 的作者是该库的**准维护者**（名单记录里的 `associate-maintai
 - `tools/gen_readme.py --check`：README 表格和 `docs/skill.md` 的 feature 列表就是名单与清单的内容。
 - `check_repo.py`：`src/mwrap.cppm` 无条件地重导出 `mcpplibs.mwrap.enabled`（`build.mcpp` 按本次构建的 feature 写出该模块，按名字找到 feature 的模块）；新的内置库加入
   `tests/all-features`（把所有库一次全开，CI 四个平台），或在 `ALL_FEATURES_EXCLUDED` 里写明原因后排除。
+- 一个程序里每个全局符号只能有一份：集合里已有的库，不用别人自带的副本，改用对应的 `compat.<dep>`；换不掉的副本改符号名。
+  `tools/check_symbols.py` 读取伞模块构建出的目标文件（CI 的 Linux 作业），两个 compat 包定义了同一个符号就失败。
 - `tools/check_repo.py` 还检查 agent sheet：`[package] agent_skill_doc` 指向的文件有 front matter、不超过 120 行，
   且 `xlings.toml` 锁定的 mcpp 认识这个键（2026.12.6.1 及以后）。
 - `tools/test_module.py <lib>` 跑四个平台，多个库合用一个作业（`tools/ci_shards.py`）：测试工程、嵌套测试工程、该库的模板。Windows ARM64（`windows-11-arm`，

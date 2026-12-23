@@ -1,0 +1,25 @@
+// {{project.name}}: libpq through import mcpplibs.mwrap.libpq. With DATABASE_URL set (a connection string or
+// postgresql://user:password@host/database) it connects and asks the server's version; without it, it shows
+// the client's version, so it runs without a server.
+#include <cstdlib>
+#include <iostream>
+import mcpplibs.mwrap.libpq;
+
+int main() {
+    std::cout << "libpq " << PQlibVersion() << '\n';
+    const char* url = std::getenv("DATABASE_URL");
+    if (!url) return 0;
+
+    PGconn* connection = PQconnectdb(url);
+    if (PQstatus(connection) != CONNECTION_OK) {
+        std::cout << PQerrorMessage(connection);
+        PQfinish(connection);
+        return 1;
+    }
+    PGresult* result = PQexec(connection, "select version()");
+    const bool ok = PQresultStatus(result) == PGRES_TUPLES_OK;
+    std::cout << (ok ? PQgetvalue(result, 0, 0) : PQerrorMessage(connection)) << '\n';
+    PQclear(result);
+    PQfinish(connection);
+    return ok ? 0 : 1;
+}

@@ -1,0 +1,3 @@
+[template]
+description  = "libSRTP with import mcpplibs.mwrap.libsrtp: protect an RTP packet and open it again"
+post_message = "Run `mcpp run`."

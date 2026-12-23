@@ -1,0 +1,11 @@
+# The export audit (tools/surface.py check libsrtp).
+# The headers upstream installs as <srtp2/*.h>: srtp.h and the crypto plug-in interface of cipher.h, auth.h,
+# crypto_types.h. The two handler types are in [extra]: the audit reads `typedef void(name)(...)` as a
+# declaration of the last parameter.
+headers  = ["libsrtp-2.8.3/include/srtp.h", "libsrtp-2.8.3/crypto/include/cipher.h", "libsrtp-2.8.3/crypto/include/auth.h", "libsrtp-2.8.3/crypto/include/crypto_types.h"]
+include  = ["libsrtp-2.8.3/include", "libsrtp-2.8.3/crypto/include"]
+prefixes = ["srtp_", "SRTP_", "SRTCP_", "ssrc_", "sec_serv_", "event_", "data"]
+extra    = ["srtp_event_handler_func_t", "srtp_log_handler_func_t"]
+
+[skip]
+data = "not a name of the library: the audit reads the parameter of `typedef void(name)(..., void *data)` as one (the types are exported, see extra)"

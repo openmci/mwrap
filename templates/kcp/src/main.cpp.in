@@ -1,0 +1,25 @@
+// {{project.name}}: two KCP ends in one process, through import mcpplibs.mwrap.kcp. A real program sends
+// the packets of the output callback over UDP.
+#include <cstdio>
+#include <string>
+import mcpplibs.mwrap.kcp;
+
+int main() {
+    static std::string wire;
+    ikcpcb* a = ikcp_create(1, nullptr);
+    ikcpcb* b = ikcp_create(1, nullptr);
+    ikcp_setoutput(a, [](const char* buffer, int length, ikcpcb*, void*) {
+        wire.assign(buffer, static_cast<std::size_t>(length));
+        return length;
+    });
+    ikcp_nodelay(a, 1, 10, 2, 1);
+    ikcp_send(a, "hello from mwrap", 16);
+    ikcp_update(a, 0);
+    ikcp_update(a, 100);
+    ikcp_input(b, wire.data(), static_cast<long>(wire.size()));
+    char text[64]{};
+    const int length = ikcp_recv(b, text, sizeof text);
+    std::printf("%d bytes: %s\n", length, text);
+    ikcp_release(a);
+    ikcp_release(b);
+}

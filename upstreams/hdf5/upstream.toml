@@ -1,0 +1,17 @@
+# Where modules/hdf5 comes from. tools/check_repo.py checks the documents below.
+name     = "HDF5"
+version  = "2.3.0"
+license  = "BSD-3-Clause"
+source   = "https://github.com/HDFGroup/hdf5/releases/download/2.3.0/hdf5-2.3.0.tar.gz"
+sha256   = "cd462ef0578927ae75f9e010a806b0dd28f19152db2abf6919cb94f9d5b9b8b0"
+provider = "compat.hdf5@2.3.0"
+
+[[document]]
+path   = "hdf5/LICENSE"
+source = "https://github.com/HDFGroup/hdf5/blob/2.3.0/LICENSE"
+sha256 = "b384492d25c6e4a49f371b646d9a81bc0a4b97cf0c66c2f3ed1b35f78a148732"
+
+[[document]]
+path   = "hdf5/README.md"
+source = "https://github.com/HDFGroup/hdf5/blob/2.3.0/README.md"
+sha256 = "a88f97a23ca7d5bdae2c5de2bcf4a40ba539b8a2565c3705b87061e483acd476"

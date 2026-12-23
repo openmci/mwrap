@@ -1,0 +1,11 @@
+# The export audit (tools/surface.py check glfw).
+# The audit reads the X11 set of <GLFW/glfw3native.h> and the Vulkan functions; audit/ declares the types they
+# name. `extra` holds the Win32 and Cocoa functions, which src/native.cppm exports on those platforms.
+headers  = ["glfw-3.4/include/GLFW/glfw3.h", "glfw-3.4/include/GLFW/glfw3native.h"]
+include  = ["glfw-3.4/include", "../../../modules/glfw/audit"]
+prefixes = ["glfw", "GLFW"]
+defines  = ["GLFW_INCLUDE_NONE", "GLFW_NATIVE_INCLUDE_NONE", "GLFW_EXPOSE_NATIVE_X11", "GLFW_EXPOSE_NATIVE_GLX", "GLFW_EXPOSE_NATIVE_EGL", "GLFW_EXPOSE_NATIVE_OSMESA"]
+preinclude = ["glfw-audit-types.h"]
+extra    = ["glfwGetWin32Adapter", "glfwGetWin32Monitor", "glfwGetWin32Window", "glfwGetWGLContext", "glfwGetCocoaMonitor", "glfwGetCocoaWindow", "glfwGetCocoaView", "glfwGetNSGLContext"]
+
+[skip]

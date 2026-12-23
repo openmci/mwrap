@@ -1,0 +1,17 @@
+# compat.open62541 by itself, through its header.
+[package]
+name    = "open62541-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.open62541        = "1.5.11"
+compat.open62541-header = "1.5.11"   # the header the test includes
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

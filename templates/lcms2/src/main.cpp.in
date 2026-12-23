@@ -1,0 +1,19 @@
+// {{project.name}}: three sRGB colours as CIELAB through import mcpplibs.mwrap.lcms2.
+#include <cstdio>
+import mcpplibs.mwrap.lcms2;
+
+using namespace mcpplibs::mwrap::lcms2::macros;
+
+int main() {
+    cmsHPROFILE srgb = cmsCreate_sRGBProfile();
+    cmsHPROFILE lab = cmsCreateLab4Profile(nullptr);
+    cmsHTRANSFORM transform = cmsCreateTransform(srgb, TYPE_RGB_8, lab, TYPE_Lab_DBL, INTENT_PERCEPTUAL, 0);
+    if (transform == nullptr) return 1;
+    const unsigned char rgb[] = {255, 0, 0, 0, 255, 0, 0, 0, 255};
+    cmsCIELab values[3];
+    cmsDoTransform(transform, rgb, values, 3);
+    for (const cmsCIELab& v : values) std::printf("L %6.2f  a %7.2f  b %7.2f\n", v.L, v.a, v.b);
+    cmsDeleteTransform(transform);
+    cmsCloseProfile(srgb);
+    cmsCloseProfile(lab);
+}

@@ -1,0 +1,15 @@
+// {{project.name}}: the serial ports of this machine through import mcpplibs.mwrap.libserialport.
+#include <cstdio>
+import mcpplibs.mwrap.libserialport;
+
+int main() {
+    sp_port** ports = nullptr;
+    if (sp_list_ports(&ports) != SP_OK) return 1;
+    int count = 0;
+    for (; ports[count] != nullptr; ++count) {
+        const char* description = sp_get_port_description(ports[count]);
+        std::printf("%s  %s\n", sp_get_port_name(ports[count]), description ? description : "");
+    }
+    std::printf("%d serial port(s), libserialport %s\n", count, sp_get_package_version_string());
+    sp_free_port_list(ports);
+}

@@ -1,0 +1,3 @@
+[template]
+description  = "Flecs with import mcpplibs.mwrap.flecs: a system that moves an entity"
+post_message = "Run `mcpp run`."

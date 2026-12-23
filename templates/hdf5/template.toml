@@ -1,0 +1,3 @@
+[template]
+description  = "HDF5 with import mcpplibs.mwrap.hdf5: write a compressed data set and read it back"
+post_message = "Run `mcpp run` to write measurements.h5 and read it back."

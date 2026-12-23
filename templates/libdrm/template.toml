@@ -1,0 +1,3 @@
+[template]
+description  = "libdrm with import mcpplibs.mwrap.libdrm: name formats and modifiers, and query a GPU when one is there"
+post_message = "Run `mcpp run`. Linux only."

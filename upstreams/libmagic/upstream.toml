@@ -1,0 +1,22 @@
+# Where modules/libmagic comes from. tools/check_repo.py checks the documents below.
+name     = "libmagic"
+version  = "5.48"
+license  = "BSD-2-Clause"
+source   = "https://astron.com/pub/file/file-5.48.tar.gz"
+sha256   = "ed14656883b23a364b4057c05595d93252da9bc473d30106519519d0da141283"
+provider = "compat.libmagic@5.48"
+
+[[document]]
+path   = "libmagic/COPYING"
+source = "https://astron.com/pub/file/file-5.48.tar.gz"
+sha256 = "0bfa856a9930bddadbef95d1be1cf4e163c0be618e76ea3275caaf255283e274"
+
+[[document]]
+path   = "libmagic/README.md"
+source = "https://astron.com/pub/file/file-5.48.tar.gz"
+sha256 = "ca5e1e30cf22a6c1a105a4828c010fef23033c893fd9db1d367b939cd37e202a"
+
+[[document]]
+path   = "libmagic/AUTHORS"
+source = "https://astron.com/pub/file/file-5.48.tar.gz"
+sha256 = "384608dfc681207f911ed051f8df01d95c5484675750d7280ed219a740ecfa6c"

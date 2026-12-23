@@ -1,0 +1,17 @@
+# Where modules/hwloc comes from. tools/check_repo.py checks the documents below.
+name     = "hwloc"
+version  = "2.16.0"
+license  = "BSD-3-Clause"
+source   = "https://github.com/open-mpi/hwloc/releases/download/hwloc-2.16.0/hwloc-2.16.0.tar.gz"
+sha256   = "8afabbec61f25ec0e36a4905803b94aa8e893337bf01195878bdc661729bc928"
+provider = "compat.hwloc@2.16.0"
+
+[[document]]
+path   = "hwloc/COPYING"
+source = "https://raw.githubusercontent.com/open-mpi/hwloc/hwloc-2.16.0/COPYING"
+sha256 = "a7e03d1ccef79f9a6369f7b7385231e1656339e3292bbac1b7113782d0d384f4"
+
+[[document]]
+path   = "hwloc/README"
+source = "https://raw.githubusercontent.com/open-mpi/hwloc/hwloc-2.16.0/README"
+sha256 = "f46da63c05d7ae73fb47ebab14c9d17a46249b607992817a66cd025f7367529b"

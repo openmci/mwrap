@@ -1,0 +1,3 @@
+[template]
+description  = "libserialport with import mcpplibs.mwrap.libserialport: list the serial ports of the machine"
+post_message = "Run `mcpp run`."

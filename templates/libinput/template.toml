@@ -1,0 +1,3 @@
+[template]
+description  = "libinput with import mcpplibs.mwrap.libinput: open one input device and list its events"
+post_message = "Run `mcpp run -- /dev/input/event0` (reading a device usually needs the input group). Linux only."

@@ -1,0 +1,16 @@
+# compat.libidn2 by itself, through its headers.
+[package]
+name    = "libidn2-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.libidn2 = "2.3.8"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

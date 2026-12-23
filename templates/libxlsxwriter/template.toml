@@ -1,0 +1,3 @@
+[template]
+description  = "Write an Excel workbook with libxlsxwriter"
+post_message = "Run `mcpp run`: it writes sales.xlsx in the current directory."

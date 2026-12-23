@@ -1,0 +1,17 @@
+# Where modules/opencl comes from. tools/check_repo.py checks the documents below.
+name     = "OpenCL"
+version  = "2026.05.29"
+license  = "Apache-2.0"
+source   = "https://github.com/KhronosGroup/OpenCL-Headers/archive/refs/tags/v2026.05.29.tar.gz"
+sha256   = "d9e6c48357de5002da11ce45de600e0c3ffe6ab4f628a3b9fe2b38603161658a"
+provider = "compat.opencl@2026.09.11"
+
+[[document]]
+path   = "opencl/LICENSE"
+source = "https://github.com/KhronosGroup/OpenCL-Headers/blob/v2026.05.29/LICENSE"
+sha256 = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+
+[[document]]
+path   = "opencl/README.md"
+source = "https://github.com/KhronosGroup/OpenCL-Headers/blob/v2026.05.29/README.md"
+sha256 = "616af83020bd7ba28b511753fb6fc5fa5487e977e6960b14eb58f3c3c1783a50"

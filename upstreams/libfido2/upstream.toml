@@ -1,0 +1,17 @@
+# Where modules/libfido2 comes from. tools/check_repo.py checks the documents below.
+name     = "libfido2"
+version  = "1.17.0"
+license  = "BSD-2-Clause"
+source   = "https://github.com/Yubico/libfido2/archive/refs/tags/1.17.0.tar.gz"
+sha256   = "ace062d14a482ff9325410ff63d06c8b5fe87e79ebc18dda07add2bc0188c77f"
+provider = "compat.libfido2@1.17.0"
+
+[[document]]
+path   = "libfido2/LICENSE"
+source = "https://github.com/Yubico/libfido2/blob/1.17.0/LICENSE"
+sha256 = "4aad6cad5e570c10cccd1a6124bf2690eedb548b709fede991ed41326122ee2a"
+
+[[document]]
+path   = "libfido2/README.adoc"
+source = "https://github.com/Yubico/libfido2/blob/1.17.0/README.adoc"
+sha256 = "7f8ae469ad043791c94947843eca7ba990e79a3718e0d984c0e017b30fc220e8"

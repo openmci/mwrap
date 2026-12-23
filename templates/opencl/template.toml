@@ -1,0 +1,3 @@
+[template]
+description  = "OpenCL with import mcpplibs.mwrap.opencl: list the platforms and devices"
+post_message = "Run `mcpp run`."

@@ -1,0 +1,3 @@
+[template]
+description  = "bzip2 with import mcpplibs.mwrap.bzip2: compress a file to .bz2"
+post_message = "Run `mcpp run -- <file>` to write <file>.bz2."

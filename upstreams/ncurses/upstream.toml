@@ -1,0 +1,17 @@
+# Where modules/ncurses comes from. tools/check_repo.py checks the documents below.
+name     = "ncurses"
+version  = "6.6"
+license  = "X11"
+source   = "https://ftp.gnu.org/gnu/ncurses/ncurses-6.6.tar.gz"
+sha256   = "355b4cbbed880b0381a04c46617b7656e362585d52e9cf84a67e2009b749ff11"
+provider = "compat.ncurses@6.6"
+
+[[document]]
+path   = "ncurses/COPYING"
+source = "https://github.com/mirror/ncurses/blob/v6.6/COPYING"
+sha256 = "708999f95527e1ffa670c6fce288c6c600cb477dd04afcc1171422b3dd4ee226"
+
+[[document]]
+path   = "ncurses/README"
+source = "https://github.com/mirror/ncurses/blob/v6.6/README"
+sha256 = "1b79c236eae9b7d16d25c7895d206f0c488fba01b3ee8968e68975d8749163c1"

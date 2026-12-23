@@ -1,0 +1,12 @@
+# The export audit (tools/surface.py check unixodbc).
+# audit/ holds the generated unixodbc.h, as compat.unixodbc writes it.
+# Of the installed headers, two are left out, as they are no interface of the library: autotest.h (the
+# harness of the ODBCTest tool; libodbc defines none of its functions) and uodbc_extras.h (replacements of
+# snprintf and strcasecmp for platforms that lack them: it redefines snprintf as a macro, and on Linux the
+# library defines none of them).
+headers  = ["unixODBC-2.3.14/include/sql.h", "unixODBC-2.3.14/include/sqlext.h", "unixODBC-2.3.14/include/sqltypes.h", "unixODBC-2.3.14/include/sqlucode.h", "unixODBC-2.3.14/include/sqlspi.h", "unixODBC-2.3.14/include/odbcinst.h", "unixODBC-2.3.14/include/odbcinstext.h", "unixODBC-2.3.14/include/uodbc_stats.h"]
+include  = ["unixODBC-2.3.14/include", "../../../modules/unixodbc/audit"]
+prefixes = [""]
+
+[skip]
+SQL_SPI = "the calling-convention marker of the driver SPI functions, empty on this platform"

@@ -1,0 +1,45 @@
+// The MIME type and the description of each file given; of this program when none is.
+#include <cstdint>
+#include <cstdio>
+#include <filesystem>
+#include <string>
+#include <vector>
+#if defined(__APPLE__)
+#include <mach-o/dyld.h>
+#endif
+
+import mcpplibs.mwrap.libmagic;
+
+using namespace mcpplibs::mwrap::libmagic::macros;
+
+static std::filesystem::path program() {
+#if defined(__APPLE__)
+    char path[4096];
+    std::uint32_t size = sizeof path;
+    _NSGetExecutablePath(path, &size);
+    return std::filesystem::canonical(path);
+#else
+    return std::filesystem::canonical("/proc/self/exe");
+#endif
+}
+
+int main(int argc, char** argv) {
+    // The build puts the magic database beside the program.
+    const std::string database = (program().parent_path() / "magic.d").string();
+    magic_t cookie = magic_open(MAGIC_NONE);
+    if (cookie == nullptr || magic_load(cookie, database.c_str()) != 0) {
+        std::fprintf(stderr, "no magic database in %s\n", database.c_str());
+        return 1;
+    }
+    std::vector<std::string> files(argv + 1, argv + argc);
+    if (files.empty()) files.push_back(program().string());
+    for (const auto& file : files) {
+        magic_setflags(cookie, MAGIC_MIME_TYPE);
+        const char* type = magic_file(cookie, file.c_str());
+        const std::string mime = type ? type : "?";
+        magic_setflags(cookie, MAGIC_NONE);
+        const char* words = magic_file(cookie, file.c_str());
+        std::printf("%s: %s (%s)\n", file.c_str(), mime.c_str(), words ? words : magic_error(cookie));
+    }
+    magic_close(cookie);
+}

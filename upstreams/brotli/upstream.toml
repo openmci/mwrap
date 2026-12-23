@@ -1,0 +1,17 @@
+# Where modules/brotli comes from. tools/check_repo.py checks the documents below.
+name     = "Brotli"
+version  = "1.2.1"
+license  = "MIT"
+source   = "https://github.com/google/brotli/archive/refs/tags/v1.2.1.tar.gz"
+sha256   = "98d35d11a78dc453aebb7d10c3748f3f73ff78c8267c0dc697b8631f67bf7e8f"
+provider = "compat.brotli@1.2.1"
+
+[[document]]
+path   = "brotli/LICENSE"
+source = "https://github.com/google/brotli/blob/v1.2.1/LICENSE"
+sha256 = "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94"
+
+[[document]]
+path   = "brotli/README.md"
+source = "https://github.com/google/brotli/blob/v1.2.1/README.md"
+sha256 = "e45155f191dab9d8999a85060a2ccb0cda94810868fcc816a0dae46d9aa04c97"

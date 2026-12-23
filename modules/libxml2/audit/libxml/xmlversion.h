@@ -1,0 +1,49 @@
+/* The generated header of compat.libxml2 for Linux, for the export audit (the build takes the descriptor's). */
+#ifndef __XML_VERSION_H__
+#define __XML_VERSION_H__
+
+#define LIBXML_DOTTED_VERSION "2.15.4"
+#define LIBXML_VERSION 21504
+#define LIBXML_VERSION_STRING "21504"
+#define LIBXML_VERSION_EXTRA ""
+#define LIBXML_TEST_VERSION xmlCheckVersion(21504);
+
+#define LIBXML_THREAD_ENABLED
+#define LIBXML_TREE_ENABLED
+#define LIBXML_OUTPUT_ENABLED
+#define LIBXML_PUSH_ENABLED
+#define LIBXML_READER_ENABLED
+#define LIBXML_PATTERN_ENABLED
+#define LIBXML_WRITER_ENABLED
+#define LIBXML_SAX1_ENABLED
+#define LIBXML_VALID_ENABLED
+#define LIBXML_HTML_ENABLED
+#undef LIBXML_LEGACY_ENABLED
+#define LIBXML_C14N_ENABLED
+#define LIBXML_CATALOG_ENABLED
+#define LIBXML_SGML_CATALOG_ENABLED
+#define LIBXML_XPATH_ENABLED
+#define LIBXML_XPTR_ENABLED
+#define LIBXML_XINCLUDE_ENABLED
+#if !defined(_WIN32)
+#define LIBXML_ICONV_ENABLED
+#endif
+#define LIBXML_ISO8859X_ENABLED
+#define LIBXML_DEBUG_ENABLED
+#undef LIBXML_UNICODE_ENABLED
+#define LIBXML_REGEXP_ENABLED
+#define LIBXML_AUTOMATA_ENABLED
+#define LIBXML_RELAXNG_ENABLED
+#define LIBXML_SCHEMAS_ENABLED
+#define LIBXML_MODULES_ENABLED
+#if defined(_WIN32)
+#define LIBXML_MODULE_EXTENSION ".dll"
+#elif defined(__APPLE__)
+#define LIBXML_MODULE_EXTENSION ".dylib"
+#else
+#define LIBXML_MODULE_EXTENSION ".so"
+#endif
+
+#include <libxml/xmlexports.h>
+
+#endif

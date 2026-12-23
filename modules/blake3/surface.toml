@@ -1,0 +1,8 @@
+# The export audit (tools/surface.py check blake3).
+headers  = ["BLAKE3-1.8.9/c/blake3.h"]
+include  = ["BLAKE3-1.8.9/c"]
+prefixes = ["blake3", "BLAKE3_"]
+
+[skip]
+BLAKE3_API = "a symbol visibility attribute, not an interface"
+BLAKE3_PRIVATE = "a symbol visibility attribute, not an interface"

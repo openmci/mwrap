@@ -1,0 +1,7 @@
+# The export audit (tools/surface.py check libuuid).
+# uuid.h is the only header libuuid installs (as <uuid/uuid.h>).
+headers  = ["util-linux-2.42.4/libuuid/src/uuid.h"]
+include  = ["util-linux-2.42.4/libuuid/src"]
+prefixes = ["uuid", "UUID"]
+
+[skip]

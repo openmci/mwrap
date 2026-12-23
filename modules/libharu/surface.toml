@@ -1,0 +1,25 @@
+# The export audit (tools/surface.py check libharu).
+# The public interface is what <hpdf.h> declares under HPDF_SHARED, upstream's view for users of the
+# library (the internal headers it includes otherwise are not audited), and the functions of <hpdf_u3d.h>
+# (extra). hpdf_error.h is audited for the error codes. The module is compiled without HPDF_SHARED, so its handle types are the library's own.
+headers  = ["libharu-2.4.6/include/hpdf.h", "libharu-2.4.6/include/hpdf_error.h"]
+include  = ["libharu-2.4.6/include", "../../../modules/libharu/audit"]
+prefixes = [""]
+defines  = ["HPDF_SHARED"]
+extra    = ["HPDF_CreateJavaScript", "HPDF_LoadJSFromFile", "HPDF_Create3DView", "HPDF_U3D_Add3DView", "HPDF_U3D_SetDefault3DView", "HPDF_U3D_AddOnInstanciate", "HPDF_3DView_CreateNode", "HPDF_3DViewNode_SetOpacity", "HPDF_3DViewNode_SetVisibility", "HPDF_3DViewNode_SetMatrix", "HPDF_3DView_AddNode", "HPDF_3DView_SetLighting", "HPDF_3DView_SetBackgroundColor", "HPDF_3DView_SetPerspectiveProjection", "HPDF_3DView_SetOrthogonalProjection", "HPDF_3DView_SetCamera", "HPDF_3DView_SetCameraByMatrix", "HPDF_3DView_SetCrossSectionOn", "HPDF_3DView_SetCrossSectionOff"]
+
+[skip]
+HPDF_CheckError = "the internal error bookkeeping of hpdf_error.h; a document reports through HPDF_GetError"
+HPDF_EXPORT = "the calling convention of upstream's own declarations"
+HPDF_Error_GetCode = "the internal error bookkeeping of hpdf_error.h; a document reports through HPDF_GetError"
+HPDF_Error_GetDetailCode = "the internal error bookkeeping of hpdf_error.h; a document reports through HPDF_GetError"
+HPDF_Error_Init = "the internal error bookkeeping of hpdf_error.h; a document reports through HPDF_GetError"
+HPDF_Error_Rec = "the internal error bookkeeping of hpdf_error.h; a document reports through HPDF_GetError"
+HPDF_Error_Reset = "the internal error bookkeeping of hpdf_error.h; a document reports through HPDF_GetError"
+HPDF_HANDLE = "declared only under HPDF_SHARED, as the type behind its handles"
+HPDF_RaiseError = "the internal error bookkeeping of hpdf_error.h; a document reports through HPDF_GetError"
+HPDF_SetError = "the internal error bookkeeping of hpdf_error.h; a document reports through HPDF_GetError"
+HPDF_UNUSED = "a helper of upstream's sources (warning suppression, stringizing)"
+_HPDF_Error_Rec = "the internal error bookkeeping of hpdf_error.h; a document reports through HPDF_GetError"
+hpdf_vexp = "a helper of upstream's sources (warning suppression, stringizing)"
+hpdf_vquote = "a helper of upstream's sources (warning suppression, stringizing)"

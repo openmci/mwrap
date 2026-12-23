@@ -1,0 +1,29 @@
+// {{project.name}}: a grey gradient written as TIFF through import mcpplibs.mwrap.libtiff.
+#include <cstdint>
+#include <cstdio>
+import mcpplibs.mwrap.libtiff;
+
+using namespace mcpplibs::mwrap::libtiff::macros;
+
+int main() {
+    TIFF* tif = TIFFOpen("gradient.tif", "w");
+    if (tif == nullptr) return 1;
+    TIFFSetField(tif, TIFFTAG_IMAGEWIDTH, 256);
+    TIFFSetField(tif, TIFFTAG_IMAGELENGTH, 64);
+    TIFFSetField(tif, TIFFTAG_SAMPLESPERPIXEL, 1);
+    TIFFSetField(tif, TIFFTAG_BITSPERSAMPLE, 8);
+    TIFFSetField(tif, TIFFTAG_PHOTOMETRIC, PHOTOMETRIC_MINISBLACK);
+    TIFFSetField(tif, TIFFTAG_COMPRESSION, COMPRESSION_LZW);
+    std::uint8_t row[256];
+    for (int x = 0; x < 256; ++x) row[x] = static_cast<std::uint8_t>(x);
+    for (int y = 0; y < 64; ++y) TIFFWriteScanline(tif, row, y, 0);
+    TIFFClose(tif);
+
+    tif = TIFFOpen("gradient.tif", "r");
+    if (tif == nullptr) return 1;
+    std::uint32_t width = 0, height = 0;
+    TIFFGetField(tif, TIFFTAG_IMAGEWIDTH, &width);
+    TIFFGetField(tif, TIFFTAG_IMAGELENGTH, &height);
+    std::printf("%s\ngradient.tif: %u x %u\n", TIFFGetVersion(), width, height);
+    TIFFClose(tif);
+}

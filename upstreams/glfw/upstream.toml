@@ -1,0 +1,17 @@
+# Where modules/glfw comes from. tools/check_repo.py checks the documents below.
+name     = "GLFW"
+version  = "3.4"
+license  = "Zlib"
+source   = "https://github.com/glfw/glfw/archive/refs/tags/3.4.tar.gz"
+sha256   = "c038d34200234d071fae9345bc455e4a8f2f544ab60150765d7704e08f3dac01"
+provider = "compat.glfw@3.4"
+
+[[document]]
+path   = "glfw/LICENSE.md"
+source = "https://github.com/glfw/glfw/blob/3.4/LICENSE.md"
+sha256 = "149704059b5d0bf551637e50042dd4de9c2cae921021f6636298911e3a5f9462"
+
+[[document]]
+path   = "glfw/README.md"
+source = "https://github.com/glfw/glfw/blob/3.4/README.md"
+sha256 = "a055751aef88c5d95a688ca6d2446e84e9d289729976923676df08d990256455"

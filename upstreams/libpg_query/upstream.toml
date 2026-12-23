@@ -1,0 +1,22 @@
+# Where modules/libpg_query comes from. tools/check_repo.py checks the documents below.
+name     = "libpg_query"
+version  = "18.1.0"
+license  = "BSD-3-Clause"
+source   = "https://github.com/pganalyze/libpg_query/archive/refs/tags/18.1.0.tar.gz"
+sha256   = "2d3486cf6a9d3955b53e66235db39d62b54216c820cd392ab66dc842c5b1316d"
+provider = "compat.libpg_query@18.1.0"
+
+[[document]]
+path   = "libpg_query/LICENSE"
+source = "https://github.com/pganalyze/libpg_query/blob/18.1.0/LICENSE"
+sha256 = "f9352c20940619a380a5e9f23cebe34d8f797cfbd747fc236a7a3e5fc8ef9b41"
+
+[[document]]
+path   = "libpg_query/README.md"
+source = "https://github.com/pganalyze/libpg_query/blob/18.1.0/README.md"
+sha256 = "938cf5abd51329fb58c5632cfb237b2890cba735b2414885283d1098ae7a08d0"
+
+[[document]]
+path   = "libpg_query/src/postgres/COPYRIGHT"
+source = "https://github.com/pganalyze/libpg_query/blob/18.1.0/src/postgres/COPYRIGHT"
+sha256 = "3d6af92ff8a4c2cdf69afb1cf44edea727922f5cd0cf8b5f72b11cdecac8fdfd"

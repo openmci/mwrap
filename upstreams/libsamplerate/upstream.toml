@@ -1,0 +1,17 @@
+# Where modules/libsamplerate comes from. tools/check_repo.py checks the documents below.
+name     = "libsamplerate"
+version  = "0.2.2"
+license  = "BSD-2-Clause"
+source   = "https://github.com/libsndfile/libsamplerate/releases/download/0.2.2/libsamplerate-0.2.2.tar.xz"
+sha256   = "3258da280511d24b49d6b08615bbe824d0cacc9842b0e4caf11c52cf2b043893"
+provider = "compat.libsamplerate@0.2.2"
+
+[[document]]
+path   = "libsamplerate/COPYING"
+source = "https://github.com/libsndfile/libsamplerate/blob/0.2.2/COPYING"
+sha256 = "2c1f76ce2effdddb425018405d5690c0b1ab4e6976e35296b0a6db65c5e1a55d"
+
+[[document]]
+path   = "libsamplerate/README.md"
+source = "https://github.com/libsndfile/libsamplerate/blob/0.2.2/README.md"
+sha256 = "9541335f7b04a302fd908f51fdce851ebe1f146e2d37124eb37550bdd7ae847c"

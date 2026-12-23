@@ -1,0 +1,22 @@
+# Where modules/libmaxminddb comes from. tools/check_repo.py checks the documents below.
+name     = "libmaxminddb"
+version  = "1.14.1"
+license  = "Apache-2.0"
+source   = "https://github.com/maxmind/libmaxminddb/releases/download/1.14.1/libmaxminddb-1.14.1.tar.gz"
+sha256   = "ca5c87d41339f8bc4daabb53e8a9356b3c995f2d2419b85d7bff823b2ecc252d"
+provider = "compat.libmaxminddb@1.14.1"
+
+[[document]]
+path   = "libmaxminddb/LICENSE"
+source = "https://raw.githubusercontent.com/maxmind/libmaxminddb/1.14.1/LICENSE"
+sha256 = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+
+[[document]]
+path   = "libmaxminddb/NOTICE"
+source = "https://raw.githubusercontent.com/maxmind/libmaxminddb/1.14.1/NOTICE"
+sha256 = "b02b9fd5de5e187a48511e0da3935f209c1731b60efd3ac0db6b92713fece669"
+
+[[document]]
+path   = "libmaxminddb/README.md"
+source = "https://raw.githubusercontent.com/maxmind/libmaxminddb/1.14.1/README.md"
+sha256 = "71c2cb5f4e68f6c57788ae759bed797b8163b70637cdfd468d73f6b3699b9697"

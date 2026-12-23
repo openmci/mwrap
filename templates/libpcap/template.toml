@@ -1,0 +1,3 @@
+[template]
+description  = "libpcap with import mcpplibs.mwrap.libpcap: compile a capture filter and print its BPF program"
+post_message = "Run `mcpp run -- 'tcp port 443'`."

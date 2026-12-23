@@ -1,0 +1,17 @@
+# Where modules/libass comes from. tools/check_repo.py checks the documents below.
+name     = "libass"
+version  = "0.17.5"
+license  = "ISC"
+source   = "https://github.com/libass/libass/releases/download/0.17.5/libass-0.17.5.tar.gz"
+sha256   = "caab4b993dd7be6187c55623b789ed75dddefea6e65938af134637c732fe094a"
+provider = "compat.libass@0.17.5"
+
+[[document]]
+path   = "libass/COPYING"
+source = "https://raw.githubusercontent.com/libass/libass/0.17.5/COPYING"
+sha256 = "f7e30699d02798351e7f839e3d3bfeb29ce65e44efa7735c225464c4fd7dfe9c"
+
+[[document]]
+path   = "libass/README.md"
+source = "https://raw.githubusercontent.com/libass/libass/0.17.5/README.md"
+sha256 = "ebca71588f5450479ac644a448d5a8dedc63d96f973769d4034de2616893e152"

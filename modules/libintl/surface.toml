@@ -1,0 +1,8 @@
+# The export audit (tools/surface.py check libintl).
+# audit/libintl.h is the <libintl.h> compat.libintl writes for macOS (libgnuintl.in.h with configure's
+# substitutions). On Linux the header is glibc's, which declares the same functions.
+headers  = ["../../../modules/libintl/audit/libintl.h"]
+include  = ["../../../modules/libintl/audit"]
+prefixes = ["gettext", "dgettext", "dcgettext", "ngettext", "dngettext", "dcngettext", "textdomain", "bindtextdomain", "bind_textdomain_codeset", "wbindtextdomain", "libintl_", "LIBINTL_", "__GNU_GETTEXT", "__USE_GNU"]
+
+[skip]

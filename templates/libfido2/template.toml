@@ -1,0 +1,3 @@
+[template]
+description  = "List the FIDO2 security keys of this machine (libfido2)"
+post_message = "mcpp run"

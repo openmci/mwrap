@@ -1,0 +1,16 @@
+# compat.tinycc by itself, through its headers.
+[package]
+name    = "tinycc-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.tinycc = "2026.12.18"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

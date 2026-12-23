@@ -1,0 +1,3 @@
+[template]
+description  = "libass with import mcpplibs.mwrap.libass: parse a subtitle script, render it given a font"
+post_message = "Run `mcpp run`, or `mcpp run -- font.ttf` to draw the text. No display is needed."

@@ -1,0 +1,16 @@
+# compat.libpsl by itself, through its header.
+[package]
+name    = "libpsl-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.libpsl = "0.23.3"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

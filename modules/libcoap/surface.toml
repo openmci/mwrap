@@ -1,0 +1,21 @@
+# The export audit (tools/surface.py check libcoap).
+headers  = ["libcoap-4.3.5b/include/coap3/coap.h", "libcoap-4.3.5b/include/coap3/libcoap.h", "libcoap-4.3.5b/include/coap3/coap_forward_decls.h", "libcoap-4.3.5b/include/coap3/coap_address.h", "libcoap-4.3.5b/include/coap3/coap_async.h", "libcoap-4.3.5b/include/coap3/coap_block.h", "libcoap-4.3.5b/include/coap3/coap_cache.h", "libcoap-4.3.5b/include/coap3/coap_debug.h", "libcoap-4.3.5b/include/coap3/coap_dtls.h", "libcoap-4.3.5b/include/coap3/coap_encode.h", "libcoap-4.3.5b/include/coap3/coap_event.h", "libcoap-4.3.5b/include/coap3/coap_io.h", "libcoap-4.3.5b/include/coap3/coap_mem.h", "libcoap-4.3.5b/include/coap3/coap_net.h", "libcoap-4.3.5b/include/coap3/coap_option.h", "libcoap-4.3.5b/include/coap3/coap_oscore.h", "libcoap-4.3.5b/include/coap3/coap_pdu.h", "libcoap-4.3.5b/include/coap3/coap_prng.h", "libcoap-4.3.5b/include/coap3/coap_proxy.h", "libcoap-4.3.5b/include/coap3/coap_resource.h", "libcoap-4.3.5b/include/coap3/coap_session.h", "libcoap-4.3.5b/include/coap3/coap_str.h", "libcoap-4.3.5b/include/coap3/coap_subscribe.h", "libcoap-4.3.5b/include/coap3/coap_supported.h", "libcoap-4.3.5b/include/coap3/coap_time.h", "libcoap-4.3.5b/include/coap3/coap_uri.h", "libcoap-4.3.5b/include/coap3/coap_ws.h"]
+include  = ["libcoap-4.3.5b/include"]
+prefixes = ["coap_", "COAP_", "COAPS_", "LIBCOAP_", "_coap_", "_COAP_", "LOG_", "PCHAR"]
+
+[skip]
+COAP_DEPRECATED = "a compiler annotation the header writes its declarations with"
+COAP_RUN_BLOCK = "expands to an undeclared name, so that old code that uses it does not compile"
+COAP_RUN_NONBLOCK = "expands to an undeclared name, so that old code that uses it does not compile"
+COAP_STATIC_INLINE = "a compiler annotation the header writes its declarations with"
+COAP_UNUSED = "a compiler annotation the header writes its declarations with"
+_COAP_LOG_ALERT = "a reserved identifier in C++: the preprocessor's copy of a COAP_LOG_* level, which is exported"
+_COAP_LOG_CRIT = "a reserved identifier in C++: the preprocessor's copy of a COAP_LOG_* level, which is exported"
+_COAP_LOG_DEBUG = "a reserved identifier in C++: the preprocessor's copy of a COAP_LOG_* level, which is exported"
+_COAP_LOG_EMERG = "a reserved identifier in C++: the preprocessor's copy of a COAP_LOG_* level, which is exported"
+_COAP_LOG_ERR = "a reserved identifier in C++: the preprocessor's copy of a COAP_LOG_* level, which is exported"
+_COAP_LOG_INFO = "a reserved identifier in C++: the preprocessor's copy of a COAP_LOG_* level, which is exported"
+_COAP_LOG_NOTICE = "a reserved identifier in C++: the preprocessor's copy of a COAP_LOG_* level, which is exported"
+_COAP_LOG_OSCORE = "a reserved identifier in C++: the preprocessor's copy of a COAP_LOG_* level, which is exported"
+_COAP_LOG_WARN = "a reserved identifier in C++: the preprocessor's copy of a COAP_LOG_* level, which is exported"
+coap_uri_scheme_is_secure = "static inline (internal linkage, not exportable); adapted as mcpplibs::mwrap::libcoap::coap_uri_scheme_is_secure"

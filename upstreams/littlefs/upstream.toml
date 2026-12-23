@@ -1,0 +1,17 @@
+# Where modules/littlefs comes from. tools/check_repo.py checks the documents below.
+name     = "littlefs"
+version  = "2.11.3"
+license  = "BSD-3-Clause"
+source   = "https://github.com/littlefs-project/littlefs/archive/refs/tags/v2.11.3.tar.gz"
+sha256   = "15521be8aaed133c453e7337714e029a9f62480ab41f59c4ba5d18297a076207"
+provider = "compat.littlefs@2.11.3"
+
+[[document]]
+path   = "littlefs/LICENSE.md"
+source = "https://github.com/littlefs-project/littlefs/blob/v2.11.3/LICENSE.md"
+sha256 = "0cb4ff1daf5fdc1359c6a6ee3116092f08fc100c9d58b1b77ab17bfd801f856d"
+
+[[document]]
+path   = "littlefs/README.md"
+source = "https://github.com/littlefs-project/littlefs/blob/v2.11.3/README.md"
+sha256 = "567ca1c81fa0fde6cc4230f010678fca4a0794ce9572d803dbbe2a1948bf2ac5"

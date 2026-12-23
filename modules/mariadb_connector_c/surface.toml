@@ -1,0 +1,19 @@
+# The export audit (tools/surface.py check mariadb_connector_c).
+# <mysql.h> with the headers it includes, the error codes and replication; the headers under audit/
+# are those compat.mariadb-connector-c writes.
+headers  = ["mariadb-connector-c-3.4.11/include/mysql.h", "mariadb-connector-c-3.4.11/include/errmsg.h", "mariadb-connector-c-3.4.11/include/mysqld_error.h", "mariadb-connector-c-3.4.11/include/mariadb_rpl.h", "../../../modules/mariadb_connector_c/audit/mariadb_version.h"]
+include  = ["mariadb-connector-c-3.4.11/include", "../../../modules/mariadb_connector_c/audit"]
+prefixes = [""]
+
+[skip]
+CLEAR_CLIENT_ERROR = "writes the connection's private net extension (ma_common.h)"
+MARIADB_STMT_BULK_SUPPORTED = "reads the connection's private extension (ma_common.h)"
+MARIADB_STMT_BULK_UNIT_RESULTS_SUPPORTED = "reads the connection's private extension (ma_common.h)"
+MYSQL_CLIENT_PLUGIN_HEADER = "the member declarations of a plugin structure, not a value"
+RPL_SAFEGUARD = "a statement that returns from its caller"
+find_compiled_charset = "declared in the headers, defined nowhere in 3.4.11"
+find_compiled_charset_by_name = "declared in the headers, defined nowhere in 3.4.11"
+list_pop = "uses the library's private allocator ma_free, which no installed header declares"
+ma_thread_end = "declared in the headers, defined nowhere in 3.4.11"
+ma_thread_init = "declared in the headers, defined nowhere in 3.4.11"
+mariadb_load_defaults = "declared in the headers, defined nowhere in 3.4.11"

@@ -1,0 +1,3 @@
+[template]
+description  = "libuuid with import mcpplibs.mwrap.libuuid: make and print UUIDs"
+post_message = "Run `mcpp run` (Linux or macOS)."

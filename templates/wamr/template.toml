@@ -1,0 +1,3 @@
+[template]
+description  = "WAMR with import mcpplibs.mwrap.wamr: run a function of a wasm module (Linux)"
+post_message = "Run `mcpp run`."

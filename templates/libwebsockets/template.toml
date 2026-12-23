@@ -1,0 +1,3 @@
+[template]
+description  = "libwebsockets with import mcpplibs.mwrap.libwebsockets: an HTTP server and a client of it"
+post_message = "Run `mcpp run`. It serves on the loopback address only."

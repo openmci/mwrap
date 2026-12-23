@@ -1,0 +1,27 @@
+# Where modules/c_blosc2 comes from. tools/check_repo.py checks the documents below.
+name     = "c-blosc2"
+version  = "3.10.1"
+license  = "BSD-3-Clause"
+source   = "https://github.com/Blosc/c-blosc2/archive/refs/tags/v3.10.1.tar.gz"
+sha256   = "55af78db91041c73c464d9c21ff9691532bbdce2f6b67f81f224aef06806c27b"
+provider = "compat.c-blosc2@3.10.1"
+
+[[document]]
+path   = "c_blosc2/LICENSE.txt"
+source = "https://github.com/Blosc/c-blosc2/blob/v3.10.1/LICENSE.txt"
+sha256 = "22623131a9b9f6a86a4dc6b9bccbb1d2aeb390df86bca00fc727af24735c2fae"
+
+[[document]]
+path   = "c_blosc2/LICENSES/BITSHUFFLE.txt"
+source = "https://github.com/Blosc/c-blosc2/blob/v3.10.1/LICENSES/BITSHUFFLE.txt"
+sha256 = "ef357c2061cf67db298f9f1565572ee229ad9263582a9f9d0ebff5094f5d10ac"
+
+[[document]]
+path   = "c_blosc2/LICENSES/FASTLZ.txt"
+source = "https://github.com/Blosc/c-blosc2/blob/v3.10.1/LICENSES/FASTLZ.txt"
+sha256 = "cf52909e6ed770fe81511ba62d4ebee13185d30a37d0fd7de2b56685e288ab38"
+
+[[document]]
+path   = "c_blosc2/README.rst"
+source = "https://github.com/Blosc/c-blosc2/blob/v3.10.1/README.rst"
+sha256 = "93d5da0c57fc87af93513ba2a63e53a54486d8869d848278459b6138d2bbf204"

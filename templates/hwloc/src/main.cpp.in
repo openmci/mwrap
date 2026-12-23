@@ -1,0 +1,22 @@
+// {{project.name}}: the packages, cores and caches of this machine through import mcpplibs.mwrap.hwloc.
+#include <cstdio>
+import mcpplibs.mwrap.hwloc;
+
+using namespace mcpplibs::mwrap::hwloc;  // the header functions: hwloc_get_nbobjs_by_type and theirs
+
+int main() {
+    hwloc_topology_t topology;
+    hwloc_topology_init(&topology);
+    hwloc_topology_load(topology);
+
+    std::printf("packages: %d\n", hwloc_get_nbobjs_by_type(topology, HWLOC_OBJ_PACKAGE));
+    std::printf("cores:    %d\n", hwloc_get_nbobjs_by_type(topology, HWLOC_OBJ_CORE));
+    std::printf("threads:  %d\n", hwloc_get_nbobjs_by_type(topology, HWLOC_OBJ_PU));
+    std::printf("NUMA:     %d\n", hwloc_get_nbobjs_by_type(topology, HWLOC_OBJ_NUMANODE));
+    for (hwloc_obj_t pu = hwloc_get_obj_by_type(topology, HWLOC_OBJ_PU, 0); pu; pu = pu->parent) {
+        char type[64];
+        hwloc_obj_type_snprintf(type, sizeof type, pu, 1);
+        std::printf("thread 0 is in: %s #%u\n", type, pu->logical_index);
+    }
+    hwloc_topology_destroy(topology);
+}

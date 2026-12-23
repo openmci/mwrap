@@ -1,0 +1,17 @@
+# Where modules/miniupnpc comes from. tools/check_repo.py checks the documents below.
+name     = "MiniUPnPc"
+version  = "2.3.5"
+license  = "BSD-3-Clause"
+source   = "https://github.com/miniupnp/miniupnp/releases/download/miniupnpc_2_3_5/miniupnpc-2.3.5.tar.gz"
+sha256   = "b9a1e57233216c5f62572de6d628e73e910f50cdb71e9c0eb89b169ce154d256"
+provider = "compat.miniupnpc@2.3.5"
+
+[[document]]
+path   = "miniupnpc/LICENSE"
+source = "https://github.com/miniupnp/miniupnp/blob/miniupnpc_2_3_5/miniupnpc/LICENSE"
+sha256 = "ae63874b77b3d9c58ab99b2d116d83dca5f8c79d3f7d16d6bf7c23068f640fb5"
+
+[[document]]
+path   = "miniupnpc/README"
+source = "https://github.com/miniupnp/miniupnp/blob/miniupnpc_2_3_5/miniupnpc/README"
+sha256 = "6a582828ce2a117f9fcfb500cbc30e1ac604fc70e3a04ad1c4b63376db20d47f"

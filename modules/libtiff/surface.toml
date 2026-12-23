@@ -1,0 +1,12 @@
+# The export audit (tools/surface.py check libtiff).
+# Every name of the public headers is audited (prefixes holds the empty string). audit/tiffconf.h is
+# the header compat.libtiff generates.
+headers  = ["tiff-4.7.2/libtiff/tiff.h", "tiff-4.7.2/libtiff/tiffio.h", "tiff-4.7.2/libtiff/tiffvers.h", "../../../modules/libtiff/audit/tiffconf.h"]
+include  = ["tiff-4.7.2/libtiff", "../../../modules/libtiff/audit"]
+prefixes = [""]
+extra    = ["TIFFOpenW", "TIFFOpenWExt"]
+
+[skip]
+STRIPCHOP_DEFAULT = "a build setting: it names TIFF_STRIPCHOP of the private header tiffiop.h"
+TIFF_ATTRIBUTE = "a compiler attribute on upstream's own declarations"
+TIFF_GCC_DEPRECATED = "a compiler attribute on upstream's own declarations"

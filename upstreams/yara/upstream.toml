@@ -1,0 +1,17 @@
+# Where modules/yara comes from. tools/check_repo.py checks the documents below.
+name     = "YARA"
+version  = "4.6.0"
+license  = "BSD-3-Clause"
+source   = "https://github.com/VirusTotal/yara/archive/refs/tags/v4.6.0.tar.gz"
+sha256   = "61ab80084e3f83e1b73a95057058e2ae1db5f87f291e32654e191d410297f0e5"
+provider = "compat.yara@4.6.0"
+
+[[document]]
+path   = "yara/COPYING"
+source = "https://github.com/VirusTotal/yara/blob/v4.6.0/COPYING"
+sha256 = "efdabc1c1f655528b8c3a59b03668d446746d87273fab76f8af800b6e8891bd2"
+
+[[document]]
+path   = "yara/README.md"
+source = "https://github.com/VirusTotal/yara/blob/v4.6.0/README.md"
+sha256 = "876c63f9ab6e5ee628b8ccb8505286b42a686eb3689d713207d89cfc767f2630"

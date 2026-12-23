@@ -1,0 +1,19 @@
+// {{project.name}}: a system call forbidden with a seccomp filter, through import mcpplibs.mwrap.libseccomp.
+#include <cerrno>
+#include <cstring>
+#include <iostream>
+#include <unistd.h>
+import mcpplibs.mwrap.libseccomp;
+
+namespace macros = mcpplibs::mwrap::libseccomp::macros;
+
+int main() {
+    scmp_filter_ctx filter = seccomp_init(macros::SCMP_ACT_ALLOW);
+    seccomp_rule_add(filter, macros::SCMP_ACT_ERRNO(EPERM), seccomp_syscall_resolve_name("chdir"), 0);
+    if (const int error = seccomp_load(filter); error < 0) {
+        std::cerr << "cannot load the filter: " << std::strerror(-error) << '\n';
+        return 1;
+    }
+    seccomp_release(filter);
+    if (chdir("/") != 0) std::cout << "chdir: " << std::strerror(errno) << '\n';
+}

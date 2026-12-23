@@ -1384,10 +1384,1066 @@ associate-maintainers = ["Sunrisepeak"]
 [[library]]
 name                  = "trantor"
 title                 = "Trantor"
-summary               = "Non-blocking TCP library on event loops, with timers, asynchronous logging and hashes (used by Drogon)"
-summary_zh            = "基于事件循环的非阻塞 TCP 网络库，含定时器、异步日志与哈希算法（Drogon 的底层库）"
+summary               = "Non-blocking TCP library on event loops, with timers, asynchronous logging and hashes (used by Drogon); TLS as a sub-feature"
+summary_zh            = "基于事件循环的非阻塞 TCP 网络库，含定时器、异步日志与哈希算法（Drogon 的底层库）；TLS 为子 feature"
 homepage              = "https://github.com/an-tao/trantor"
 category              = "net"
 kind                  = "builtin"
 upstream              = "1.5.29"
 maintainers           = ["Sunrisepeak"]
+
+[[library]]
+name                  = "brotli"
+title                 = "Brotli"
+summary               = "Brotli compression and decompression, the br content encoding"
+summary_zh            = "Brotli 压缩与解压，即 br 内容编码"
+homepage              = "https://github.com/google/brotli"
+category              = "compression"
+kind                  = "builtin"
+upstream              = "1.2.1"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "blake3"
+title                 = "BLAKE3"
+summary               = "BLAKE3 hashing: hash, keyed hash, key derivation and extendable output"
+summary_zh            = "BLAKE3 哈希：普通哈希、带密钥哈希、密钥派生与可扩展输出"
+homepage              = "https://github.com/BLAKE3-team/BLAKE3"
+category              = "crypto"
+kind                  = "builtin"
+upstream              = "1.8.9"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libmaxminddb"
+title                 = "libmaxminddb"
+summary               = "Reader for MaxMind DB files, the format of the GeoIP2 and GeoLite2 IP databases"
+summary_zh            = "MaxMind DB 文件读取库，即 GeoIP2 / GeoLite2 IP 数据库的格式"
+homepage              = "https://github.com/maxmind/libmaxminddb"
+category              = "database"
+kind                  = "builtin"
+upstream              = "1.14.1"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libevent"
+title                 = "libevent"
+summary               = "Event loop with timers, signals, buffered sockets, an HTTP server and client, and DNS"
+summary_zh            = "事件循环库：定时器、信号、缓冲套接字、HTTP 服务端与客户端、DNS"
+homepage              = "https://libevent.org"
+category              = "net"
+kind                  = "builtin"
+upstream              = "2.1.13"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "gmp"
+title                 = "GMP"
+summary               = "Arbitrary-precision arithmetic on integers, rationals and floating-point numbers"
+summary_zh            = "任意精度的整数、有理数与浮点数运算"
+homepage              = "https://gmplib.org"
+category              = "math"
+kind                  = "builtin"
+upstream              = "6.3.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "pixman"
+title                 = "pixman"
+summary               = "Low-level pixel manipulation: compositing, image formats, regions, transforms, trapezoids and glyphs"
+summary_zh            = "底层像素处理库：合成、像素格式、区域运算、几何变换、梯形与字形"
+homepage              = "https://www.pixman.org"
+category              = "image"
+kind                  = "builtin"
+upstream              = "0.46.4"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "unixodbc"
+title                 = "unixODBC"
+summary               = "ODBC driver manager for Linux: the ODBC 3 API, data sources and driver configuration"
+summary_zh            = "Linux 上的 ODBC 驱动管理器：ODBC 3 接口、数据源与驱动配置"
+homepage              = "https://www.unixodbc.org"
+category              = "database"
+kind                  = "builtin"
+upstream              = "2.3.14"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libdrm"
+title                 = "libdrm"
+summary               = "The userspace side of the Linux DRM and KMS interface: modesetting, buffers, sync files and the driver ioctl structures"
+summary_zh            = "Linux DRM/KMS 接口的用户态部分：显示模式设置、缓冲区、sync file 与各驱动的 ioctl 结构"
+homepage              = "https://gitlab.freedesktop.org/mesa/drm"
+category              = "graphics"
+kind                  = "builtin"
+upstream              = "2.4.134"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libinput"
+title                 = "libinput"
+summary               = "Input handling for Wayland compositors: pointers, keyboards, touchpads, touchscreens and tablets from Linux evdev devices"
+summary_zh            = "Wayland 合成器使用的输入处理库：从 Linux evdev 设备得到指针、键盘、触摸板、触摸屏与数位板事件"
+homepage              = "https://gitlab.freedesktop.org/libinput/libinput"
+category              = "ui"
+kind                  = "builtin"
+upstream              = "1.31.3"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "glfw"
+title                 = "GLFW"
+summary               = "Windows, input, monitors and OpenGL or Vulkan contexts for desktop programs"
+summary_zh            = "桌面程序的窗口、输入、显示器以及 OpenGL / Vulkan 上下文管理"
+homepage              = "https://www.glfw.org"
+category              = "ui"
+kind                  = "builtin"
+upstream              = "3.4"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "openblas"
+title                 = "OpenBLAS"
+summary               = "Basic linear algebra subprograms: vector, matrix-vector and matrix-matrix products through CBLAS or the Fortran interface"
+summary_zh            = "BLAS 线性代数库：向量、矩阵向量与矩阵乘法，提供 CBLAS 与 Fortran 两套接口"
+homepage              = "http://www.openmathlib.org/OpenBLAS/"
+category              = "math"
+kind                  = "builtin"
+upstream              = "0.3.33"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "bzip2"
+title                 = "bzip2"
+summary               = "The bzip2 block-sorting compressor: buffers, streams and .bz2 files"
+summary_zh            = "bzip2 块排序压缩：缓冲区、流与 .bz2 文件"
+homepage              = "https://sourceware.org/bzip2/"
+category              = "compression"
+kind                  = "builtin"
+upstream              = "1.0.8"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "ogg"
+title                 = "libogg"
+summary               = "The Ogg container: framing packets into pages and back, and the codecs' bit packer"
+summary_zh            = "Ogg 容器格式：数据包与页面的封装和解封装，以及编解码器使用的位打包器"
+homepage              = "https://xiph.org/ogg/"
+category              = "media"
+kind                  = "builtin"
+upstream              = "1.3.6"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libffi"
+title                 = "libffi"
+summary               = "Foreign function interface: call a function, or make one, from a signature described at run time"
+summary_zh            = "外部函数接口：按运行时描述的签名调用函数或生成可调用的函数"
+homepage              = "https://sourceware.org/libffi/"
+category              = "scripting"
+kind                  = "builtin"
+upstream              = "3.4.8"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "nghttp3"
+title                 = "nghttp3"
+summary               = "HTTP/3 and QPACK (RFC 9114, RFC 9204) over any QUIC transport"
+summary_zh            = "HTTP/3 与 QPACK（RFC 9114、RFC 9204），可搭配任意 QUIC 传输层"
+homepage              = "https://nghttp2.org/nghttp3/"
+category              = "net"
+kind                  = "builtin"
+upstream              = "1.19.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "ngtcp2"
+title                 = "ngtcp2"
+summary               = "The QUIC transport protocol (RFC 9000), with a TLS helper over OpenSSL"
+summary_zh            = "QUIC 传输协议（RFC 9000），附 OpenSSL 的 TLS 辅助库"
+homepage              = "https://github.com/ngtcp2/ngtcp2"
+category              = "net"
+kind                  = "builtin"
+upstream              = "1.26.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "curl"
+title                 = "libcurl"
+summary               = "Transfers over HTTP, HTTPS, FTP and other URL protocols"
+summary_zh            = "HTTP、HTTPS、FTP 等 URL 协议的数据传输"
+homepage              = "https://curl.se/libcurl/"
+category              = "net"
+kind                  = "builtin"
+upstream              = "8.21.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "wamr"
+title                 = "WebAssembly Micro Runtime"
+summary               = "A small WebAssembly runtime: interpreter, WASI, the wasm C API (Linux)"
+summary_zh            = "小型 WebAssembly 运行时：解释器、WASI、wasm C API（仅 Linux）"
+homepage              = "https://github.com/bytecodealliance/wasm-micro-runtime"
+category              = "scripting"
+kind                  = "builtin"
+upstream              = "2.4.5"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "opencl"
+title                 = "OpenCL"
+summary               = "OpenCL: compute on GPUs and CPUs, through the Khronos ICD loader"
+summary_zh            = "OpenCL：经 Khronos ICD loader 在 GPU 与 CPU 上计算"
+homepage              = "https://www.khronos.org/opencl/"
+category              = "graphics"
+kind                  = "builtin"
+upstream              = "2026.05.29"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "inih"
+title                 = "inih"
+summary               = "inih, the small INI file parser: it calls a handler for every name and value of a file, a FILE or a string"
+summary_zh            = "inih 小型 INI 解析器：对文件、FILE 或字符串里的每个键值调用一次回调"
+homepage              = "https://github.com/benhoyt/inih"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "63"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "kcp"
+title                 = "KCP"
+summary               = "KCP, a reliable ARQ protocol over UDP that trades bandwidth for lower latency"
+summary_zh            = "KCP 可靠传输协议：跑在 UDP 之上，用带宽换更低的延迟"
+homepage              = "https://github.com/skywind3000/kcp"
+category              = "net"
+kind                  = "builtin"
+upstream              = "2.1.1"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "uriparser"
+title                 = "uriparser"
+summary               = "uriparser, strict URI parsing, resolution, normalization and query handling after RFC 3986"
+summary_zh            = "uriparser：严格按 RFC 3986 解析、解析相对引用、规范化 URI 与处理查询串"
+homepage              = "https://uriparser.github.io/"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "1.0.3"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libcbor"
+title                 = "libcbor"
+summary               = "libcbor, CBOR (RFC 8949) items built, serialized, decoded and streamed"
+summary_zh            = "libcbor：CBOR（RFC 8949）数据项的构造、序列化、解码与流式解析"
+homepage              = "https://github.com/PJK/libcbor"
+category              = "rpc"
+kind                  = "builtin"
+upstream              = "0.15.2"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "nanopb"
+title                 = "nanopb"
+summary               = "nanopb, Protocol Buffers for C with static memory: the runtime that encodes and decodes messages"
+summary_zh            = "nanopb：静态内存的 C 语言 Protocol Buffers 运行时，负责消息的编码与解码"
+homepage              = "https://jpa.kapsi.fi/nanopb/"
+category              = "rpc"
+kind                  = "builtin"
+upstream              = "0.4.9.3"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libsecp256k1"
+title                 = "libsecp256k1"
+summary               = "libsecp256k1, ECDSA and Schnorr signatures, ECDH, MuSig2 and key operations on the curve secp256k1"
+summary_zh            = "libsecp256k1：secp256k1 曲线上的 ECDSA 与 Schnorr 签名、ECDH、MuSig2 和密钥运算"
+homepage              = "https://github.com/bitcoin-core/secp256k1"
+category              = "crypto"
+kind                  = "builtin"
+upstream              = "0.8.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "croaring"
+title                 = "CRoaring"
+summary               = "Roaring bitmaps, the compressed bitsets of databases and search engines, with their C++ classes"
+summary_zh            = "Roaring 压缩位图（数据库与搜索引擎使用的位图结构），含 C++ 类接口"
+homepage              = "https://github.com/RoaringBitmap/CRoaring"
+category              = "database"
+kind                  = "builtin"
+upstream              = "5.7.1"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "cpu_features"
+title                 = "cpu_features"
+summary               = "Google's CPU feature detection at run time: the instruction sets of x86, ARM and others, and cache sizes"
+summary_zh            = "Google 的运行时 CPU 特性检测：x86、ARM 等架构的指令集与缓存信息"
+homepage              = "https://github.com/google/cpu_features"
+category              = "system"
+kind                  = "builtin"
+upstream              = "0.11.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "bdwgc"
+title                 = "Boehm GC"
+summary               = "The Boehm-Demers-Weiser conservative garbage collector, with finalization, typed allocation and cords"
+summary_zh            = "Boehm-Demers-Weiser 保守式垃圾回收器，含终结器、类型化分配和 cord 字符串"
+homepage              = "https://github.com/bdwgc/bdwgc"
+category              = "memory"
+kind                  = "builtin"
+upstream              = "8.2.12"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "littlefs"
+title                 = "littlefs"
+summary               = "A small filesystem for flash that survives a loss of power, over a block device the program supplies"
+summary_zh            = "面向 flash 的掉电安全小型文件系统，运行在程序提供的块设备之上"
+homepage              = "https://github.com/littlefs-project/littlefs"
+category              = "system"
+kind                  = "builtin"
+upstream              = "2.11.3"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "linenoise"
+title                 = "linenoise"
+summary               = "A small line editor for terminal programs, with history, completion and hints (Linux and macOS)"
+summary_zh            = "终端程序的小型行编辑器，含历史、补全和提示（Linux 与 macOS）"
+homepage              = "https://github.com/antirez/linenoise"
+category              = "ui"
+kind                  = "builtin"
+upstream              = "2.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libuuid"
+title                 = "libuuid"
+summary               = "UUIDs: generation of all RFC 9562 versions that libuuid makes, parsing and formatting (Linux and macOS)"
+summary_zh            = "UUID：生成 RFC 9562 各版本、解析与格式化（Linux 与 macOS）"
+homepage              = "https://github.com/util-linux/util-linux"
+category              = "base"
+kind                  = "builtin"
+upstream              = "2.42.4"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libunibreak"
+title                 = "libunibreak"
+summary               = "Line breaking (UAX #14) and word and grapheme cluster breaking (UAX #29) over UTF-8, 16 and 32"
+summary_zh            = "按 UAX #14 / #29 判断换行、分词和字素簇边界，支持 UTF-8/16/32"
+homepage              = "https://github.com/adah1972/libunibreak"
+category              = "text"
+kind                  = "builtin"
+upstream              = "8.0.1"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libstemmer"
+title                 = "libstemmer (Snowball)"
+summary               = "Snowball stemmers: reduce the words of some forty languages to their stems, for full-text search"
+summary_zh            = "Snowball 词干提取：把几十种语言的词归约为词干，用于全文检索"
+homepage              = "https://snowballstem.org"
+category              = "text"
+kind                  = "builtin"
+upstream              = "3.2.1"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libqrencode"
+title                 = "libqrencode"
+summary               = "QR Code and Micro QR Code encoder: text or bytes to a matrix of modules (LGPL)"
+summary_zh            = "二维码（QR Code 与 Micro QR Code）编码库：把文本或字节编成模块矩阵（LGPL）"
+homepage              = "https://fukuchi.org/works/qrencode/"
+category              = "image"
+kind                  = "builtin"
+upstream              = "4.1.1"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libpsl"
+title                 = "libpsl"
+summary               = "The Public Suffix List as a library, the list built in: cookie domains and registrable domains"
+summary_zh            = "公共后缀表库，内置后缀列表：判断公共后缀、可注册域名和 Cookie 域名"
+homepage              = "https://github.com/rockdaboot/libpsl"
+category              = "text"
+kind                  = "builtin"
+upstream              = "0.23.3"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "capstone"
+title                 = "Capstone"
+summary               = "Disassembly framework for x86, ARM, ARM64, RISC-V, MIPS, PowerPC and other architectures"
+summary_zh            = "反汇编框架，支持 x86、ARM、ARM64、RISC-V、MIPS、PowerPC 等多种架构"
+homepage              = "https://www.capstone-engine.org"
+category              = "devtools"
+kind                  = "builtin"
+upstream              = "5.0.9"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "tree_sitter"
+title                 = "tree-sitter"
+summary               = "Incremental parsing library: syntax trees that are updated as the text is edited, and queries over them"
+summary_zh            = "增量语法解析库：随文本编辑更新语法树，并支持在树上做模式查询"
+homepage              = "https://tree-sitter.github.io"
+category              = "devtools"
+kind                  = "builtin"
+upstream              = "0.27.3"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "miniupnpc"
+title                 = "MiniUPnPc"
+summary               = "UPnP client for a home router: find the gateway, read its external address, add port mappings"
+summary_zh            = "家用路由器的 UPnP 客户端：发现网关、读取外网地址、添加端口映射"
+homepage              = "https://miniupnp.tuxfamily.org"
+category              = "net"
+kind                  = "builtin"
+upstream              = "2.3.5"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "civetweb"
+title                 = "CivetWeb"
+summary               = "An embeddable HTTP server and client with WebSockets, for a program's own web interface"
+summary_zh            = "可嵌入的 HTTP 服务端与客户端（含 WebSocket），给程序内置网页接口"
+homepage              = "https://github.com/civetweb/civetweb"
+category              = "net"
+kind                  = "builtin"
+upstream              = "1.16"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "rabbitmq_c"
+title                 = "rabbitmq-c"
+summary               = "AMQP 0-9-1 client for RabbitMQ: connections, channels, publishing and consuming; TLS as a sub-feature"
+summary_zh            = "RabbitMQ 的 AMQP 0-9-1 客户端：连接、信道、发布与消费；TLS 作为子特性"
+homepage              = "https://github.com/alanxz/rabbitmq-c"
+category              = "net"
+kind                  = "builtin"
+upstream              = "0.18.2"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "nng"
+title                 = "NNG"
+summary               = "NNG: publish/subscribe, request/reply and the other scalability protocols, HTTP and WebSocket"
+summary_zh            = "NNG：发布订阅、请求应答等可扩展性协议，以及 HTTP 与 WebSocket"
+homepage              = "https://nng.nanomsg.org"
+category              = "net"
+kind                  = "builtin"
+upstream              = "2.1.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libpq"
+title                 = "libpq"
+summary               = "The C client library of PostgreSQL: connections, queries, pipelines, COPY and notifications"
+summary_zh            = "PostgreSQL 的 C 客户端库：连接、查询、流水线、COPY 与通知"
+homepage              = "https://www.postgresql.org/docs/current/libpq.html"
+category              = "database"
+kind                  = "builtin"
+upstream              = "19.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libsamplerate"
+title                 = "libsamplerate"
+summary               = "Sample rate conversion of audio: band limited sinc, linear and zero order hold converters"
+summary_zh            = "音频采样率转换：带限 sinc、线性和零阶保持三类转换器"
+homepage              = "https://libsndfile.github.io/libsamplerate/"
+category              = "media"
+kind                  = "builtin"
+upstream              = "0.2.2"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "speexdsp"
+title                 = "SpeexDSP"
+summary               = "Speech processing: resampling, echo cancellation, noise suppression and a jitter buffer"
+summary_zh            = "语音信号处理：重采样、回声消除、噪声抑制和抖动缓冲"
+homepage              = "https://www.speex.org/"
+category              = "media"
+kind                  = "builtin"
+upstream              = "1.2.1"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "lcms2"
+title                 = "Little CMS"
+summary               = "Little CMS: ICC colour profiles and colour space transforms, with the plug-in interface"
+summary_zh            = "Little CMS：ICC 色彩配置文件与色彩空间转换，含插件接口"
+homepage              = "https://www.littlecms.com/"
+category              = "image"
+kind                  = "builtin"
+upstream              = "2.20"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "vorbis"
+title                 = "libvorbis"
+summary               = "The Vorbis audio codec: encoding, decoding, and reading and seeking Ogg Vorbis files"
+summary_zh            = "Vorbis 音频编解码器：编码、解码，以及读取和定位 Ogg Vorbis 文件"
+homepage              = "https://xiph.org/vorbis/"
+category              = "media"
+kind                  = "builtin"
+upstream              = "1.3.7"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libxml2"
+title                 = "libxml2"
+summary               = "XML and HTML parsing, the tree, SAX and reader APIs, XPath, XInclude, C14N and schema validation"
+summary_zh            = "XML 与 HTML 解析，树、SAX 和 reader 接口，XPath、XInclude、C14N 和模式校验"
+homepage              = "https://gitlab.gnome.org/GNOME/libxml2"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "2.15.4"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libtiff"
+title                 = "LibTIFF"
+summary               = "Reading and writing TIFF and BigTIFF images, with Deflate, LZW, LZMA, Zstandard, WebP and fax codecs"
+summary_zh            = "读写 TIFF 与 BigTIFF 图像，支持 Deflate、LZW、LZMA、Zstandard、WebP 和传真编码"
+homepage              = "https://libtiff.gitlab.io/libtiff/"
+category              = "image"
+kind                  = "builtin"
+upstream              = "4.7.2"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libharu"
+title                 = "libHaru"
+summary               = "Writing PDF files: text, vector graphics, images, fonts, annotations, outlines and encryption"
+summary_zh            = "生成 PDF 文件：文字、矢量图形、图像、字体、批注、大纲与加密"
+homepage              = "http://libharu.org/"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "2.4.6"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "paho_mqtt_c"
+title                 = "Eclipse Paho MQTT C"
+summary               = "MQTT 3.1, 3.1.1 and 5 client, asynchronous or classic, with TLS and WebSockets"
+summary_zh            = "MQTT 3.1、3.1.1 与 5 客户端（异步或经典接口），支持 TLS 与 WebSocket"
+homepage              = "https://github.com/eclipse-paho/paho.mqtt.c"
+category              = "net"
+kind                  = "builtin"
+upstream              = "1.3.17"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "liburing"
+title                 = "liburing"
+summary               = "Asynchronous I/O on Linux with io_uring: rings, the request preparation functions, registered buffers and files (Linux)"
+summary_zh            = "Linux io_uring 异步 I/O：提交与完成队列、请求构造函数、注册缓冲区与文件（仅 Linux）"
+homepage              = "https://github.com/axboe/liburing"
+category              = "base"
+kind                  = "builtin"
+upstream              = "2.15"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libcap"
+title                 = "libcap"
+summary               = "Linux capabilities (POSIX.1e): read, change and print the capability sets of a process or a file (Linux)"
+summary_zh            = "Linux capabilities（POSIX.1e）：读取、修改与打印进程和文件的权限集合（仅 Linux）"
+homepage              = "https://sites.google.com/site/fullycapable/"
+category              = "base"
+kind                  = "builtin"
+upstream              = "2.78"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libseccomp"
+title                 = "libseccomp"
+summary               = "System call filtering with seccomp: build filters by system call and argument, load them, export BPF, answer notifications (Linux, LGPL-2.1)"
+summary_zh            = "seccomp 系统调用过滤：按系统调用与参数构造过滤器、加载、导出 BPF、处理通知（仅 Linux，LGPL-2.1）"
+homepage              = "https://github.com/seccomp/libseccomp"
+category              = "base"
+kind                  = "builtin"
+upstream              = "2.6.2"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libnl"
+title                 = "libnl"
+summary               = "Netlink on Linux: sockets and messages, links, addresses, routes, traffic control, generic netlink, netfilter, socket diagnosis and XFRM (Linux, LGPL-2.1)"
+summary_zh            = "Linux netlink：套接字与消息、网络接口、地址、路由、流量控制、generic netlink、netfilter、套接字诊断与 XFRM（仅 Linux，LGPL-2.1）"
+homepage              = "https://github.com/thom311/libnl"
+category              = "net"
+kind                  = "builtin"
+upstream              = "3.12.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libgpiod"
+title                 = "libgpiod"
+summary               = "GPIO lines through the Linux character device: request, read, drive and watch them (Linux)"
+summary_zh            = "通过 Linux 字符设备访问 GPIO：申请、读取、驱动与监视引脚（仅 Linux）"
+homepage              = "https://git.kernel.org/pub/scm/libs/libgpiod/libgpiod.git/about/"
+category              = "base"
+kind                  = "builtin"
+upstream              = "2.3.2"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libelf"
+title                 = "libelf"
+summary               = "ELF files: read, build and change objects, executables, archives and their sections and symbols (elfutils' libelf, Linux)"
+summary_zh            = "ELF 文件：读取、生成与修改目标文件、可执行文件、静态库及其节与符号（elfutils 的 libelf，仅 Linux）"
+homepage              = "https://sourceware.org/elfutils/"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "0.197"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libserialport"
+title                 = "libserialport"
+summary               = "Serial ports: enumeration with USB details, configuration, blocking and event-driven I/O"
+summary_zh            = "串口库：枚举端口（含 USB 信息）、配置、阻塞与事件驱动读写"
+homepage              = "https://sigrok.org/wiki/Libserialport"
+category              = "system"
+kind                  = "builtin"
+upstream              = "0.1.2"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libmodbus"
+title                 = "libmodbus"
+summary               = "Modbus protocol over TCP and RTU serial lines, as client and server"
+summary_zh            = "Modbus 协议库：TCP 与 RTU 串口，客户端与服务端"
+homepage              = "https://libmodbus.org"
+category              = "net"
+kind                  = "builtin"
+upstream              = "3.2.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libpcap"
+title                 = "libpcap"
+summary               = "Packet capture, BPF filter compilation and capture files, the base of tcpdump"
+summary_zh            = "抓包库：实时抓包、BPF 过滤器编译、捕获文件读写，tcpdump 的基础"
+homepage              = "https://www.tcpdump.org"
+category              = "net"
+kind                  = "builtin"
+upstream              = "1.11.1"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libexif"
+title                 = "libexif"
+summary               = "Read, edit and save the EXIF data of JPEG images, camera maker notes included"
+summary_zh            = "读取、编辑和保存 JPEG 图片的 EXIF 数据，含相机厂商注释"
+homepage              = "https://libexif.github.io"
+category              = "image"
+kind                  = "builtin"
+upstream              = "0.6.26"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "flecs"
+title                 = "Flecs"
+summary               = "Entity component system for games and simulations: entities, queries, systems and relationships"
+summary_zh            = "游戏与仿真用的实体组件系统：实体、查询、系统与关系"
+homepage              = "https://www.flecs.dev"
+category              = "data"
+kind                  = "builtin"
+upstream              = "4.2.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "hwloc"
+title                 = "hwloc"
+summary               = "Hardware topology of a machine: packages, cores, caches, NUMA nodes and devices, and binding to them"
+summary_zh            = "机器硬件拓扑：处理器封装、核心、缓存、NUMA 节点与设备，以及绑定"
+homepage              = "https://www.open-mpi.org/projects/hwloc/"
+category              = "system"
+kind                  = "builtin"
+upstream              = "2.16.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libiconv"
+title                 = "GNU libiconv"
+summary               = "Conversion between character encodings: the iconv of GNU, on every platform"
+summary_zh            = "字符集编码转换：GNU 的 iconv 实现，各平台一致"
+homepage              = "https://www.gnu.org/software/libiconv/"
+category              = "text"
+kind                  = "builtin"
+upstream              = "1.19.1"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libidn2"
+title                 = "libidn2"
+summary               = "Internationalized domain names: IDNA2008 and UTS #46 mapping, Punycode"
+summary_zh            = "国际化域名：IDNA2008 与 UTS #46 映射、Punycode"
+homepage              = "https://gitlab.com/libidn/libidn2"
+category              = "net"
+kind                  = "builtin"
+upstream              = "2.3.8"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "mpfr"
+title                 = "MPFR"
+summary               = "Floating-point numbers of any precision with correct rounding, on GMP"
+summary_zh            = "任意精度、正确舍入的浮点运算（基于 GMP）"
+homepage              = "https://www.mpfr.org"
+category              = "math"
+kind                  = "builtin"
+upstream              = "4.2.2"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libxlsxwriter"
+title                 = "libxlsxwriter"
+summary               = "Writing Excel .xlsx files: cells, formats, charts, images, tables"
+summary_zh            = "写 Excel .xlsx 文件：单元格、格式、图表、图片、表格"
+homepage              = "https://libxlsxwriter.github.io"
+category              = "data"
+kind                  = "builtin"
+upstream              = "1.2.5"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libsndfile"
+title                 = "libsndfile"
+summary               = "Reading and writing sound files: WAV, AIFF, FLAC, Ogg Vorbis, Opus and more"
+summary_zh            = "读写声音文件：WAV、AIFF、FLAC、Ogg Vorbis、Opus 等"
+homepage              = "https://libsndfile.github.io/libsndfile/"
+category              = "media"
+kind                  = "builtin"
+upstream              = "1.2.2"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libmagic"
+title                 = "libmagic"
+summary               = "Naming a file's type from its content, with the magic database of file(1)"
+summary_zh            = "按内容识别文件类型，附带 file(1) 的 magic 数据库"
+homepage              = "https://www.darwinsys.com/file/"
+category              = "system"
+kind                  = "builtin"
+upstream              = "5.48"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libsrtp"
+title                 = "libSRTP"
+summary               = "SRTP and SRTCP, the encryption of RTP media; OpenSSL or mbedTLS crypto as a sub-feature"
+summary_zh            = "SRTP 与 SRTCP，RTP 媒体加密；OpenSSL 或 mbedTLS 作为子特性"
+homepage              = "https://github.com/cisco/libsrtp"
+category              = "net"
+kind                  = "builtin"
+upstream              = "2.8.3"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "librdkafka"
+title                 = "librdkafka"
+summary               = "Apache Kafka client: producer, consumer, admin and an in-process mock cluster; TLS as a sub-feature"
+summary_zh            = "Apache Kafka 客户端：生产者、消费者、管理接口与进程内模拟集群；TLS 作为子特性"
+homepage              = "https://github.com/confluentinc/librdkafka"
+category              = "net"
+kind                  = "builtin"
+upstream              = "2.16.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libwebsockets"
+title                 = "libwebsockets"
+summary               = "HTTP/1.1, HTTP/2 and WebSocket clients and servers; TLS as a sub-feature"
+summary_zh            = "HTTP/1.1、HTTP/2 与 WebSocket 的客户端和服务端；TLS 作为子特性"
+homepage              = "https://libwebsockets.org"
+category              = "net"
+kind                  = "builtin"
+upstream              = "5.1.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "mongo_c_driver"
+title                 = "mongo-c-driver"
+summary               = "The MongoDB C driver with libbson: documents, clients, pools and change streams; TLS as a sub-feature"
+summary_zh            = "MongoDB C 驱动与 libbson：文档、客户端、连接池与变更流；TLS 作为子特性"
+homepage              = "https://www.mongodb.com/docs/languages/c/c-driver/current/"
+category              = "database"
+kind                  = "builtin"
+upstream              = "2.6.1"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "mariadb_connector_c"
+title                 = "MariaDB Connector/C"
+summary               = "The C client library of MariaDB and MySQL servers: queries, prepared statements, TLS, compression"
+summary_zh            = "MariaDB 与 MySQL 服务器的 C 客户端库：查询、预处理语句、TLS、压缩"
+homepage              = "https://mariadb.com/kb/en/mariadb-connector-c/"
+category              = "database"
+kind                  = "builtin"
+upstream              = "3.4.11"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "c_blosc2"
+title                 = "c-blosc2"
+summary               = "Compressor of binary data in chunks, with shuffle filters, frames and N-dimensional arrays"
+summary_zh            = "面向二进制数值数据的分块压缩库：shuffle 过滤器、帧格式与 N 维数组"
+homepage              = "https://www.blosc.org"
+category              = "compression"
+kind                  = "builtin"
+upstream              = "3.10.1"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libcoap"
+title                 = "libcoap"
+summary               = "CoAP (RFC 7252) client and server: resources, observe, block transfers, OSCORE, TCP and WebSockets"
+summary_zh            = "CoAP（RFC 7252）客户端与服务端：资源、观察、分块传输、OSCORE、TCP 与 WebSocket"
+homepage              = "https://libcoap.net"
+category              = "net"
+kind                  = "builtin"
+upstream              = "4.3.5b"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "liboqs"
+title                 = "liboqs"
+summary               = "Quantum-safe key encapsulation and signature algorithms (ML-KEM, ML-DSA, SLH-DSA and more)"
+summary_zh            = "抗量子密钥封装与签名算法库（ML-KEM、ML-DSA、SLH-DSA 等）"
+homepage              = "https://openquantumsafe.org"
+category              = "crypto"
+kind                  = "builtin"
+upstream              = "0.17.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libfido2"
+title                 = "libfido2"
+summary               = "FIDO2 and U2F with security keys: registration, authentication and the verification of signatures"
+summary_zh            = "与安全密钥通信的 FIDO2 / U2F 库：注册、认证与签名验证"
+homepage              = "https://developers.yubico.com/libfido2/"
+category              = "crypto"
+kind                  = "builtin"
+upstream              = "1.17.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "yara"
+title                 = "YARA"
+summary               = "Pattern matching rules to identify and classify files, buffers and processes"
+summary_zh            = "按规则匹配识别与归类文件、缓冲区和进程的模式匹配引擎"
+homepage              = "https://virustotal.github.io/yara/"
+category              = "crypto"
+kind                  = "builtin"
+upstream              = "4.6.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "cyrus_sasl"
+title                 = "Cyrus SASL"
+summary               = "The SASL authentication library of CMU: client and server mechanisms, built in"
+summary_zh            = "CMU 的 SASL 认证库：内置客户端与服务端认证机制"
+homepage              = "https://www.cyrusimap.org/sasl/"
+category              = "crypto"
+kind                  = "builtin"
+upstream              = "2.1.28"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libpg_query"
+title                 = "libpg_query"
+summary               = "The PostgreSQL parser: parse trees, normalization, fingerprints, splitting and deparsing of SQL"
+summary_zh            = "PostgreSQL 解析器：SQL 语法树、归一化、指纹、语句切分与反解析"
+homepage              = "https://github.com/pganalyze/libpg_query"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "18.1.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libunwind"
+title                 = "libunwind"
+summary               = "Call stack unwinding of this process, another process (ptrace) or a core file, with procedure names"
+summary_zh            = "调用栈回溯库：本进程、其他进程（ptrace）或 core 文件，可取函数名"
+homepage              = "https://www.nongnu.org/libunwind/"
+category              = "system"
+kind                  = "builtin"
+upstream              = "1.8.3"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libfuse"
+title                 = "libfuse"
+summary               = "Filesystems in userspace (FUSE): the high-level, low-level and CUSE interfaces of Linux"
+summary_zh            = "用户态文件系统（FUSE）：高层、底层与 CUSE 接口（LGPL-2.1）"
+homepage              = "https://github.com/libfuse/libfuse"
+category              = "system"
+kind                  = "builtin"
+upstream              = "3.18.3"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libbpf"
+title                 = "libbpf"
+summary               = "Loading and managing eBPF programs: the bpf system call, ELF objects, BTF and ring buffers"
+summary_zh            = "加载与管理 eBPF 程序：bpf 系统调用、ELF 对象、BTF 与环形缓冲区（LGPL-2.1 或 BSD-2）"
+homepage              = "https://github.com/libbpf/libbpf"
+category              = "system"
+kind                  = "builtin"
+upstream              = "1.8.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libintl"
+title                 = "libintl (GNU gettext)"
+summary               = "Translated program messages from .mo catalogs: gettext, plural forms and text domains"
+summary_zh            = "按 .mo 语言目录翻译程序消息：gettext、复数形式与文本域（LGPL-2.1）"
+homepage              = "https://www.gnu.org/software/gettext/"
+category              = "text"
+kind                  = "builtin"
+upstream              = "1.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libass"
+title                 = "libass"
+summary               = "Render ASS and SSA subtitles: scripts, events and styles to positioned alpha bitmaps"
+summary_zh            = "渲染 ASS/SSA 字幕：把脚本、事件与样式变为带位置的 alpha 位图（ISC）"
+homepage              = "https://github.com/libass/libass"
+category              = "media"
+kind                  = "builtin"
+upstream              = "0.17.5"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "raylib"
+title                 = "raylib"
+summary               = "A simple library to learn videogame programming: windows, 2D and 3D drawing, audio and input"
+summary_zh            = "学习游戏编程的简洁库：窗口、2D/3D 绘制、音频与输入（zlib 许可）"
+homepage              = "https://www.raylib.com"
+category              = "graphics"
+kind                  = "builtin"
+upstream              = "6.2"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "lvgl"
+title                 = "LVGL"
+summary               = "A graphics library for embedded and small displays: widgets, styles, layouts and animations"
+summary_zh            = "嵌入式与小屏幕图形界面库：控件、样式、布局与动画（MIT 许可）"
+homepage              = "https://lvgl.io"
+category              = "graphics"
+kind                  = "builtin"
+upstream              = "9.6.1"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "open62541"
+title                 = "open62541"
+summary               = "OPC UA client and server for industrial communication"
+summary_zh            = "用于工业通信的 OPC UA 客户端与服务器"
+homepage              = "https://www.open62541.org"
+category              = "net"
+kind                  = "builtin"
+upstream              = "1.5.11"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "dav1d"
+title                 = "dav1d"
+summary               = "AV1 video decoder"
+summary_zh            = "AV1 视频解码器"
+homepage              = "https://code.videolan.org/videolan/dav1d"
+category              = "media"
+kind                  = "builtin"
+upstream              = "1.5.5"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libavif"
+title                 = "libavif"
+summary               = "reading and writing of AVIF images; decoding with dav1d"
+summary_zh            = "AVIF 图像读写库(经 dav1d 解码)"
+homepage              = "https://github.com/AOMediaCodec/libavif"
+category              = "image"
+kind                  = "builtin"
+upstream              = "1.4.2"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "jemalloc"
+title                 = "jemalloc"
+summary               = "General-purpose memory allocator that stays beside malloc (je_ prefix)"
+summary_zh            = "与 malloc 并存的通用内存分配器（je_ 前缀）"
+homepage              = "https://jemalloc.net"
+category              = "memory"
+kind                  = "builtin"
+upstream              = "5.4.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "ncurses"
+title                 = "ncurses"
+summary               = "terminal screens: windows, colours, keys, panels, menus and forms"
+summary_zh            = "终端界面库（窗口、颜色、按键、面板、菜单、表单）"
+homepage              = "https://invisible-island.net/ncurses/"
+category              = "ui"
+kind                  = "builtin"
+upstream              = "6.6"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "alsa"
+title                 = "alsa-lib"
+summary               = "the Linux sound library: PCM, mixer, controls, MIDI and the sequencer"
+summary_zh            = "Linux 声音库（PCM、混音器、控制、MIDI 与音序器）"
+homepage              = "https://www.alsa-project.org"
+category              = "media"
+kind                  = "builtin"
+upstream              = "1.2.16.1"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "hdf5"
+title                 = "HDF5"
+summary               = "Store large arrays of typed data and their metadata in one hierarchical, portable file"
+summary_zh            = "层次化、可移植的科学数据文件格式与读写库"
+homepage              = "https://www.hdfgroup.org/solutions/hdf5/"
+category              = "data"
+kind                  = "builtin"
+upstream              = "2.3.0"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "openldap"
+title                 = "OpenLDAP"
+summary               = "x"
+summary_zh            = "x"
+homepage              = "https://www.openldap.org"
+category              = "net"
+kind                  = "builtin"
+upstream              = "2.6.16"
+associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "tinycc"
+title                 = "TinyCC (libtcc)"
+summary               = "The Tiny C Compiler as a library: C from a string to machine code in memory (Linux)"
+summary_zh            = "Tiny C Compiler 库：运行时把 C 源码编译为内存中的机器码（仅 Linux）"
+homepage              = "https://bellard.org/tcc/"
+category              = "devtools"
+kind                  = "builtin"
+upstream              = "2026.12.18"
+associate-maintainers = ["Sunrisepeak"]

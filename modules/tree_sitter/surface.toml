@@ -1,0 +1,10 @@
+# The export audit (tools/surface.py check tree_sitter).
+# DecodeFunction is the one public name without a prefix (the header's old spelling of TSDecodeFunction).
+headers  = ["tree-sitter-0.27.3/lib/include/tree_sitter/api.h"]
+include  = ["tree-sitter-0.27.3/lib/include"]
+prefixes = ["ts_", "TS", "DecodeFunction", "TREE_SITTER_"]
+
+[skip]
+ts_wasm_store_language_count = "built only with TREE_SITTER_FEATURE_WASM, which needs wasmtime; upstream's build leaves it off"
+ts_wasm_store_load_language = "built only with TREE_SITTER_FEATURE_WASM, which needs wasmtime; upstream's build leaves it off"
+ts_wasm_store_new = "built only with TREE_SITTER_FEATURE_WASM, which needs wasmtime; upstream's build leaves it off"

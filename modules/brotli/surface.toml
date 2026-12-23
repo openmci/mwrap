@@ -1,0 +1,28 @@
+# The export audit (tools/surface.py check brotli).
+# types.h includes port.h, the portability layer: its names are skipped.
+headers  = ["brotli-1.2.1/c/include/brotli/decode.h", "brotli-1.2.1/c/include/brotli/encode.h", "brotli-1.2.1/c/include/brotli/shared_dictionary.h", "brotli-1.2.1/c/include/brotli/types.h"]
+include  = ["brotli-1.2.1/c/include"]
+prefixes = ["Brotli", "BROTLI_"]
+
+[skip]
+BROTLI_ARM_VERSION_CHECK = "of port.h, brotli's compiler portability layer, not an interface"
+BROTLI_ARRAY_PARAM = "of port.h, brotli's compiler portability layer, not an interface"
+BROTLI_COMMA_ = "of port.h, brotli's compiler portability layer, not an interface"
+BROTLI_ENC_EXTRA_API = "of port.h, brotli's compiler portability layer, not an interface"
+BROTLI_ERROR_CODE_ENUM_ITEM_ = "the helper that builds the enumerators of BrotliDecoderErrorCode"
+BROTLI_GNUC_HAS_ATTRIBUTE = "of port.h, brotli's compiler portability layer, not an interface"
+BROTLI_GNUC_HAS_BUILTIN = "of port.h, brotli's compiler portability layer, not an interface"
+BROTLI_GNUC_VERSION = "of port.h, brotli's compiler portability layer, not an interface"
+BROTLI_GNUC_VERSION_CHECK = "of port.h, brotli's compiler portability layer, not an interface"
+BROTLI_HAS_FEATURE = "of port.h, brotli's compiler portability layer, not an interface"
+BROTLI_IAR_VERSION_CHECK = "of port.h, brotli's compiler portability layer, not an interface"
+BROTLI_IBM_VERSION_CHECK = "of port.h, brotli's compiler portability layer, not an interface"
+BROTLI_INTEL_VERSION_CHECK = "of port.h, brotli's compiler portability layer, not an interface"
+BROTLI_INTERNAL = "of port.h, brotli's compiler portability layer, not an interface"
+BROTLI_MAKE_VERSION = "of port.h, brotli's compiler portability layer, not an interface"
+BROTLI_MSVC_VERSION_CHECK = "of port.h, brotli's compiler portability layer, not an interface"
+BROTLI_PGI_VERSION_CHECK = "of port.h, brotli's compiler portability layer, not an interface"
+BROTLI_PUBLIC = "of port.h, brotli's compiler portability layer, not an interface"
+BROTLI_SUNPRO_VERSION_CHECK = "of port.h, brotli's compiler portability layer, not an interface"
+BROTLI_TINYC_VERSION_CHECK = "of port.h, brotli's compiler portability layer, not an interface"
+BROTLI_TI_VERSION_CHECK = "of port.h, brotli's compiler portability layer, not an interface"

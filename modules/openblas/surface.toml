@@ -1,0 +1,10 @@
+# The export audit (tools/surface.py check openblas).
+# The source forms of what the build installs as openblas_config.h, f77blas.h and cblas.h; audit/ gives them
+# the configuration of Linux on x86_64. Their names have no common prefix.
+headers  = ["OpenBLAS-0.3.33/openblas_config_template.h", "OpenBLAS-0.3.33/common_interface.h", "OpenBLAS-0.3.33/cblas.h"]
+include  = ["OpenBLAS-0.3.33", "../../../modules/openblas/audit"]
+prefixes = [""]
+preinclude = ["openblas-audit.h"]
+
+[skip]
+OPENBLAS_CONST = "the `const` qualifier of the header's own declarations"

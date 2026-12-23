@@ -1,0 +1,7 @@
+# The export audit (tools/surface.py check dav1d).
+headers  = ["dav1d-1.5.5/include/dav1d/dav1d.h", "dav1d-1.5.5/include/dav1d/common.h", "dav1d-1.5.5/include/dav1d/data.h", "dav1d-1.5.5/include/dav1d/headers.h", "dav1d-1.5.5/include/dav1d/picture.h", "dav1d-1.5.5/include/dav1d/version.h"]
+include  = ["dav1d-1.5.5/include"]
+prefixes = ["dav1d_", "Dav1d", "DAV1D_"]
+
+[skip]
+DAV1D_API = "the export attribute of the declarations"

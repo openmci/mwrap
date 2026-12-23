@@ -1,0 +1,6 @@
+# The export audit (tools/surface.py check libstemmer).
+headers  = ["libstemmer_c-3.2.1/include/libstemmer.h"]
+include  = ["libstemmer_c-3.2.1/include"]
+prefixes = ["sb_"]
+
+[skip]

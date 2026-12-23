@@ -1,0 +1,22 @@
+# Where modules/capstone comes from. tools/check_repo.py checks the documents below.
+name     = "Capstone"
+version  = "5.0.9"
+license  = "BSD-3-Clause AND NCSA"
+source   = "https://github.com/capstone-engine/capstone/releases/download/5.0.9/capstone-5.0.9.tar.xz"
+sha256   = "1b70351879f6998998ebcbe09bd5f3c5e27127e985af14722cbe52c11c35178e"
+provider = "compat.capstone@5.0.9"
+
+[[document]]
+path   = "capstone/LICENSE.TXT"
+source = "https://raw.githubusercontent.com/capstone-engine/capstone/5.0.9/LICENSE.TXT"
+sha256 = "65e9ed46a59976eda8f5bd1ea79a680dea38dd299c760bc9a8d87a764ef5029b"
+
+[[document]]
+path   = "capstone/LICENSE_LLVM.TXT"
+source = "https://raw.githubusercontent.com/capstone-engine/capstone/5.0.9/LICENSE_LLVM.TXT"
+sha256 = "dfdca2d7fdbabfd937f9dc41b7f61647b0e6cb1f9ee767ecb4520f979ebe91da"
+
+[[document]]
+path   = "capstone/README.md"
+source = "https://raw.githubusercontent.com/capstone-engine/capstone/5.0.9/README.md"
+sha256 = "32d2e0a38e2b96ccd7b6a942bad594cc85384c526632775cf6da93537b9100ff"

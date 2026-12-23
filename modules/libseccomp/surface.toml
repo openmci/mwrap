@@ -1,0 +1,16 @@
+# The export audit (tools/surface.py check libseccomp).
+# <seccomp.h> and the <seccomp-syscalls.h> it includes. extra: the three kernel structures of
+# <linux/seccomp.h> that the notification functions take.
+headers  = ["libseccomp-2.6.2/include/seccomp.h"]
+include  = ["libseccomp-2.6.2/include"]
+prefixes = ["seccomp", "scmp_", "SCMP_", "_SCMP", "__SNR_", "__PNR_", "__NR_SCMP"]
+extra    = ["seccomp_data", "seccomp_notif", "seccomp_notif_resp"]
+
+[skip]
+_SCMP_CMP32_1 = "a helper of the argument comparison macros, which upstream says not to use directly"
+_SCMP_CMP32_2 = "a helper of the argument comparison macros, which upstream says not to use directly"
+_SCMP_MACRO_DISPATCHER = "a helper of the argument comparison macros, which upstream says not to use directly"
+_SCMP_MACRO_DISPATCHER_IMPL1 = "a helper of the argument comparison macros, which upstream says not to use directly"
+_SCMP_MACRO_DISPATCHER_IMPL2 = "a helper of the argument comparison macros, which upstream says not to use directly"
+_SCMP_VA_NUM_ARGS = "a helper of the argument comparison macros, which upstream says not to use directly"
+_SCMP_VA_NUM_ARGS_IMPL = "a helper of the argument comparison macros, which upstream says not to use directly"

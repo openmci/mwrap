@@ -1,0 +1,17 @@
+# Where modules/libinput comes from. tools/check_repo.py checks the documents below.
+name     = "libinput"
+version  = "1.31.3"
+license  = "MIT"
+source   = "https://gitcode.com/mcpp-res/libinput/releases/download/1.31.3/libinput-1.31.3.tar.gz"
+sha256   = "b6749bf6f1890f6631c0a70a027c35fec9d2e096a39f720548896e41474a9854"
+provider = "compat.libinput@1.31.3"
+
+[[document]]
+path   = "libinput/COPYING"
+source = "https://gitlab.freedesktop.org/libinput/libinput/-/raw/1.31.3/COPYING"
+sha256 = "80de50b2022a840db044c56db804ca3565600a692c0714babface587acc6d1b0"
+
+[[document]]
+path   = "libinput/README.md"
+source = "https://gitlab.freedesktop.org/libinput/libinput/-/raw/1.31.3/README.md"
+sha256 = "a008bbcc453099e9dcfdd9864fcc31c957bb97398a72603bc009a2df9987da18"

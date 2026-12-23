@@ -94,7 +94,7 @@ NOISE = re.compile(r"\b(?:__extension__|__cdecl|__stdcall|__fastcall|__restrict|
 # ---------------------------------------------------------------------------- the archive
 
 def fetch(source: str, sha256: str) -> Path:
-    """The upstream archive, unpacked under target/upstreams/<sha256>/ (once)."""
+    """The upstream archive, unpacked under target/upstreams/<sha256>/ (once); a source that is a header is kept there."""
     directory = ROOT / "target" / "upstreams" / sha256
     done = directory / ".unpacked"
     if done.is_file():
@@ -112,6 +112,9 @@ def fetch(source: str, sha256: str) -> Path:
                 if not str(target).startswith(str(directory.resolve())):
                     raise SystemExit(f"{source}: {member.filename} leaves the archive")
             archive.extractall(directory)
+    elif source.endswith((".h", ".hpp")):
+        # A release asset that is the header itself, with no archive around it (open62541's amalgamation).
+        (directory / source.rsplit("/", 1)[-1]).write_bytes(data)
     else:
         with tarfile.open(fileobj=io.BytesIO(data)) as archive:
             archive.extractall(directory, filter="data")

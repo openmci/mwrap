@@ -1,0 +1,30 @@
+// {{project.name}}: a BSON document and a ping of a MongoDB server, through
+// import mcpplibs.mwrap.mongo_c_driver.
+#include <cstdio>
+#include <mwrap/mongo_c_driver/macros.hpp>
+
+import mcpplibs.mwrap.mongo_c_driver;
+
+int main(int argc, char** argv) {
+    mongoc_init();
+    bson_t* document = BCON_NEW("library", BCON_UTF8("mongo-c-driver"), "version",
+                                BCON_UTF8(mongoc_get_version()));
+    char* json = bson_as_relaxed_extended_json(document, nullptr);
+    std::printf("%s\n", json);
+    bson_free(json);
+    bson_destroy(document);
+
+    const char* uri = argc > 1 ? argv[1] : "mongodb://127.0.0.1:27017/?serverSelectionTimeoutMS=500";
+    mongoc_client_t* client = mongoc_client_new(uri);
+    if (!client) return 1;
+    bson_t* ping = BCON_NEW("ping", BCON_INT32(1));
+    bson_error_t error{};
+    if (mongoc_client_command_simple(client, "admin", ping, nullptr, nullptr, &error))
+        std::printf("the server answers\n");
+    else
+        std::printf("no server: %s\n", error.message);
+    bson_destroy(ping);
+    mongoc_client_destroy(client);
+    mongoc_cleanup();
+    return 0;
+}

@@ -1,0 +1,3 @@
+[template]
+description  = "KCP with import mcpplibs.mwrap.kcp: send a message between two ends in one program"
+post_message = "Run `mcpp run`."

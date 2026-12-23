@@ -1,0 +1,22 @@
+# Where modules/openldap comes from. tools/check_repo.py checks the documents below.
+name     = "OpenLDAP"
+version  = "2.6.16"
+license  = "OLDAP-2.8"
+source   = "https://www.openldap.org/software/download/OpenLDAP/openldap-release/openldap-2.6.16.tgz"
+sha256   = "8d8452bc3f56aa7a392c62dd377733f83d1314eed6c52fe44028439a3bb4df18"
+provider = "compat.openldap@2.6.16"
+
+[[document]]
+path   = "openldap/LICENSE"
+source = "https://git.openldap.org/openldap/openldap/-/blob/OPENLDAP_REL_ENG_2_6_16/LICENSE"
+sha256 = "310fe25c858a9515fc8c8d7d1f24a67c9496f84a91e0a0e41ea9975b1371e569"
+
+[[document]]
+path   = "openldap/COPYRIGHT"
+source = "https://git.openldap.org/openldap/openldap/-/blob/OPENLDAP_REL_ENG_2_6_16/COPYRIGHT"
+sha256 = "5b4dfc20608c4d5d75573e899569b8ee0e06658ebcf14fa14566e309bcbab14c"
+
+[[document]]
+path   = "openldap/README"
+source = "https://git.openldap.org/openldap/openldap/-/blob/OPENLDAP_REL_ENG_2_6_16/README"
+sha256 = "e547925f7ca71cdc7f1c628ecdea6676bdc1a811e9094b3a2289756f431ddcc3"

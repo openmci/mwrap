@@ -1,0 +1,30 @@
+// {{project.name}}: Brotli through import mcpplibs.mwrap.brotli.
+#include <cstdint>
+#include <iostream>
+#include <string>
+#include <vector>
+import mcpplibs.mwrap.brotli;
+
+namespace macros = mcpplibs::mwrap::brotli::macros;
+
+int main() {
+    std::string text;
+    for (int i = 0; i < 200; ++i) text += "brotli makes repeated text small. ";
+    const auto* input = reinterpret_cast<const std::uint8_t*>(text.data());
+
+    std::vector<std::uint8_t> packed(BrotliEncoderMaxCompressedSize(text.size()));
+    std::size_t packed_size = packed.size();
+    if (!BrotliEncoderCompress(macros::BROTLI_DEFAULT_QUALITY, macros::BROTLI_DEFAULT_WINDOW,
+                               BROTLI_MODE_TEXT, text.size(), input, &packed_size, packed.data()))
+        return 1;
+
+    std::string back(text.size(), '\0');
+    std::size_t back_size = back.size();
+    if (BrotliDecoderDecompress(packed_size, packed.data(), &back_size,
+                                reinterpret_cast<std::uint8_t*>(back.data())) != BROTLI_DECODER_RESULT_SUCCESS)
+        return 1;
+
+    std::cout << text.size() << " bytes -> " << packed_size << " bytes, "
+              << (back == text ? "restored intact" : "DIFFERS") << '\n';
+    return back == text ? 0 : 1;
+}

@@ -1,0 +1,17 @@
+# Where modules/libcap comes from. tools/check_repo.py checks the documents below.
+name     = "libcap"
+version  = "2.78"
+license  = "BSD-3-Clause"
+source   = "https://www.kernel.org/pub/linux/libs/security/linux-privs/libcap2/libcap-2.78.tar.xz"
+sha256   = "0d621e562fd932ccf67b9660fb018e468a683d7b827541df27813228c996bb11"
+provider = "compat.libcap@2.78"
+
+[[document]]
+path   = "libcap/License"
+source = "https://git.kernel.org/pub/scm/libs/libcap/libcap.git/tree/License?h=libcap-2.78"
+sha256 = "68467e731f4744bd6e0bb69e8df9c3a994e09cd6b203d0c41327ac6d079c581d"
+
+[[document]]
+path   = "libcap/README"
+source = "https://git.kernel.org/pub/scm/libs/libcap/libcap.git/tree/README?h=libcap-2.78"
+sha256 = "e836b0ea7670d2eb8ae0262f7139f33485c0a6ab24de95d0690669073ab9e339"

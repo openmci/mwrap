@@ -1,0 +1,3 @@
+[template]
+description  = "A key agreement with ML-KEM and a signature with ML-DSA (liboqs)"
+post_message = "mcpp run"

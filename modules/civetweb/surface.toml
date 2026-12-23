@@ -1,0 +1,10 @@
+# The export audit (tools/surface.py check civetweb).
+# civetweb.h is the C interface; CivetServer.h, the C++ wrapper over it, is not built.
+headers  = ["civetweb-1.16/include/civetweb.h"]
+include  = ["civetweb-1.16/include"]
+prefixes = [""]
+
+[skip]
+CIVETWEB_API = "the import and visibility attribute of the declarations, not an interface"
+PRINTF_ARGS = "annotate the header's own printf-like declarations for the compiler"
+PRINTF_FORMAT_STRING = "annotate the header's own printf-like declarations for the compiler"

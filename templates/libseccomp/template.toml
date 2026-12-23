@@ -1,0 +1,3 @@
+[template]
+description  = "libseccomp with import mcpplibs.mwrap.libseccomp: forbid a system call and see it fail"
+post_message = "Run `mcpp run` (Linux)."

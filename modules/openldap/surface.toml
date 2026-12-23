@@ -1,0 +1,40 @@
+# The export audit (tools/surface.py check openldap).
+# audit/ holds lber_types.h and ldap_features.h as compat.openldap writes them (upstream's configure generates
+# them). LDAP_DEPRECATED is on, so that the historical calls (ldap_init, ldap_simple_bind_s ...) are exported.
+headers  = ["openldap-2.6.16/include/lber.h", "../../../modules/openldap/audit/lber_types.h", "openldap-2.6.16/include/ldap.h", "openldap-2.6.16/include/ldap_schema.h", "openldap-2.6.16/include/ldap_utf8.h", "openldap-2.6.16/include/ldif.h", "openldap-2.6.16/include/openldap.h", "../../../modules/openldap/audit/ldap_features.h"]
+include  = ["openldap-2.6.16/include", "../../../modules/openldap/audit"]
+prefixes = ["ldap", "LDAP", "ber", "Ber", "BER", "lber", "LBER", "ldif", "LDIF", "Sockbuf", "sockbuf", "der_alloc", "SLAP"]
+defines  = ["LDAP_DEPRECATED=1"]
+preinclude = ["stdio.h"]
+
+[skip]
+LBER_F = "a linkage decoration of the header's declarations"
+LBER_V = "a linkage decoration of the header's declarations"
+LDAP_AVL_F = "a linkage decoration of the header's declarations"
+LDAP_AVL_V = "a linkage decoration of the header's declarations"
+LDAP_CONCAT = "pastes or quotes tokens: meaningful only to the preprocessor"
+LDAP_CONCAT1 = "pastes or quotes tokens: meaningful only to the preprocessor"
+LDAP_CONST = "a prototype, compiler-attribute or qualifier macro of the headers' declarations"
+LDAP_F = "a linkage decoration of the header's declarations"
+LDAP_GCCATTR = "a prototype, compiler-attribute or qualifier macro of the headers' declarations"
+LDAP_LDIF_F = "a linkage decoration of the header's declarations"
+LDAP_LDIF_V = "a linkage decoration of the header's declarations"
+LDAP_LIBC_F = "a linkage decoration of the header's declarations"
+LDAP_LIBC_V = "a linkage decoration of the header's declarations"
+LDAP_LUNICODE_F = "a linkage decoration of the header's declarations"
+LDAP_LUNICODE_V = "a linkage decoration of the header's declarations"
+LDAP_LUTIL_F = "a linkage decoration of the header's declarations"
+LDAP_LUTIL_V = "a linkage decoration of the header's declarations"
+LDAP_P = "a prototype, compiler-attribute or qualifier macro of the headers' declarations"
+LDAP_REWRITE_F = "a linkage decoration of the header's declarations"
+LDAP_REWRITE_V = "a linkage decoration of the header's declarations"
+LDAP_SLAPD_F = "a linkage decoration of the header's declarations"
+LDAP_SLAPD_V = "a linkage decoration of the header's declarations"
+LDAP_SLAPI_F = "a linkage decoration of the header's declarations"
+LDAP_SLAPI_V = "a linkage decoration of the header's declarations"
+LDAP_STRING = "pastes or quotes tokens: meaningful only to the preprocessor"
+LDAP_V = "a linkage decoration of the header's declarations"
+LDAP_XSTRING = "pastes or quotes tokens: meaningful only to the preprocessor"
+SLAPI_F = "a linkage decoration of the header's declarations"
+SLAPI_V = "a linkage decoration of the header's declarations"
+ber_sockbuf_io_udp = "defined with LDAP_CONNECTIONLESS (CLDAP) only, which upstream's default build leaves out"

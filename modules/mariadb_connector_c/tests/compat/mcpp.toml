@@ -1,0 +1,16 @@
+# compat.mariadb-connector-c by itself, through its headers.
+[package]
+name    = "mariadb-connector-c-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.mariadb-connector-c = "3.4.11"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

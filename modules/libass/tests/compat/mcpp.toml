@@ -1,0 +1,16 @@
+# compat.libass by itself, through its headers.
+[package]
+name    = "libass-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.libass = "0.17.5"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

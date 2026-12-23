@@ -23,19 +23,66 @@ MTEST_VERSION = "0.11.6"
 #               umbrella too (tools/umbrella_features.py). A `windows` entry holds on ARM64 as well.
 _NASM = "its x86 assembly is built with NASM, and the package has no ARM64 build"
 _MTEST_GRAPH = "glfw requires kernel-abi windows, and mtest's graph is openkal"
+# The libraries that exist for Linux only: their compat package has no macOS or Windows release, so turning the feature on
+# there is refused when the dependency is resolved. NOT_ON holds them for those two platforms (below the table), and the
+# umbrella is built without them there (tools/umbrella_features.py).
+LINUX_ONLY = {
+    "libbpf": "compat.libbpf is a Linux package (its index entry has no macosx or windows)",
+    "pixman": "compat.pixman is a Linux package (its index entry has no macosx or windows)",
+    "unixodbc": "compat.unixodbc is a Linux package (its index entry has no macosx or windows)",
+    "libdrm": "compat.libdrm is a Linux package (its index entry has no macosx or windows)",
+    "libinput": "compat.libinput is a Linux package (its index entry has no macosx or windows)",
+    "libffi": "compat.libffi builds libffi for Linux only (x86_64 and aarch64)",
+    "wamr": "compat.wamr builds WAMR for Linux only (x86_64 and aarch64)",
+    "liburing": "liburing is the interface of Linux's io_uring: compat.liburing is a Linux package",
+    "libcap": "libcap is the interface of Linux capabilities: compat.libcap is a Linux package",
+    "libseccomp": "libseccomp builds Linux seccomp filters: compat.libseccomp is a Linux package",
+    "libnl": "libnl speaks Linux netlink: compat.libnl is a Linux package",
+    "libgpiod": "libgpiod is the interface of the Linux GPIO character device: compat.libgpiod is a Linux package",
+    "libelf": "compat.libelf is built from elfutils, which is for Linux: a Linux package",
+    "libunwind": "compat.libunwind builds libunwind for Linux's ELF and ptrace (x86_64 and aarch64): a Linux package",
+    "libfuse": "libfuse is the userspace side of Linux's FUSE: compat.libfuse is a Linux package",
+    "alsa": "alsa-lib is the interface of the Linux sound drivers: compat.alsa-lib is a Linux package",
+    "tinycc": "compat.tinycc hands tcc its runtime files through linker scripts, which the Mach-O backend of tcc "
+              "does not read, and tcc's Windows runtime takes win32 headers and import definitions: a Linux package",
+}
+# The libraries of Linux and macOS whose compat package has no Windows release. As for LINUX_ONLY: turning the feature
+# on there is refused when the dependency is resolved, NOT_ON holds them for Windows, and the umbrella is built without
+# them there.
+NO_WINDOWS: dict[str, str] = {
+    "libintl": "GNU libintl on Windows compiles the replacement headers gnulib's configure writes for the compiler: "
+               "compat.libintl has no Windows release yet",
+    "libuuid": "libuuid of util-linux is written against POSIX: compat.libuuid has no Windows release",
+    "linenoise": "linenoise is written against termios: compat.linenoise has no Windows release",
+    "libpg_query": "libpg_query is built from the parser of PostgreSQL with its POSIX configuration: compat.libpg_query has no Windows release",
+    "libpcap": "libpcap captures on Windows through Npcap, which is not redistributable: compat.libpcap has no Windows release",
+    "libmagic": "libmagic needs POSIX <regex.h>, and upstream builds Windows with MinGW and libgnurx only: "
+                "compat.libmagic has no Windows release",
+    "cyrus_sasl": "cyrus-sasl builds for Windows from a separate NMake tree: compat.cyrus-sasl has no Windows release",
+    "open62541": "upstream's release amalgamation of open62541 was written with the POSIX architecture and has no "
+                 "Windows sources: compat.open62541 has no Windows release",
+    "jemalloc": "jemalloc builds with MSVC from its own Visual Studio projects, which compat.jemalloc does not "
+                "follow: compat.jemalloc has no Windows release",
+    "ncurses": "ncurses is configured here for terminfo and termios; its Windows console driver is a different "
+               "configuration: compat.ncurses has no Windows release",
+    "openldap": "OpenLDAP builds for Windows with its configure under MinGW only: compat.openldap has no Windows release",
+}
 NOT_ON = {
     "abseil": {"windows-arm64": "cl.exe: C2752, a partial specialization of HasAbslStringify is ambiguous in an importer"},
     "accesskit": {"windows-arm64": "compat.accesskit links upstream's x86_64 Windows library only"},
+    "bdwgc": {"windows-arm64": "compat.bdwgc takes the compiler's atomic builtins, which cl.exe does not have"},
     "basis_universal": {"windows-arm64": "cl.exe: C2129, static functions of basisu.h are undefined in an importer"},
     "concurrentqueue": {"windows-arm64": "cl.exe: C2129, static functions of concurrentqueue.h are undefined in an importer"},
     "ffmpeg": {"windows-arm64": _NASM},
     "glaze": {"windows-arm64": "cl.exe: C2871, namespaces glaze names in using-directives are not found in an importer"},
+    "glfw": {"windows": _MTEST_GRAPH},
     "grpc": {"windows": "mcpplibs.mwrap.grpc is a Linux and macOS package (its index entry has no windows)"},
     "hnswlib": {"windows-arm64": "cl.exe: C2664, the const of DISTFUNC's parameters is lost through the module"},
     "imgui": {"windows": _MTEST_GRAPH,
               "windows-arm64": "cl.exe: C1117, ImDrawData is defined twice when the module is imported"},
     "llamacpp": {"windows-arm64": "its package passes -include, which cl.exe ignores"},
     "noise_c": {"windows-arm64": "cl.exe does not compile the GNU C (__attribute__) of its Goldilocks sources"},
+    "openblas": {"windows-arm64": "compat.openblas takes upstream's prebuilt x64 library on Windows; there is no ARM64 one"},
     "opencv": {"windows-arm64": _NASM},
     "pocketfft": {"windows-arm64": "cl.exe: a transform with four threads does not return (transform_test times out)"},
     "protobuf": {"windows-arm64": "the host tool protoc of compat.protobuf does not build with cl.exe (it passes -include)"},
@@ -44,6 +91,18 @@ NOT_ON = {
     "slint": {"windows-arm64": "the slint package does not link on ARM64 Windows (unresolved slint_* symbols)"},
     "spdlog": {"windows-arm64": "cl.exe: internal compiler error C1001 in pattern_formatter-inl.h"},
     "wuffs": {"windows-arm64": "cl.exe: C2668, functions of the global module fragment are ambiguous in an importer"},
+}
+NOT_ON.update({name: {"windows": reason, "macos": reason} for name, reason in LINUX_ONLY.items()})
+NOT_ON.update({name: {"windows": reason} for name, reason in NO_WINDOWS.items()})
+# One test project of a library that a platform does not run, by its directory under modules/: the library is built and
+# tested there by its other test projects.
+PROJECTS_NOT_ON = {
+    # raylib needs GLFW: its templates and the umbrella build it on Windows, its mtest programs cannot.
+    "raylib/tests": {"windows": _MTEST_GRAPH},
+    "raylib/tests/compat": {"windows": _MTEST_GRAPH},
+    "ngtcp2/tests/openssl-feature": {
+        "windows-arm64": "it turns the openssl feature on, and mcpplibs.mwrap.openssl 3.5.10 does not build with cl.exe "
+                         "(C2457, __FUNCTION__ outside a function in its macros module)"},
 }
 
 
@@ -59,6 +118,11 @@ def platforms(system: str, arch: str) -> tuple[str, ...]:
 def not_on(name: str, machine: tuple[str, ...]) -> str | None:
     """Why library `name` is not tested on the machine known by `machine` (platforms()), or None."""
     return next((NOT_ON[name][key] for key in machine if key in NOT_ON.get(name, {})), None)
+
+
+def project_not_on(directory: str, machine: tuple[str, ...]) -> str | None:
+    """Why the test project in modules/`directory` alone is not run on the machine known by `machine`, or None."""
+    return next((PROJECTS_NOT_ON[directory][key] for key in machine if key in PROJECTS_NOT_ON.get(directory, {})), None)
 
 
 # The repository maintainers (docs/maintainers.md): the default code owners of every path, and on every row.

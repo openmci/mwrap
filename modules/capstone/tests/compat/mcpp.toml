@@ -1,0 +1,16 @@
+# compat.capstone by itself, through its header.
+[package]
+name    = "capstone-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.capstone = "5.0.9"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

@@ -1,0 +1,8 @@
+# The export audit (tools/surface.py check libmodbus).
+# FALSE, TRUE, OFF and ON are the generic names modbus.h defines unless something else has.
+headers  = ["libmodbus-3.2.0/src/modbus.h", "libmodbus-3.2.0/src/modbus-rtu.h", "libmodbus-3.2.0/src/modbus-tcp.h", "libmodbus-3.2.0/src/modbus-version.h"]
+include  = ["libmodbus-3.2.0/src"]
+prefixes = ["modbus_", "MODBUS_", "EMB", "libmodbus_", "LIBMODBUS_", "FALSE", "TRUE", "OFF", "ON"]
+
+[skip]
+LIBMODBUS_VERSION = "the version as the bare tokens 3.2.0, not a value: LIBMODBUS_VERSION_STRING has it"

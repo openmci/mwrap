@@ -1,0 +1,3 @@
+[template]
+description  = "libmodbus with import mcpplibs.mwrap.libmodbus: a server and a client over the TCP loopback"
+post_message = "Run `mcpp run`."

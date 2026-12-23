@@ -1,0 +1,17 @@
+# Where modules/libmodbus comes from. tools/check_repo.py checks the documents below.
+name     = "libmodbus"
+version  = "3.2.0"
+license  = "LGPL-2.1-or-later"
+source   = "https://github.com/stephane/libmodbus/releases/download/v3.2.0/libmodbus-3.2.0.tar.gz"
+sha256   = "72239f319b9b8483e3d393c5a60865d734fcff18a8abbb2486e389834a2f6ef1"
+provider = "compat.libmodbus@3.2.0"
+
+[[document]]
+path   = "libmodbus/COPYING.LESSER"
+source = "https://raw.githubusercontent.com/stephane/libmodbus/v3.2.0/COPYING.LESSER"
+sha256 = "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+
+[[document]]
+path   = "libmodbus/README.md"
+source = "https://raw.githubusercontent.com/stephane/libmodbus/v3.2.0/README.md"
+sha256 = "dddac3ecc487c5ca42ff49a26a27763386e16e7aff46e83b590e023d3d1f4779"

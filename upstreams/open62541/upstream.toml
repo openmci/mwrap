@@ -1,0 +1,26 @@
+# Where modules/open62541 comes from. tools/check_repo.py checks the documents below.
+name     = "open62541"
+version  = "1.5.11"
+license  = "MPL-2.0"
+source   = "https://github.com/open62541/open62541/releases/download/v1.5.11/open62541.h"
+sha256   = "30f16cfe0930bfea830c2dcb70310957a2d68550f3ef7ac6e65b2607bae353db"
+provider = "compat.open62541@1.5.11"
+
+# The release has two assets and no archive: the record above is the header the export audit reads, the
+# source that compat.open62541 builds is below. The documents are those of the tag.
+[[archive]]
+name     = "open62541.c"
+version  = "1.5.11"
+license  = "MPL-2.0"
+source   = "https://github.com/open62541/open62541/releases/download/v1.5.11/open62541.c"
+sha256   = "e26f7fd469ccac711a04b664ebacfb3664e41df725747c1d50e87b645c7c8e70"
+
+[[document]]
+path   = "open62541/LICENSE"
+source = "https://github.com/open62541/open62541/blob/v1.5.11/LICENSE"
+sha256 = "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+
+[[document]]
+path   = "open62541/README.md"
+source = "https://github.com/open62541/open62541/blob/v1.5.11/README.md"
+sha256 = "e3d1912e58567a02558c3b7e8fdca8df57ebd3fb7877623d4229fd5a72eee629"

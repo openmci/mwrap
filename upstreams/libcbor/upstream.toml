@@ -1,0 +1,17 @@
+# Where modules/libcbor comes from. tools/check_repo.py checks the documents below.
+name     = "libcbor"
+version  = "0.15.2"
+license  = "MIT"
+source   = "https://github.com/PJK/libcbor/archive/refs/tags/v0.15.2.tar.gz"
+sha256   = "e11834e757f856d28a4a576611cf6fc3c8cdbcc8be0398900bebe700dbf17008"
+provider = "compat.libcbor@0.15.2"
+
+[[document]]
+path   = "libcbor/LICENSE.md"
+source = "https://github.com/PJK/libcbor/blob/v0.15.2/LICENSE.md"
+sha256 = "aaf14d11b48def676ffb33aa93671a12314cebb5c658b336d1faaa93d791f5df"
+
+[[document]]
+path   = "libcbor/README.md"
+source = "https://github.com/PJK/libcbor/blob/v0.15.2/README.md"
+sha256 = "0e013c749968c7d16a7adea8c6a84eb96e86715a7461f638e0754d566aeb5249"

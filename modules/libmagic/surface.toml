@@ -1,0 +1,8 @@
+# The export audit (tools/surface.py check libmagic).
+# magic.h is made from src/magic.h.in by upstream's build; audit/ holds the one compat.libmagic writes
+# (its generated_files), which the build uses.
+headers  = ["../../../modules/libmagic/audit/magic.h"]
+include  = ["../../../modules/libmagic/audit"]
+prefixes = ["magic_", "MAGIC_"]
+
+[skip]

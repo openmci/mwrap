@@ -1,0 +1,17 @@
+# Where modules/cyrus_sasl comes from. tools/check_repo.py checks the documents below.
+name     = "Cyrus SASL"
+version  = "2.1.28"
+license  = "BSD-Attribution-HPND-disclaimer"
+source   = "https://github.com/cyrusimap/cyrus-sasl/releases/download/cyrus-sasl-2.1.28/cyrus-sasl-2.1.28.tar.gz"
+sha256   = "7ccfc6abd01ed67c1a0924b353e526f1b766b21f42d4562ee635a8ebfc5bb38c"
+provider = "compat.cyrus-sasl@2.1.28"
+
+[[document]]
+path   = "cyrus_sasl/COPYING"
+source = "https://raw.githubusercontent.com/cyrusimap/cyrus-sasl/cyrus-sasl-2.1.28/COPYING"
+sha256 = "9d6e5d1632140a6c135b251260953650d17d87cd1124f87aaf72192aa4580d4b"
+
+[[document]]
+path   = "cyrus_sasl/README"
+source = "https://raw.githubusercontent.com/cyrusimap/cyrus-sasl/cyrus-sasl-2.1.28/README"
+sha256 = "cfda4f686a263f08350f6b28f3fb22a73f5021b497924187c94f08932bfd0491"

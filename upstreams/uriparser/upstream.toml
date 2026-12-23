@@ -1,0 +1,17 @@
+# Where modules/uriparser comes from. tools/check_repo.py checks the documents below.
+name     = "uriparser"
+version  = "1.0.3"
+license  = "BSD-3-Clause"
+source   = "https://github.com/uriparser/uriparser/releases/download/uriparser-1.0.3/uriparser-1.0.3.tar.gz"
+sha256   = "b5014a630e61e085787f760c83675a35ef8e719972b05e8f61ff2f48692b15dc"
+provider = "compat.uriparser@1.0.3"
+
+[[document]]
+path   = "uriparser/COPYING.BSD-3-Clause"
+source = "https://raw.githubusercontent.com/uriparser/uriparser/uriparser-1.0.3/COPYING.BSD-3-Clause"
+sha256 = "287f09e6546a9610f949f89e8fb937cacfeabd7bfaa8c8a0c18312193bf04ad3"
+
+[[document]]
+path   = "uriparser/README.md"
+source = "https://raw.githubusercontent.com/uriparser/uriparser/uriparser-1.0.3/README.md"
+sha256 = "df08028fec6b452c2ddf964cf0cc900d002f3e1ea21a30aa9493820a989fe06d"

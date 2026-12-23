@@ -1,0 +1,3 @@
+[template]
+description  = "libqrencode with import mcpplibs.mwrap.libqrencode: a QR Code on the terminal"
+post_message = "Run `mcpp run -- <text>`."

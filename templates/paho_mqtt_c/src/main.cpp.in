@@ -1,0 +1,48 @@
+// Publish one message with Paho's asynchronous client. `mcpp run -- tcp://localhost:1883` needs a broker there.
+#include <chrono>
+#include <cstdio>
+#include <cstring>
+#include <future>
+
+import mcpplibs.mwrap.paho_mqtt_c.async;
+
+namespace macros = mcpplibs::mwrap::paho_mqtt_c::macros;
+
+int main(int argc, char** argv) {
+    for (const MQTTAsync_nameValue* info = MQTTAsync_getVersionInfo(); info->name; ++info)
+        std::printf("%s: %s\n", info->name, info->value);
+    if (argc < 2) {
+        std::puts("give a broker's address to publish a message, such as tcp://localhost:1883");
+        return 0;
+    }
+
+    MQTTAsync client{};
+    if (MQTTAsync_create(&client, argv[1], "{{project.name}}", macros::MQTTCLIENT_PERSISTENCE_NONE, nullptr) !=
+        macros::MQTTASYNC_SUCCESS) {
+        std::fprintf(stderr, "not an address: %s\n", argv[1]);
+        return 1;
+    }
+    std::promise<bool> connected;
+    MQTTAsync_connectOptions options = macros::MQTTAsync_connectOptions_initializer;
+    options.context = &connected;
+    options.onSuccess = [](void* context, MQTTAsync_successData*) {
+        static_cast<std::promise<bool>*>(context)->set_value(true);
+    };
+    options.onFailure = [](void* context, MQTTAsync_failureData*) {
+        static_cast<std::promise<bool>*>(context)->set_value(false);
+    };
+    bool sent = false;
+    if (MQTTAsync_connect(client, &options) == macros::MQTTASYNC_SUCCESS && connected.get_future().get()) {
+        MQTTAsync_responseOptions response = macros::MQTTAsync_responseOptions_initializer;
+        const char* text = "hello";
+        sent = MQTTAsync_send(client, "{{project.name}}/greeting", static_cast<int>(std::strlen(text)), text, 1, 0,
+                              &response) == macros::MQTTASYNC_SUCCESS &&
+               MQTTAsync_waitForCompletion(client, response.token, 10000) == macros::MQTTASYNC_SUCCESS;
+        MQTTAsync_disconnectOptions leave = macros::MQTTAsync_disconnectOptions_initializer;
+        leave.timeout = 1000;
+        MQTTAsync_disconnect(client, &leave);
+    }
+    MQTTAsync_destroy(&client);
+    std::puts(sent ? "sent" : "not sent");
+    return sent ? 0 : 1;
+}

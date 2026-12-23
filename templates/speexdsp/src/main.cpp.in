@@ -1,0 +1,22 @@
+// {{project.name}}: one second of a tone, resampled through import mcpplibs.mwrap.speexdsp.
+#include <cmath>
+#include <cstdio>
+#include <vector>
+import mcpplibs.mwrap.speexdsp;
+
+using namespace mcpplibs::mwrap::speexdsp::macros;
+
+int main() {
+    int error = 0;
+    SpeexResamplerState* state = speex_resampler_init(1, 8000, 48000, SPEEX_RESAMPLER_QUALITY_DEFAULT, &error);
+    if (state == nullptr) {
+        std::printf("%s\n", speex_resampler_strerror(error));
+        return 1;
+    }
+    std::vector<spx_int16_t> input(8000), output(48000);
+    for (int i = 0; i < 8000; ++i) input[i] = static_cast<spx_int16_t>(8000 * std::sin(6.283185307179586 * 440 * i / 8000));
+    spx_uint32_t in = 8000, out = 48000;
+    speex_resampler_process_int(state, 0, input.data(), &in, output.data(), &out);
+    std::printf("%u samples at 8 kHz -> %u samples at 48 kHz\n", in, out);
+    speex_resampler_destroy(state);
+}

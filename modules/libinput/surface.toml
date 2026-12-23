@@ -1,0 +1,9 @@
+# The export audit (tools/surface.py check libinput).
+# audit/ holds a <libudev.h> with the two structures <libinput.h> names.
+headers  = ["libinput-1.31.3/src/libinput.h"]
+include  = ["libinput-1.31.3/src", "../../../modules/libinput/audit"]
+prefixes = ["libinput", "LIBINPUT_"]
+
+[skip]
+LIBINPUT_ATTRIBUTE_DEPRECATED = "a compiler attribute the header's own declarations use"
+LIBINPUT_ATTRIBUTE_PRINTF = "a compiler attribute the header's own declarations use"

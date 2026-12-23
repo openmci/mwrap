@@ -1,0 +1,17 @@
+# Where modules/mongo_c_driver comes from. tools/check_repo.py checks the documents below.
+name     = "mongo-c-driver"
+version  = "2.6.1"
+license  = "Apache-2.0"
+source   = "https://github.com/mongodb/mongo-c-driver/releases/download/2.6.1/mongo-c-driver-2.6.1.tar.gz"
+sha256   = "3bf874a0c3070c5fb2790182cf556404244f51f77290f936618ac18cd99383b0"
+provider = "compat.mongo-c-driver@2.6.1"
+
+[[document]]
+path   = "mongo_c_driver/COPYING"
+source = "https://raw.githubusercontent.com/mongodb/mongo-c-driver/2.6.1/COPYING"
+sha256 = "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+
+[[document]]
+path   = "mongo_c_driver/README.rst"
+source = "https://raw.githubusercontent.com/mongodb/mongo-c-driver/2.6.1/README.rst"
+sha256 = "4057c04c7d9f53be6dbf6655e442a2caac7328f580a2680f5e4597eceafb77c6"

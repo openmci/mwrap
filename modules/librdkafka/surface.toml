@@ -1,0 +1,17 @@
+# The export audit (tools/surface.py check librdkafka).
+# The headers upstream installs as <librdkafka/*.h>. The function types of the plugin and the interceptors are
+# in [extra]: the audit reads `typedef R(name)(...)` as a declaration of the last parameter.
+headers  = ["librdkafka-2.16.0/src/rdkafka.h", "librdkafka-2.16.0/src/rdkafka_mock.h"]
+include  = ["librdkafka-2.16.0/src"]
+prefixes = [""]
+extra    = ["rd_kafka_plugin_f_conf_init_t", "rd_kafka_interceptor_f_on_conf_set_t", "rd_kafka_interceptor_f_on_conf_dup_t", "rd_kafka_interceptor_f_on_conf_destroy_t", "rd_kafka_interceptor_f_on_new_t", "rd_kafka_interceptor_f_on_destroy_t", "rd_kafka_interceptor_f_on_send_t", "rd_kafka_interceptor_f_on_acknowledgement_t", "rd_kafka_interceptor_f_on_consume_t", "rd_kafka_interceptor_f_on_commit_t", "rd_kafka_interceptor_f_on_request_sent_t", "rd_kafka_interceptor_f_on_response_received_t", "rd_kafka_interceptor_f_on_thread_start_t", "rd_kafka_interceptor_f_on_thread_exit_t", "rd_kafka_interceptor_f_on_broker_state_change_t"]
+
+[skip]
+LIBRDKAFKA_TYPECHECKS = "a compiler attribute or a build switch of the header, not part of the interface"
+RD_DEPRECATED = "a compiler attribute or a build switch of the header, not part of the interface"
+RD_FORMAT = "a compiler attribute or a build switch of the header, not part of the interface"
+RD_INLINE = "a compiler attribute or a build switch of the header, not part of the interface"
+RD_UNUSED = "a compiler attribute or a build switch of the header, not part of the interface"
+addrinfo = "the system's struct (netdb.h, winsock), declared here without its members"
+errstr_size = "not a name of the library: the audit reads the last parameter of `typedef R(name)(...)` as one (the types are exported, see extra)"
+ic_opaque = "not a name of the library: the audit reads the last parameter of `typedef R(name)(...)` as one (the types are exported, see extra)"

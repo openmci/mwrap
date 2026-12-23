@@ -1,0 +1,7 @@
+# The export audit (tools/surface.py check inih).
+headers  = ["inih-r63/ini.h"]
+include  = ["inih-r63"]
+prefixes = ["ini_", "INI_"]
+
+[skip]
+INI_API = "a symbol visibility and DLL import attribute, not an interface"

@@ -1,0 +1,3 @@
+[template]
+description  = "Cyrus SASL with import mcpplibs.mwrap.cyrus_sasl: the mechanisms and a PLAIN exchange"
+post_message = "Run `mcpp run`."

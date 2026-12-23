@@ -1,0 +1,29 @@
+// {{project.name}}: unixODBC through import mcpplibs.mwrap.unixodbc. It lists what odbcinst.ini and odbc.ini
+// of this machine name, which may be nothing.
+#include <iostream>
+import mcpplibs.mwrap.unixodbc;
+
+namespace macros = mcpplibs::mwrap::unixodbc::macros;
+
+int main() {
+    SQLHENV env = nullptr;
+    if (!macros::SQL_SUCCEEDED(SQLAllocHandle(macros::SQL_HANDLE_ENV, nullptr, &env))) return 1;
+    SQLSetEnvAttr(env, macros::SQL_ATTR_ODBC_VERSION, reinterpret_cast<SQLPOINTER>(macros::SQL_OV_ODBC3), 0);
+
+    SQLCHAR name[256], detail[256];
+    SQLSMALLINT name_length = 0, detail_length = 0;
+    for (SQLUSMALLINT direction = macros::SQL_FETCH_FIRST;
+         macros::SQL_SUCCEEDED(SQLDrivers(env, direction, name, sizeof name, &name_length, detail, sizeof detail,
+                                          &detail_length));
+         direction = macros::SQL_FETCH_NEXT)
+        std::cout << "driver: " << reinterpret_cast<const char*>(name) << '\n';
+    for (SQLUSMALLINT direction = macros::SQL_FETCH_FIRST;
+         macros::SQL_SUCCEEDED(SQLDataSources(env, direction, name, sizeof name, &name_length, detail,
+                                              sizeof detail, &detail_length));
+         direction = macros::SQL_FETCH_NEXT)
+        std::cout << "data source: " << reinterpret_cast<const char*>(name) << '\n';
+
+    SQLFreeHandle(macros::SQL_HANDLE_ENV, env);
+    std::cout << "done\n";
+    return 0;
+}

@@ -1,0 +1,3 @@
+[template]
+description  = "Read an AVIF file and report its size and frames"
+post_message = "mcpp run -- picture.avif"

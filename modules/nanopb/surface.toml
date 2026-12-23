@@ -1,0 +1,7 @@
+# The export audit (tools/surface.py check nanopb).
+headers  = ["nanopb-nanopb-0.4.9.3/pb.h", "nanopb-nanopb-0.4.9.3/pb_common.h", "nanopb-nanopb-0.4.9.3/pb_encode.h", "nanopb-nanopb-0.4.9.3/pb_decode.h"]
+include  = ["nanopb-nanopb-0.4.9.3"]
+prefixes = ["pb_", "PB_", "NANOPB_"]
+
+[skip]
+PB_LITTLE_ENDIAN_8BIT = "a property of the target that <pb.h> detects for the library's own sources"

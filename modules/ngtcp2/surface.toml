@@ -1,0 +1,9 @@
+# The export audit (tools/surface.py check ngtcp2).
+# The crypto headers are the sub-feature ngtcp2-openssl (src/openssl/). audit/openssl/ssl.h declares the
+# one OpenSSL name ngtcp2_crypto_ossl.h uses, so that the audit needs no OpenSSL.
+headers  = ["ngtcp2-1.26.0/lib/includes/ngtcp2/ngtcp2.h", "ngtcp2-1.26.0/lib/includes/ngtcp2/version.h", "ngtcp2-1.26.0/crypto/includes/ngtcp2/ngtcp2_crypto.h", "ngtcp2-1.26.0/crypto/includes/ngtcp2/ngtcp2_crypto_ossl.h"]
+include  = ["ngtcp2-1.26.0/lib/includes", "ngtcp2-1.26.0/crypto/includes", "../../../modules/ngtcp2/audit"]
+prefixes = ["ngtcp2_", "NGTCP2_"]
+
+[skip]
+NGTCP2_ALIGN = "a declaration helper of ngtcp2.h (linkage and alignment)"

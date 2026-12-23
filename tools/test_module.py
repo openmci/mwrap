@@ -35,7 +35,8 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mwrap_repo import ROOT, feature_module, load_toml, module_names, not_on, platforms  # noqa: E402
+from mwrap_repo import (ROOT, feature_module, load_toml, module_names, not_on, platforms,  # noqa: E402
+                        project_not_on)
 
 
 # What mcpp says, as a warning that leaves the exit status 0, of a `forward` to a feature the package lacks.
@@ -106,7 +107,7 @@ def test_library(name: str, mcpp: str, known: list[str], extra: list[str], tests
     # its templates (templates/<lib>, templates/<lib>-<name>).
     projects = [project, *([] if tests_only else sorted(p.parent for p in project.glob("*/mcpp.toml")))]
     for directory in projects:
-        reason = not_on(name, here())
+        reason = not_on(name, here()) or project_not_on(directory.relative_to(ROOT / "modules").as_posix(), here())
         if reason:
             print(f"==> {name}: {directory.relative_to(ROOT)} is not run on {here()[-1]}: {reason}", flush=True)
             continue

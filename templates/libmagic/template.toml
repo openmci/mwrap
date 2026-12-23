@@ -1,0 +1,3 @@
+[template]
+description  = "Name the type of files with libmagic"
+post_message = "Run `mcpp run -- <file> ...`; without files it names its own program."

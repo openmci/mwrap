@@ -1,0 +1,17 @@
+# Where modules/openblas comes from. tools/check_repo.py checks the documents below.
+name     = "OpenBLAS"
+version  = "0.3.33"
+license  = "BSD-3-Clause"
+source   = "https://github.com/OpenMathLib/OpenBLAS/releases/download/v0.3.33/OpenBLAS-0.3.33.tar.gz"
+sha256   = "6761af1d9f5d353ab4f0b7497be2643313b36c8f31caec0144bfef198e71e6ab"
+provider = "compat.openblas@0.3.33"
+
+[[document]]
+path   = "openblas/LICENSE"
+source = "https://github.com/OpenMathLib/OpenBLAS/raw/v0.3.33/LICENSE"
+sha256 = "190b5a9c8d9723fe958ad33916bd7346d96fab3c5ea90832bb02d854f620fcff"
+
+[[document]]
+path   = "openblas/README.md"
+source = "https://github.com/OpenMathLib/OpenBLAS/raw/v0.3.33/README.md"
+sha256 = "bca4730dc7ba2d7015d3acc034bb1ef3bff8ac6e92d7e96b93b2aae45962d0cc"

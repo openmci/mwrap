@@ -1,0 +1,3 @@
+[template]
+description  = "GMP with import mcpplibs.mwrap.gmp: print a large factorial"
+post_message = "Run `mcpp run -- 200`."

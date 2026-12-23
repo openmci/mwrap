@@ -1,0 +1,35 @@
+// {{project.name}}: a chunked, compressed data set through import mcpplibs.mwrap.hdf5.
+#include <cstdio>
+#include <vector>
+import mcpplibs.mwrap.hdf5;
+
+using namespace mcpplibs::mwrap::hdf5::macros;
+
+int main() {
+    const hsize_t count = 10000, chunk = 1000;
+    std::vector<double> values(count);
+    for (hsize_t i = 0; i < count; ++i) values[i] = static_cast<double>(i % 100) / 10.0;
+
+    const hid_t file = H5Fcreate("measurements.h5", H5F_ACC_TRUNC, H5P_DEFAULT, H5P_DEFAULT);
+    const hid_t space = H5Screate_simple(1, &count, nullptr);
+    const hid_t creation = H5Pcreate(H5P_DATASET_CREATE);
+    H5Pset_chunk(creation, 1, &chunk);
+    H5Pset_deflate(creation, 6);
+    const hid_t data =
+        H5Dcreate(file, "temperature", H5T_IEEE_F64LE, space, H5P_DEFAULT, creation, H5P_DEFAULT);
+    H5Dwrite(data, H5T_NATIVE_DOUBLE, H5S_ALL, H5S_ALL, H5P_DEFAULT, values.data());
+    H5Dclose(data);
+    H5Pclose(creation);
+    H5Sclose(space);
+    H5Fclose(file);
+
+    const hid_t again = H5Fopen("measurements.h5", H5F_ACC_RDONLY, H5P_DEFAULT);
+    std::vector<double> read(count);
+    if (again < 0 || H5LTread_dataset_double(again, "temperature", read.data()) < 0 || read != values) {
+        std::printf("could not read measurements.h5 back\n");
+        return 1;
+    }
+    H5Fclose(again);
+    std::printf("measurements.h5: %llu values, the last one %.1f\n",
+                static_cast<unsigned long long>(count), read.back());
+}

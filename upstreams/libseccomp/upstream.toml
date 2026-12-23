@@ -1,0 +1,17 @@
+# Where modules/libseccomp comes from. tools/check_repo.py checks the documents below.
+name     = "libseccomp"
+version  = "2.6.2"
+license  = "LGPL-2.1-only"
+source   = "https://github.com/seccomp/libseccomp/releases/download/v2.6.2/libseccomp-2.6.2.tar.gz"
+sha256   = "6b845d352c6d7887d8d134c43d86850d40f5dcee11ad1675c18197ae4d869d42"
+provider = "compat.libseccomp@2.6.2"
+
+[[document]]
+path   = "libseccomp/LICENSE"
+source = "https://github.com/seccomp/libseccomp/blob/v2.6.2/LICENSE"
+sha256 = "102900208eef27b766380135906d431dba87edaa7ec6aa72e6ebd3dd67f3a97b"
+
+[[document]]
+path   = "libseccomp/README.md"
+source = "https://github.com/seccomp/libseccomp/blob/v2.6.2/README.md"
+sha256 = "1d86987f8b767f5dcca80ca3b9e9f0ace3ebfc9945e91ecf020f8736bf7f7299"

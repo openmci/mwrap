@@ -1,0 +1,22 @@
+# Where modules/tinycc comes from. tools/check_repo.py checks the documents below.
+name     = "TinyCC (libtcc)"
+version  = "2026.12.18"
+license  = "LGPL-2.1-or-later"
+source   = "https://github.com/TinyCC/tinycc/archive/3d75aa81765c1231b00a54249e3febb3619f0fb0.tar.gz"
+sha256   = "06acd940a72fae3a1e36becdda72b150e0796fe8c1f80396f0807168376ff5e2"
+provider = "compat.tinycc@2026.12.18"
+
+[[document]]
+path   = "tinycc/COPYING"
+source = "https://github.com/TinyCC/tinycc/blob/3d75aa81765c1231b00a54249e3febb3619f0fb0/COPYING"
+sha256 = "512d2d21b6b3384ba64781abb0208a1b87740bc31e2df48e2b206ddb7e4d5779"
+
+[[document]]
+path   = "tinycc/RELICENSING"
+source = "https://github.com/TinyCC/tinycc/blob/3d75aa81765c1231b00a54249e3febb3619f0fb0/RELICENSING"
+sha256 = "21fa846203e6f05a65e503a79f8b8b8e53de1898888a0c48d4a0c077529222ff"
+
+[[document]]
+path   = "tinycc/README"
+source = "https://github.com/TinyCC/tinycc/blob/3d75aa81765c1231b00a54249e3febb3619f0fb0/README"
+sha256 = "6a832f34fe90e5bac8dce6f8dd8f0dd21ae8ef8002ac306fb1f53da86998985c"

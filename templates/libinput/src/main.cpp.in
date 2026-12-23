@@ -1,0 +1,36 @@
+#include <cerrno>
+#include <cstdio>
+#include <fcntl.h>
+#include <poll.h>
+#include <unistd.h>
+
+import mcpplibs.mwrap.libinput;
+
+static int open_restricted(const char* path, int flags, void*) {
+    const int fd = ::open(path, flags);
+    return fd < 0 ? -errno : fd;
+}
+static void close_restricted(int fd, void*) { ::close(fd); }
+
+int main(int argc, char** argv) {
+    const libinput_interface interface{open_restricted, close_restricted};
+    libinput* context = libinput_path_create_context(&interface, nullptr);
+    if (!context) return 1;
+    if (argc < 2) {
+        std::puts("give an input device, for example /dev/input/event0");
+    } else if (!libinput_path_add_device(context, argv[1])) {
+        std::printf("%s: not an input device this user can read\n", argv[1]);
+    } else {
+        pollfd wait{libinput_get_fd(context), POLLIN, 0};
+        do {
+            libinput_dispatch(context);
+            while (libinput_event* event = libinput_get_event(context)) {
+                std::printf("event %d from %s\n", static_cast<int>(libinput_event_get_type(event)),
+                            libinput_device_get_name(libinput_event_get_device(event)));
+                libinput_event_destroy(event);
+            }
+        } while (::poll(&wait, 1, 2000) > 0);
+    }
+    libinput_unref(context);
+    return 0;
+}

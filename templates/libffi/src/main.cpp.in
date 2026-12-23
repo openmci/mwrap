@@ -1,0 +1,15 @@
+// {{project.name}}: a call built at run time through import mcpplibs.mwrap.libffi.
+#include <cstdio>
+import mcpplibs.mwrap.libffi;
+
+static double multiply(double a, double b) { return a * b; }
+
+int main() {
+    ffi_type* types[] = {&ffi_type_double, &ffi_type_double};
+    ffi_cif cif;
+    if (ffi_prep_cif(&cif, FFI_DEFAULT_ABI, 2, &ffi_type_double, types) != FFI_OK) return 1;
+    double a = 6, b = 7, result = 0;
+    void* values[] = {&a, &b};
+    ffi_call(&cif, mcpplibs::mwrap::libffi::macros::FFI_FN(multiply), &result, values);
+    std::printf("%g\n", result);
+}

@@ -1,0 +1,3 @@
+[template]
+description  = "libogg with import mcpplibs.mwrap.ogg: frame text lines into an Ogg stream"
+post_message = "Run `mcpp run`."

@@ -1,0 +1,18 @@
+// {{project.name}}: draw a picture in memory and save it as raylib.png, through import mcpplibs.mwrap.raylib. No
+// window is opened; for one, see InitWindow and the loop of BeginDrawing and EndDrawing.
+#include <cstdio>
+
+import mcpplibs.mwrap.raylib;
+
+using namespace mcpplibs::mwrap::raylib::macros;
+
+int main() {
+    Image canvas = GenImageColor(320, 200, RAYWHITE);
+    ImageDrawRectangle(&canvas, 40, 40, 100, 120, MAROON);
+    ImageDrawCircle(&canvas, 220, 100, 60, DARKBLUE);
+    ImageDrawLine(&canvas, 0, 0, 319, 199, DARKGRAY);
+    const bool saved = ExportImage(canvas, "raylib.png");
+    std::printf("raylib %s: %s\n", RAYLIB_VERSION, saved ? "wrote raylib.png" : "could not write raylib.png");
+    UnloadImage(canvas);
+    return saved ? 0 : 1;
+}

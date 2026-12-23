@@ -1,0 +1,25 @@
+# compat.libsndfile by itself, through its header.
+[package]
+name    = "libsndfile-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+# With the patches the libsndfile feature applies (the root mcpp.toml): the same build, through the header.
+compat.libsndfile = { version = "1.2.2", patch_root = "libsndfile-1.2.2", patches = [
+    "../../patches/0001-CVE-2022-33065-signed-integer-overflows.patch",
+    "../../patches/0002-CVE-2024-50612-vorbis-write-errors.patch",
+    "../../patches/0003-CVE-2025-52194-ircam-sample-rate.patch",
+    "../../patches/0004-CVE-2026-37555-ima-adpcm-frame-count.patch",
+    "../../patches/0005-CVE-2026-88372-mat4-channel-count.patch",
+    "../../patches/0006-CVE-2026-88386-unaligned-header-stores.patch",
+    "../../patches/0007-CVE-2026-109828-label-copy.patch",
+] }
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

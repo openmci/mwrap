@@ -1,0 +1,3 @@
+[template]
+description  = "libffi with import mcpplibs.mwrap.libffi: call a function from a described signature (Linux)"
+post_message = "Run `mcpp run`."

@@ -1,0 +1,6 @@
+# The export audit (tools/surface.py check libsamplerate).
+headers  = ["libsamplerate-0.2.2/include/samplerate.h"]
+include  = ["libsamplerate-0.2.2/include"]
+prefixes = ["src_", "SRC_"]
+
+[skip]

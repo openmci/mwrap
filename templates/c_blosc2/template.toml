@@ -1,0 +1,3 @@
+[template]
+description  = "c-blosc2 with import mcpplibs.mwrap.c_blosc2: compress an array with each codec"
+post_message = "Run `mcpp run`."

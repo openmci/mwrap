@@ -1,0 +1,3 @@
+[template]
+description  = "libunibreak with import mcpplibs.mwrap.libunibreak: wrap a text to a column width"
+post_message = "Run `mcpp run`."

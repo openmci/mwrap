@@ -1,0 +1,17 @@
+# Where modules/liburing comes from. tools/check_repo.py checks the documents below.
+name     = "liburing"
+version  = "2.15"
+license  = "MIT"
+source   = "https://github.com/axboe/liburing/archive/refs/tags/liburing-2.15.tar.gz"
+sha256   = "8d052f2622dcb3678cbaee5ff582a87572672a6c0a56533cdda5b65cb636120a"
+provider = "compat.liburing@2.15"
+
+[[document]]
+path   = "liburing/LICENSE"
+source = "https://github.com/axboe/liburing/blob/liburing-2.15/LICENSE"
+sha256 = "2ec12f7934cdfce25ff72b0557738989d79fc7a496d1cf9b2d3f9464fd61edbe"
+
+[[document]]
+path   = "liburing/README"
+source = "https://github.com/axboe/liburing/blob/liburing-2.15/README"
+sha256 = "1bb130b0d32f1c3f8430c7b4c5c052cc931621a3e8eec2f484310b9892e7944f"

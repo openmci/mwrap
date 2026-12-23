@@ -1,0 +1,11 @@
+# The export audit (tools/surface.py check libelf).
+# <libelf.h>, <gelf.h> and <nlist.h> are the headers libelf installs. They name the structures and integer types
+# of <elf.h>, which the module exports as well; the constants and computing macros of <elf.h> itself (ET_*,
+# SHT_*, ELF64_ST_BIND, ...) are the C library's and stay with <elf.h>.
+headers  = ["elfutils-0.197/libelf/libelf.h", "elfutils-0.197/libelf/gelf.h", "elfutils-0.197/libelf/nlist.h"]
+include  = ["elfutils-0.197/libelf"]
+prefixes = ["Elf", "ELF_", "elf", "GElf", "GELF_", "gelf", "nlist"]
+defines  = ["_GNU_SOURCE"]
+extra    = ["Elf32_Addr", "Elf32_Chdr", "Elf32_Ehdr", "Elf32_Half", "Elf32_Lib", "Elf32_Move", "Elf32_Nhdr", "Elf32_Off", "Elf32_Phdr", "Elf32_Relr", "Elf32_Shdr", "Elf32_Sword", "Elf32_Sxword", "Elf32_Syminfo", "Elf32_Verdaux", "Elf32_Verdef", "Elf32_Vernaux", "Elf32_Verneed", "Elf32_Word", "Elf32_Xword", "Elf32_auxv_t", "Elf32_Sym", "Elf32_Rel", "Elf32_Rela", "Elf32_Dyn", "Elf32_Section", "Elf32_Versym", "Elf64_Addr", "Elf64_Chdr", "Elf64_Dyn", "Elf64_Ehdr", "Elf64_Half", "Elf64_Lib", "Elf64_Move", "Elf64_Nhdr", "Elf64_Off", "Elf64_Phdr", "Elf64_Rel", "Elf64_Rela", "Elf64_Relr", "Elf64_Section", "Elf64_Shdr", "Elf64_Sword", "Elf64_Sxword", "Elf64_Sym", "Elf64_Syminfo", "Elf64_Verdaux", "Elf64_Verdef", "Elf64_Vernaux", "Elf64_Verneed", "Elf64_Versym", "Elf64_Word", "Elf64_Xword", "Elf64_auxv_t"]
+
+[skip]

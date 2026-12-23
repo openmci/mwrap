@@ -1,0 +1,10 @@
+# The export audit (tools/surface.py check libsecp256k1).
+headers  = ["secp256k1-0.8.0/include/secp256k1.h", "secp256k1-0.8.0/include/secp256k1_preallocated.h", "secp256k1-0.8.0/include/secp256k1_ecdh.h", "secp256k1-0.8.0/include/secp256k1_recovery.h", "secp256k1-0.8.0/include/secp256k1_extrakeys.h", "secp256k1-0.8.0/include/secp256k1_schnorrsig.h", "secp256k1-0.8.0/include/secp256k1_musig.h", "secp256k1-0.8.0/include/secp256k1_ellswift.h", "secp256k1-0.8.0/include/secp256k1_silentpayments.h"]
+include  = ["secp256k1-0.8.0/include"]
+prefixes = ["secp256k1_", "SECP256K1_"]
+
+[skip]
+SECP256K1_API = "a visibility or compiler attribute of the declarations, not an interface"
+SECP256K1_ARG_NONNULL = "a visibility or compiler attribute of the declarations, not an interface"
+SECP256K1_DEPRECATED = "a visibility or compiler attribute of the declarations, not an interface"
+SECP256K1_WARN_UNUSED_RESULT = "a visibility or compiler attribute of the declarations, not an interface"

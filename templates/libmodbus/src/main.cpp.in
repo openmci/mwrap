@@ -1,0 +1,46 @@
+// {{project.name}}: a Modbus TCP server and client through import mcpplibs.mwrap.libmodbus.
+#ifdef _WIN32
+#include <winsock2.h>
+#endif
+#include <cstdint>
+#include <cstdio>
+#include <thread>
+import mcpplibs.mwrap.libmodbus;
+
+namespace macros = mcpplibs::mwrap::libmodbus::macros;
+
+int main() {
+    const int port = 15020;
+    modbus_t* server = modbus_new_tcp("127.0.0.1", port);
+    int listener = modbus_tcp_listen(server, 1);
+    if (listener == -1) {
+        std::printf("listen on %d: %s\n", port, "failed");
+        return 1;
+    }
+    modbus_mapping_t* map = modbus_mapping_new(0, 0, 4, 0);
+    map->tab_registers[0] = 1234;
+
+    // The listening socket queues the connection, so the client connects before the server accepts it; a failure
+    // of either ends the program instead of leaving a thread waiting.
+    modbus_t* client = modbus_new_tcp("127.0.0.1", port);
+    if (modbus_connect(client) != 0 || modbus_tcp_accept(server, &listener) == -1) {
+        std::printf("connect to %d: failed\n", port);
+        return 1;
+    }
+    std::thread worker([&] {
+        std::uint8_t query[macros::MODBUS_MAX_ADU_LENGTH];
+        const int length = modbus_receive(server, query);
+        if (length > 0) modbus_reply(server, query, length, map);
+    });
+
+    std::uint16_t value = 0;
+    const bool ok = modbus_read_registers(client, 0, 1, &value) == 1;
+    std::printf("libmodbus %u.%u.%u: register 0 = %u\n", libmodbus_version_major, libmodbus_version_minor,
+                libmodbus_version_micro, static_cast<unsigned>(value));
+    worker.join();
+    modbus_close(client);
+    modbus_free(client);
+    modbus_mapping_free(map);
+    modbus_free(server);
+    return ok ? 0 : 1;
+}

@@ -1,0 +1,27 @@
+// {{project.name}}: describe a struct in BTF and print it back as C, through import mcpplibs.mwrap.libbpf.
+#include <cstdarg>
+#include <cstdio>
+
+import mcpplibs.mwrap.libbpf;
+
+namespace lb = mcpplibs::mwrap::libbpf;
+
+static void print(void*, const char* format, va_list arguments) { std::vprintf(format, arguments); }
+
+int main() {
+    std::printf("libbpf %s\n", libbpf_version_string());
+    btf* types = btf__new_empty();
+    if (!types) return 1;
+    int word = btf__add_int(types, "int", 4, lb::macros::BTF_INT_SIGNED);
+    int point = btf__add_struct(types, "point", 8);
+    btf__add_field(types, "x", word, 0, 0);
+    btf__add_field(types, "y", word, 32, 0);
+    std::printf("%u members\n", lb::btf_vlen(btf__type_by_id(types, point)));
+
+    btf_dump* dump = btf_dump__new(types, print, nullptr, nullptr);
+    if (!dump) return 1;
+    int result = btf_dump__dump_type(dump, point);
+    btf_dump__free(dump);
+    btf__free(types);
+    return result;
+}

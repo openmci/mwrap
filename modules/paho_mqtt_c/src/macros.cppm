@@ -1,0 +1,255 @@
+// mcpplibs.mwrap.paho_mqtt_c.macros — the macros of the public headers, as constants: results, versions and the
+// initializers of the structures, of both client APIs (a constant needs no code of the client it belongs to).
+module;
+#include <MQTTAsync.h>
+#include <MQTTClient.h>
+#include <MQTTClientPersistence.h>
+#include <MQTTProperties.h>
+#include <MQTTReasonCodes.h>
+#include <MQTTSubscribeOpts.h>
+
+namespace mwrap_paho_mqtt_c_capture {
+inline constexpr auto value_MQTTASYNC_0_LEN_WILL_TOPIC = (MQTTASYNC_0_LEN_WILL_TOPIC);
+inline constexpr auto value_MQTTASYNC_BAD_MQTT_OPTION = (MQTTASYNC_BAD_MQTT_OPTION);
+inline constexpr auto value_MQTTASYNC_BAD_PROTOCOL = (MQTTASYNC_BAD_PROTOCOL);
+inline constexpr auto value_MQTTASYNC_BAD_QOS = (MQTTASYNC_BAD_QOS);
+inline constexpr auto value_MQTTASYNC_BAD_STRUCTURE = (MQTTASYNC_BAD_STRUCTURE);
+inline constexpr auto value_MQTTASYNC_BAD_UTF8_STRING = (MQTTASYNC_BAD_UTF8_STRING);
+inline constexpr auto value_MQTTASYNC_COMMAND_IGNORED = (MQTTASYNC_COMMAND_IGNORED);
+inline constexpr auto value_MQTTASYNC_DISCONNECTED = (MQTTASYNC_DISCONNECTED);
+inline constexpr auto value_MQTTASYNC_FAILURE = (MQTTASYNC_FAILURE);
+inline constexpr auto value_MQTTASYNC_MAX_BUFFERED = (MQTTASYNC_MAX_BUFFERED);
+inline constexpr auto value_MQTTASYNC_MAX_BUFFERED_MESSAGES = (MQTTASYNC_MAX_BUFFERED_MESSAGES);
+inline constexpr auto value_MQTTASYNC_MAX_MESSAGES_INFLIGHT = (MQTTASYNC_MAX_MESSAGES_INFLIGHT);
+inline constexpr auto value_MQTTASYNC_NO_MORE_MSGIDS = (MQTTASYNC_NO_MORE_MSGIDS);
+inline constexpr auto value_MQTTASYNC_NULL_PARAMETER = (MQTTASYNC_NULL_PARAMETER);
+inline constexpr auto value_MQTTASYNC_OPERATION_INCOMPLETE = (MQTTASYNC_OPERATION_INCOMPLETE);
+inline constexpr auto value_MQTTASYNC_PERSISTENCE_ERROR = (MQTTASYNC_PERSISTENCE_ERROR);
+inline constexpr auto value_MQTTASYNC_SSL_NOT_SUPPORTED = (MQTTASYNC_SSL_NOT_SUPPORTED);
+inline constexpr auto value_MQTTASYNC_SUCCESS = (MQTTASYNC_SUCCESS);
+inline constexpr auto value_MQTTASYNC_TOPICNAME_TRUNCATED = (MQTTASYNC_TOPICNAME_TRUNCATED);
+inline constexpr auto value_MQTTASYNC_TRUE = (MQTTASYNC_TRUE);
+inline constexpr auto value_MQTTASYNC_WRONG_MQTT_VERSION = (MQTTASYNC_WRONG_MQTT_VERSION);
+inline constexpr MQTTAsync_SSLOptions value_MQTTAsync_SSLOptions_initializer = MQTTAsync_SSLOptions_initializer;
+inline constexpr MQTTAsync_callOptions value_MQTTAsync_callOptions_initializer = MQTTAsync_callOptions_initializer;
+inline constexpr MQTTAsync_connectData value_MQTTAsync_connectData_initializer = MQTTAsync_connectData_initializer;
+inline constexpr MQTTAsync_connectOptions value_MQTTAsync_connectOptions_initializer = MQTTAsync_connectOptions_initializer;
+inline constexpr MQTTAsync_connectOptions value_MQTTAsync_connectOptions_initializer5 = MQTTAsync_connectOptions_initializer5;
+inline constexpr MQTTAsync_connectOptions value_MQTTAsync_connectOptions_initializer5_ws = MQTTAsync_connectOptions_initializer5_ws;
+inline constexpr MQTTAsync_connectOptions value_MQTTAsync_connectOptions_initializer_ws = MQTTAsync_connectOptions_initializer_ws;
+inline constexpr MQTTAsync_createOptions value_MQTTAsync_createOptions_initializer = MQTTAsync_createOptions_initializer;
+inline constexpr MQTTAsync_createOptions value_MQTTAsync_createOptions_initializer5 = MQTTAsync_createOptions_initializer5;
+inline constexpr MQTTAsync_disconnectOptions value_MQTTAsync_disconnectOptions_initializer = MQTTAsync_disconnectOptions_initializer;
+inline constexpr MQTTAsync_disconnectOptions value_MQTTAsync_disconnectOptions_initializer5 = MQTTAsync_disconnectOptions_initializer5;
+inline constexpr MQTTAsync_failureData5 value_MQTTAsync_failureData5_initializer = MQTTAsync_failureData5_initializer;
+inline constexpr MQTTAsync_init_options value_MQTTAsync_init_options_initializer = MQTTAsync_init_options_initializer;
+inline constexpr MQTTAsync_message value_MQTTAsync_message_initializer = MQTTAsync_message_initializer;
+inline constexpr MQTTAsync_responseOptions value_MQTTAsync_responseOptions_initializer = MQTTAsync_responseOptions_initializer;
+inline constexpr MQTTAsync_successData5 value_MQTTAsync_successData5_initializer = MQTTAsync_successData5_initializer;
+inline constexpr MQTTAsync_willOptions value_MQTTAsync_willOptions_initializer = MQTTAsync_willOptions_initializer;
+inline constexpr auto value_MQTTCLIENT_0_LEN_WILL_TOPIC = (MQTTCLIENT_0_LEN_WILL_TOPIC);
+inline constexpr auto value_MQTTCLIENT_BAD_MQTT_OPTION = (MQTTCLIENT_BAD_MQTT_OPTION);
+inline constexpr auto value_MQTTCLIENT_BAD_MQTT_VERSION = (MQTTCLIENT_BAD_MQTT_VERSION);
+inline constexpr auto value_MQTTCLIENT_BAD_PROTOCOL = (MQTTCLIENT_BAD_PROTOCOL);
+inline constexpr auto value_MQTTCLIENT_BAD_QOS = (MQTTCLIENT_BAD_QOS);
+inline constexpr auto value_MQTTCLIENT_BAD_STRUCTURE = (MQTTCLIENT_BAD_STRUCTURE);
+inline constexpr auto value_MQTTCLIENT_BAD_UTF8_STRING = (MQTTCLIENT_BAD_UTF8_STRING);
+inline constexpr auto value_MQTTCLIENT_DISCONNECTED = (MQTTCLIENT_DISCONNECTED);
+inline constexpr auto value_MQTTCLIENT_FAILURE = (MQTTCLIENT_FAILURE);
+inline constexpr auto value_MQTTCLIENT_MAX_MESSAGES_INFLIGHT = (MQTTCLIENT_MAX_MESSAGES_INFLIGHT);
+inline constexpr auto value_MQTTCLIENT_NULL_PARAMETER = (MQTTCLIENT_NULL_PARAMETER);
+inline constexpr auto value_MQTTCLIENT_PERSISTENCE_DEFAULT = (MQTTCLIENT_PERSISTENCE_DEFAULT);
+inline constexpr auto value_MQTTCLIENT_PERSISTENCE_ERROR = (MQTTCLIENT_PERSISTENCE_ERROR);
+inline constexpr auto value_MQTTCLIENT_PERSISTENCE_NONE = (MQTTCLIENT_PERSISTENCE_NONE);
+inline constexpr auto value_MQTTCLIENT_PERSISTENCE_USER = (MQTTCLIENT_PERSISTENCE_USER);
+inline constexpr auto value_MQTTCLIENT_SSL_NOT_SUPPORTED = (MQTTCLIENT_SSL_NOT_SUPPORTED);
+inline constexpr auto value_MQTTCLIENT_SUCCESS = (MQTTCLIENT_SUCCESS);
+inline constexpr auto value_MQTTCLIENT_TOPICNAME_TRUNCATED = (MQTTCLIENT_TOPICNAME_TRUNCATED);
+inline constexpr auto value_MQTTCLIENT_WRONG_MQTT_VERSION = (MQTTCLIENT_WRONG_MQTT_VERSION);
+inline constexpr MQTTClient_SSLOptions value_MQTTClient_SSLOptions_initializer = MQTTClient_SSLOptions_initializer;
+inline constexpr MQTTClient_connectOptions value_MQTTClient_connectOptions_initializer = MQTTClient_connectOptions_initializer;
+inline constexpr MQTTClient_connectOptions value_MQTTClient_connectOptions_initializer5 = MQTTClient_connectOptions_initializer5;
+inline constexpr MQTTClient_connectOptions value_MQTTClient_connectOptions_initializer5_ws = MQTTClient_connectOptions_initializer5_ws;
+inline constexpr MQTTClient_connectOptions value_MQTTClient_connectOptions_initializer_ws = MQTTClient_connectOptions_initializer_ws;
+inline constexpr MQTTClient_createOptions value_MQTTClient_createOptions_initializer = MQTTClient_createOptions_initializer;
+inline constexpr MQTTClient_init_options value_MQTTClient_init_options_initializer = MQTTClient_init_options_initializer;
+inline constexpr MQTTClient_message value_MQTTClient_message_initializer = MQTTClient_message_initializer;
+inline constexpr MQTTClient_willOptions value_MQTTClient_willOptions_initializer = MQTTClient_willOptions_initializer;
+inline constexpr MQTTProperties value_MQTTProperties_initializer = MQTTProperties_initializer;
+inline constexpr MQTTResponse value_MQTTResponse_initializer = MQTTResponse_initializer;
+inline constexpr MQTTSubscribe_options value_MQTTSubscribe_options_initializer = MQTTSubscribe_options_initializer;
+inline constexpr auto value_MQTTVERSION_3_1 = (MQTTVERSION_3_1);
+inline constexpr auto value_MQTTVERSION_3_1_1 = (MQTTVERSION_3_1_1);
+inline constexpr auto value_MQTTVERSION_5 = (MQTTVERSION_5);
+inline constexpr auto value_MQTTVERSION_DEFAULT = (MQTTVERSION_DEFAULT);
+inline constexpr auto value_MQTT_BAD_SUBSCRIBE = (MQTT_BAD_SUBSCRIBE);
+inline constexpr auto value_MQTT_INVALID_PROPERTY_ID = (MQTT_INVALID_PROPERTY_ID);
+inline constexpr auto value_MQTT_SSL_VERSION_DEFAULT = (MQTT_SSL_VERSION_DEFAULT);
+inline constexpr auto value_MQTT_SSL_VERSION_TLS_1_0 = (MQTT_SSL_VERSION_TLS_1_0);
+inline constexpr auto value_MQTT_SSL_VERSION_TLS_1_1 = (MQTT_SSL_VERSION_TLS_1_1);
+inline constexpr auto value_MQTT_SSL_VERSION_TLS_1_2 = (MQTT_SSL_VERSION_TLS_1_2);
+}  // namespace mwrap_paho_mqtt_c_capture
+
+#undef MQTTASYNC_0_LEN_WILL_TOPIC
+#undef MQTTASYNC_BAD_MQTT_OPTION
+#undef MQTTASYNC_BAD_PROTOCOL
+#undef MQTTASYNC_BAD_QOS
+#undef MQTTASYNC_BAD_STRUCTURE
+#undef MQTTASYNC_BAD_UTF8_STRING
+#undef MQTTASYNC_COMMAND_IGNORED
+#undef MQTTASYNC_DISCONNECTED
+#undef MQTTASYNC_FAILURE
+#undef MQTTASYNC_MAX_BUFFERED
+#undef MQTTASYNC_MAX_BUFFERED_MESSAGES
+#undef MQTTASYNC_MAX_MESSAGES_INFLIGHT
+#undef MQTTASYNC_NO_MORE_MSGIDS
+#undef MQTTASYNC_NULL_PARAMETER
+#undef MQTTASYNC_OPERATION_INCOMPLETE
+#undef MQTTASYNC_PERSISTENCE_ERROR
+#undef MQTTASYNC_SSL_NOT_SUPPORTED
+#undef MQTTASYNC_SUCCESS
+#undef MQTTASYNC_TOPICNAME_TRUNCATED
+#undef MQTTASYNC_TRUE
+#undef MQTTASYNC_WRONG_MQTT_VERSION
+#undef MQTTAsync_SSLOptions_initializer
+#undef MQTTAsync_callOptions_initializer
+#undef MQTTAsync_connectData_initializer
+#undef MQTTAsync_connectOptions_initializer
+#undef MQTTAsync_connectOptions_initializer5
+#undef MQTTAsync_connectOptions_initializer5_ws
+#undef MQTTAsync_connectOptions_initializer_ws
+#undef MQTTAsync_createOptions_initializer
+#undef MQTTAsync_createOptions_initializer5
+#undef MQTTAsync_disconnectOptions_initializer
+#undef MQTTAsync_disconnectOptions_initializer5
+#undef MQTTAsync_failureData5_initializer
+#undef MQTTAsync_init_options_initializer
+#undef MQTTAsync_message_initializer
+#undef MQTTAsync_responseOptions_initializer
+#undef MQTTAsync_successData5_initializer
+#undef MQTTAsync_willOptions_initializer
+#undef MQTTCLIENT_0_LEN_WILL_TOPIC
+#undef MQTTCLIENT_BAD_MQTT_OPTION
+#undef MQTTCLIENT_BAD_MQTT_VERSION
+#undef MQTTCLIENT_BAD_PROTOCOL
+#undef MQTTCLIENT_BAD_QOS
+#undef MQTTCLIENT_BAD_STRUCTURE
+#undef MQTTCLIENT_BAD_UTF8_STRING
+#undef MQTTCLIENT_DISCONNECTED
+#undef MQTTCLIENT_FAILURE
+#undef MQTTCLIENT_MAX_MESSAGES_INFLIGHT
+#undef MQTTCLIENT_NULL_PARAMETER
+#undef MQTTCLIENT_PERSISTENCE_DEFAULT
+#undef MQTTCLIENT_PERSISTENCE_ERROR
+#undef MQTTCLIENT_PERSISTENCE_NONE
+#undef MQTTCLIENT_PERSISTENCE_USER
+#undef MQTTCLIENT_SSL_NOT_SUPPORTED
+#undef MQTTCLIENT_SUCCESS
+#undef MQTTCLIENT_TOPICNAME_TRUNCATED
+#undef MQTTCLIENT_WRONG_MQTT_VERSION
+#undef MQTTClient_SSLOptions_initializer
+#undef MQTTClient_connectOptions_initializer
+#undef MQTTClient_connectOptions_initializer5
+#undef MQTTClient_connectOptions_initializer5_ws
+#undef MQTTClient_connectOptions_initializer_ws
+#undef MQTTClient_createOptions_initializer
+#undef MQTTClient_init_options_initializer
+#undef MQTTClient_message_initializer
+#undef MQTTClient_willOptions_initializer
+#undef MQTTProperties_initializer
+#undef MQTTResponse_initializer
+#undef MQTTSubscribe_options_initializer
+#undef MQTTVERSION_3_1
+#undef MQTTVERSION_3_1_1
+#undef MQTTVERSION_5
+#undef MQTTVERSION_DEFAULT
+#undef MQTT_BAD_SUBSCRIBE
+#undef MQTT_INVALID_PROPERTY_ID
+#undef MQTT_SSL_VERSION_DEFAULT
+#undef MQTT_SSL_VERSION_TLS_1_0
+#undef MQTT_SSL_VERSION_TLS_1_1
+#undef MQTT_SSL_VERSION_TLS_1_2
+
+export module mcpplibs.mwrap.paho_mqtt_c.macros;
+
+export namespace mcpplibs::mwrap::paho_mqtt_c::macros {
+inline constexpr auto MQTTASYNC_0_LEN_WILL_TOPIC = mwrap_paho_mqtt_c_capture::value_MQTTASYNC_0_LEN_WILL_TOPIC;
+inline constexpr auto MQTTASYNC_BAD_MQTT_OPTION = mwrap_paho_mqtt_c_capture::value_MQTTASYNC_BAD_MQTT_OPTION;
+inline constexpr auto MQTTASYNC_BAD_PROTOCOL = mwrap_paho_mqtt_c_capture::value_MQTTASYNC_BAD_PROTOCOL;
+inline constexpr auto MQTTASYNC_BAD_QOS = mwrap_paho_mqtt_c_capture::value_MQTTASYNC_BAD_QOS;
+inline constexpr auto MQTTASYNC_BAD_STRUCTURE = mwrap_paho_mqtt_c_capture::value_MQTTASYNC_BAD_STRUCTURE;
+inline constexpr auto MQTTASYNC_BAD_UTF8_STRING = mwrap_paho_mqtt_c_capture::value_MQTTASYNC_BAD_UTF8_STRING;
+inline constexpr auto MQTTASYNC_COMMAND_IGNORED = mwrap_paho_mqtt_c_capture::value_MQTTASYNC_COMMAND_IGNORED;
+inline constexpr auto MQTTASYNC_DISCONNECTED = mwrap_paho_mqtt_c_capture::value_MQTTASYNC_DISCONNECTED;
+inline constexpr auto MQTTASYNC_FAILURE = mwrap_paho_mqtt_c_capture::value_MQTTASYNC_FAILURE;
+inline constexpr auto MQTTASYNC_MAX_BUFFERED = mwrap_paho_mqtt_c_capture::value_MQTTASYNC_MAX_BUFFERED;
+inline constexpr auto MQTTASYNC_MAX_BUFFERED_MESSAGES = mwrap_paho_mqtt_c_capture::value_MQTTASYNC_MAX_BUFFERED_MESSAGES;
+inline constexpr auto MQTTASYNC_MAX_MESSAGES_INFLIGHT = mwrap_paho_mqtt_c_capture::value_MQTTASYNC_MAX_MESSAGES_INFLIGHT;
+inline constexpr auto MQTTASYNC_NO_MORE_MSGIDS = mwrap_paho_mqtt_c_capture::value_MQTTASYNC_NO_MORE_MSGIDS;
+inline constexpr auto MQTTASYNC_NULL_PARAMETER = mwrap_paho_mqtt_c_capture::value_MQTTASYNC_NULL_PARAMETER;
+inline constexpr auto MQTTASYNC_OPERATION_INCOMPLETE = mwrap_paho_mqtt_c_capture::value_MQTTASYNC_OPERATION_INCOMPLETE;
+inline constexpr auto MQTTASYNC_PERSISTENCE_ERROR = mwrap_paho_mqtt_c_capture::value_MQTTASYNC_PERSISTENCE_ERROR;
+inline constexpr auto MQTTASYNC_SSL_NOT_SUPPORTED = mwrap_paho_mqtt_c_capture::value_MQTTASYNC_SSL_NOT_SUPPORTED;
+inline constexpr auto MQTTASYNC_SUCCESS = mwrap_paho_mqtt_c_capture::value_MQTTASYNC_SUCCESS;
+inline constexpr auto MQTTASYNC_TOPICNAME_TRUNCATED = mwrap_paho_mqtt_c_capture::value_MQTTASYNC_TOPICNAME_TRUNCATED;
+inline constexpr auto MQTTASYNC_TRUE = mwrap_paho_mqtt_c_capture::value_MQTTASYNC_TRUE;
+inline constexpr auto MQTTASYNC_WRONG_MQTT_VERSION = mwrap_paho_mqtt_c_capture::value_MQTTASYNC_WRONG_MQTT_VERSION;
+inline constexpr ::MQTTAsync_SSLOptions MQTTAsync_SSLOptions_initializer = mwrap_paho_mqtt_c_capture::value_MQTTAsync_SSLOptions_initializer;
+inline constexpr ::MQTTAsync_callOptions MQTTAsync_callOptions_initializer = mwrap_paho_mqtt_c_capture::value_MQTTAsync_callOptions_initializer;
+inline constexpr ::MQTTAsync_connectData MQTTAsync_connectData_initializer = mwrap_paho_mqtt_c_capture::value_MQTTAsync_connectData_initializer;
+inline constexpr ::MQTTAsync_connectOptions MQTTAsync_connectOptions_initializer = mwrap_paho_mqtt_c_capture::value_MQTTAsync_connectOptions_initializer;
+inline constexpr ::MQTTAsync_connectOptions MQTTAsync_connectOptions_initializer5 = mwrap_paho_mqtt_c_capture::value_MQTTAsync_connectOptions_initializer5;
+inline constexpr ::MQTTAsync_connectOptions MQTTAsync_connectOptions_initializer5_ws = mwrap_paho_mqtt_c_capture::value_MQTTAsync_connectOptions_initializer5_ws;
+inline constexpr ::MQTTAsync_connectOptions MQTTAsync_connectOptions_initializer_ws = mwrap_paho_mqtt_c_capture::value_MQTTAsync_connectOptions_initializer_ws;
+inline constexpr ::MQTTAsync_createOptions MQTTAsync_createOptions_initializer = mwrap_paho_mqtt_c_capture::value_MQTTAsync_createOptions_initializer;
+inline constexpr ::MQTTAsync_createOptions MQTTAsync_createOptions_initializer5 = mwrap_paho_mqtt_c_capture::value_MQTTAsync_createOptions_initializer5;
+inline constexpr ::MQTTAsync_disconnectOptions MQTTAsync_disconnectOptions_initializer = mwrap_paho_mqtt_c_capture::value_MQTTAsync_disconnectOptions_initializer;
+inline constexpr ::MQTTAsync_disconnectOptions MQTTAsync_disconnectOptions_initializer5 = mwrap_paho_mqtt_c_capture::value_MQTTAsync_disconnectOptions_initializer5;
+inline constexpr ::MQTTAsync_failureData5 MQTTAsync_failureData5_initializer = mwrap_paho_mqtt_c_capture::value_MQTTAsync_failureData5_initializer;
+inline constexpr ::MQTTAsync_init_options MQTTAsync_init_options_initializer = mwrap_paho_mqtt_c_capture::value_MQTTAsync_init_options_initializer;
+inline constexpr ::MQTTAsync_message MQTTAsync_message_initializer = mwrap_paho_mqtt_c_capture::value_MQTTAsync_message_initializer;
+inline constexpr ::MQTTAsync_responseOptions MQTTAsync_responseOptions_initializer = mwrap_paho_mqtt_c_capture::value_MQTTAsync_responseOptions_initializer;
+inline constexpr ::MQTTAsync_successData5 MQTTAsync_successData5_initializer = mwrap_paho_mqtt_c_capture::value_MQTTAsync_successData5_initializer;
+inline constexpr ::MQTTAsync_willOptions MQTTAsync_willOptions_initializer = mwrap_paho_mqtt_c_capture::value_MQTTAsync_willOptions_initializer;
+inline constexpr auto MQTTCLIENT_0_LEN_WILL_TOPIC = mwrap_paho_mqtt_c_capture::value_MQTTCLIENT_0_LEN_WILL_TOPIC;
+inline constexpr auto MQTTCLIENT_BAD_MQTT_OPTION = mwrap_paho_mqtt_c_capture::value_MQTTCLIENT_BAD_MQTT_OPTION;
+inline constexpr auto MQTTCLIENT_BAD_MQTT_VERSION = mwrap_paho_mqtt_c_capture::value_MQTTCLIENT_BAD_MQTT_VERSION;
+inline constexpr auto MQTTCLIENT_BAD_PROTOCOL = mwrap_paho_mqtt_c_capture::value_MQTTCLIENT_BAD_PROTOCOL;
+inline constexpr auto MQTTCLIENT_BAD_QOS = mwrap_paho_mqtt_c_capture::value_MQTTCLIENT_BAD_QOS;
+inline constexpr auto MQTTCLIENT_BAD_STRUCTURE = mwrap_paho_mqtt_c_capture::value_MQTTCLIENT_BAD_STRUCTURE;
+inline constexpr auto MQTTCLIENT_BAD_UTF8_STRING = mwrap_paho_mqtt_c_capture::value_MQTTCLIENT_BAD_UTF8_STRING;
+inline constexpr auto MQTTCLIENT_DISCONNECTED = mwrap_paho_mqtt_c_capture::value_MQTTCLIENT_DISCONNECTED;
+inline constexpr auto MQTTCLIENT_FAILURE = mwrap_paho_mqtt_c_capture::value_MQTTCLIENT_FAILURE;
+inline constexpr auto MQTTCLIENT_MAX_MESSAGES_INFLIGHT = mwrap_paho_mqtt_c_capture::value_MQTTCLIENT_MAX_MESSAGES_INFLIGHT;
+inline constexpr auto MQTTCLIENT_NULL_PARAMETER = mwrap_paho_mqtt_c_capture::value_MQTTCLIENT_NULL_PARAMETER;
+inline constexpr auto MQTTCLIENT_PERSISTENCE_DEFAULT = mwrap_paho_mqtt_c_capture::value_MQTTCLIENT_PERSISTENCE_DEFAULT;
+inline constexpr auto MQTTCLIENT_PERSISTENCE_ERROR = mwrap_paho_mqtt_c_capture::value_MQTTCLIENT_PERSISTENCE_ERROR;
+inline constexpr auto MQTTCLIENT_PERSISTENCE_NONE = mwrap_paho_mqtt_c_capture::value_MQTTCLIENT_PERSISTENCE_NONE;
+inline constexpr auto MQTTCLIENT_PERSISTENCE_USER = mwrap_paho_mqtt_c_capture::value_MQTTCLIENT_PERSISTENCE_USER;
+inline constexpr auto MQTTCLIENT_SSL_NOT_SUPPORTED = mwrap_paho_mqtt_c_capture::value_MQTTCLIENT_SSL_NOT_SUPPORTED;
+inline constexpr auto MQTTCLIENT_SUCCESS = mwrap_paho_mqtt_c_capture::value_MQTTCLIENT_SUCCESS;
+inline constexpr auto MQTTCLIENT_TOPICNAME_TRUNCATED = mwrap_paho_mqtt_c_capture::value_MQTTCLIENT_TOPICNAME_TRUNCATED;
+inline constexpr auto MQTTCLIENT_WRONG_MQTT_VERSION = mwrap_paho_mqtt_c_capture::value_MQTTCLIENT_WRONG_MQTT_VERSION;
+inline constexpr ::MQTTClient_SSLOptions MQTTClient_SSLOptions_initializer = mwrap_paho_mqtt_c_capture::value_MQTTClient_SSLOptions_initializer;
+inline constexpr ::MQTTClient_connectOptions MQTTClient_connectOptions_initializer = mwrap_paho_mqtt_c_capture::value_MQTTClient_connectOptions_initializer;
+inline constexpr ::MQTTClient_connectOptions MQTTClient_connectOptions_initializer5 = mwrap_paho_mqtt_c_capture::value_MQTTClient_connectOptions_initializer5;
+inline constexpr ::MQTTClient_connectOptions MQTTClient_connectOptions_initializer5_ws = mwrap_paho_mqtt_c_capture::value_MQTTClient_connectOptions_initializer5_ws;
+inline constexpr ::MQTTClient_connectOptions MQTTClient_connectOptions_initializer_ws = mwrap_paho_mqtt_c_capture::value_MQTTClient_connectOptions_initializer_ws;
+inline constexpr ::MQTTClient_createOptions MQTTClient_createOptions_initializer = mwrap_paho_mqtt_c_capture::value_MQTTClient_createOptions_initializer;
+inline constexpr ::MQTTClient_init_options MQTTClient_init_options_initializer = mwrap_paho_mqtt_c_capture::value_MQTTClient_init_options_initializer;
+inline constexpr ::MQTTClient_message MQTTClient_message_initializer = mwrap_paho_mqtt_c_capture::value_MQTTClient_message_initializer;
+inline constexpr ::MQTTClient_willOptions MQTTClient_willOptions_initializer = mwrap_paho_mqtt_c_capture::value_MQTTClient_willOptions_initializer;
+inline constexpr ::MQTTProperties MQTTProperties_initializer = mwrap_paho_mqtt_c_capture::value_MQTTProperties_initializer;
+inline constexpr ::MQTTResponse MQTTResponse_initializer = mwrap_paho_mqtt_c_capture::value_MQTTResponse_initializer;
+inline constexpr ::MQTTSubscribe_options MQTTSubscribe_options_initializer = mwrap_paho_mqtt_c_capture::value_MQTTSubscribe_options_initializer;
+inline constexpr auto MQTTVERSION_3_1 = mwrap_paho_mqtt_c_capture::value_MQTTVERSION_3_1;
+inline constexpr auto MQTTVERSION_3_1_1 = mwrap_paho_mqtt_c_capture::value_MQTTVERSION_3_1_1;
+inline constexpr auto MQTTVERSION_5 = mwrap_paho_mqtt_c_capture::value_MQTTVERSION_5;
+inline constexpr auto MQTTVERSION_DEFAULT = mwrap_paho_mqtt_c_capture::value_MQTTVERSION_DEFAULT;
+inline constexpr auto MQTT_BAD_SUBSCRIBE = mwrap_paho_mqtt_c_capture::value_MQTT_BAD_SUBSCRIBE;
+inline constexpr auto MQTT_INVALID_PROPERTY_ID = mwrap_paho_mqtt_c_capture::value_MQTT_INVALID_PROPERTY_ID;
+inline constexpr auto MQTT_SSL_VERSION_DEFAULT = mwrap_paho_mqtt_c_capture::value_MQTT_SSL_VERSION_DEFAULT;
+inline constexpr auto MQTT_SSL_VERSION_TLS_1_0 = mwrap_paho_mqtt_c_capture::value_MQTT_SSL_VERSION_TLS_1_0;
+inline constexpr auto MQTT_SSL_VERSION_TLS_1_1 = mwrap_paho_mqtt_c_capture::value_MQTT_SSL_VERSION_TLS_1_1;
+inline constexpr auto MQTT_SSL_VERSION_TLS_1_2 = mwrap_paho_mqtt_c_capture::value_MQTT_SSL_VERSION_TLS_1_2;
+}  // namespace mcpplibs::mwrap::paho_mqtt_c::macros

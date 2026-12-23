@@ -1,0 +1,3 @@
+[template]
+description  = "tree-sitter with import mcpplibs.mwrap.tree_sitter: parse JSON and print its syntax tree"
+post_message = "Run `mcpp run -- <json text>`. The grammar is in src/grammar/."

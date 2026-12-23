@@ -1,0 +1,18 @@
+// {{project.name}}: the capabilities of this process, through import mcpplibs.mwrap.libcap.
+#include <iostream>
+import mcpplibs.mwrap.libcap;
+
+namespace macros = mcpplibs::mwrap::libcap::macros;
+
+int main() {
+    cap_t caps = cap_get_proc();
+    char* text = cap_to_text(caps, nullptr);
+    std::cout << "capabilities: " << text << '\n';
+    cap_free(text);
+
+    cap_flag_value_t raw = CAP_CLEAR;
+    cap_get_flag(caps, macros::CAP_NET_RAW, CAP_EFFECTIVE, &raw);
+    std::cout << "raw sockets: " << (raw == CAP_SET ? "allowed" : "not allowed") << '\n';
+    std::cout << "capabilities of this kernel: " << cap_max_bits() << '\n';
+    cap_free(caps);
+}

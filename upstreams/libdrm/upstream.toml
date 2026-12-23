@@ -1,0 +1,12 @@
+# Where modules/libdrm comes from. tools/check_repo.py checks the documents below.
+name     = "libdrm"
+version  = "2.4.134"
+license  = "MIT"
+source   = "https://dri.freedesktop.org/libdrm/libdrm-2.4.134.tar.xz"
+sha256   = "ac5e74d157830eb8bee44c6a6bf3ad49774ef0dd2a72bdad74a8f20308b52a95"
+provider = "compat.libdrm@2.4.134"
+
+[[document]]
+path   = "libdrm/README.rst"
+source = "https://gitlab.freedesktop.org/mesa/drm/-/raw/libdrm-2.4.134/README.rst"
+sha256 = "415f6c3439ebcd457b7065b9d328f5d779cd202198203afb99749e2b32a4be97"

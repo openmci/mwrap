@@ -1,0 +1,3 @@
+[template]
+description  = "linenoise with import mcpplibs.mwrap.linenoise: a prompt with history and tab completion"
+post_message = "Run `mcpp run` in a terminal (Linux or macOS)."

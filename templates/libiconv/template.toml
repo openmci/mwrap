@@ -1,0 +1,3 @@
+[template]
+description  = "GNU libiconv with import mcpplibs.mwrap.libiconv: convert text between encodings"
+post_message = "Run `mcpp run -- <from> <to> <text>`."

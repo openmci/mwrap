@@ -1,0 +1,28 @@
+#include <cstdio>
+#include <cstdlib>
+#include <fcntl.h>
+#include <unistd.h>
+
+import mcpplibs.mwrap.libdrm;
+
+namespace macros = mcpplibs::mwrap::libdrm::macros;
+
+int main() {
+    char* format = drmGetFormatName(macros::DRM_FORMAT_XRGB8888);
+    char* tiling = drmGetFormatModifierName(macros::I915_FORMAT_MOD_X_TILED);
+    std::printf("format %s, modifier %s\n", format, tiling);
+    std::free(format);
+    std::free(tiling);
+
+    const int fd = ::open("/dev/dri/card0", O_RDWR | O_CLOEXEC);
+    if (fd < 0) {
+        std::puts("no /dev/dri/card0 to query");
+        return 0;
+    }
+    if (drmVersionPtr version = drmGetVersion(fd)) {
+        std::printf("driver %s %d.%d\n", version->name, version->version_major, version->version_minor);
+        drmFreeVersion(version);
+    }
+    ::close(fd);
+    return 0;
+}

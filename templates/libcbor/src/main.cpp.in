@@ -1,0 +1,19 @@
+// {{project.name}}: CBOR through import mcpplibs.mwrap.libcbor.
+#include <cstddef>
+#include <cstdio>
+#include <cstdlib>
+import mcpplibs.mwrap.libcbor;
+
+int main() {
+    cbor_item_t* map = cbor_new_definite_map(1);
+    if (!cbor_map_add(map, {cbor_move(cbor_build_string("from")), cbor_move(cbor_build_string("mwrap"))}))
+        return 1;
+    unsigned char* buffer = nullptr;
+    std::size_t capacity = 0;
+    const std::size_t size = cbor_serialize_alloc(map, &buffer, &capacity);
+    for (std::size_t i = 0; i < size; ++i) std::printf("%02x", buffer[i]);
+    std::printf("\n");
+    cbor_describe(map, stdout);
+    std::free(buffer);
+    mcpplibs::mwrap::libcbor::cbor_decref(&map);
+}

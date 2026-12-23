@@ -1,0 +1,16 @@
+# compat.libsamplerate by itself, through its header.
+[package]
+name    = "libsamplerate-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.libsamplerate = "0.2.2"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

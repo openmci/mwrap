@@ -1,0 +1,27 @@
+// {{project.name}}: QPACK through import mcpplibs.mwrap.nghttp3.
+#include <cstdint>
+#include <cstdio>
+#include <cstring>
+import mcpplibs.mwrap.nghttp3;
+
+static nghttp3_nv field(const char* name, const char* value) {
+    return {reinterpret_cast<const std::uint8_t*>(name), reinterpret_cast<const std::uint8_t*>(value),
+            std::strlen(name), std::strlen(value), 0};
+}
+
+int main() {
+    nghttp3_qpack_encoder* encoder = nullptr;
+    if (nghttp3_qpack_encoder_new(&encoder, 0, nghttp3_mem_default()) != 0) return 1;
+    const nghttp3_nv fields[] = {field(":method", "GET"), field(":path", "/"), field("user-agent", "{{project.name}}")};
+    nghttp3_buf prefix, request, stream;
+    nghttp3_buf_init(&prefix);
+    nghttp3_buf_init(&request);
+    nghttp3_buf_init(&stream);
+    if (nghttp3_qpack_encoder_encode(encoder, &prefix, &request, &stream, 0, fields, 3) != 0) return 1;
+    std::printf("nghttp3 %s: 3 fields in %zu bytes\n", nghttp3_version(0)->version_str,
+                nghttp3_buf_len(&prefix) + nghttp3_buf_len(&request));
+    nghttp3_buf_free(&prefix, nghttp3_mem_default());
+    nghttp3_buf_free(&request, nghttp3_mem_default());
+    nghttp3_buf_free(&stream, nghttp3_mem_default());
+    nghttp3_qpack_encoder_del(encoder);
+}

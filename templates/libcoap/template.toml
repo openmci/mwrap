@@ -1,0 +1,3 @@
+[template]
+description  = "libcoap with import mcpplibs.mwrap.libcoap: a resource served and fetched on the loopback"
+post_message = "Run `mcpp run`."

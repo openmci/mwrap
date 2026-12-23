@@ -1,0 +1,25 @@
+# The tests of the glfw feature: a consumer of the collection, by path.
+[package]
+name    = "glfw-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["glfw"] }
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+# The sources are beside this manifest.
+discover = ["*.cpp"]
+
+# compat comes from this repository (docs/collection.md, "compat descriptors"), not from the published index.
+[indices]
+compat = { path = "../../../mcpp/index" }
+
+# The GL run-time libraries of glfw and glx-runtime (xim:graphics) are installed by mcpp into a project-local environment when the
+# package comes from a project-level index, while the run path and the run-time check look at the machine's: the project names the
+# package in its own workspace, which installs it in the machine's environment (mcpp-community/mcpp#1081; remove this when that is
+# fixed). Linux only: the table has no key for another host, and then declares nothing there.
+[xlings.workspace]
+"xim:graphics" = { linux = "" }

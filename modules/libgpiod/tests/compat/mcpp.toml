@@ -1,0 +1,16 @@
+# compat.libgpiod by itself, through its headers.
+[package]
+name    = "libgpiod-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.libgpiod = "2.3.2"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

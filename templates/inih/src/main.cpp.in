@@ -1,0 +1,16 @@
+// {{project.name}}: an INI file through import mcpplibs.mwrap.inih.
+#include <cstdio>
+import mcpplibs.mwrap.inih;
+
+int main(int argc, char** argv) {
+    const ini_handler print = [](void*, const char* section, const char* name, const char* value) {
+        std::printf("[%s] %s = %s\n", section, name, value);
+        return 1;
+    };
+    const int status = argc > 1 ? ini_parse(argv[1], print, nullptr)
+                                : ini_parse_string("[greeting]\ntext = hello from mwrap\n", print, nullptr);
+    if (status != 0) {
+        std::printf("parse failed: %d\n", status);
+        return 1;
+    }
+}

@@ -76,6 +76,7 @@ PR 和 push 不测 macOS：GitHub 经常给 macOS 作业分不到 runner，必�
 ```sh
 gh workflow run ci.yml -R <you>/mwrap --ref <branch> -f modules=<lib>      # 一个库（多个用空格分隔）
 gh workflow run ci.yml -R <you>/mwrap --ref <branch> -f modules=all        # 全部
+gh workflow run ci.yml -R <you>/mwrap --ref <branch> -f modules=core       # 核心包和伞模块
 ```
 
 手动运行只测它点名的库（记录 job 总会运行）。推送到 fork 的 `main`，选择方式和 PR 一样，按改动的文件。把运行的链接放进 PR；看最后一个 job `CI`。

@@ -1,0 +1,8 @@
+# The export audit (tools/surface.py check paho_mqtt_c).
+# The public headers upstream installs; MQTTExportDeclarations.h only defines the export attribute.
+headers  = ["paho.mqtt.c-1.3.17/src/MQTTAsync.h", "paho.mqtt.c-1.3.17/src/MQTTClient.h", "paho.mqtt.c-1.3.17/src/MQTTClientPersistence.h", "paho.mqtt.c-1.3.17/src/MQTTProperties.h", "paho.mqtt.c-1.3.17/src/MQTTReasonCodes.h", "paho.mqtt.c-1.3.17/src/MQTTSubscribeOpts.h"]
+include  = ["paho.mqtt.c-1.3.17/src"]
+prefixes = [""]
+
+[skip]
+LIBMQTT_API = "the import and visibility attribute of the declarations, not an interface"

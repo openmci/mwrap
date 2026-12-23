@@ -1,0 +1,36 @@
+# The export audit (tools/surface.py check opencl).
+headers  = ["OpenCL-Headers-2026.05.29/CL/cl_version.h", "OpenCL-Headers-2026.05.29/CL/cl_platform.h", "OpenCL-Headers-2026.05.29/CL/cl.h", "OpenCL-Headers-2026.05.29/CL/cl_ext.h", "OpenCL-Headers-2026.05.29/CL/cl_gl.h", "OpenCL-Headers-2026.05.29/CL/cl_egl.h", "OpenCL-Headers-2026.05.29/CL/cl_half.h", "OpenCL-Headers-2026.05.29/CL/cl_function_types.h"]
+include  = ["OpenCL-Headers-2026.05.29"]
+prefixes = ["cl", "CL", "_cl"]
+defines  = ["CL_TARGET_OPENCL_VERSION=310", "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"]
+
+[skip]
+CL_ALIGNED = "a declaration helper of cl_platform.h (alignment of a type)"
+CL_API_PREFIX_COMMON = "a declaration helper of cl_platform.h (version and deprecation annotations)"
+CL_API_PREFIX__VERSION_1_0_DEPRECATED = "a declaration helper of cl_platform.h (version and deprecation annotations)"
+CL_API_PREFIX__VERSION_1_1_DEPRECATED = "a declaration helper of cl_platform.h (version and deprecation annotations)"
+CL_API_PREFIX__VERSION_1_2_DEPRECATED = "a declaration helper of cl_platform.h (version and deprecation annotations)"
+CL_API_PREFIX__VERSION_2_0_DEPRECATED = "a declaration helper of cl_platform.h (version and deprecation annotations)"
+CL_API_PREFIX__VERSION_2_1_DEPRECATED = "a declaration helper of cl_platform.h (version and deprecation annotations)"
+CL_API_PREFIX__VERSION_2_2_DEPRECATED = "a declaration helper of cl_platform.h (version and deprecation annotations)"
+CL_API_SUFFIX_COMMON = "a declaration helper of cl_platform.h (version and deprecation annotations)"
+CL_API_SUFFIX_DEPRECATED = "a declaration helper of cl_platform.h (version and deprecation annotations)"
+CL_API_SUFFIX__EXPERIMENTAL = "a declaration helper of cl_platform.h (version and deprecation annotations)"
+CL_API_SUFFIX__VERSION_1_0 = "a declaration helper of cl_platform.h (version and deprecation annotations)"
+CL_API_SUFFIX__VERSION_1_0_DEPRECATED = "a declaration helper of cl_platform.h (version and deprecation annotations)"
+CL_API_SUFFIX__VERSION_1_1 = "a declaration helper of cl_platform.h (version and deprecation annotations)"
+CL_API_SUFFIX__VERSION_1_1_DEPRECATED = "a declaration helper of cl_platform.h (version and deprecation annotations)"
+CL_API_SUFFIX__VERSION_1_2 = "a declaration helper of cl_platform.h (version and deprecation annotations)"
+CL_API_SUFFIX__VERSION_1_2_DEPRECATED = "a declaration helper of cl_platform.h (version and deprecation annotations)"
+CL_API_SUFFIX__VERSION_2_0 = "a declaration helper of cl_platform.h (version and deprecation annotations)"
+CL_API_SUFFIX__VERSION_2_0_DEPRECATED = "a declaration helper of cl_platform.h (version and deprecation annotations)"
+CL_API_SUFFIX__VERSION_2_1 = "a declaration helper of cl_platform.h (version and deprecation annotations)"
+CL_API_SUFFIX__VERSION_2_1_DEPRECATED = "a declaration helper of cl_platform.h (version and deprecation annotations)"
+CL_API_SUFFIX__VERSION_2_2 = "a declaration helper of cl_platform.h (version and deprecation annotations)"
+CL_API_SUFFIX__VERSION_2_2_DEPRECATED = "a declaration helper of cl_platform.h (version and deprecation annotations)"
+CL_API_SUFFIX__VERSION_3_0 = "a declaration helper of cl_platform.h (version and deprecation annotations)"
+CL_API_SUFFIX__VERSION_3_1 = "a declaration helper of cl_platform.h (version and deprecation annotations)"
+CL_HALF_EXP_MASK = "an internal constant of cl_half.h, undefined again at its end"
+CL_HALF_MAX_FINITE_MAG = "an internal constant of cl_half.h, undefined again at its end"
+cl_half_handle_overflow = "an internal helper of cl_half.h's conversions"
+cl_half_handle_underflow = "an internal helper of cl_half.h's conversions"

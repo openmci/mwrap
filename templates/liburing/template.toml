@@ -1,0 +1,3 @@
+[template]
+description  = "liburing with import mcpplibs.mwrap.liburing: write and read a file with io_uring"
+post_message = "Run `mcpp run` (Linux with io_uring)."

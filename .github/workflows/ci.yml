@@ -20,7 +20,7 @@ on:
   workflow_dispatch:
     inputs:
       modules:
-        description: "'all', or library names separated by spaces"
+        description: "'all', or library names separated by spaces; 'core' is the core package and the umbrella"
         required: true
         default: all
       macos:
@@ -251,21 +251,40 @@ jobs:
         with:
           toolchain: ${{ matrix.leg.toolchain }}
 
-      - name: Turn off the libraries Windows on ARM64 does not build
-        if: matrix.leg.os == 'windows-11-arm'
+      - name: Turn off the libraries this platform does not build
+        if: runner.os != 'Linux'
         run: python3 tools/umbrella_features.py
+
+      # compat is redirected to this repository and the collection is used by path, so nothing else fetches the default index
+      # before a descriptor asks it for another namespace (compat.libinput on freedesktop.libevdev).
+      - name: Fetch the default package index
+        run: mcpp index update
 
       - name: Build and run the program that imports the umbrella module
         working-directory: tests/all-features
         # A download that sends nothing for 45 s fails the build, and xorg.freedesktop.org does that to GitHub's runners now and
         # then (mcpp#1115, W4): that failure, and no other, is tried again.
+        # Windows refuses a command line over 32767 characters, and mcpp gives clang-scan-deps every enabled library's include
+        # directory on it: there the libraries are built in three parts (tools/umbrella_features.py --group).
         run: |
-          for attempt in 1 2 3; do
-            mcpp build --strict 2>&1 | tee "$RUNNER_TEMP/build.log" && break
-            [ "$attempt" != 3 ] && grep -q 'made no byte progress' "$RUNNER_TEMP/build.log" || exit 1
-            echo "::warning::a download stalled; building again"
+          groups=1
+          [ "$RUNNER_OS" != Windows ] || groups=3
+          cp mcpp.toml "$RUNNER_TEMP/all-features.toml"
+          for group in $(seq "$groups"); do
+            cp "$RUNNER_TEMP/all-features.toml" mcpp.toml
+            [ "$groups" = 1 ] || python3 ../../tools/umbrella_features.py --group "$group/$groups"
+            for attempt in 1 2 3; do
+              mcpp build --strict 2>&1 | tee "$RUNNER_TEMP/build.log" && break
+              [ "$attempt" != 3 ] && grep -qE 'made no byte progress|install_packages failed \(exit 124\)' "$RUNNER_TEMP/build.log" || exit 1
+              echo "::warning::a download stalled; building again"
+            done
+            mcpp run
           done
-          mcpp run
+
+      # The linker refuses a symbol of two packages only where both objects go into one program.
+      - name: Check that no two compat packages define one symbol
+        if: runner.os == 'Linux'
+        run: python3 tools/check_symbols.py tests/all-features/target
 
   spec:
     name: specification mirror

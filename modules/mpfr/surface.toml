@@ -1,0 +1,26 @@
+# The export audit (tools/surface.py check mpfr).
+# gmp.h is the one compat.gmp writes (modules/gmp/audit). <mpf2mpfr.h>, the header that renames mpf_* to
+# mpfr_* for a C program being ported, holds macros only and is not part of the module.
+headers  = ["mpfr-4.2.2/src/mpfr.h"]
+include  = ["mpfr-4.2.2/src", "../../../modules/gmp/audit"]
+prefixes = ["mpfr_", "MPFR_", "__gmpfr_", "__MPFR", "__mpfr", "_MPFR", "mpz_set_fr"]
+preinclude = ["stdarg.h", "stdio.h", "stdint.h"]
+
+[skip]
+MPFR_DEPRECATED = "a declaration helper and a switch of the header"
+MPFR_USE_C99_FEATURE = "a declaration helper and a switch of the header"
+_MPFR_EXP_FORMAT = "selects the header's own typedefs"
+_MPFR_H_HAVE_FILE = "the header's own mark that it has declared a part"
+_MPFR_H_HAVE_INTMAX_T = "the header's own mark that it has declared a part"
+_MPFR_H_HAVE_VA_LIST = "the header's own mark that it has declared a part"
+_MPFR_H_HAVE_VA_LIST_FILE = "the header's own mark that it has declared a part"
+_MPFR_PREC_FORMAT = "selects the header's own typedefs"
+__MPFR_DECLSPEC = "an internal of the header"
+__MPFR_EXP_INF = "an internal of the header"
+__MPFR_EXP_MAX = "an internal of the header"
+__MPFR_EXP_NAN = "an internal of the header"
+__MPFR_EXP_ZERO = "an internal of the header"
+__MPFR_SENTINEL_ATTR = "an internal of the header"
+__mpfr_default_fp_bit_precision = "an obsolete name for a call of mpfr_get_emin, mpfr_get_emax or mpfr_get_default_fp_bit_precision"
+__mpfr_emax = "an obsolete name for a call of mpfr_get_emin, mpfr_get_emax or mpfr_get_default_fp_bit_precision"
+__mpfr_emin = "an obsolete name for a call of mpfr_get_emin, mpfr_get_emax or mpfr_get_default_fp_bit_precision"
