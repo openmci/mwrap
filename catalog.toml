@@ -2458,3 +2458,14 @@ category              = "system"
 kind                  = "builtin"
 upstream              = "262.2"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "frozen"
+title                 = "Frozen"
+summary               = "constexpr, immutable containers with perfect hashing, and compile-time string search"
+summary_zh            = "编译期构造的不可变容器（完美哈希）与字符串搜索"
+homepage              = "https://github.com/serge-sans-paille/frozen"
+category              = "base"
+kind                  = "builtin"
+upstream              = "1.2.0"
+associate-maintainers = ["Sunrisepeak"]

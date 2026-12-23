@@ -1,0 +1,26 @@
+// {{project.name}}: tables built at compile time with Frozen through import mcpplibs.mwrap.frozen.
+import std;
+import mcpplibs.mwrap.frozen;
+
+namespace {
+
+enum class Token { keyword_if, keyword_for, keyword_return };
+
+// A perfect hash of the keywords, built by the compiler: a lookup is one comparison.
+constexpr auto keywords = frozen::make_unordered_map<frozen::string, Token>(
+    {{"if", Token::keyword_if}, {"for", Token::keyword_for}, {"return", Token::keyword_return}});
+static_assert(keywords.at("for") == Token::keyword_for);
+
+constexpr auto ports = frozen::make_map<int, frozen::string>({{443, "https"}, {22, "ssh"}, {80, "http"}});
+
+}  // namespace
+
+int main(int argc, char** argv) {
+    std::vector<std::string_view> words(argv + 1, argv + argc);
+    if (words.empty()) words = {"if", "while", "return"};
+    for (const auto word : words)
+        std::println("{:8} {}", word, keywords.count(frozen::string(word)) ? "keyword" : "identifier");
+    for (const auto& [port, name] : ports)
+        std::println("{:5} {}", port, std::string_view(name.data(), name.size()));
+    return 0;
+}

@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 203 个库，23 个分类：内置 190 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 204 个库，23 个分类：内置 191 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -207,13 +207,14 @@ flowchart LR
 </details>
 
 <details>
-<summary>基础库与运行时 · 10</summary>
+<summary>基础库与运行时 · 11</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
 | Abseil | `abseil` | Google 的 C++ 基础库 | [`import mcpplibs.mwrap.abseil;`](modules/abseil/src/abseil.cppm) | [20250512.1](https://github.com/abseil/abseil-cpp) |
 | Boost | [`boost`](modules/boost/README.md) | 经同行评审的可移植 C++ 库 | [`import mcpplibs.mwrap.boost;`](https://github.com/mcpplibs/boost-m) | [1.92.0](https://www.boost.org/) |
 | C standard library | `libc` | 目标平台提供的 ISO C17 标准库 | [`import mcpplibs.mwrap.libc;`](modules/libc/src/libc.cppm) | [ISO C17](https://www.iso.org/standard/74528.html) |
+| Frozen | `frozen` | 编译期构造的不可变容器（完美哈希）与字符串搜索 | [`import mcpplibs.mwrap.frozen;`](modules/frozen/src/frozen.cppm) | [1.2.0](https://github.com/serge-sans-paille/frozen) |
 | HIDAPI | `hidapi` | 跨平台 USB / 蓝牙 HID 设备通信 C 库 | [`import mcpplibs.mwrap.hidapi;`](modules/hidapi/src/hidapi.cppm) | [0.16.0](https://github.com/libusb/hidapi) |
 | libcap | `libcap` | Linux capabilities（POSIX.1e）：读取、修改与打印进程和文件的权限集合（仅 Linux） | [`import mcpplibs.mwrap.libcap;`](modules/libcap/src/libcap.cppm) | [2.78](https://sites.google.com/site/fullycapable/) |
 | libgpiod | `libgpiod` | 通过 Linux 字符设备访问 GPIO：申请、读取、驱动与监视引脚（仅 Linux） | [`import mcpplibs.mwrap.libgpiod;`](modules/libgpiod/src/libgpiod.cppm) | [2.3.2](https://git.kernel.org/pub/scm/libs/libgpiod/libgpiod.git/about/) |

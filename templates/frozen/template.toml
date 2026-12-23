@@ -1,0 +1,3 @@
+[template]
+description  = "Compile-time lookup tables with import mcpplibs.mwrap.frozen: a perfect-hashed keyword table and an ordered map"
+post_message = "Run `mcpp run`, or `mcpp run -- <word> ...` to look up words of your own."

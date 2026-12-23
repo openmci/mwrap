@@ -1,0 +1,17 @@
+# The export audit (tools/surface.py check frozen).
+# The public API of Frozen 1.2.0, the headers of include/frozen/ and bits/elsa_std.h (the elsa
+# specializations for std::string and std::string_view keys). frozen::bits and frozen::impl are
+# the implementation.
+headers  = ["frozen-1.2.0/include/frozen/algorithm.h", "frozen-1.2.0/include/frozen/map.h", "frozen-1.2.0/include/frozen/random.h", "frozen-1.2.0/include/frozen/set.h", "frozen-1.2.0/include/frozen/string.h", "frozen-1.2.0/include/frozen/unordered_map.h", "frozen-1.2.0/include/frozen/unordered_set.h", "frozen-1.2.0/include/frozen/bits/elsa_std.h"]
+include  = ["frozen-1.2.0/include"]
+prefixes = ["FROZEN_"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["frozen"]
+exclude-namespaces = ["frozen::bits", "frozen::impl"]
+
+[skip]
+FROZEN_LETITGO_HAS_CXX17 = "a feature test of the header's own code (which compiler, which standard), not an interface"
+FROZEN_THROW_OR_ABORT = "how the header's own code reports a failed lookup (throw, or abort without exceptions), not an interface"
+"frozen::<deduction guide for set>" = "a deduction guide, not a name a using-declaration can take: it comes with its class template, which is exported"
+"frozen::<deduction guide for unordered_set>" = "a deduction guide, not a name a using-declaration can take: it comes with its class template, which is exported"
