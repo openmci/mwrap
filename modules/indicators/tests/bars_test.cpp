@@ -111,8 +111,13 @@ UTest terminal{"cursor functions, terminal size and display width", tag{"api"}, 
     show_console_cursor(false);
     show_console_cursor(true);
     erase_line();
+#if defined(_WIN32)  // without a console, upstream reads a structure the console API did not fill: call only
+    (void)terminal_size();
+    (void)terminal_width();
+#else
     const auto [rows, columns] = terminal_size();
     expect(eq(columns, terminal_width()));  // zero when the output is not a terminal
+#endif
     expect(eq(unicode::display_width(std::string("abc")), 3));
-    expect(eq(unicode::display_width(std::wstring(L"中文")), 4));
+    expect(eq(unicode::display_width(std::wstring(L"\u4e2d\u6587")), 4));
 }};
