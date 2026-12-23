@@ -98,9 +98,16 @@ package = {
 
 #endif
 ]==],
+            ["mcpp_generated/public/bsd/nlist.h"] = [==[
+/* <bsd/nlist.h>: upstream's, with libbsd's own symbol for nlist, which elfutils' libelf has too. */
+#pragma redefine_extname nlist libbsd_nlist
+#include "../../../libbsd-0.12.2/include/bsd/nlist.h"
+]==],
             ["mcpp_generated/private/glibc_functions.h"] = [==[
 #ifndef MCPP_LIBBSD_GLIBC_FUNCTIONS_H
 #define MCPP_LIBBSD_GLIBC_FUNCTIONS_H
+/* elfutils' libelf has an nlist too, over another struct nlist: libbsd's keeps its own symbol (<bsd/nlist.h>). */
+#pragma redefine_extname nlist libbsd_nlist
 /* The functions a newer glibc has itself are left to glibc: a second definition in the program would take its place,
    for the C library and every shared library too. libbsd's copies are built under other names, which nothing calls.
    (<bsd/...> does not declare them where glibc does.) */
@@ -130,7 +137,7 @@ package = {
 #endif
 ]==],
         },
-        include_dirs         = { "*/include", "*/include/bsd", "mcpp_generated/private" },
+        include_dirs         = { "mcpp_generated/public", "*/include", "*/include/bsd", "mcpp_generated/private" },
         private_include_dirs = { "*/include/bsd", "mcpp_generated/private" },
         cflags = {
             "-include", "config.h", "-include", "glibc_functions.h",

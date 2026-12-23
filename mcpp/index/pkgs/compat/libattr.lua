@@ -56,6 +56,10 @@ package = {
 #pragma push_macro("EXPORT")
 #undef EXPORT
 #define EXPORT extern
+/* ncurses has functions of these two names, and a static program that links both cannot define them twice: here they
+   are libattr's own symbols. The source names are unchanged. */
+#pragma redefine_extname attr_get libattr_attr_get
+#pragma redefine_extname attr_set libattr_attr_set
 #include "../../../attr-2.6.0/include/attributes.h"
 #undef EXPORT
 #pragma pop_macro("EXPORT")
