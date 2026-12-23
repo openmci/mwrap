@@ -70,6 +70,7 @@ adopted = [
     "utf8proc",
     "utfcpp",
     "vulkan-headers",
+    "vulkan-memory-allocator",
     "wamr",
     "wuffs",
     "x11",

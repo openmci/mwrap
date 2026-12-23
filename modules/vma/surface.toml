@@ -1,0 +1,15 @@
+# The export audit (tools/surface.py check vma).
+# <vk_mem_alloc.h>. audit/vulkan/vulkan.h is a stub of the Vulkan header the declarations depend on.
+# vmaImportVulkanFunctionsFromVolk (needs volk) and the Win32 handle functions (need VK_USE_PLATFORM_WIN32_KHR)
+# are not declared in this configuration, which is the one compat.vulkan-memory-allocator builds.
+headers  = ["VulkanMemoryAllocator-3.4.0/include/vk_mem_alloc.h"]
+include  = ["VulkanMemoryAllocator-3.4.0/include", "../../../modules/vma/audit"]
+prefixes = ["vma", "Vma", "VMA_"]
+
+[skip]
+VMA_EXTENDS_VK_STRUCT = "an annotation of upstream's declarations (empty, or a compiler's nullability mark), not an interface"
+VMA_LEN_IF_NOT_NULL = "an annotation of upstream's declarations (empty, or a compiler's nullability mark), not an interface"
+VMA_NOT_NULL = "an annotation of upstream's declarations (empty, or a compiler's nullability mark), not an interface"
+VMA_NOT_NULL_NON_DISPATCHABLE = "an annotation of upstream's declarations (empty, or a compiler's nullability mark), not an interface"
+VMA_NULLABLE = "an annotation of upstream's declarations (empty, or a compiler's nullability mark), not an interface"
+VMA_NULLABLE_NON_DISPATCHABLE = "an annotation of upstream's declarations (empty, or a compiler's nullability mark), not an interface"

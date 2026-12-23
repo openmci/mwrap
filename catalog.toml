@@ -2469,3 +2469,14 @@ category              = "text"
 kind                  = "builtin"
 upstream              = "1.13"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "vma"
+title                 = "Vulkan Memory Allocator"
+summary               = "Vulkan Memory Allocator: sub-allocation of Vulkan device memory, and a virtual allocator"
+summary_zh            = "Vulkan Memory Allocator（VMA）：Vulkan 显存子分配，附带虚拟分配器"
+homepage              = "https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator"
+category              = "graphics"
+kind                  = "builtin"
+upstream              = "3.4.0"
+associate-maintainers = ["Sunrisepeak"]

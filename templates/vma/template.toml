@@ -1,0 +1,3 @@
+[template]
+description  = "Vulkan Memory Allocator with import mcpplibs.mwrap.vma: its virtual allocator, no Vulkan device needed"
+post_message = "Run `mcpp run`."
