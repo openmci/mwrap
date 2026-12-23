@@ -9,6 +9,8 @@
 --   config.h (private): the compiler builtins on GCC and Clang; the SIMD paths the compiler's target already
 --   has (upstream tests the default flags the same way): none on plain x86-64, NEON on AArch64 with GCC or
 --   Clang. The RISC-V vector paths are left off. No zlib, LZO or LZ4: only upstream's tests use them.
+-- Consumers get upstream's installed headers only (snappy.h, snappy-c.h, snappy-sinksource.h and
+-- snappy-stubs-public.h): the source root is private and the three in it are forwarded.
 package = {
     spec        = "1",
     namespace   = "compat",
@@ -36,6 +38,12 @@ package = {
         import_std    = false,
         license_files = { "*/COPYING" },
         generated_files = {
+            ["mcpp_generated/include/snappy.h"] =
+                '#include "../../snappy-1.3.1/snappy.h"\n',
+            ["mcpp_generated/include/snappy-c.h"] =
+                '#include "../../snappy-1.3.1/snappy-c.h"\n',
+            ["mcpp_generated/include/snappy-sinksource.h"] =
+                '#include "../../snappy-1.3.1/snappy-sinksource.h"\n',
             ["mcpp_generated/include/snappy-stubs-public.h"] = [[
 #ifndef THIRD_PARTY_SNAPPY_OPENSOURCE_SNAPPY_STUBS_PUBLIC_H_
 #define THIRD_PARTY_SNAPPY_OPENSOURCE_SNAPPY_STUBS_PUBLIC_H_
@@ -130,7 +138,7 @@ struct iovec {
 ]],
         },
         include_dirs         = { "mcpp_generated/include", "mcpp_generated/config", "*" },
-        private_include_dirs = { "mcpp_generated/config" },
+        private_include_dirs = { "mcpp_generated/config", "*" },
         sources       = {
             "*/snappy.cc",
             "*/snappy-c.cc",

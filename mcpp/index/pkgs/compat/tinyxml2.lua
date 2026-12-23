@@ -30,7 +30,14 @@ package = {
         language      = "c++23",
         import_std    = false,
         license_files = { "*/LICENSE.txt" },
-        include_dirs  = { "*" },
+        -- Consumers get upstream's public headers only: the build's directory is private and each public
+        -- header is forwarded.
+        generated_files = {
+            ["mcpp_generated/public/tinyxml2.h"] =
+                '#include "../../tinyxml2-11.0.0/tinyxml2.h"\n',
+        },
+        include_dirs         = { "mcpp_generated/public", "*" },
+        private_include_dirs = { "*" },
         sources       = { "*/tinyxml2.cpp" },
         targets       = { tinyxml2 = { kind = "lib" } },
         deps          = {},

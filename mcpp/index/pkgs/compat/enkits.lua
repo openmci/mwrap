@@ -31,7 +31,18 @@ package = {
         language      = "c++23",
         import_std    = false,
         license_files = { "*/License.txt" },
-        include_dirs  = { "*/src" },
+        -- Consumers get upstream's public headers only: the build's directory is private and each public
+        -- header is forwarded.
+        generated_files = {
+            ["mcpp_generated/public/TaskScheduler.h"] =
+                '#include "../../enkiTS-1.12/src/TaskScheduler.h"\n',
+            ["mcpp_generated/public/TaskScheduler_c.h"] =
+                '#include "../../enkiTS-1.12/src/TaskScheduler_c.h"\n',
+            ["mcpp_generated/public/LockLessMultiReadPipe.h"] =
+                '#include "../../enkiTS-1.12/src/LockLessMultiReadPipe.h"\n',
+        },
+        include_dirs         = { "mcpp_generated/public", "*/src" },
+        private_include_dirs = { "*/src" },
         sources       = { "*/src/TaskScheduler.cpp", "*/src/TaskScheduler_c.cpp" },
         linux         = { ldflags = { "-pthread" } },
         targets       = { enkits = { kind = "lib" } },

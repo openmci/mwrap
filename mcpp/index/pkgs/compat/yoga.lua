@@ -31,7 +31,30 @@ package = {
         language      = "c++23",
         import_std    = false,
         license_files = { "*/LICENSE" },
-        include_dirs  = { "*" },
+        -- Consumers get upstream's public headers only: the build's directory is private and each public
+        -- header is forwarded.
+        generated_files = {
+            ["mcpp_generated/public/yoga/Yoga.h"] =
+                '#include "../../../yoga-3.2.1/yoga/Yoga.h"\n',
+            ["mcpp_generated/public/yoga/YGConfig.h"] =
+                '#include "../../../yoga-3.2.1/yoga/YGConfig.h"\n',
+            ["mcpp_generated/public/yoga/YGEnums.h"] =
+                '#include "../../../yoga-3.2.1/yoga/YGEnums.h"\n',
+            ["mcpp_generated/public/yoga/YGMacros.h"] =
+                '#include "../../../yoga-3.2.1/yoga/YGMacros.h"\n',
+            ["mcpp_generated/public/yoga/YGNode.h"] =
+                '#include "../../../yoga-3.2.1/yoga/YGNode.h"\n',
+            ["mcpp_generated/public/yoga/YGNodeLayout.h"] =
+                '#include "../../../yoga-3.2.1/yoga/YGNodeLayout.h"\n',
+            ["mcpp_generated/public/yoga/YGNodeStyle.h"] =
+                '#include "../../../yoga-3.2.1/yoga/YGNodeStyle.h"\n',
+            ["mcpp_generated/public/yoga/YGPixelGrid.h"] =
+                '#include "../../../yoga-3.2.1/yoga/YGPixelGrid.h"\n',
+            ["mcpp_generated/public/yoga/YGValue.h"] =
+                '#include "../../../yoga-3.2.1/yoga/YGValue.h"\n',
+        },
+        include_dirs         = { "mcpp_generated/public", "*" },
+        private_include_dirs = { "*" },
         sources       = { "*/yoga/**/*.cpp" },
         targets       = { yoga = { kind = "lib" } },
         deps          = {},
