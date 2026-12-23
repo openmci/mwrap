@@ -1,0 +1,8 @@
+# The export audit (tools/surface.py check volk).
+# volk.h includes Vulkan's headers, which are compat.vulkan-headers' and not in volk's archive: audit/vulkan/
+# stands in for them with the same feature macros, so the same names of volk.h are declared.
+headers  = ["volk-vulkan-sdk-1.4.357.0/volk.h"]
+include  = ["volk-vulkan-sdk-1.4.357.0", "../../../modules/volk/audit"]
+prefixes = ["vk", "volk", "Volk", "VOLK_"]
+
+[skip]

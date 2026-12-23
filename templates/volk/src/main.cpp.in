@@ -1,0 +1,23 @@
+// {{project.name}}: the Vulkan loader of this system through import mcpplibs.mwrap.volk.
+#define VK_NO_PROTOTYPES
+#include <vulkan/vulkan_core.h>
+
+#include <cstdint>
+#include <cstdio>
+import mcpplibs.mwrap.volk;
+
+int main() {
+    if (volkInitialize() != VK_SUCCESS) {
+        std::puts("no Vulkan loader on this system");
+        return 0;
+    }
+    const auto version = volkGetInstanceVersion();
+    std::printf("Vulkan %u.%u.%u\n", VK_API_VERSION_MAJOR(version), VK_API_VERSION_MINOR(version),
+                VK_API_VERSION_PATCH(version));
+
+    std::uint32_t extensions = 0;
+    vkEnumerateInstanceExtensionProperties(nullptr, &extensions, nullptr);
+    std::printf("%u instance extensions\n", extensions);
+    volkFinalize();
+    return 0;
+}

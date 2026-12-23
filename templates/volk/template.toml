@@ -1,0 +1,3 @@
+[template]
+description  = "volk with import mcpplibs.mwrap.volk: print the Vulkan version of this system"
+post_message = "Run `mcpp run`."

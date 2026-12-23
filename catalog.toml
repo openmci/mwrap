@@ -2491,3 +2491,14 @@ category              = "geometry"
 kind                  = "builtin"
 upstream              = "4.6.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "volk"
+title                 = "volk"
+summary               = "A meta-loader for Vulkan: the functions loaded at run time, without linking the loader"
+summary_zh            = "Vulkan 元加载器：运行时加载函数指针，不链接 Vulkan loader"
+homepage              = "https://github.com/zeux/volk"
+category              = "graphics"
+kind                  = "builtin"
+upstream              = "1.4.357.0"
+associate-maintainers = ["Sunrisepeak"]

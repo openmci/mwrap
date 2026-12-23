@@ -1,0 +1,17 @@
+# Where modules/volk comes from. tools/check_repo.py checks the documents below.
+name     = "volk"
+version  = "1.4.357.0"
+license  = "MIT"
+source   = "https://github.com/zeux/volk/archive/refs/tags/vulkan-sdk-1.4.357.0.tar.gz"
+sha256   = "6400c7b23e24d17e4f04bac49b55b06c4e87677d33398e90344743ec73560ca6"
+provider = "compat.volk@1.4.357.0"
+
+[[document]]
+path   = "volk/LICENSE.md"
+source = "https://github.com/zeux/volk/blob/vulkan-sdk-1.4.357.0/LICENSE.md"
+sha256 = "04a0693a84f19e53d281ca98bbb0c86ca77251ab13769c6168e6684feb9a1436"
+
+[[document]]
+path   = "volk/README.md"
+source = "https://github.com/zeux/volk/blob/vulkan-sdk-1.4.357.0/README.md"
+sha256 = "72d1c86bbf6365fbf4b96bdf090d778a487cf899f53d41aa3c7191c62197af27"
