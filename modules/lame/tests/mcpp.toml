@@ -1,0 +1,20 @@
+# The tests of the lame feature: a consumer of the collection, by path.
+[package]
+name    = "lame-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["lame"] }
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+# The decoder of the round trip.
+compat.dr_libs = "2026.03.03"
+
+[test]
+# The sources are beside this manifest.
+discover = ["*.cpp"]
+
+# compat comes from this repository (docs/collection.md, "compat descriptors"), not from the published index.
+[indices]
+compat = { path = "../../../mcpp/index" }

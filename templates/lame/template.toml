@@ -1,0 +1,3 @@
+[template]
+description  = "LAME with import mcpplibs.mwrap.lame: write one second of a tone to tone.mp3"
+post_message = "Run `mcpp run`; it writes tone.mp3."

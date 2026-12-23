@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 208 个库，23 个分类：内置 195 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 209 个库，23 个分类：内置 196 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -186,7 +186,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>音频与视频 · 14</summary>
+<summary>音频与视频 · 15</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -194,6 +194,7 @@ flowchart LR
 | dav1d | `dav1d` | AV1 视频解码器 | [`import mcpplibs.mwrap.dav1d;`](modules/dav1d/src/dav1d.cppm) | [1.5.5](https://code.videolan.org/videolan/dav1d) |
 | dr_libs | `dr_libs` | WAV、FLAC、MP3 单文件解码器 | [`import mcpplibs.mwrap.dr_libs;`](modules/dr_libs/src/dr_libs.cppm) | [2026.03.03](https://github.com/mackron/dr_libs) |
 | FFmpeg | [`ffmpeg`](modules/ffmpeg/README.md) | 音视频编解码与封装 | [`import mcpplibs.mwrap.ffmpeg;`](https://github.com/mcpplibs/ffmpeg-m) | [8.1.2](https://ffmpeg.org/) |
+| LAME | `lame` | LAME MP3 编码器（libmp3lame） | [`import mcpplibs.mwrap.lame;`](modules/lame/src/lame.cppm) | [4.1](https://lame.sourceforge.io/) |
 | libass | `libass` | 渲染 ASS/SSA 字幕：把脚本、事件与样式变为带位置的 alpha 位图（ISC） | [`import mcpplibs.mwrap.libass;`](modules/libass/src/libass.cppm) | [0.17.5](https://github.com/libass/libass) |
 | libFLAC | `flac` | libFLAC 无损音频编解码 C 库（不含 Ogg 容器支持） | [`import mcpplibs.mwrap.flac;`](modules/flac/src/flac.cppm) | [1.5.0](https://github.com/xiph/flac) |
 | libogg | `ogg` | Ogg 容器格式：数据包与页面的封装和解封装，以及编解码器使用的位打包器 | [`import mcpplibs.mwrap.ogg;`](modules/ogg/src/ogg.cppm) | [1.3.6](https://xiph.org/ogg/) |

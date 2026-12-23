@@ -2513,3 +2513,14 @@ category              = "math"
 kind                  = "builtin"
 upstream              = "2.11.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "lame"
+title                 = "LAME"
+summary               = "The LAME MP3 encoder (libmp3lame)"
+summary_zh            = "LAME MP3 编码器（libmp3lame）"
+homepage              = "https://lame.sourceforge.io/"
+category              = "media"
+kind                  = "builtin"
+upstream              = "4.1"
+associate-maintainers = ["Sunrisepeak"]

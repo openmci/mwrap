@@ -1,0 +1,8 @@
+# The export audit (tools/surface.py check lame).
+# lame.h has no single prefix, so every name it declares or defines is audited.
+headers  = ["lame-4.1/include/lame.h"]
+include  = ["lame-4.1/include"]
+prefixes = [""]
+
+[skip]
+DEPRECATED_OR_OBSOLETE_CODE_REMOVED = "the switch lame.h itself reads to leave out removed declarations"

@@ -1,0 +1,30 @@
+// {{project.name}}: LAME through import mcpplibs.mwrap.lame. One second of 440 Hz, written to tone.mp3.
+#include <cmath>
+#include <fstream>
+#include <iostream>
+#include <vector>
+import mcpplibs.mwrap.lame;
+
+int main() {
+    constexpr int rate = 44100;
+    std::vector<short> pcm(rate);
+    for (int i = 0; i < rate; ++i)
+        pcm[i] = static_cast<short>(10000 * std::sin(2 * 3.14159265358979323846 * 440 * i / rate));
+
+    lame_t lame = lame_init();
+    lame_set_in_samplerate(lame, rate);
+    lame_set_num_channels(lame, 1);
+    lame_set_mode(lame, MONO);
+    lame_set_VBR(lame, vbr_default);
+    if (lame_init_params(lame) < 0) return 1;
+
+    std::vector<unsigned char> mp3(rate * 2 + 8192);
+    int size = lame_encode_buffer(lame, pcm.data(), pcm.data(), rate, mp3.data(), static_cast<int>(mp3.size()));
+    if (size < 0) return 1;
+    size += lame_encode_flush(lame, mp3.data() + size, static_cast<int>(mp3.size()) - size);
+    lame_close(lame);
+
+    std::ofstream("tone.mp3", std::ios::binary).write(reinterpret_cast<const char*>(mp3.data()), size);
+    std::cout << "wrote tone.mp3, " << size << " bytes\n";
+    return 0;
+}
