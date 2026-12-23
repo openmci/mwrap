@@ -25,7 +25,8 @@ package = {
                 },
                 sha256 = "c3c02c29c0b519de7bd4e25b376e606e87f0761befd1282815642a2246613d14",
                 -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
-                revision = 1,
+                -- 2: consumers get the public headers only (mcpp_generated/public).
+                revision = 2,
             },
         },
         macosx = { ref = "linux" },
@@ -36,13 +37,17 @@ package = {
         language      = "c++23",
         import_std    = false,
         c_standard    = "c99",
-        include_dirs  = { "mcpp_generated", "*/core/src" },
+        -- core/src holds the internal headers beside the public ones: it stays private, and
+        -- mcpp_generated/public/ZXing forwards the headers upstream installs as <ZXing/...>.
+        include_dirs  = { "mcpp_generated/public", "*/core/src" },
+        private_include_dirs = { "*/core/src" },
         license_files = { "*/LICENSE" },
 
         -- Snapshot of core/Version.h.in for 3.1.1 (readers + new bundled-libzint
-        -- writers + C API) plus installed-style `<ZXing/...>` forwarding headers.
+        -- writers + C API), written beside the headers that include it, plus the
+        -- installed-style `<ZXing/...>` forwarding headers.
         generated_files = {
-            ["mcpp_generated/Version.h"] = [=[
+            ["zxing-cpp-3.1.1/core/src/Version.h"] = [=[
 #pragma once
 
 #define ZXING_READERS
@@ -63,23 +68,24 @@ package = {
 #define ZXING_VERSION_SUFFIX ""
 #define ZXING_VERSION_STR "3.1.1"
 ]=],
-            ["mcpp_generated/ZXing/Barcode.h"]       = "#pragma once\n#include <Barcode.h>\n",
-            ["mcpp_generated/ZXing/BarcodeFormat.h"] = "#pragma once\n#include <BarcodeFormat.h>\n",
-            ["mcpp_generated/ZXing/CharacterSet.h"]  = "#pragma once\n#include <CharacterSet.h>\n",
-            ["mcpp_generated/ZXing/ContentType.h"]   = "#pragma once\n#include <ContentType.h>\n",
-            ["mcpp_generated/ZXing/CreateBarcode.h"] = "#pragma once\n#include <CreateBarcode.h>\n",
-            ["mcpp_generated/ZXing/Error.h"]         = "#pragma once\n#include <Error.h>\n",
-            ["mcpp_generated/ZXing/GTIN.h"]          = "#pragma once\n#include <GTIN.h>\n",
-            ["mcpp_generated/ZXing/ImageView.h"]     = "#pragma once\n#include <ImageView.h>\n",
-            ["mcpp_generated/ZXing/Point.h"]         = "#pragma once\n#include <Point.h>\n",
-            ["mcpp_generated/ZXing/Quadrilateral.h"] = "#pragma once\n#include <Quadrilateral.h>\n",
-            ["mcpp_generated/ZXing/ReadBarcode.h"]   = "#pragma once\n#include <ReadBarcode.h>\n",
-            ["mcpp_generated/ZXing/ReaderOptions.h"] = "#pragma once\n#include <ReaderOptions.h>\n",
-            ["mcpp_generated/ZXing/Version.h"]       = "#pragma once\n#include <Version.h>\n",
-            ["mcpp_generated/ZXing/WriteBarcode.h"]  = "#pragma once\n#include <WriteBarcode.h>\n",
-            ["mcpp_generated/ZXing/ZXVersion.h"]     = "#pragma once\n#include <ZXVersion.h>\n",
-            ["mcpp_generated/ZXing/ZXingC.h"]        = "#pragma once\n#include <ZXingC.h>\n",
-            ["mcpp_generated/ZXing/ZXingCpp.h"]      = "#pragma once\n#include <ZXingCpp.h>\n",
+            ["mcpp_generated/public/ZXing/Barcode.h"] = "#pragma once\n#include \"../../../zxing-cpp-3.1.1/core/src/Barcode.h\"\n",
+            ["mcpp_generated/public/ZXing/BarcodeFormat.h"] = "#pragma once\n#include \"../../../zxing-cpp-3.1.1/core/src/BarcodeFormat.h\"\n",
+            ["mcpp_generated/public/ZXing/CharacterSet.h"] = "#pragma once\n#include \"../../../zxing-cpp-3.1.1/core/src/CharacterSet.h\"\n",
+            ["mcpp_generated/public/ZXing/ContentType.h"] = "#pragma once\n#include \"../../../zxing-cpp-3.1.1/core/src/ContentType.h\"\n",
+            ["mcpp_generated/public/ZXing/CreateBarcode.h"] = "#pragma once\n#include \"../../../zxing-cpp-3.1.1/core/src/CreateBarcode.h\"\n",
+            ["mcpp_generated/public/ZXing/Error.h"] = "#pragma once\n#include \"../../../zxing-cpp-3.1.1/core/src/Error.h\"\n",
+            ["mcpp_generated/public/ZXing/GTIN.h"] = "#pragma once\n#include \"../../../zxing-cpp-3.1.1/core/src/GTIN.h\"\n",
+            ["mcpp_generated/public/ZXing/ImageView.h"] = "#pragma once\n#include \"../../../zxing-cpp-3.1.1/core/src/ImageView.h\"\n",
+            ["mcpp_generated/public/ZXing/Point.h"] = "#pragma once\n#include \"../../../zxing-cpp-3.1.1/core/src/Point.h\"\n",
+            ["mcpp_generated/public/ZXing/Quadrilateral.h"] = "#pragma once\n#include \"../../../zxing-cpp-3.1.1/core/src/Quadrilateral.h\"\n",
+            ["mcpp_generated/public/ZXing/ReadBarcode.h"] = "#pragma once\n#include \"../../../zxing-cpp-3.1.1/core/src/ReadBarcode.h\"\n",
+            ["mcpp_generated/public/ZXing/ReaderOptions.h"] = "#pragma once\n#include \"../../../zxing-cpp-3.1.1/core/src/ReaderOptions.h\"\n",
+            ["mcpp_generated/public/ZXing/Version.h"] = "#pragma once\n#include \"../../../zxing-cpp-3.1.1/core/src/Version.h\"\n",
+            ["mcpp_generated/public/ZXing/WriteBarcode.h"] = "#pragma once\n#include \"../../../zxing-cpp-3.1.1/core/src/WriteBarcode.h\"\n",
+            ["mcpp_generated/public/ZXing/ZXVersion.h"] = "#pragma once\n#include \"../../../zxing-cpp-3.1.1/core/src/ZXVersion.h\"\n",
+            ["mcpp_generated/public/ZXing/ZXingC.h"] = "#pragma once\n#include \"../../../zxing-cpp-3.1.1/core/src/ZXingC.h\"\n",
+            ["mcpp_generated/public/ZXing/ZXingCpp.h"] = "#pragma once\n#include \"../../../zxing-cpp-3.1.1/core/src/ZXingCpp.h\"\n",
+            ["mcpp_generated/public/ZXing/ZXingQt.h"] = "#pragma once\n#include \"../../../zxing-cpp-3.1.1/core/src/ZXingQt.h\"\n",
         },
 
         sources = {
@@ -219,15 +225,15 @@ package = {
         -- (base-level private_include_dirs is inert; declare in each platform).
         linux = {
             include_dirs         = { "*/core/src/libzint" },
-            private_include_dirs = { "*/core/src/libzint" },
+            private_include_dirs = { "*/core/src", "*/core/src/libzint" },
         },
         macosx = {
             include_dirs         = { "*/core/src/libzint" },
-            private_include_dirs = { "*/core/src/libzint" },
+            private_include_dirs = { "*/core/src", "*/core/src/libzint" },
         },
         windows = {
             include_dirs         = { "*/core/src/libzint" },
-            private_include_dirs = { "*/core/src/libzint" },
+            private_include_dirs = { "*/core/src", "*/core/src/libzint" },
             cxxflags             = { "-D_CRT_SECURE_NO_WARNINGS", "-D_CRT_NONSTDC_NO_WARNINGS", "-DNOMINMAX" },
             cflags               = { "-D_CRT_SECURE_NO_WARNINGS", "-D_CRT_NONSTDC_NO_WARNINGS" },
         },
