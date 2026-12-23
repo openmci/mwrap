@@ -1,0 +1,3 @@
+[template]
+description  = "libxslt with import mcpplibs.mwrap.libxslt: transform XML into HTML"
+post_message = "Run `mcpp run`."

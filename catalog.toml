@@ -2480,3 +2480,14 @@ category              = "compression"
 kind                  = "builtin"
 upstream              = "1.12.1"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libxslt"
+title                 = "libxslt"
+summary               = "XSLT 1.0 transformations and the EXSLT functions over libxml2"
+summary_zh            = "基于 libxml2 的 XSLT 1.0 变换与 EXSLT 扩展函数"
+homepage              = "https://gitlab.gnome.org/GNOME/libxslt"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "1.1.45"
+associate-maintainers = ["Sunrisepeak"]

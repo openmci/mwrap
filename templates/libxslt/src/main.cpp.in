@@ -1,0 +1,30 @@
+// {{project.name}}: libxslt through import mcpplibs.mwrap.libxslt.
+#include <cstdio>
+#include <string_view>
+import mcpplibs.mwrap.libxslt;
+
+int main() {
+    constexpr std::string_view style =
+        "<xsl:stylesheet version=\"1.0\" xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\">"
+        "<xsl:output method=\"html\"/><xsl:template match=\"/books\"><ul>"
+        "<xsl:for-each select=\"book\"><li><xsl:value-of select=\".\"/></li></xsl:for-each>"
+        "</ul></xsl:template></xsl:stylesheet>";
+    constexpr std::string_view data = "<books><book>Dune</book><book>Emma</book></books>";
+
+    xsltStylesheetPtr sheet = xsltParseStylesheetDoc(
+        xmlReadMemory(style.data(), static_cast<int>(style.size()), "style.xsl", nullptr, 0));
+    xmlDocPtr input = xmlReadMemory(data.data(), static_cast<int>(data.size()), "data.xml", nullptr, 0);
+    if (!sheet || !input) return 1;
+    xmlDocPtr result = xsltApplyStylesheet(sheet, input, nullptr);
+    if (!result) return 1;
+
+    xmlChar* out = nullptr;
+    int length = 0;
+    if (xsltSaveResultToString(&out, &length, result, sheet) != 0) return 1;
+    std::fwrite(out, 1, static_cast<std::size_t>(length), stdout);
+    xmlFree(out);
+    xmlFreeDoc(result);
+    xmlFreeDoc(input);
+    xsltFreeStylesheet(sheet);
+    return length > 0 ? 0 : 1;
+}

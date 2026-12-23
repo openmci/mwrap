@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-205 libraries in 23 categories: 192 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+206 libraries in 23 categories: 193 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -467,7 +467,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Parsing and data formats · 17</summary>
+<summary>Parsing and data formats · 18</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -481,6 +481,7 @@ flowchart LR
 | libHaru | `libharu` | Writing PDF files: text, vector graphics, images, fonts, annotations, outlines and encryption | [`import mcpplibs.mwrap.libharu;`](modules/libharu/src/libharu.cppm) | [2.4.6](http://libharu.org/) |
 | libpg_query | `libpg_query` | The PostgreSQL parser: parse trees, normalization, fingerprints, splitting and deparsing of SQL | [`import mcpplibs.mwrap.libpg_query;`](modules/libpg_query/src/libpg_query.cppm) | [18.1.0](https://github.com/pganalyze/libpg_query) |
 | libxml2 | `libxml2` | XML and HTML parsing, the tree, SAX and reader APIs, XPath, XInclude, C14N and schema validation | [`import mcpplibs.mwrap.libxml2;`](modules/libxml2/src/libxml2.cppm) | [2.15.4](https://gitlab.gnome.org/GNOME/libxml2) |
+| libxslt | `libxslt` | XSLT 1.0 transformations and the EXSLT functions over libxml2 | [`import mcpplibs.mwrap.libxslt;`](modules/libxslt/src/libxslt.cppm) | [1.1.45](https://gitlab.gnome.org/GNOME/libxslt) |
 | libyaml | `libyaml` | C library for parsing and emitting YAML 1.1 event streams and document trees | [`import mcpplibs.mwrap.libyaml;`](modules/libyaml/src/libyaml.cppm) | [0.2.7](https://github.com/yaml/libyaml) |
 | MD4C | `md4c` | CommonMark and GFM Markdown parsing | [`import mcpplibs.mwrap.md4c;`](modules/md4c/src/md4c.cppm) | [0.5.3](https://github.com/mity/md4c) |
 | pugixml | `pugixml` | XML: a DOM parser and writer with XPath 1.0 | [`import mcpplibs.mwrap.pugixml;`](modules/pugixml/src/pugixml.cppm) | [1.16](https://github.com/zeux/pugixml) |

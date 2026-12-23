@@ -1,0 +1,21 @@
+# The export audit (tools/surface.py check libxslt).
+# xsltconfig.h and exsltconfig.h are written by upstream's build: audit/ holds those compat.libxslt
+# writes. audit/libxml/ are empty stand-ins for libxml2's headers (the audit only preprocesses).
+headers  = ["libxslt-1.1.45/libxslt/attributes.h", "libxslt-1.1.45/libxslt/documents.h", "libxslt-1.1.45/libxslt/extensions.h", "libxslt-1.1.45/libxslt/extra.h", "libxslt-1.1.45/libxslt/functions.h", "libxslt-1.1.45/libxslt/imports.h", "libxslt-1.1.45/libxslt/keys.h", "libxslt-1.1.45/libxslt/namespaces.h", "libxslt-1.1.45/libxslt/numbersInternals.h", "libxslt-1.1.45/libxslt/pattern.h", "libxslt-1.1.45/libxslt/preproc.h", "libxslt-1.1.45/libxslt/security.h", "libxslt-1.1.45/libxslt/templates.h", "libxslt-1.1.45/libxslt/transform.h", "libxslt-1.1.45/libxslt/transformInternals.h", "libxslt-1.1.45/libxslt/variables.h", "libxslt-1.1.45/libxslt/xslt.h", "libxslt-1.1.45/libxslt/xsltexports.h", "libxslt-1.1.45/libxslt/xsltInternals.h", "libxslt-1.1.45/libxslt/xsltlocale.h", "libxslt-1.1.45/libxslt/xsltutils.h", "libxslt-1.1.45/libexslt/exslt.h", "libxslt-1.1.45/libexslt/exsltexports.h", "../../../modules/libxslt/audit/libxslt/xsltconfig.h", "../../../modules/libxslt/audit/libexslt/exsltconfig.h"]
+include  = ["libxslt-1.1.45", "../../../modules/libxslt/audit"]
+prefixes = ["xslt", "exslt", "XSLT", "EXSLT", "LIBXSLT", "LIBEXSLT", "WITH_", "_xslt", "_exslt"]
+
+[skip]
+EXSLTPUBFUN = "a qualifier or attribute of the headers' own declarations"
+EXSLTPUBVAR = "a qualifier or attribute of the headers' own declarations"
+LIBEXSLT_PUBLIC = "a qualifier or attribute of the headers' own declarations"
+LIBXSLT_ATTR_FORMAT = "a qualifier or attribute of the headers' own declarations"
+LIBXSLT_PUBLIC = "a qualifier or attribute of the headers' own declarations"
+XSLTPUBFUN = "a qualifier or attribute of the headers' own declarations"
+XSLTPUBVAR = "a qualifier or attribute of the headers' own declarations"
+XSLT_GET_IMPORT_INT = "a macro that takes a member name: kept in <mwrap/libxslt/macros.hpp>"
+XSLT_GET_IMPORT_PTR = "a macro that takes a member name: kept in <mwrap/libxslt/macros.hpp>"
+XSLT_RUNTIME_EXTRA = "a macro that takes a member name: kept in <mwrap/libxslt/macros.hpp>"
+XSLT_STRANGE = "a statement macro (__FILE__, __LINE__, a call): kept in <mwrap/libxslt/macros.hpp>"
+XSLT_TODO = "a statement macro (__FILE__, __LINE__, a call): kept in <mwrap/libxslt/macros.hpp>"
+XSLT_TRACE = "a statement macro (__FILE__, __LINE__, a call): kept in <mwrap/libxslt/macros.hpp>"
