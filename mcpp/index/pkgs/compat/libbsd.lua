@@ -164,7 +164,6 @@ package = {
             "*/src/getpeereid.c",
             "*/src/heapsort.c",
             "*/src/humanize_number.c",
-            "*/src/inet_net_pton.c",
             "*/src/merge.c",
             "*/src/nlist.c",
             "*/src/pidfile.c",
@@ -191,6 +190,9 @@ package = {
             "*/src/wcslcat.c",
             "*/src/wcslcpy.c",
         },
+        -- inet_net_pton is the one of upstream's sources left out: glibc's libresolv has it too, and two
+        -- definitions of a name in one program are an error of mcpp --strict. A caller gets libresolv's.
+        ldflags = { "-lresolv" },
         targets = { bsd = { kind = "lib" } },
         deps    = { ["compat.libmd"] = "^1.3.0" },
     },
