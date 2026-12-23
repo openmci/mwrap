@@ -1,0 +1,145 @@
+Ada 4.1.1, two things a C++ module needs of the headers. Nothing else changes: the same definitions.
+
+1. Constants the headers give internal linkage (`static` or `constexpr` at namespace scope without `inline`) that
+   inline functions and templates of the same headers use, or that are part of what the headers declare, are
+   made `inline`: the percent-encode sets of ada/character_sets-inl.h, ada::checkers::ipv4_fast_fail, and
+   tl::in_place and tl::unexpect of the bundled tl::expected. A module includes the headers in its global
+   fragment and cannot export an entity with internal linkage.
+2. ada_c.h gets the `extern "C"` guard it lacks. src/ada_c.cpp defines the C functions with C linkage, so a
+   C++ unit that includes the header as shipped declares names nothing defines.
+
+diff --git a/include/ada/character_sets-inl.h b/include/ada/character_sets-inl.h
+index 501fe44..b4de636 100644
+--- a/include/ada/character_sets-inl.h
++++ b/include/ada/character_sets-inl.h
+@@ -18,7 +18,7 @@
+  */
+ namespace ada::character_sets {
+ 
+-constexpr char hex[1024] =
++inline constexpr char hex[1024] =
+     "%00\0%01\0%02\0%03\0%04\0%05\0%06\0%07\0"
+     "%08\0%09\0%0A\0%0B\0%0C\0%0D\0%0E\0%0F\0"
+     "%10\0%11\0%12\0%13\0%14\0%15\0%16\0%17\0"
+@@ -52,7 +52,7 @@ constexpr char hex[1024] =
+     "%F0\0%F1\0%F2\0%F3\0%F4\0%F5\0%F6\0%F7\0"
+     "%F8\0%F9\0%FA\0%FB\0%FC\0%FD\0%FE\0%FF";
+ 
+-constexpr uint8_t C0_CONTROL_PERCENT_ENCODE[32] = {
++inline constexpr uint8_t C0_CONTROL_PERCENT_ENCODE[32] = {
+     // 00     01     02     03     04     05     06     07
+     0x01 | 0x02 | 0x04 | 0x08 | 0x10 | 0x20 | 0x40 | 0x80,
+     // 08     09     0A     0B     0C     0D     0E     0F
+@@ -118,7 +118,7 @@ constexpr uint8_t C0_CONTROL_PERCENT_ENCODE[32] = {
+     // F8     F9     FA     FB     FC     FD     FE     FF
+     0x01 | 0x02 | 0x04 | 0x08 | 0x10 | 0x20 | 0x40 | 0x80};
+ 
+-constexpr uint8_t SPECIAL_QUERY_PERCENT_ENCODE[32] = {
++inline constexpr uint8_t SPECIAL_QUERY_PERCENT_ENCODE[32] = {
+     // 00     01     02     03     04     05     06     07
+     0x01 | 0x02 | 0x04 | 0x08 | 0x10 | 0x20 | 0x40 | 0x80,
+     // 08     09     0A     0B     0C     0D     0E     0F
+@@ -184,7 +184,7 @@ constexpr uint8_t SPECIAL_QUERY_PERCENT_ENCODE[32] = {
+     // F8     F9     FA     FB     FC     FD     FE     FF
+     0x01 | 0x02 | 0x04 | 0x08 | 0x10 | 0x20 | 0x40 | 0x80};
+ 
+-constexpr uint8_t QUERY_PERCENT_ENCODE[32] = {
++inline constexpr uint8_t QUERY_PERCENT_ENCODE[32] = {
+     // 00     01     02     03     04     05     06     07
+     0x01 | 0x02 | 0x04 | 0x08 | 0x10 | 0x20 | 0x40 | 0x80,
+     // 08     09     0A     0B     0C     0D     0E     0F
+@@ -250,7 +250,7 @@ constexpr uint8_t QUERY_PERCENT_ENCODE[32] = {
+     // F8     F9     FA     FB     FC     FD     FE     FF
+     0x01 | 0x02 | 0x04 | 0x08 | 0x10 | 0x20 | 0x40 | 0x80};
+ 
+-constexpr uint8_t FRAGMENT_PERCENT_ENCODE[32] = {
++inline constexpr uint8_t FRAGMENT_PERCENT_ENCODE[32] = {
+     // 00     01     02     03     04     05     06     07
+     0x01 | 0x02 | 0x04 | 0x08 | 0x10 | 0x20 | 0x40 | 0x80,
+     // 08     09     0A     0B     0C     0D     0E     0F
+@@ -316,7 +316,7 @@ constexpr uint8_t FRAGMENT_PERCENT_ENCODE[32] = {
+     // F8     F9     FA     FB     FC     FD     FE     FF
+     0x01 | 0x02 | 0x04 | 0x08 | 0x10 | 0x20 | 0x40 | 0x80};
+ 
+-constexpr uint8_t USERINFO_PERCENT_ENCODE[32] = {
++inline constexpr uint8_t USERINFO_PERCENT_ENCODE[32] = {
+     // 00     01     02     03     04     05     06     07
+     0x01 | 0x02 | 0x04 | 0x08 | 0x10 | 0x20 | 0x40 | 0x80,
+     // 08     09     0A     0B     0C     0D     0E     0F
+@@ -382,7 +382,7 @@ constexpr uint8_t USERINFO_PERCENT_ENCODE[32] = {
+     // F8     F9     FA     FB     FC     FD     FE     FF
+     0x01 | 0x02 | 0x04 | 0x08 | 0x10 | 0x20 | 0x40 | 0x80};
+ 
+-constexpr uint8_t PATH_PERCENT_ENCODE[32] = {
++inline constexpr uint8_t PATH_PERCENT_ENCODE[32] = {
+     // 00     01     02     03     04     05     06     07
+     0x01 | 0x02 | 0x04 | 0x08 | 0x10 | 0x20 | 0x40 | 0x80,
+     // 08     09     0A     0B     0C     0D     0E     0F
+@@ -448,7 +448,7 @@ constexpr uint8_t PATH_PERCENT_ENCODE[32] = {
+     // F8     F9     FA     FB     FC     FD     FE     FF
+     0x01 | 0x02 | 0x04 | 0x08 | 0x10 | 0x20 | 0x40 | 0x80};
+ 
+-constexpr uint8_t WWW_FORM_URLENCODED_PERCENT_ENCODE[32] = {
++inline constexpr uint8_t WWW_FORM_URLENCODED_PERCENT_ENCODE[32] = {
+     // 00     01     02     03     04     05     06     07
+     0x01 | 0x02 | 0x04 | 0x08 | 0x10 | 0x20 | 0x40 | 0x80,
+     // 08     09     0A     0B     0C     0D     0E     0F
+diff --git a/include/ada/checkers.h b/include/ada/checkers.h
+index 87ca75a..db85712 100644
+--- a/include/ada/checkers.h
++++ b/include/ada/checkers.h
+@@ -125,7 +125,7 @@ ada_really_inline uint64_t try_parse_ipv4_fast(std::string_view input) noexcept;
+  * Sentinel value indicating try_parse_ipv4_fast() did not succeed.
+  * Any value > 0xFFFFFFFF indicates the fast path should not be used.
+  */
+-constexpr uint64_t ipv4_fast_fail = uint64_t(1) << 32;
++inline constexpr uint64_t ipv4_fast_fail = uint64_t(1) << 32;
+ 
+ }  // namespace ada::checkers
+ 
+diff --git a/include/ada/expected.h b/include/ada/expected.h
+index f85aa05..d7262c5 100644
+--- a/include/ada/expected.h
++++ b/include/ada/expected.h
+@@ -144,7 +144,7 @@ class monostate {};
+ struct in_place_t {
+   explicit in_place_t() = default;
+ };
+-static constexpr in_place_t in_place{};
++inline constexpr in_place_t in_place{};
+ #endif
+ 
+ template <class E>
+@@ -215,7 +215,7 @@ unexpected<typename std::decay<E>::type> make_unexpected(E&& e) {
+ struct unexpect_t {
+   unexpect_t() = default;
+ };
+-static constexpr unexpect_t unexpect{};
++inline constexpr unexpect_t unexpect{};
+ 
+ namespace detail {
+ template <typename E>
+diff --git a/include/ada_c.h b/include/ada_c.h
+index c3c7c1a..15167de 100644
+--- a/include/ada_c.h
++++ b/include/ada_c.h
+@@ -9,6 +9,10 @@
+ #include <stdint.h>
+ #include <stddef.h>
+ 
++#ifdef __cplusplus
++extern "C" {
++#endif
++
+ // This is a reference to ada::url_components::omitted
+ // It represents "uint32_t(-1)"
+ #define ada_url_omitted 0xffffffff
+@@ -209,4 +213,8 @@ typedef struct {
+ const char* ada_get_version();
+ ada_version_components ada_get_version_components();
+ 
++#ifdef __cplusplus
++}  // extern "C"
++#endif
++
+ #endif  // ADA_C_H

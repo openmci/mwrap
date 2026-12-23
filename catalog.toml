@@ -2601,3 +2601,14 @@ category              = "compression"
 kind                  = "builtin"
 upstream              = "1.3.1"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "ada"
+title                 = "Ada"
+summary               = "A WHATWG-compliant URL parser, with URL search parameters and URLPattern"
+summary_zh            = "符合 WHATWG 标准的 URL 解析器，含查询参数与 URLPattern"
+homepage              = "https://www.ada-url.com"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "4.1.1"
+associate-maintainers = ["Sunrisepeak"]

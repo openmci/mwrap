@@ -1,0 +1,3 @@
+[template]
+description  = "Ada with import mcpplibs.mwrap.ada: parse and normalize a URL"
+post_message = "Run `mcpp run`."

@@ -1,0 +1,42 @@
+# The export audit (tools/surface.py check ada).
+# ada.h and the C interface ada_c.h. ada::result is tl::expected, the copy the headers bundle, so tl is
+# part of the interface. The detail namespaces are not (ada::url_pattern_list_detail says so itself).
+# `extra`: tl::in_place and tl::unexpect, `static` in the header and made inline by patches/0001.
+headers  = ["ada-4.1.1/include/ada.h", "ada-4.1.1/include/ada_c.h", "ada-4.1.1/include/ada/ada_idna.h", "ada-4.1.1/include/ada/ada_version.h", "ada-4.1.1/include/ada/character_sets.h", "ada-4.1.1/include/ada/character_sets-inl.h", "ada-4.1.1/include/ada/checkers.h", "ada-4.1.1/include/ada/checkers-inl.h", "ada-4.1.1/include/ada/common_defs.h", "ada-4.1.1/include/ada/encoding_type.h", "ada-4.1.1/include/ada/errors.h", "ada-4.1.1/include/ada/expected.h", "ada-4.1.1/include/ada/helpers.h", "ada-4.1.1/include/ada/implementation.h", "ada-4.1.1/include/ada/implementation-inl.h", "ada-4.1.1/include/ada/log.h", "ada-4.1.1/include/ada/parser.h", "ada-4.1.1/include/ada/parser-inl.h", "ada-4.1.1/include/ada/scheme.h", "ada-4.1.1/include/ada/scheme-inl.h", "ada-4.1.1/include/ada/serializers.h", "ada-4.1.1/include/ada/state.h", "ada-4.1.1/include/ada/unicode.h", "ada-4.1.1/include/ada/unicode-inl.h", "ada-4.1.1/include/ada/url.h", "ada-4.1.1/include/ada/url-inl.h", "ada-4.1.1/include/ada/url_aggregator.h", "ada-4.1.1/include/ada/url_aggregator-inl.h", "ada-4.1.1/include/ada/url_base.h", "ada-4.1.1/include/ada/url_base-inl.h", "ada-4.1.1/include/ada/url_components.h", "ada-4.1.1/include/ada/url_components-inl.h", "ada-4.1.1/include/ada/url_pattern.h", "ada-4.1.1/include/ada/url_pattern-inl.h", "ada-4.1.1/include/ada/url_pattern_helpers.h", "ada-4.1.1/include/ada/url_pattern_helpers-inl.h", "ada-4.1.1/include/ada/url_pattern_init.h", "ada-4.1.1/include/ada/url_pattern_list.h", "ada-4.1.1/include/ada/url_pattern_list-inl.h", "ada-4.1.1/include/ada/url_pattern_regex.h", "ada-4.1.1/include/ada/url_search_params.h", "ada-4.1.1/include/ada/url_search_params-inl.h"]
+include  = ["ada-4.1.1/include"]
+prefixes = ["ADA_", "ada_url_omitted"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["ada", "tl", ""]
+exclude-namespaces = ["tl::detail", "ada::detail", "ada::checkers::detail", "ada::scheme::details", "ada::url_pattern_list_detail"]
+extra    = ["tl::in_place", "tl::unexpect"]
+
+[skip]
+ADA_ASSERT_EQUAL = "the library's internal assertion, error-propagation and stringizing helpers, not an interface"
+ADA_ASSERT_TRUE = "the library's internal assertion, error-propagation and stringizing helpers, not an interface"
+ADA_ASSUME = "the library's internal assertion, error-propagation and stringizing helpers, not an interface"
+ADA_ATTRIBUTE_NOINLINE = "a compiler spelling (attribute, pragma, debug marker) used in the headers' own code, not an interface"
+ADA_BEGIN_DEBUG_BLOCK = "a compiler spelling (attribute, pragma, debug marker) used in the headers' own code, not an interface"
+ADA_DEBUG_BLOCK = "a compiler spelling (attribute, pragma, debug marker) used in the headers' own code, not an interface"
+ADA_DEVELOPMENT_CHECKS = "what the headers detect or the build configures (SIMD set, development checks, std::format); not an interface"
+ADA_DISABLE_DEPRECATED_WARNING = "a compiler spelling (attribute, pragma, debug marker) used in the headers' own code, not an interface"
+ADA_DISABLE_GCC_WARNING = "a compiler spelling (attribute, pragma, debug marker) used in the headers' own code, not an interface"
+ADA_DISABLE_STRICT_OVERFLOW_WARNING = "a compiler spelling (attribute, pragma, debug marker) used in the headers' own code, not an interface"
+ADA_END_DEBUG_BLOCK = "a compiler spelling (attribute, pragma, debug marker) used in the headers' own code, not an interface"
+ADA_FAIL = "the library's internal assertion, error-propagation and stringizing helpers, not an interface"
+ADA_HAS_FORMAT = "what the headers detect or the build configures (SIMD set, development checks, std::format); not an interface"
+ADA_LOGGING = "what the headers detect or the build configures (SIMD set, development checks, std::format); not an interface"
+ADA_NEON_SAFE_ZERO_CHECK = "what the headers detect or the build configures (SIMD set, development checks, std::format); not an interface"
+ADA_POP_DISABLE_WARNINGS = "a compiler spelling (attribute, pragma, debug marker) used in the headers' own code, not an interface"
+ADA_PRAGMA = "a compiler spelling (attribute, pragma, debug marker) used in the headers' own code, not an interface"
+ADA_PUSH_DISABLE_ALL_WARNINGS = "a compiler spelling (attribute, pragma, debug marker) used in the headers' own code, not an interface"
+ADA_PUSH_DISABLE_WARNINGS = "a compiler spelling (attribute, pragma, debug marker) used in the headers' own code, not an interface"
+ADA_REQUIRE = "the library's internal assertion, error-propagation and stringizing helpers, not an interface"
+ADA_SSE2 = "what the headers detect or the build configures (SIMD set, development checks, std::format); not an interface"
+ADA_STR = "the library's internal assertion, error-propagation and stringizing helpers, not an interface"
+ADA_TRY = "the library's internal assertion, error-propagation and stringizing helpers, not an interface"
+"ada::EMPTY" = "a static member of url_pattern_compile_component_options (exported with the class); the audit reads its out-of-class definition"
+"ada::HOSTNAME" = "a static member of url_pattern_compile_component_options (exported with the class); the audit reads its out-of-class definition"
+"ada::PATHNAME" = "a static member of url_pattern_compile_component_options (exported with the class); the audit reads its out-of-class definition"
+"ada::compile" = "a member template of url_pattern_component (exported with the class); the audit reads its out-of-class definition"
+"tl::<deduction guide for unexpected>" = "a deduction guide, not a name; it comes with tl::unexpected"

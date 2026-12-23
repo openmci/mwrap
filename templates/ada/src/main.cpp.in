@@ -1,0 +1,13 @@
+// {{project.name}}: Ada through import mcpplibs.mwrap.ada.
+#include <iostream>
+#include <string_view>
+import mcpplibs.mwrap.ada;
+
+int main() {
+    auto url = ada::parse<ada::url_aggregator>("HTTPS://Example.COM:443/docs/../search?q=url+parser");
+    if (!url) return 1;
+    std::cout << "href: " << url->get_href() << '\n' << "host: " << url->get_hostname() << '\n';
+    ada::url_search_params params{url->get_search()};
+    std::cout << "q = " << params.get("q").value_or("") << '\n';
+    return url->get_pathname() == "/search" ? 0 : 1;
+}
