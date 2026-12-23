@@ -1,0 +1,16 @@
+# The export audit (tools/surface.py check jq).
+headers  = ["jq-1.8.2/src/jq.h", "jq-1.8.2/src/jv.h"]
+include  = ["jq-1.8.2/src"]
+prefixes = ["jq", "jv", "JQ_", "JV_"]
+
+[skip]
+JQ_FALLTHROUGH = "a compiler annotation for upstream's own switch statements, not interface"
+JV_ARRAY_IDX = "the argument counter of the JV_ARRAY and JV_OBJECT macros"
+JV_OBJECT_IDX = "the argument counter of the JV_ARRAY and JV_OBJECT macros"
+JV_PRINTF_LIKE = "the printf-format attribute on upstream's declarations, not interface"
+JV_VPRINTF_LIKE = "the printf-format attribute on upstream's declarations, not interface"
+jq_get_attrs = "declared in <jq.h> and defined by no source of jq 1.8.2 (jq_get_attr is)"
+jv_array_foreach = "a loop macro: kept in <mwrap/jq/macros.hpp>"
+jv_is_valid = "static in the header: given as a function of mcpplibs::mwrap::jq that calls it"
+jv_object_foreach = "a loop macro: kept in <mwrap/jq/macros.hpp>"
+jv_object_keys_foreach = "a loop macro: kept in <mwrap/jq/macros.hpp>"

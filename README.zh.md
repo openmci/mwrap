@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 203 个库，23 个分类：内置 190 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 204 个库，23 个分类：内置 191 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -454,7 +454,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>解析与数据格式 · 16</summary>
+<summary>解析与数据格式 · 17</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -462,6 +462,7 @@ flowchart LR
 | Expat | `expat` | 高性能流式 XML 1.0 解析 C 库 | [`import mcpplibs.mwrap.expat;`](modules/expat/src/expat.cppm) | [2.7.1](https://github.com/libexpat/libexpat) |
 | gumbo-parser | `gumbo` | 纯 C99 HTML5 解析库（Google gumbo-parser，上游归档于 0.10.1） | [`import mcpplibs.mwrap.gumbo;`](modules/gumbo/src/gumbo.cppm) | [0.10.1](https://github.com/google/gumbo-parser) |
 | inih | `inih` | inih 小型 INI 解析器：对文件、FILE 或字符串里的每个键值调用一次回调 | [`import mcpplibs.mwrap.inih;`](modules/inih/src/inih.cppm) | [63](https://github.com/benhoyt/inih) |
+| jq | `jq` | libjq：在程序里执行 jq 的 JSON 查询与变换 | [`import mcpplibs.mwrap.jq;`](modules/jq/src/jq.cppm) | [1.8.2](https://jqlang.org) |
 | JsonCpp | `jsoncpp` | 经典的 C++ JSON 解析、DOM 值模型与写出库 | [`import mcpplibs.mwrap.jsoncpp;`](modules/jsoncpp/src/jsoncpp.cppm) | [1.9.8](https://github.com/open-source-parsers/jsoncpp) |
 | libelf | `libelf` | ELF 文件：读取、生成与修改目标文件、可执行文件、静态库及其节与符号（elfutils 的 libelf，仅 Linux） | [`import mcpplibs.mwrap.libelf;`](modules/libelf/src/libelf.cppm) | [0.197](https://sourceware.org/elfutils/) |
 | libHaru | `libharu` | 生成 PDF 文件：文字、矢量图形、图像、字体、批注、大纲与加密 | [`import mcpplibs.mwrap.libharu;`](modules/libharu/src/libharu.cppm) | [2.4.6](http://libharu.org/) |

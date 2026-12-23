@@ -2458,3 +2458,14 @@ category              = "system"
 kind                  = "builtin"
 upstream              = "262.2"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "jq"
+title                 = "jq"
+summary               = "libjq, the jq JSON query language in a program"
+summary_zh            = "libjq：在程序里执行 jq 的 JSON 查询与变换"
+homepage              = "https://jqlang.org"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "1.8.2"
+associate-maintainers = ["Sunrisepeak"]

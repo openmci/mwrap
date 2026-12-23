@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-203 libraries in 23 categories: 190 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+204 libraries in 23 categories: 191 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -466,7 +466,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Parsing and data formats · 16</summary>
+<summary>Parsing and data formats · 17</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -474,6 +474,7 @@ flowchart LR
 | Expat | `expat` | Fast stream-oriented XML 1.0 parser written in C | [`import mcpplibs.mwrap.expat;`](modules/expat/src/expat.cppm) | [2.7.1](https://github.com/libexpat/libexpat) |
 | gumbo-parser | `gumbo` | Pure-C99 HTML5 parsing library (Google gumbo-parser, archived at 0.10.1) | [`import mcpplibs.mwrap.gumbo;`](modules/gumbo/src/gumbo.cppm) | [0.10.1](https://github.com/google/gumbo-parser) |
 | inih | `inih` | inih, the small INI file parser: it calls a handler for every name and value of a file, a FILE or a string | [`import mcpplibs.mwrap.inih;`](modules/inih/src/inih.cppm) | [63](https://github.com/benhoyt/inih) |
+| jq | `jq` | libjq, the jq JSON query language in a program | [`import mcpplibs.mwrap.jq;`](modules/jq/src/jq.cppm) | [1.8.2](https://jqlang.org) |
 | JsonCpp | `jsoncpp` | Classic C++ JSON parser, DOM value model and writer | [`import mcpplibs.mwrap.jsoncpp;`](modules/jsoncpp/src/jsoncpp.cppm) | [1.9.8](https://github.com/open-source-parsers/jsoncpp) |
 | libelf | `libelf` | ELF files: read, build and change objects, executables, archives and their sections and symbols (elfutils' libelf, Linux) | [`import mcpplibs.mwrap.libelf;`](modules/libelf/src/libelf.cppm) | [0.197](https://sourceware.org/elfutils/) |
 | libHaru | `libharu` | Writing PDF files: text, vector graphics, images, fonts, annotations, outlines and encryption | [`import mcpplibs.mwrap.libharu;`](modules/libharu/src/libharu.cppm) | [2.4.6](http://libharu.org/) |

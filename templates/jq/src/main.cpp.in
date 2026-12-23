@@ -1,0 +1,26 @@
+// {{project.name}}: libjq through import mcpplibs.mwrap.jq.
+#include <cstdio>
+#include <string>
+import mcpplibs.mwrap.jq;
+
+int main() {
+    const char* input = R"({"books":[{"title":"A","year":1998},{"title":"B","year":2024}]})";
+    const char* program = ".books[] | select(.year > 2000) | .title";
+
+    jq_state* jq = jq_init();
+    if (!jq || !jq_compile(jq, program)) return 1;
+    jq_start(jq, jv_parse(input), 0);
+    int count = 0;
+    for (jv out = jq_next(jq);; out = jq_next(jq)) {
+        if (!mcpplibs::mwrap::jq::jv_is_valid(jv_copy(out))) {
+            jv_free(out);
+            break;
+        }
+        jv text = jv_dump_string(out, 0);
+        std::puts(jv_string_value(text));
+        jv_free(text);
+        ++count;
+    }
+    jq_teardown(&jq);
+    return count == 1 ? 0 : 1;
+}

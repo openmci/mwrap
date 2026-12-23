@@ -1,0 +1,17 @@
+# Where modules/jq comes from. tools/check_repo.py checks the documents below.
+name     = "jq"
+version  = "1.8.2"
+license  = "MIT"
+source   = "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-1.8.2.tar.gz"
+sha256   = "71b8d6e8f5fe81f6c6d0d110e3892251f6ce76ed095abd315e26e6e1193af3af"
+provider = "compat.jq@1.8.2"
+
+[[document]]
+path   = "jq/COPYING"
+source = "https://github.com/jqlang/jq/blob/jq-1.8.2/COPYING"
+sha256 = "ad2b4a266b2268939c1446979759706077421cf906a203aa188c6f396e8cfd74"
+
+[[document]]
+path   = "jq/README.md"
+source = "https://github.com/jqlang/jq/blob/jq-1.8.2/README.md"
+sha256 = "8d8885652b071a412749c366eb960dd54e76ab3232a98826a14e9a44083df716"

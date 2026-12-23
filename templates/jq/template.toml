@@ -1,0 +1,3 @@
+[template]
+description  = "jq with import mcpplibs.mwrap.jq: run a jq program over a JSON text"
+post_message = "Run `mcpp run`."
