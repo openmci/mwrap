@@ -1,0 +1,31 @@
+// {{project.name}}: SIMD batches through import mcpplibs.mwrap.xsimd.
+import std;
+import mcpplibs.mwrap.xsimd;
+
+namespace {
+
+using batch = xsimd::batch<float>;
+
+float root_mean_square(std::span<const float> values) {
+    batch total(0.0f);
+    std::size_t at = 0;
+    for (; at + batch::size <= values.size(); at += batch::size) {
+        const batch x = batch::load_unaligned(values.data() + at);
+        total = xsimd::fma(x, x, total);
+    }
+    float sum = xsimd::reduce_add(total);
+    for (; at < values.size(); ++at) sum += values[at] * values[at];
+    return std::sqrt(sum / static_cast<float>(values.size()));
+}
+
+}  // namespace
+
+int main() {
+    std::vector<float> wave(4096);
+    for (std::size_t i = 0; i < wave.size(); ++i)
+        wave[i] = std::sin(2.0f * std::numbers::pi_v<float> * static_cast<float>(i) / 64.0f);
+    std::println("{}: {} floats at a time", xsimd::default_arch::name(), batch::size);
+    std::println("RMS of a sine wave: {:.5f} (1/sqrt(2) is {:.5f})", root_mean_square(wave),
+                 1.0f / std::numbers::sqrt2_v<float>);
+    return 0;
+}

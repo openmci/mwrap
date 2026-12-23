@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-204 libraries in 23 categories: 191 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+205 libraries in 23 categories: 192 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -403,7 +403,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Mathematics and numerics · 6</summary>
+<summary>Mathematics and numerics · 7</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -413,6 +413,7 @@ flowchart LR
 | MPFR | `mpfr` | Floating-point numbers of any precision with correct rounding, on GMP | [`import mcpplibs.mwrap.mpfr;`](modules/mpfr/src/mpfr.cppm) | [4.2.2](https://www.mpfr.org) |
 | OpenBLAS | `openblas` | Basic linear algebra subprograms: vector, matrix-vector and matrix-matrix products through CBLAS or the Fortran interface | [`import mcpplibs.mwrap.openblas;`](modules/openblas/src/openblas.cppm) | [0.3.33](http://www.openmathlib.org/OpenBLAS/) |
 | pocketfft | `pocketfft` | FFTs, DCTs, DSTs and Hartley transforms of any length in any number of dimensions, header only; the same bits on every platform | [`import mcpplibs.mwrap.pocketfft;`](modules/pocketfft/src/pocketfft.cppm) | [2026.12.01](https://github.com/mreineck/pocketfft) |
+| xsimd | `xsimd` | SIMD batches over SSE, AVX, NEON and more: arithmetic, math functions, runtime dispatch | [`import mcpplibs.mwrap.xsimd;`](modules/xsimd/src/xsimd.cppm) | [14.3.0](https://github.com/xtensor-stack/xsimd) |
 
 </details>
 

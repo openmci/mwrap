@@ -1,0 +1,3 @@
+[template]
+description  = "SIMD with import mcpplibs.mwrap.xsimd: a polynomial and a distance over arrays, a batch at a time"
+post_message = "Run `mcpp run`."

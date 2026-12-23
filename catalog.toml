@@ -2469,3 +2469,14 @@ category              = "system"
 kind                  = "builtin"
 upstream              = "2023.3.3"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "xsimd"
+title                 = "xsimd"
+summary               = "SIMD batches over SSE, AVX, NEON and more: arithmetic, math functions, runtime dispatch"
+summary_zh            = "跨 SSE、AVX、NEON 等指令集的 SIMD 批量类型：算术、数学函数、运行时分派"
+homepage              = "https://github.com/xtensor-stack/xsimd"
+category              = "math"
+kind                  = "builtin"
+upstream              = "14.3.0"
+associate-maintainers = ["Sunrisepeak"]

@@ -85,6 +85,7 @@ adopted = [
     "xorgproto",
     "xrandr",
     "xrender",
+    "xsimd",
     "xtrans",
     "xxhash",
     "xz",
