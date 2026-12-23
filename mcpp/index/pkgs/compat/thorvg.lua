@@ -176,7 +176,7 @@ package = {
                 "*/src/loaders/raw",
                 "*/src/loaders/lottie",
             },
-            cxxflags = { "-DNOMINMAX", "-DWIN32_LEAN_AND_MEAN" },
+            cxxflags = { "-DNOMINMAX", "-DWIN32_LEAN_AND_MEAN", "-Drapidjson=tvg_rapidjson" },
         },
 
         targets = { thorvg = { kind = "lib" } },
