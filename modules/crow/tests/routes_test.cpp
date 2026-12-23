@@ -73,7 +73,8 @@ UTest namespace_names{"constants and helpers of the headers' namespaces", tag{"c
     expect(eq(name, "_.txt"));
     expect(eq(crow::utility::trim("  crow "), "crow"));
     expect(eq(crow::utility::split("a,b,c", ",").size(), 3uz));
-    expect(eq(crow::utility::join_path("static", "a.css"), "static/a.css"));
+    // join_path is std::filesystem's: the separator is the platform's.
+    expect(eq(crow::utility::join_path("static", "a.css"), (std::filesystem::path("static") / "a.css").string()));
     const std::string_view text = "key=value", marks = "=&";
     expect(eq(crow::utility::find_first_of(text.begin(), text.end(), marks.begin(), marks.end()) - text.begin(), 3));
 }};
