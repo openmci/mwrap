@@ -1,0 +1,74 @@
+mwrap: entities with internal linkage that templates and inline functions, instantiated in the importer of the module,
+name. Each gets external linkage:
+
+- details/helpers.hpp: the default binding tag of detail::Version was in an anonymous namespace, which GCC rejects
+  ("exposes TU-local entity"). It is one type under C++17, as cereal's own polymorphic_binding_tag already is there.
+  CEREAL_CLASS_VERSION defines an inline static member, and the version a program registers is read through
+  detail::Versions at run time, so what is written does not change.
+- types/common.hpp: enum_underlying_type, the same way, is in a named inline namespace.
+- archives/xml.hpp: CEREAL_XML_STRING, the name of the root element, was a static pointer: with GCC the importer read an
+  empty one, and wrote XML that does not parse. It is inline.
+- external/base64.hpp: the alphabet and is_base64 are inline (static, they are not the importer's to use).
+
+--- a/include/cereal/details/helpers.hpp
++++ b/include/cereal/details/helpers.hpp
+@@ -392,7 +392,11 @@
+     //! Tag for Version, which due to its anonymous namespace, becomes a different
+     //! type in each translation unit
+     /*! This allows CEREAL_CLASS_VERSION to be safely called in a header file */
++#ifdef CEREAL_HAS_CPP17
++    struct version_binding_tag {};
++#else
+     namespace{ struct version_binding_tag {}; }
++#endif
+ 
+     // ######################################################################
+     //! Version information class
+--- a/include/cereal/types/common.hpp
++++ b/include/cereal/types/common.hpp
+@@ -53,7 +53,7 @@
+         ar( i );
+     }
+ 
+-    namespace
++    inline namespace enum_underlying
+     {
+       //! Gets the underlying type of an enum
+       /*! @internal */
+@@ -65,7 +65,7 @@
+           @internal */
+       template <class T>
+       struct enum_underlying_type<T, true> { using type = typename std::underlying_type<T>::type; };
+-    } // anon namespace
++    } // namespace enum_underlying
+ 
+     //! Checks if a type is an enum
+     /*! This is needed over simply calling std::is_enum because the type
+--- a/include/cereal/archives/xml.hpp
++++ b/include/cereal/archives/xml.hpp
+@@ -55,7 +55,7 @@
+     #endif // CEREAL_XML_STRING_VALUE
+ 
+     //! The name given to the root node in a cereal xml archive
+-    static const char * CEREAL_XML_STRING = CEREAL_XML_STRING_VALUE;
++    inline const char * CEREAL_XML_STRING = CEREAL_XML_STRING_VALUE;
+ 
+     //! Returns true if the character is whitespace
+     inline bool isWhitespace( char c )
+--- a/include/cereal/external/base64.hpp
++++ b/include/cereal/external/base64.hpp
+@@ -36,12 +36,12 @@
+ {
+   namespace base64
+   {
+-    static const std::string chars =
++    inline const std::string chars =
+       "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+       "abcdefghijklmnopqrstuvwxyz"
+       "0123456789+/";
+ 
+-    static inline bool is_base64(unsigned char c) {
++    inline bool is_base64(unsigned char c) {
+       return (isalnum(c) || (c == '+') || (c == '/'));
+     }
+ 

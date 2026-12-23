@@ -1,0 +1,17 @@
+# Where modules/cereal comes from. tools/check_repo.py checks the documents below.
+name     = "cereal"
+version  = "2026.03.11"
+license  = "BSD-3-Clause AND MIT AND Zlib"
+source   = "https://github.com/USCiLab/cereal/archive/22a1b369f39be918ca79206a83c4facd759f9105.tar.gz"
+sha256   = "ca3d544456f93ea3176eab85e2e7892063af45b20467bb4ad9c1c51068e521c6"
+provider = "compat.cereal@2026.03.11"
+
+[[document]]
+path   = "cereal/LICENSE"
+source = "https://github.com/USCiLab/cereal/blob/22a1b369f39be918ca79206a83c4facd759f9105/LICENSE"
+sha256 = "58604a126af6a671ea390ee3d5b3e42228aa59b2858fb7af1d5b20b31739ccbb"
+
+[[document]]
+path   = "cereal/README.md"
+source = "https://github.com/USCiLab/cereal/blob/22a1b369f39be918ca79206a83c4facd759f9105/README.md"
+sha256 = "653a06613a5e1efd36ee1d3c6ab692189a7d22639f9a39e813fcafb7e1bdd440"

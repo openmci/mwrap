@@ -1,0 +1,27 @@
+// {{project.name}}: a structure written as JSON and read back with cereal through import mcpplibs.mwrap.cereal.
+import std;
+import mcpplibs.mwrap.cereal;
+
+struct Track {
+    std::string title;
+    int seconds{};
+    template <class Archive>
+    void serialize(Archive& ar) {
+        ar(cereal::make_nvp("title", title), cereal::make_nvp("seconds", seconds));
+    }
+};
+
+int main() {
+    std::stringstream stream;
+    {
+        cereal::JSONOutputArchive out(stream);  // the document is closed when the archive is destroyed
+        out(cereal::make_nvp("playlist", std::vector<Track>{{"first", 201}, {"second", 187}}));
+    }
+    std::println("{}", stream.str());
+
+    std::vector<Track> tracks;
+    cereal::JSONInputArchive in(stream);
+    in(cereal::make_nvp("playlist", tracks));
+    for (const Track& t : tracks) std::println("{} ({} s)", t.title, t.seconds);
+    return 0;
+}

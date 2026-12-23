@@ -2524,3 +2524,14 @@ category              = "ui"
 kind                  = "builtin"
 upstream              = "2.3"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "cereal"
+title                 = "cereal"
+summary               = "serialization: binary, portable binary, JSON and XML archives for your types and the standard library's"
+summary_zh            = "序列化库：二进制、可移植二进制、JSON、XML 归档，支持标准库类型与多态指针"
+homepage              = "https://uscilab.github.io/cereal/"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "2026.03.11"
+associate-maintainers = ["Sunrisepeak"]
