@@ -1,6 +1,8 @@
 mwrap: the throwing helpers of phmap_base.h and the sampling stubs of phmap.h are `static inline` (internal
 linkage), and the containers' templates call them. Those templates are instantiated in the importer of the module,
-and cl.exe cannot compile such a call there (C2129), so each is `inline` with external linkage. No behaviour changes.
+and cl.exe cannot compile such a call there (C2129), so each is `inline` with external linkage.
+The version constants of phmap_dump.h are `static` too, and cl.exe leaves a program that dumps a table with
+them unresolved (LNK2001). No behaviour changes.
 
 --- a/parallel_hashmap/phmap.h
 +++ b/parallel_hashmap/phmap.h
@@ -141,3 +143,16 @@ and cl.exe cannot compile such a call there (C2129), so each is `inline` with ex
    PHMAP_THROW_IMPL(std::bad_alloc);
  }
  
+--- a/parallel_hashmap/phmap_dump.h
++++ b/parallel_hashmap/phmap_dump.h
+@@ -44,8 +44,8 @@
+ 
+ #if !defined(PHMAP_NON_DETERMINISTIC) && !defined(PHMAP_DISABLE_DUMP)
+ 
+-static constexpr size_t s_version_base = std::numeric_limits<size_t>::max() - 10;
+-static constexpr size_t s_version = s_version_base;
++inline constexpr size_t s_version_base = std::numeric_limits<size_t>::max() - 10;
++inline constexpr size_t s_version = s_version_base;
+ // ------------------------------------------------------------------------
+ // dump/load for raw_hash_set
+ // ------------------------------------------------------------------------
