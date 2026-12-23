@@ -1,0 +1,3 @@
+[template]
+description  = "Leptonica with import mcpplibs.mwrap.leptonica: find the connected components of an image"
+post_message = "Run `mcpp run -- <image>`; without an image it draws one."

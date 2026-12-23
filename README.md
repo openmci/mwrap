@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-208 libraries in 23 categories: 195 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+209 libraries in 23 categories: 196 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -348,12 +348,13 @@ flowchart LR
 </details>
 
 <details>
-<summary>Images · 17</summary>
+<summary>Images · 18</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
 | Basis Universal | `basis_universal` | Supercompressed GPU textures (KTX2, .basis) | [`import mcpplibs.mwrap.basis_universal;`](modules/basis_universal/src/basis_universal.cppm) | [2.50](https://github.com/BinomialLLC/basis_universal) |
 | GIFLIB | `giflib` | GIF images: decoding and encoding, animations, graphics control blocks | [`import mcpplibs.mwrap.giflib;`](modules/giflib/src/giflib.cppm) | [5.2.2](https://giflib.sourceforge.net/) |
+| Leptonica | `leptonica` | Image processing and image analysis: morphology, scaling, rotation, connected components, I/O | [`import mcpplibs.mwrap.leptonica;`](modules/leptonica/src/leptonica.cppm) | [1.87.0](http://leptonica.org) |
 | libavif | `libavif` | reading and writing of AVIF images; decoding with dav1d | [`import mcpplibs.mwrap.libavif;`](modules/libavif/src/libavif.cppm) | [1.4.2](https://github.com/AOMediaCodec/libavif) |
 | libexif | `libexif` | Read, edit and save the EXIF data of JPEG images, camera maker notes included | [`import mcpplibs.mwrap.libexif;`](modules/libexif/src/libexif.cppm) | [0.6.26](https://libexif.github.io) |
 | libjpeg-turbo | [`libjpeg_turbo`](modules/libjpeg_turbo/README.md) | SIMD-accelerated JPEG coding | [`import mcpplibs.mwrap.libjpeg_turbo;`](https://github.com/mcpplibs/libjpeg-turbo-m) | [3.2.1](https://github.com/libjpeg-turbo/libjpeg-turbo) |

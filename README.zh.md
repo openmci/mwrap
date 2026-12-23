@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 208 个库，23 个分类：内置 195 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 209 个库，23 个分类：内置 196 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -336,12 +336,13 @@ flowchart LR
 </details>
 
 <details>
-<summary>图像 · 17</summary>
+<summary>图像 · 18</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
 | Basis Universal | `basis_universal` | 超压缩 GPU 纹理（KTX2、.basis） | [`import mcpplibs.mwrap.basis_universal;`](modules/basis_universal/src/basis_universal.cppm) | [2.50](https://github.com/BinomialLLC/basis_universal) |
 | GIFLIB | `giflib` | GIF 图像：解码与编码、动画与图形控制块 | [`import mcpplibs.mwrap.giflib;`](modules/giflib/src/giflib.cppm) | [5.2.2](https://giflib.sourceforge.net/) |
+| Leptonica | `leptonica` | 图像处理与图像分析：形态学、缩放、旋转、连通域与图像读写 | [`import mcpplibs.mwrap.leptonica;`](modules/leptonica/src/leptonica.cppm) | [1.87.0](http://leptonica.org) |
 | libavif | `libavif` | AVIF 图像读写库(经 dav1d 解码) | [`import mcpplibs.mwrap.libavif;`](modules/libavif/src/libavif.cppm) | [1.4.2](https://github.com/AOMediaCodec/libavif) |
 | libexif | `libexif` | 读取、编辑和保存 JPEG 图片的 EXIF 数据，含相机厂商注释 | [`import mcpplibs.mwrap.libexif;`](modules/libexif/src/libexif.cppm) | [0.6.26](https://libexif.github.io) |
 | libjpeg-turbo | [`libjpeg_turbo`](modules/libjpeg_turbo/README.md) | SIMD 加速的 JPEG 编解码 | [`import mcpplibs.mwrap.libjpeg_turbo;`](https://github.com/mcpplibs/libjpeg-turbo-m) | [3.2.1](https://github.com/libjpeg-turbo/libjpeg-turbo) |

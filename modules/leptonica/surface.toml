@@ -1,0 +1,40 @@
+# The export audit (tools/surface.py check leptonica).
+# endianness.h is written by upstream's configure: audit/ holds a stand-in.
+headers  = ["leptonica-1.87.0/src/environ.h", "leptonica-1.87.0/src/array.h", "leptonica-1.87.0/src/bbuffer.h", "leptonica-1.87.0/src/hashmap.h", "leptonica-1.87.0/src/heap.h", "leptonica-1.87.0/src/list.h", "leptonica-1.87.0/src/ptra.h", "leptonica-1.87.0/src/queue.h", "leptonica-1.87.0/src/rbtree.h", "leptonica-1.87.0/src/stack.h", "leptonica-1.87.0/src/arrayaccess.h", "leptonica-1.87.0/src/bmf.h", "leptonica-1.87.0/src/ccbord.h", "leptonica-1.87.0/src/colorfill.h", "leptonica-1.87.0/src/dewarp.h", "leptonica-1.87.0/src/gplot.h", "leptonica-1.87.0/src/imageio.h", "leptonica-1.87.0/src/jbclass.h", "leptonica-1.87.0/src/morph.h", "leptonica-1.87.0/src/pix.h", "leptonica-1.87.0/src/recog.h", "leptonica-1.87.0/src/regutils.h", "leptonica-1.87.0/src/stringcode.h", "leptonica-1.87.0/src/sudoku.h", "leptonica-1.87.0/src/watershed.h", "leptonica-1.87.0/src/alltypes.h", "leptonica-1.87.0/src/allheaders.h"]
+include  = ["leptonica-1.87.0/src", "../../../modules/leptonica/audit"]
+prefixes = [""]
+
+[skip]
+ADDED_BORDER = "static const (internal linkage, not exportable); adapted as mcpplibs::mwrap::leptonica::ADDED_BORDER"
+ERROR_FLOAT = "Leptonica's own error reporting, from inside one of its functions"
+ERROR_FLOAT_1 = "Leptonica's own error reporting, from inside one of its functions"
+ERROR_INT = "Leptonica's own error reporting, from inside one of its functions"
+ERROR_INT_1 = "Leptonica's own error reporting, from inside one of its functions"
+ERROR_PTR = "Leptonica's own error reporting, from inside one of its functions"
+ERROR_PTR_1 = "Leptonica's own error reporting, from inside one of its functions"
+HAVE_FMEMOPEN = "environ.h's defaults for a build without a configuration, not what compat.leptonica is built with"
+HAVE_LIBGIF = "environ.h's defaults for a build without a configuration, not what compat.leptonica is built with"
+HAVE_LIBJP2K = "environ.h's defaults for a build without a configuration, not what compat.leptonica is built with"
+HAVE_LIBJPEG = "environ.h's defaults for a build without a configuration, not what compat.leptonica is built with"
+HAVE_LIBPNG = "environ.h's defaults for a build without a configuration, not what compat.leptonica is built with"
+HAVE_LIBTIFF = "environ.h's defaults for a build without a configuration, not what compat.leptonica is built with"
+HAVE_LIBUNGIF = "environ.h's defaults for a build without a configuration, not what compat.leptonica is built with"
+HAVE_LIBWEBP = "environ.h's defaults for a build without a configuration, not what compat.leptonica is built with"
+HAVE_LIBWEBP_ANIM = "environ.h's defaults for a build without a configuration, not what compat.leptonica is built with"
+HAVE_LIBZ = "environ.h's defaults for a build without a configuration, not what compat.leptonica is built with"
+IF_SEV = "Leptonica's own error reporting, from inside one of its functions"
+LIBJP2K_HEADER = "environ.h's defaults for a build without a configuration, not what compat.leptonica is built with"
+L_ALPHA_SHIFT = "static const (internal linkage, not exportable); adapted as mcpplibs::mwrap::leptonica::L_ALPHA_SHIFT"
+L_BEGIN_LIST_FORWARD = "opens or closes a block: kept in <mwrap/leptonica/macros.hpp>"
+L_BEGIN_LIST_REVERSE = "opens or closes a block: kept in <mwrap/leptonica/macros.hpp>"
+L_BLUE_SHIFT = "static const (internal linkage, not exportable); adapted as mcpplibs::mwrap::leptonica::L_BLUE_SHIFT"
+L_BLUE_WEIGHT = "static const (internal linkage, not exportable); adapted as mcpplibs::mwrap::leptonica::L_BLUE_WEIGHT"
+L_END_LIST = "opens or closes a block: kept in <mwrap/leptonica/macros.hpp>"
+L_ERROR = "Leptonica's own error reporting, from inside one of its functions"
+L_GREEN_SHIFT = "static const (internal linkage, not exportable); adapted as mcpplibs::mwrap::leptonica::L_GREEN_SHIFT"
+L_GREEN_WEIGHT = "static const (internal linkage, not exportable); adapted as mcpplibs::mwrap::leptonica::L_GREEN_WEIGHT"
+L_INFO = "Leptonica's own error reporting, from inside one of its functions"
+L_RED_SHIFT = "static const (internal linkage, not exportable); adapted as mcpplibs::mwrap::leptonica::L_RED_SHIFT"
+L_RED_WEIGHT = "static const (internal linkage, not exportable); adapted as mcpplibs::mwrap::leptonica::L_RED_WEIGHT"
+L_WARNING = "Leptonica's own error reporting, from inside one of its functions"
+PROCNAME = "Leptonica's own error reporting, from inside one of its functions"

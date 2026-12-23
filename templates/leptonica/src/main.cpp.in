@@ -1,0 +1,30 @@
+// {{project.name}}: Leptonica through import mcpplibs.mwrap.leptonica.
+#include <cstdio>
+import mcpplibs.mwrap.leptonica;
+
+int main(int argc, char** argv) {
+    char* version = getLeptonicaVersion();
+    std::printf("%s\n", version);
+    lept_free(version);
+
+    PIX* page = nullptr;
+    if (argc > 1) {
+        page = pixRead(argv[1]);
+    } else {
+        page = pixCreate(64, 48, 1);
+        BOX* box = boxCreate(4, 4, 20, 10);
+        pixSetInRect(page, box);
+        boxDestroy(&box);
+    }
+    if (page == nullptr) return 1;
+
+    PIX* binary = pixConvertTo1(page, 128);
+    BOXA* parts = pixConnComp(binary, nullptr, 8);
+    std::printf("%d x %d, %d connected components\n", pixGetWidth(page), pixGetHeight(page),
+                boxaGetCount(parts));
+
+    boxaDestroy(&parts);
+    pixDestroy(&binary);
+    pixDestroy(&page);
+    return 0;
+}

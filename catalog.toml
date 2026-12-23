@@ -2513,3 +2513,14 @@ category              = "net"
 kind                  = "builtin"
 upstream              = "0.12.2"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "leptonica"
+title                 = "Leptonica"
+summary               = "Image processing and image analysis: morphology, scaling, rotation, connected components, I/O"
+summary_zh            = "图像处理与图像分析：形态学、缩放、旋转、连通域与图像读写"
+homepage              = "http://leptonica.org"
+category              = "image"
+kind                  = "builtin"
+upstream              = "1.87.0"
+associate-maintainers = ["Sunrisepeak"]
