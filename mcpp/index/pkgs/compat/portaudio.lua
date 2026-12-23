@@ -98,7 +98,8 @@ package = {
                 "-DPA_USE_WMME=1", "-DPA_USE_DS=1", "-DPA_USE_WASAPI=1", "-DPA_USE_WDMKS=1",
                 "-DPAWIN_USE_WDMKS_DEVICE_INFO", "-DUNICODE", "-D_UNICODE", "-D_CRT_SECURE_NO_WARNINGS",
             },
-            ldflags = { "-lwinmm", "-ldsound", "-lole32", "-luuid", "-lsetupapi" },
+            -- Not `ldflags = -l...`: cl.exe's link.exe ignores those.
+            runtime = { libraries = { "winmm", "dsound", "ole32", "uuid", "setupapi", "user32", "advapi32" } },
         },
     },
 }
