@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 203 个库，23 个分类：内置 190 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 204 个库，23 个分类：内置 191 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -523,7 +523,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>文本、字体与编码 · 15</summary>
+<summary>文本、字体与编码 · 16</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -535,6 +535,7 @@ flowchart LR
 | libpsl | `libpsl` | 公共后缀表库，内置后缀列表：判断公共后缀、可注册域名和 Cookie 域名 | [`import mcpplibs.mwrap.libpsl;`](modules/libpsl/src/libpsl.cppm) | [0.23.3](https://github.com/rockdaboot/libpsl) |
 | libstemmer (Snowball) | `libstemmer` | Snowball 词干提取：把几十种语言的词归约为词干，用于全文检索 | [`import mcpplibs.mwrap.libstemmer;`](modules/libstemmer/src/libstemmer.cppm) | [3.2.1](https://snowballstem.org) |
 | libunibreak | `libunibreak` | 按 UAX #14 / #29 判断换行、分词和字素簇边界，支持 UTF-8/16/32 | [`import mcpplibs.mwrap.libunibreak;`](modules/libunibreak/src/libunibreak.cppm) | [8.0.1](https://github.com/adah1972/libunibreak) |
+| msdfgen | `msdfgen` | 形状与字形的多通道有向距离场（MSDF）生成，保留尖角 | [`import mcpplibs.mwrap.msdfgen;`](modules/msdfgen/src/msdfgen.cppm) | [1.13](https://github.com/Chlumsky/msdfgen) |
 | Oniguruma | `oniguruma` | 支持 UTF-8/UTF-16/UTF-32 与多种传统编码的纯 C 正则表达式库 | [`import mcpplibs.mwrap.oniguruma;`](modules/oniguruma/src/oniguruma.cppm) | [6.9.10](https://github.com/kkos/oniguruma) |
 | PCRE2 | `pcre2` | 8 位 Perl 兼容正则表达式库（支持 Unicode 属性，不含 JIT） | [`import mcpplibs.mwrap.pcre2;`](modules/pcre2/src/pcre2.cppm) | [10.44](https://github.com/PCRE2Project/pcre2) |
 | RE2 | `re2` | 高速、线程安全、保证线性时间的 C++ 正则表达式库（2022-04-01，无 Abseil 依赖） | [`import mcpplibs.mwrap.re2;`](modules/re2/src/re2.cppm) | [2022-04-01](https://github.com/google/re2) |

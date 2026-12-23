@@ -1,0 +1,3 @@
+[template]
+description  = "A multi-channel signed distance field with import mcpplibs.mwrap.msdfgen, rendered as text"
+post_message = "Run `mcpp run`, or `mcpp run -- \"{ 1,1; 9,1; 5,9; # }\"` for another shape."

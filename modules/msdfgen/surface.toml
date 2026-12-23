@@ -1,0 +1,15 @@
+# The export audit (tools/surface.py check msdfgen).
+# <msdfgen.h>, <msdfgen-ext.h> and the headers of core/ they do not reach. audit/ holds the config header
+# compat.msdfgen writes and a stub of <ft2build.h>. PNG, SVG and Skia are off in compat.msdfgen, so their
+# functions are not declared.
+headers  = ["msdfgen-1.13/msdfgen.h", "msdfgen-1.13/msdfgen-ext.h", "msdfgen-1.13/core/contour-combiners.h", "msdfgen-1.13/core/edge-selectors.h", "msdfgen-1.13/core/ShapeDistanceFinder.h", "msdfgen-1.13/core/MSDFErrorCorrection.h", "msdfgen-1.13/core/convergent-curve-ordering.h", "msdfgen-1.13/core/edge-segments.h", "msdfgen-1.13/core/EdgeHolder.h", "msdfgen-1.13/core/Contour.h", "msdfgen-1.13/core/EdgeColor.h", "msdfgen-1.13/core/SignedDistance.hpp", "msdfgen-1.13/core/YAxisOrientation.h", "msdfgen-1.13/core/equation-solver.h", "../../../modules/msdfgen/audit/msdfgen/msdfgen-config.h"]
+include  = ["msdfgen-1.13", "../../../modules/msdfgen/audit"]
+prefixes = ["MSDFGEN_"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["msdfgen"]
+exclude-namespaces = []
+preinclude = ["ft2build.h"]
+
+[skip]
+MSDFGEN_VERSION = "the bare tokens 1.13.0, not an expression; MSDFGEN_VERSION_MAJOR, _MINOR and _REVISION are the constants"
