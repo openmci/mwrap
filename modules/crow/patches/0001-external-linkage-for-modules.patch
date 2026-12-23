@@ -1,0 +1,282 @@
+Crow 1.3.5: external linkage for what its headers declare at namespace scope. Included in a module's global
+fragment, `static` functions and variables, non-`inline` `const` variables and the members of an unnamed namespace have
+internal linkage: a `using` cannot export them, and the inline functions and templates that name them expose TU-local
+entities, which GCC 16 rejects in an importer. They become `inline` (and the unnamed namespace of session.h an inline
+namespace), with the same names, types and values.
+
+--- a/include/crow/utility.h
++++ b/include/crow/utility.h
+@@ -177,7 +177,7 @@
+               parameter_tag<typename std::decay<Arg>::type>::value ? sub_value * 6 + parameter_tag<typename std::decay<Arg>::type>::value : sub_value;
+         };
+ 
+-        static inline bool is_parameter_tag_compatible(uint64_t a, uint64_t b)
++        inline bool is_parameter_tag_compatible(uint64_t a, uint64_t b)
+         {
+             if (a == 0)
+                 return b == 0;
+@@ -192,14 +192,14 @@
+             return is_parameter_tag_compatible(a / 6, b / 6);
+         }
+ 
+-        static inline unsigned find_closing_tag_runtime(const char* s, unsigned p)
++        inline unsigned find_closing_tag_runtime(const char* s, unsigned p)
+         {
+             return s[p] == 0   ? throw std::runtime_error("unmatched tag <") :
+                    s[p] == '>' ? p :
+                                  find_closing_tag_runtime(s, p + 1);
+         }
+ 
+-        static inline uint64_t get_parameter_tag_runtime(const char* s, unsigned p = 0)
++        inline uint64_t get_parameter_tag_runtime(const char* s, unsigned p = 0)
+         {
+             return s[p] == 0   ? 0 :
+                    s[p] == '<' ? (
+@@ -557,7 +557,7 @@
+         };
+         /// @endcond
+ 
+-        inline static std::string base64encode(const unsigned char* data, size_t size, const char* key = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/")
++        inline std::string base64encode(const unsigned char* data, size_t size, const char* key = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/")
+         {
+             std::string ret;
+             ret.resize((size + 2) / 3 * 4);
+@@ -593,22 +593,22 @@
+             return ret;
+         }
+ 
+-        inline static std::string base64encode(std::string data, size_t size, const char* key = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/")
++        inline std::string base64encode(std::string data, size_t size, const char* key = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/")
+         {
+             return base64encode((const unsigned char*)data.c_str(), size, key);
+         }
+ 
+-        inline static std::string base64encode_urlsafe(const unsigned char* data, size_t size)
++        inline std::string base64encode_urlsafe(const unsigned char* data, size_t size)
+         {
+             return base64encode(data, size, "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_");
+         }
+ 
+-        inline static std::string base64encode_urlsafe(std::string data, size_t size)
++        inline std::string base64encode_urlsafe(std::string data, size_t size)
+         {
+             return base64encode((const unsigned char*)data.c_str(), size, "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_");
+         }
+ 
+-        inline static std::string base64decode(const char* data, size_t size)
++        inline std::string base64decode(const char* data, size_t size)
+         {
+             // We accept both regular and url encoding here, as there does not seem to be any downside to that.
+             // If we want to distinguish that we should use +/ for non-url and -_ for url.
+@@ -683,17 +683,17 @@
+             return ret;
+         }
+ 
+-        inline static std::string base64decode(const std::string& data, size_t size)
++        inline std::string base64decode(const std::string& data, size_t size)
+         {
+             return base64decode(data.data(), size);
+         }
+ 
+-        inline static std::string base64decode(const std::string& data)
++        inline std::string base64decode(const std::string& data)
+         {
+             return base64decode(data.data(), data.length());
+         }
+ 
+-        inline static std::string normalize_path(const std::string& directoryPath)
++        inline std::string normalize_path(const std::string& directoryPath)
+         {
+             std::string normalizedPath = directoryPath;
+             std::replace(normalizedPath.begin(), normalizedPath.end(), '\\', '/');
+@@ -702,7 +702,7 @@
+             return normalizedPath;
+         }
+ 
+-        inline static void sanitize_filename(std::string& data, char replacement = '_')
++        inline void sanitize_filename(std::string& data, char replacement = '_')
+         {
+             if (data.length() > 255)
+                 data.resize(255);
+@@ -786,7 +786,7 @@
+             }
+         }
+ 
+-        inline static std::string random_alphanum(std::size_t size)
++        inline std::string random_alphanum(std::size_t size)
+         {
+             static const char alphabet[] = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+             std::random_device dev;
+@@ -798,7 +798,7 @@
+             return out;
+         }
+ 
+-        inline static std::string join_path(std::string path, const std::string& fname)
++        inline std::string join_path(std::string path, const std::string& fname)
+         {
+             return (std::filesystem::path(path) / fname).string();
+         }
+@@ -808,7 +808,7 @@
+          * Always returns false if strings differ in size.
+          * Defaults to case-insensitive comparison.
+          */
+-        inline static bool string_equals(const std::string_view l, const std::string_view r, bool case_sensitive = false)
++        inline bool string_equals(const std::string_view l, const std::string_view r, bool case_sensitive = false)
+         {
+             if (l.length() != r.length())
+                 return false;
+@@ -831,7 +831,7 @@
+         }
+ 
+         template<typename T, typename U>
+-        inline static T lexical_cast(const U& v)
++        inline T lexical_cast(const U& v)
+         {
+             std::stringstream stream;
+             T res;
+@@ -843,7 +843,7 @@
+         }
+ 
+         template<typename T>
+-        inline static T lexical_cast(const char* v, size_t count)
++        inline T lexical_cast(const char* v, size_t count)
+         {
+             std::stringstream stream;
+             T res;
+@@ -856,7 +856,7 @@
+ 
+         /// Return string view of the given string view with its
+         /// leading and trailing whitespaces removed.
+-        inline static std::string_view trim(const std::string_view sv) {
++        inline std::string_view trim(const std::string_view sv) {
+             const size_t first = sv.find_first_not_of(" \t\n\r\f\v"); // same as isspace
+             if (std::string_view::npos == first) {
+                 return sv.substr(0, 0);
+@@ -869,7 +869,7 @@
+         /**
+          * @brief splits a string based on a separator
+          */
+-        inline static std::vector<std::string> split(const std::string& v, const std::string& separator)
++        inline std::vector<std::string> split(const std::string& v, const std::string& separator)
+         {
+             std::vector<std::string> result;
+             size_t startPos = 0;
+@@ -893,7 +893,7 @@
+          * @return first occurrence that matches between two ranges of iterators 
+         */
+         template<typename Iter1, typename Iter2>
+-        inline static Iter1 find_first_of(Iter1 first1, Iter1 last1, Iter2 first2, Iter2 last2)
++        inline Iter1 find_first_of(Iter1 first1, Iter1 last1, Iter2 first2, Iter2 last2)
+         {
+             for (; first1 != last1; ++first1)
+             {
+--- a/include/crow/common.h
++++ b/include/crow/common.h
+@@ -8,10 +8,10 @@
+ 
+ namespace crow
+ {
+-    const char cr = '\r';
+-    const char lf = '\n';
+-    const std::string crlf("\r\n");
+-    const std::string crlfcrlf("\r\n\r\n");
++    inline constexpr char cr = '\r';
++    inline constexpr char lf = '\n';
++    inline const std::string crlf("\r\n");
++    inline const std::string crlfcrlf("\r\n\r\n");
+ 
+     enum class HTTPMethod : char
+     {
+@@ -108,7 +108,7 @@
+         // should not add an item below this line: used for array count
+     };
+ 
+-    constexpr const char* method_strings[] =
++    inline constexpr const char* method_strings[] =
+       {
+         "DELETE",
+         "GET",
+--- a/include/crow/routing.h
++++ b/include/crow/routing.h
+@@ -24,7 +24,7 @@
+ namespace crow // NOTE: Already documented in "crow/app.h"
+ {
+ 
+-    constexpr size_t INVALID_BP_ID{SIZE_MAX};
++    inline constexpr size_t INVALID_BP_ID{SIZE_MAX};
+ 
+     namespace detail
+     {
+@@ -756,7 +756,7 @@
+ 
+     using StaticRule = TaggedRule<>;
+ 
+-    constexpr size_t RULE_SPECIAL_REDIRECT_SLASH = 1;
++    inline constexpr size_t RULE_SPECIAL_REDIRECT_SLASH = 1;
+ 
+     /// A search tree.
+     class Trie
+--- a/include/crow/version.h
++++ b/include/crow/version.h
+@@ -2,5 +2,5 @@
+ 
+ namespace crow
+ {
+-    constexpr const char VERSION[] = "master";
++    inline constexpr const char VERSION[] = "master";
+ }
+--- a/include/crow/multipart.h
++++ b/include/crow/multipart.h
+@@ -16,7 +16,7 @@
+     namespace multipart
+     {
+ 
+-        const std::string dd = "--";
++        inline const std::string dd = "--";
+ 
+         /// The first part in a section, contains metadata about the part
+         struct header
+--- a/include/crow/mime_types.h
++++ b/include/crow/mime_types.h
+@@ -4,7 +4,7 @@
+ 
+ namespace crow
+ {
+-    const std::unordered_map<std::string, std::string> mime_types{
++    inline const std::unordered_map<std::string, std::string> mime_types{
+       {"gz", "application/gzip"},
+       {"shtml", "text/html"},
+       {"htm", "text/html"},
+--- a/include/crow/json.h
++++ b/include/crow/json.h
+@@ -39,7 +39,7 @@
+ 
+     namespace json
+     {
+-        static inline char to_hex(char c)
++        inline char to_hex(char c)
+         {
+             c = c & 0xf;
+             if (c < 10)
+--- a/include/crow/http_parser_merged.h
++++ b/include/crow/http_parser_merged.h
+@@ -192,7 +192,7 @@
+ 
+ 
+ // SOURCE (.c) CODE
+-static uint32_t max_header_size = CROW_HTTP_MAX_HEADER_SIZE;
++inline uint32_t max_header_size = CROW_HTTP_MAX_HEADER_SIZE;
+ 
+ #ifndef CROW_ULLONG_MAX
+ # define CROW_ULLONG_MAX ((uint64_t) -1) /* 2^64-1 */
+--- a/include/crow/middlewares/session.h
++++ b/include/crow/middlewares/session.h
+@@ -25,7 +25,7 @@
+ 
+ #include <variant>
+ 
+-namespace
++inline namespace crow_session_types
+ {
+     // convert all integer values to int64_t
+     template<typename T>

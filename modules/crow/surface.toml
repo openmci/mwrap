@@ -1,0 +1,65 @@
+# The export audit (tools/surface.py check crow).
+# <crow.h> and the middlewares, on Boost.Asio as compat.crow builds it. audit/boost/ is a stub of what the
+# headers use of Boost.Asio and Boost.System, enough to read their declarations; the module includes the real ones.
+# crow::detail is internal. extra: the two global names of <crow/common.h>, listed by hand (a namespace ""
+# makes the audit read the whole unit, 7 GB of memory for these headers), and what is `static` in the archive
+# and `inline` once modules/crow/patches is applied.
+headers  = ["Crow-1.3.5/include/crow.h", "Crow-1.3.5/include/crow/middlewares/cookie_parser.h", "Crow-1.3.5/include/crow/middlewares/cors.h", "Crow-1.3.5/include/crow/middlewares/session.h", "Crow-1.3.5/include/crow/middlewares/utf-8.h"]
+include  = ["Crow-1.3.5/include", "../../../modules/crow/audit"]
+prefixes = ["CROW_"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["crow"]
+exclude-namespaces = ["crow::detail"]
+defines  = ["CROW_USE_BOOST", "BOOST_ASIO_DISABLE_BOOST_CONTEXT_FIBER", "BOOST_ASIO_DISABLE_BOOST_DATE_TIME", "BOOST_ASIO_HAS_THREADS"]
+extra    = ["method_from_string", "operator\"\"_method", "crow::utility::base64encode", "crow::utility::base64encode_urlsafe", "crow::utility::base64decode", "crow::utility::normalize_path", "crow::utility::sanitize_filename", "crow::utility::random_alphanum", "crow::utility::join_path", "crow::utility::string_equals", "crow::utility::trim", "crow::utility::split", "crow::black_magic::is_parameter_tag_compatible", "crow::black_magic::find_closing_tag_runtime", "crow::black_magic::get_parameter_tag_runtime", "crow::json::to_hex", "crow::max_header_size"]
+
+[skip]
+CROW_ARRAY_SIZE = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_BIT_AT = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_CALLBACK_DATA = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_CALLBACK_DATA_ = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_CALLBACK_DATA_NOADVANCE = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_CALLBACK_NOTIFY = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_CALLBACK_NOTIFY_ = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_CALLBACK_NOTIFY_NOADVANCE = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_CHUNKED = "the parser's header defines it for itself and undefines it before it ends"
+CROW_CLOSE = "the parser's header defines it for itself and undefines it before it ends"
+CROW_CONNECTION = "the parser's header defines it for itself and undefines it before it ends"
+CROW_CONTENT_LENGTH = "the parser's header defines it for itself and undefines it before it ends"
+CROW_COUNT_HEADER_SIZE = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_HTTP_ERRNO_GEN = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_HTTP_ERRNO_MAP = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_HTTP_PARSER_ERRNO = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_HTTP_STRERROR_GEN = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_INTERNAL_PARAMETER_TAG = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_INTERNAL_PROMOTE_TYPE = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_IS_ALPHA = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_IS_ALPHANUM = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_IS_HEADER_CHAR = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_IS_MARK = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_IS_NUM = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_IS_URL_CHAR = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_IS_USERINFO_CHAR = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_KEEP_ALIVE = "the parser's header defines it for itself and undefines it before it ends"
+CROW_LIKELY = "a build switch or a compiler hint of the headers, not an interface"
+CROW_LOWER = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_MARK = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_MIN = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_NEW_MESSAGE = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_PARSING_HEADER = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_PROXY_CONNECTION = "the parser's header defines it for itself and undefines it before it ends"
+CROW_QS_HEX2DEC = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_QS_ISHEX = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_QS_ISQSCHR = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_REEXECUTE = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_SET_ERRNO = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_STRICT_CHECK = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_T = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_TOKEN = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_TRANSFER_ENCODING = "the parser's header defines it for itself and undefines it before it ends"
+CROW_UNLIKELY = "a build switch or a compiler hint of the headers, not an interface"
+CROW_UPGRADE = "the parser's header defines it for itself and undefines it before it ends"
+CROW_XX = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+CROW_start_state = "a helper of the bundled HTTP parser or of the query string code, not an interface"
+"crow::asio" = "a namespace alias of boost::asio, which is not part of this module"

@@ -2502,3 +2502,14 @@ category              = "graphics"
 kind                  = "builtin"
 upstream              = "1.1.3"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "crow"
+title                 = "Crow"
+summary               = "Crow: an HTTP and WebSocket server framework with routing, middleware, JSON and templates"
+summary_zh            = "Crow：HTTP 与 WebSocket 服务端框架（路由、中间件、JSON、模板）"
+homepage              = "https://github.com/CrowCpp/Crow"
+category              = "net"
+kind                  = "builtin"
+upstream              = "1.3.5"
+associate-maintainers = ["Sunrisepeak"]

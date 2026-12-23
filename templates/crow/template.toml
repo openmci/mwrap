@@ -1,0 +1,3 @@
+[template]
+description  = "A web server with import mcpplibs.mwrap.crow: typed routes and JSON"
+post_message = "Run `mcpp run` for two answers without a socket, or `mcpp run -- serve` for a server on port 18080."

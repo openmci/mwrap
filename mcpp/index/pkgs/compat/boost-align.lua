@@ -1,0 +1,54 @@
+-- SPDX-License-Identifier: CC0-1.0
+-- Maintained in mcpplibs/mwrap (mcpp/index) and mirrored into mcpp-index at each mwrap release;
+-- report problems and send changes there. No extensions.autoupdate: the version moves with mwrap's pins.
+-- Form B inline descriptor for Boost.Align 1.92.0 — aligned allocation functions, allocators and traits.
+-- Part of the modular-boost header family; see compat.boost-config for the
+-- family wiring and version-train policy. Header closure verified by grepping
+-- every `<boost/...>` include across the include tree (both `#include` and
+-- `# include` spellings) and cross-checked against this repo's CMakeLists
+-- INTERFACE line:
+--     align -> assert, config, core
+-- Header-only, traditional `#include` consumption; no CN mirror yet; BSL-1.0.
+package = {
+    spec        = "1",
+    namespace   = "compat",
+    name        = "boost-align",
+    description = "Boost.Align 1.92.0 — aligned allocation functions, allocators and traits",
+    licenses    = {"BSL-1.0"},
+    repo        = "https://github.com/boostorg/align",
+    type        = "package",
+
+    xpm = {
+        linux = {
+            ["1.92.0"] = {
+                url    = {
+                    GLOBAL = "https://github.com/boostorg/align/archive/refs/tags/boost-1.92.0.tar.gz",
+                    CN = "https://gitcode.com/mcpp-res/boost-align/releases/download/1.92.0/boost-align-1.92.0.tar.gz",
+                },
+                sha256 = "e9d7a0012be7849d36e366e565e5d05028069a1be3ea67bf31ed129c8344864c",
+                -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
+                revision = 1,
+            },
+        },
+        macosx = { ref = "linux" },
+        windows = { ref = "linux" },
+    },
+
+    mcpp = {
+        language     = "c++20",
+        import_std   = false,
+        include_dirs = { "*/include" },
+        generated_files = {
+            ["mcpp_generated/boost_align_anchor.cpp"] = [==[
+int mcpp_compat_boost_align_anchor(void) { return 0; }
+]==],
+        },
+        sources      = { "mcpp_generated/boost_align_anchor.cpp" },
+        targets      = { ["boost_align"] = { kind = "lib" } },
+        deps         = {
+            ["compat.boost-assert"] = "1.92.0",
+            ["compat.boost-config"] = "1.92.0",
+            ["compat.boost-core"] = "1.92.0",
+        },
+    },
+}

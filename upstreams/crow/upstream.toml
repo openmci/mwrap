@@ -1,0 +1,17 @@
+# Where modules/crow comes from. tools/check_repo.py checks the documents below.
+name     = "Crow"
+version  = "1.3.5"
+license  = "BSD-3-Clause"
+source   = "https://github.com/CrowCpp/Crow/archive/refs/tags/v1.3.5.tar.gz"
+sha256   = "4783bb3522b1de2e6300efd337ac2e234fa8f7fe9853131ee53ee47bf90cf03f"
+provider = "compat.crow@1.3.5"
+
+[[document]]
+path   = "crow/LICENSE"
+source = "https://github.com/CrowCpp/Crow/blob/v1.3.5/LICENSE"
+sha256 = "ed46ffbd6a7f2ab761a19433c07524fbe4eb53693c02c1321a525e718548199d"
+
+[[document]]
+path   = "crow/README.md"
+source = "https://github.com/CrowCpp/Crow/blob/v1.3.5/README.md"
+sha256 = "93b01901d0950bd66717586ad2ae05a4617cea25c471b067cf6cc516b6bf096f"

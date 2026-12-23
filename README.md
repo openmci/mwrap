@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-207 libraries in 23 categories: 194 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+208 libraries in 23 categories: 195 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -434,12 +434,13 @@ flowchart LR
 </details>
 
 <details>
-<summary>Networking · 27</summary>
+<summary>Networking · 28</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
 | c-ares | `c_ares` | Asynchronous DNS resolver: queries, DNS message parsing and building, getaddrinfo | [`import mcpplibs.mwrap.c_ares;`](modules/c_ares/src/c_ares.cppm) | [1.34.9](https://github.com/c-ares/c-ares) |
 | CivetWeb | `civetweb` | An embeddable HTTP server and client with WebSockets, for a program's own web interface | [`import mcpplibs.mwrap.civetweb;`](modules/civetweb/src/civetweb.cppm) | [1.16](https://github.com/civetweb/civetweb) |
+| Crow | `crow` | Crow: an HTTP and WebSocket server framework with routing, middleware, JSON and templates | [`import mcpplibs.mwrap.crow;`](modules/crow/src/crow.cppm) | [1.3.5](https://github.com/CrowCpp/Crow) |
 | Eclipse Paho MQTT C | `paho_mqtt_c` | MQTT 3.1, 3.1.1 and 5 client, asynchronous or classic, with TLS and WebSockets | [`import mcpplibs.mwrap.paho_mqtt_c;`](modules/paho_mqtt_c/src/paho_mqtt_c.cppm) | [1.3.17](https://github.com/eclipse-paho/paho.mqtt.c) |
 | KCP | `kcp` | KCP, a reliable ARQ protocol over UDP that trades bandwidth for lower latency | [`import mcpplibs.mwrap.kcp;`](modules/kcp/src/kcp.cppm) | [2.1.1](https://github.com/skywind3000/kcp) |
 | libcoap | `libcoap` | CoAP (RFC 7252) client and server: resources, observe, block transfers, OSCORE, TCP and WebSockets | [`import mcpplibs.mwrap.libcoap;`](modules/libcoap/src/libcoap.cppm) | [4.3.5b](https://libcoap.net) |

@@ -1,0 +1,30 @@
+// {{project.name}}: two routes of a Crow app, answered in the process or served on 127.0.0.1:18080.
+#include <mwrap/crow/macros.hpp>
+
+import std;
+import mcpplibs.mwrap.crow;
+
+int main(int argc, char** argv) {
+    crow::SimpleApp app;
+    app.loglevel(crow::LogLevel::Warning);
+    CROW_ROUTE(app, "/")([] { return "hello from {{project.name}}"; });
+    CROW_ROUTE(app, "/add/<int>/<int>")([](int a, int b) {
+        crow::json::wvalue out;
+        out["sum"] = a + b;
+        return out;
+    });
+    if (argc > 1 && std::string_view(argv[1]) == "serve") {
+        std::println("http://127.0.0.1:18080/add/1/2 (Ctrl+C stops)");
+        app.bindaddr("127.0.0.1").port(18080).multithreaded().run();
+        return 0;
+    }
+    app.validate();
+    for (const char* url : {"/", "/add/1/2"}) {
+        crow::request request;
+        request.url = url;
+        crow::response response;
+        app.handle_full(request, response);
+        std::println("{} -> {} {}", url, response.code, response.body);
+    }
+    return 0;
+}
