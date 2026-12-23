@@ -36,7 +36,13 @@ int main() {
 - **No TLS and no compression**: `CROW_ENABLE_SSL` and `CROW_ENABLE_COMPRESSION` are not set.
 - **Boost.Asio** comes from `compat.boost-asio` 1.92.0 and is not exported; `bindaddr`, `port` and `run_async`
   need none of its names. The `boost` feature vendors the Boost tree of the same release in its own package, so a
-  program with both has the Asio headers twice on its include path, at one version.
+  program with both has the Asio headers twice on its include path, at one version: its `#include <boost/...>`
+  lines read the `compat.boost-*` copy, which comes first.
+- **GCC 16, header and module in one file**: a translation unit that includes Asio (or `<crow.h>`), imports the
+  module and creates Asio I/O objects does not link (`multiple definition` of
+  `execution_context_service_base<>::id`). Import with `<mwrap/crow/macros.hpp>`, or keep the include and the
+  import in separate files; both link. LLVM is not affected by this. (`compat.boost-asio` already makes
+  `call_stack<>::top_` and `keyword_tss_ptr<>::value_` `inline`, which the header mix without I/O needs.)
 
 Tests: [tests/](tests) (`python3 tools/test_module.py crow`): typed routes, methods, a blueprint and the catch-all
 without a socket; JSON, a template, a query string and multipart; HTTP and a WebSocket over 127.0.0.1 with the
