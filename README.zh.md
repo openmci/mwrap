@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 204 个库，23 个分类：内置 191 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 205 个库，23 个分类：内置 192 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -169,7 +169,7 @@ flowchart LR
 | zlib | `zlib` | Deflate 压缩与 gzip/zlib 流 | [`import mcpplibs.mwrap.zlib;`](modules/zlib/src/zlib.cppm) | [1.4](https://github.com/madler/zlib) |
 
 <details>
-<summary>3D 图形与 GPU · 8</summary>
+<summary>3D 图形与 GPU · 9</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -181,6 +181,7 @@ flowchart LR
 | raylib | `raylib` | 学习游戏编程的简洁库：窗口、2D/3D 绘制、音频与输入（zlib 许可） | [`import mcpplibs.mwrap.raylib;`](modules/raylib/src/raylib.cppm) | [6.2](https://www.raylib.com) |
 | SPIRV-Reflect | `spirv_reflect` | Khronos 官方 SPIR-V 着色器反射库，解析描述符集、绑定与推送常量 | [`import mcpplibs.mwrap.spirv_reflect;`](modules/spirv_reflect/src/spirv_reflect.cppm) | [1.4.357.0](https://github.com/KhronosGroup/SPIRV-Reflect) |
 | tinyobjloader | `tinyobjloader` | 轻量级单头文件 C++ Wavefront .obj / .mtl 模型加载库 | [`import mcpplibs.mwrap.tinyobjloader;`](modules/tinyobjloader/src/tinyobjloader.cppm) | [2.0.1](https://github.com/tinyobjloader/tinyobjloader) |
+| Vulkan Memory Allocator | `vma` | Vulkan Memory Allocator（VMA）：Vulkan 显存子分配，附带虚拟分配器 | [`import mcpplibs.mwrap.vma;`](modules/vma/src/vma.cppm) | [3.4.0](https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator) |
 
 </details>
 

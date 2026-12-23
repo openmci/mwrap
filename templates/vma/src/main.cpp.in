@@ -1,0 +1,34 @@
+// {{project.name}}: ranges of a 64 KiB arena, handed out and taken back by VMA's virtual allocator. A program
+// with a Vulkan device uses vmaCreateAllocator and vmaCreateBuffer the same way, see the library's README.
+#include <vulkan/vulkan.h>
+
+import std;
+import mcpplibs.mwrap.vma;
+
+int main() {
+    VmaVirtualBlockCreateInfo block_info{};
+    block_info.size = 64 * 1024;
+    VmaVirtualBlock block{};
+    if (vmaCreateVirtualBlock(&block_info, &block) != VK_SUCCESS) return 1;
+
+    std::vector<VmaVirtualAllocation> allocations;
+    for (VkDeviceSize size : {4000, 12000, 700, 30000, 9000}) {
+        VmaVirtualAllocationCreateInfo info{};
+        info.size = size;
+        info.alignment = 256;
+        VmaVirtualAllocation allocation{};
+        VkDeviceSize offset = 0;
+        if (vmaVirtualAllocate(block, &info, &allocation, &offset) != VK_SUCCESS) return 1;
+        allocations.push_back(allocation);
+        std::println("{:>6} bytes at {:>6}", size, offset);
+    }
+    VmaDetailedStatistics statistics{};
+    vmaCalculateVirtualBlockStatistics(block, &statistics);
+    std::println("{} allocations, {} of {} bytes, {} unused range(s)", statistics.statistics.allocationCount,
+                 statistics.statistics.allocationBytes, statistics.statistics.blockBytes,
+                 statistics.unusedRangeCount);
+
+    for (VmaVirtualAllocation allocation : allocations) vmaVirtualFree(block, allocation);
+    vmaDestroyVirtualBlock(block);
+    return 0;
+}

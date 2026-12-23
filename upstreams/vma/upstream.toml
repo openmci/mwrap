@@ -1,0 +1,17 @@
+# Where modules/vma comes from. tools/check_repo.py checks the documents below.
+name     = "Vulkan Memory Allocator"
+version  = "3.4.0"
+license  = "MIT"
+source   = "https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator/archive/refs/tags/v3.4.0.tar.gz"
+sha256   = "822aa850c6ce77346ae96a8a1d351d52e77e85929f35363849a0a4e638e0a2a1"
+provider = "compat.vulkan-memory-allocator@3.4.0"
+
+[[document]]
+path   = "vma/LICENSE.txt"
+source = "https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator/blob/v3.4.0/LICENSE.txt"
+sha256 = "52df2c03d6cfc9ffec13c9d3626c530fc9ce0cbe41d5ea3d10cd46edeb1aeb38"
+
+[[document]]
+path   = "vma/README.md"
+source = "https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator/blob/v3.4.0/README.md"
+sha256 = "25738a06fd5d55072ed6caa22259e1df2ee10e8df397adb28cf09d5b31cf688f"
