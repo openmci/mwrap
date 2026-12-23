@@ -2513,3 +2513,14 @@ category              = "base"
 kind                  = "builtin"
 upstream              = "2.1.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "indicators"
+title                 = "indicators"
+summary               = "progress bars and spinners for terminals: single, block, indeterminate, multi and dynamic"
+summary_zh            = "终端进度条与转圈动画：单条、块状、不定长、多条并行与动态增减"
+homepage              = "https://github.com/p-ranav/indicators"
+category              = "ui"
+kind                  = "builtin"
+upstream              = "2.3"
+associate-maintainers = ["Sunrisepeak"]

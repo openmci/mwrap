@@ -1,0 +1,3 @@
+[template]
+description  = "Terminal progress bars with import mcpplibs.mwrap.indicators: a download bar and a spinner"
+post_message = "Run `mcpp run` to watch the bars fill."

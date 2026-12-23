@@ -1,0 +1,14 @@
+# The export audit (tools/surface.py check indicators).
+# The public API of indicators 2.3: the progress bars, spinners and their options, the cursor functions, the
+# terminal size and unicode::display_width. indicators::details is the implementation. The bundled
+# termcolor (namespace termcolor, BSD-3-Clause) is the headers' own way of colouring and is left out.
+headers  = ["indicators-2.3/include/indicators/block_progress_bar.hpp", "indicators-2.3/include/indicators/color.hpp", "indicators-2.3/include/indicators/cursor_control.hpp", "indicators-2.3/include/indicators/cursor_movement.hpp", "indicators-2.3/include/indicators/display_width.hpp", "indicators-2.3/include/indicators/dynamic_progress.hpp", "indicators-2.3/include/indicators/font_style.hpp", "indicators-2.3/include/indicators/indeterminate_progress_bar.hpp", "indicators-2.3/include/indicators/multi_progress.hpp", "indicators-2.3/include/indicators/progress_bar.hpp", "indicators-2.3/include/indicators/progress_spinner.hpp", "indicators-2.3/include/indicators/progress_type.hpp", "indicators-2.3/include/indicators/setting.hpp", "indicators-2.3/include/indicators/terminal_size.hpp"]
+include  = ["indicators-2.3/include"]
+prefixes = ["INDICATORS_"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["indicators", "unicode"]
+exclude-namespaces = ["indicators::details", "unicode::details"]
+extra    = ["indicators::show_console_cursor", "indicators::erase_line", "indicators::move_up", "indicators::move_down", "indicators::move_right", "indicators::move_left", "indicators::terminal_size", "indicators::terminal_width", "indicators::move", "unicode::display_width"]
+
+[skip]

@@ -1,0 +1,24 @@
+// {{project.name}}: a progress bar and a spinner with indicators through import mcpplibs.mwrap.indicators.
+import std;
+import mcpplibs.mwrap.indicators;
+
+int main() {
+    using namespace indicators;
+    using namespace std::chrono_literals;
+
+    ProgressBar bar{option::BarWidth{40}, option::PrefixText{"download "}, option::ShowPercentage{true},
+                    option::ForegroundColor{Color::green}};
+    for (int i = 0; i <= 100; i += 5) {
+        bar.set_progress(static_cast<std::size_t>(i));
+        std::this_thread::sleep_for(20ms);
+    }
+
+    ProgressSpinner spinner{option::PostfixText{"unpacking"}, option::ShowPercentage{false}};
+    for (int i = 0; i < 20; ++i) {
+        spinner.tick();
+        std::this_thread::sleep_for(40ms);
+    }
+    spinner.set_option(option::PostfixText{"done"});
+    spinner.mark_as_completed();
+    return 0;
+}

@@ -1,0 +1,22 @@
+# Where modules/indicators comes from. tools/check_repo.py checks the documents below.
+name     = "indicators"
+version  = "2.3"
+license  = "MIT AND BSD-3-Clause"
+source   = "https://github.com/p-ranav/indicators/archive/refs/tags/v2.3.tar.gz"
+sha256   = "70da7a693ff7a6a283850ab6d62acf628eea17d386488af8918576d0760aef7b"
+provider = "compat.indicators@2.3"
+
+[[document]]
+path   = "indicators/LICENSE"
+source = "https://github.com/p-ranav/indicators/blob/v2.3/LICENSE"
+sha256 = "46035285f8a5547b5b6a50f0433243a5ffc494b825dd51855bb1903a6c54382b"
+
+[[document]]
+path   = "indicators/LICENSE.termcolor"
+source = "https://github.com/p-ranav/indicators/blob/v2.3/LICENSE.termcolor"
+sha256 = "bab0f53c36b248df22e2298ddf9eeea14b28783f187fcbff6a38f2c47b3a3a7d"
+
+[[document]]
+path   = "indicators/README.md"
+source = "https://github.com/p-ranav/indicators/blob/v2.3/README.md"
+sha256 = "21877eadf28accbd60564c40d38d646581f067c726bba29abff4501ec71d7c97"
