@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-208 libraries in 23 categories: 195 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+209 libraries in 23 categories: 196 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -351,7 +351,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Images · 17</summary>
+<summary>Images · 18</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -368,6 +368,7 @@ flowchart LR
 | Little CMS | `lcms2` | Little CMS: ICC colour profiles and colour space transforms, with the plug-in interface | [`import mcpplibs.mwrap.lcms2;`](modules/lcms2/src/lcms2.cppm) | [2.20](https://www.littlecms.com/) |
 | LodePNG | `lodepng` | Zero-dependency PNG image encoder and decoder with C and C++ APIs | [`import mcpplibs.mwrap.lodepng;`](modules/lodepng/src/lodepng.cppm) | [2026.12.9](https://github.com/lvandeve/lodepng) |
 | NanoSVG | `nanosvg` | Simple single-header C SVG parser that flattens paths to cubic beziers, with a scanline rasterizer | [`import mcpplibs.mwrap.nanosvg;`](modules/nanosvg/src/nanosvg.cppm) | [2026.07.09](https://github.com/memononen/nanosvg) |
+| OpenJPEG | `openjpeg` | JPEG 2000 encoding and decoding: J2K codestreams and JP2 files | [`import mcpplibs.mwrap.openjpeg;`](modules/openjpeg/src/openjpeg.cppm) | [2.5.4](https://www.openjpeg.org) |
 | pixman | `pixman` | Low-level pixel manipulation: compositing, image formats, regions, transforms, trapezoids and glyphs | [`import mcpplibs.mwrap.pixman;`](modules/pixman/src/pixman.cppm) | [0.46.4](https://www.pixman.org) |
 | QOI | `qoi` | Quite OK Image Format: fast, lossless RGB/RGBA image encoder and decoder | [`import mcpplibs.mwrap.qoi;`](modules/qoi/src/qoi.cppm) | [2026.9.27](https://github.com/phoboslab/qoi) |
 | stb | `stb` | Single-file image, font, Vorbis, DXT, rect-pack and noise libraries | [`import mcpplibs.mwrap.stb;`](modules/stb/src/stb.cppm) | [2026.12.11](https://github.com/nothings/stb) |

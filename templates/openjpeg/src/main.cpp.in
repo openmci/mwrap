@@ -1,0 +1,41 @@
+// {{project.name}}: JPEG 2000 through import mcpplibs.mwrap.openjpeg.
+#include <cstdio>
+import mcpplibs.mwrap.openjpeg;
+
+int main() {
+    opj_image_cmptparm_t component{};
+    component.dx = component.dy = 1;
+    component.w = component.h = 64;
+    component.prec = 8;
+    opj_image_t* image = opj_image_create(1, &component, OPJ_CLRSPC_GRAY);
+    if (!image) return 1;
+    image->x1 = image->y1 = 64;
+    for (int i = 0; i < 64 * 64; ++i) image->comps[0].data[i] = i % 256;
+
+    opj_cparameters_t encoding;
+    opj_set_default_encoder_parameters(&encoding);
+    encoding.tcp_numlayers = 1;
+    encoding.cp_disto_alloc = 1;  // tcp_rates[0] == 0: lossless
+    opj_codec_t* encoder = opj_create_compress(OPJ_CODEC_JP2);
+    opj_stream_t* out = opj_stream_create_default_file_stream("gradient.jp2", 0);
+    const bool written = out && opj_setup_encoder(encoder, &encoding, image) && opj_start_compress(encoder, image, out)
+                         && opj_encode(encoder, out) && opj_end_compress(encoder, out);
+    opj_stream_destroy(out);
+    opj_destroy_codec(encoder);
+    opj_image_destroy(image);
+    if (!written) return 1;
+
+    opj_dparameters_t decoding;
+    opj_set_default_decoder_parameters(&decoding);
+    opj_codec_t* decoder = opj_create_decompress(OPJ_CODEC_JP2);
+    opj_stream_t* in = opj_stream_create_default_file_stream("gradient.jp2", 1);
+    opj_image_t* back = nullptr;
+    const bool read = in && opj_setup_decoder(decoder, &decoding) && opj_read_header(in, decoder, &back)
+                      && opj_decode(decoder, in, back) && opj_end_decompress(decoder, in);
+    if (read) std::printf("gradient.jp2: %u x %u, pixel 100 is %d\n", back->comps[0].w, back->comps[0].h,
+                          static_cast<int>(back->comps[0].data[100]));
+    opj_stream_destroy(in);
+    opj_destroy_codec(decoder);
+    opj_image_destroy(back);
+    return read ? 0 : 1;
+}

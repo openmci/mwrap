@@ -1,0 +1,14 @@
+# The export audit (tools/surface.py check openjpeg).
+# openjpeg.h includes opj_config.h, which upstream's configure writes; audit/opj_config.h stands in for it.
+# The names have no common prefix (opj_, OPJ_, PROG_, CODEC_, ...): every name of the header is held.
+headers  = ["openjpeg-2.5.4/src/lib/openjp2/openjpeg.h"]
+include  = ["openjpeg-2.5.4/src/lib/openjp2", "../../../modules/openjpeg/audit"]
+prefixes = [""]
+
+[skip]
+INLINE = "the compiler keyword the header picks for its own inline functions"
+OPJ_API = "the visibility and linkage attributes of the declarations"
+OPJ_ARG_NOT_USED = "silences a compiler's unused-parameter warning; C++ omits the parameter's name"
+OPJ_DEPRECATED = "attaches the deprecation attribute to a declaration"
+OPJ_DEPRECATED_STRUCT_MEMBER = "attaches the deprecation attribute to a declaration"
+OPJ_LOCAL = "the visibility and linkage attributes of the declarations"

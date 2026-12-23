@@ -1,0 +1,17 @@
+# Where modules/openjpeg comes from. tools/check_repo.py checks the documents below.
+name     = "OpenJPEG"
+version  = "2.5.4"
+license  = "BSD-2-Clause"
+source   = "https://github.com/uclouvain/openjpeg/archive/refs/tags/v2.5.4.tar.gz"
+sha256   = "a695fbe19c0165f295a8531b1e4e855cd94d0875d2f88ec4b61080677e27188a"
+provider = "compat.openjpeg@2.5.4"
+
+[[document]]
+path   = "openjpeg/LICENSE"
+source = "https://github.com/uclouvain/openjpeg/blob/v2.5.4/LICENSE"
+sha256 = "a6af136f3e15038a666b61f376612a07d9a4e48cb7c01adbf3e33b3f14ab49b6"
+
+[[document]]
+path   = "openjpeg/README.md"
+source = "https://github.com/uclouvain/openjpeg/blob/v2.5.4/README.md"
+sha256 = "cc0090eb6abfbea7d44351851d04bcfcfeb9181eac9fcb8b2d108091b5eefc24"
