@@ -3041,3 +3041,14 @@ category              = "image"
 kind                  = "builtin"
 upstream              = "3.4.10"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "sdl3_ttf"
+title                 = "SDL_ttf 3"
+summary               = "Text for SDL 3 from TrueType and OpenType fonts, shaped by HarfBuzz: surfaces and text engines"
+summary_zh            = "SDL 3 的 TrueType/OpenType 文字渲染，HarfBuzz 排版：表面渲染与文本引擎"
+homepage              = "https://github.com/libsdl-org/SDL_ttf"
+category              = "text"
+kind                  = "builtin"
+upstream              = "3.2.2"
+associate-maintainers = ["Sunrisepeak"]

@@ -396,6 +396,7 @@ uwebsockets = { sources = ["modules/uwebsockets/src/*.cppm"], implies = ["usocke
 implot      = { sources = ["modules/implot/src/*.cppm"], implies = ["imgui"] }
 imguizmo    = { sources = ["modules/imguizmo/src/*.cppm"], implies = ["imgui"] }
 sdl3_image  = { sources = ["modules/sdl3_image/src/*.cppm"], implies = ["sdl3"], forward = ["compat.sdl3-image/webp", "compat.libwebp/demux", "compat.libwebp/mux"] }
+sdl3_ttf    = { sources = ["modules/sdl3_ttf/src/*.cppm"], implies = ["sdl3"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
 # from a member), and replaces the default.
@@ -1213,6 +1214,11 @@ compat.libpng = "=1.6.43"
 compat.libtiff = "4.7.2"
 compat.libwebp = "1.5.0"
 compat.libavif = "1.4.2"
+
+[feature-deps.sdl3_ttf]
+compat.sdl3-ttf = "3.2.2"
+compat.freetype = "2.13.3"
+compat.harfbuzz = "14.3.0"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

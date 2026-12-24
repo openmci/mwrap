@@ -1,0 +1,17 @@
+# Where modules/sdl3_ttf comes from. tools/check_repo.py checks the documents below.
+name     = "SDL_ttf 3"
+version  = "3.2.2"
+license  = "Zlib"
+source   = "https://github.com/libsdl-org/SDL_ttf/releases/download/release-3.2.2/SDL3_ttf-3.2.2.tar.gz"
+sha256   = "63547d58d0185c833213885b635a2c0548201cc8f301e6587c0be1a67e1e045d"
+provider = "compat.sdl3-ttf@3.2.2"
+
+[[document]]
+path   = "sdl3_ttf/LICENSE.txt"
+source = "https://github.com/libsdl-org/SDL_ttf/blob/release-3.2.2/LICENSE.txt"
+sha256 = "7826eca0a0f7e591f38dd844e207a200aac81a59b20d8a30c3af8c6282af13e6"
+
+[[document]]
+path   = "sdl3_ttf/README.md"
+source = "https://github.com/libsdl-org/SDL_ttf/blob/release-3.2.2/README.md"
+sha256 = "e9a8a9a696c453b304777c7d3879caa801b215755889200bf17f259b6ef5534d"

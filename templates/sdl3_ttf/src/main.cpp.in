@@ -1,0 +1,31 @@
+// {{project.name}}: SDL_ttf through import mcpplibs.mwrap.sdl3_ttf. No window: a line of text is rendered into
+// a surface and saved as text.bmp. The font is a file of yours.
+import std;
+import mcpplibs.mwrap.sdl3_ttf;
+
+int main(int argc, char** argv) {
+    if (!TTF_Init()) {
+        std::println(std::cerr, "TTF_Init: {}", SDL_GetError());
+        return 1;
+    }
+    if (argc < 2) {
+        std::println("SDL_ttf {}.{}.{}; give a .ttf or .otf file to render with it",
+                     TTF_Version() / 1000000, TTF_Version() / 1000 % 1000, TTF_Version() % 1000);
+        TTF_Quit();
+        return 0;
+    }
+    TTF_Font* font = TTF_OpenFont(argv[1], 32.0f);
+    if (!font) {
+        std::println(std::cerr, "{}: {}", argv[1], SDL_GetError());
+        TTF_Quit();
+        return 1;
+    }
+    SDL_Surface* text = TTF_RenderText_Blended(font, "Hello from SDL_ttf", 0, SDL_Color{255, 255, 255, 255});
+    const bool saved = text && SDL_SaveBMP(text, "text.bmp");
+    if (saved) std::println("{}: {}x{} pixels in text.bmp", TTF_GetFontFamilyName(font), text->w, text->h);
+    else std::println(std::cerr, "{}", SDL_GetError());
+    SDL_DestroySurface(text);
+    TTF_CloseFont(font);
+    TTF_Quit();
+    return saved ? 0 : 1;
+}

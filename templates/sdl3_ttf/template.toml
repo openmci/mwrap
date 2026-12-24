@@ -1,0 +1,3 @@
+[template]
+description  = "SDL_ttf with import mcpplibs.mwrap.sdl3_ttf: measure and render a line of text from a font file"
+post_message = "Run `mcpp run -- path/to/font.ttf`."
