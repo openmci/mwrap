@@ -2689,3 +2689,14 @@ category              = "database"
 kind                  = "builtin"
 upstream              = "8.0.2"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "prometheus_cpp"
+title                 = "prometheus-cpp"
+summary               = "Prometheus client library for C++: metrics, an HTTP exposer and a Pushgateway client"
+summary_zh            = "Prometheus C++ 客户端库：指标、HTTP 抓取端点与 Pushgateway 推送"
+homepage              = "https://github.com/jupp0r/prometheus-cpp"
+category              = "devtools"
+kind                  = "builtin"
+upstream              = "1.3.0"
+associate-maintainers = ["Sunrisepeak"]

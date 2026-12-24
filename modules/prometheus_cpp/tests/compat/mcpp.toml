@@ -1,0 +1,20 @@
+# compat.prometheus_cpp and compat.civetweb-cpp by themselves, through their headers: what their descriptors (mcpp/index) build, linked and called.
+# The collection's own tests are in ../ and go through the module.
+[package]
+name    = "prometheus_cpp-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.prometheus_cpp = "1.3.0"
+compat.civetweb-cpp   = "1.16"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+# The sources are beside this manifest; a directory with a manifest of its own is another project.
+discover = ["*.cpp"]
+
+# compat comes from this repository (docs/collection.md, "compat descriptors"), not from the published index.
+[indices]
+compat = { path = "../../../../mcpp/index" }

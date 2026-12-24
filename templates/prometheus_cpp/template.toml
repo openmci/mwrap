@@ -1,0 +1,3 @@
+[template]
+description  = "Metrics and an HTTP exposer with import mcpplibs.mwrap.prometheus_cpp"
+post_message = "Run `mcpp run`."

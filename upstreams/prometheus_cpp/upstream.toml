@@ -1,0 +1,17 @@
+# Where modules/prometheus_cpp comes from. tools/check_repo.py checks the documents below.
+name     = "prometheus-cpp"
+version  = "1.3.0"
+license  = "MIT"
+source   = "https://github.com/jupp0r/prometheus-cpp/releases/download/v1.3.0/prometheus-cpp-with-submodules.tar.gz"
+sha256   = "62bc2cc9772db2314dbaae506ae2a75c8ee897dab053d8729e86a637b018fdb6"
+provider = "compat.prometheus_cpp@1.3.0"
+
+[[document]]
+path   = "prometheus_cpp/LICENSE"
+source = "https://github.com/jupp0r/prometheus-cpp/blob/v1.3.0/LICENSE"
+sha256 = "631da2561d776749086945e1f5adf2e5f4fcde920ddaacda018d505787de1882"
+
+[[document]]
+path   = "prometheus_cpp/README.md"
+source = "https://github.com/jupp0r/prometheus-cpp/blob/v1.3.0/README.md"
+sha256 = "1228ab3bb8c0ffac7bcde0b70ccbca42b6e16a002e85a80dc03cf47996dd8f46"

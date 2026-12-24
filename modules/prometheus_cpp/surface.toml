@@ -1,0 +1,12 @@
+# The export audit (tools/surface.py check prometheus_cpp).
+# The headers of core, pull and push. The audit directory holds the export headers that CMake would
+# generate and a curl/curl.h that declares CURL alone, which is all gateway.h names of curl.
+headers  = ["prometheus-cpp-with-submodules/core/include/prometheus/check_names.h", "prometheus-cpp-with-submodules/core/include/prometheus/client_metric.h", "prometheus-cpp-with-submodules/core/include/prometheus/collectable.h", "prometheus-cpp-with-submodules/core/include/prometheus/counter.h", "prometheus-cpp-with-submodules/core/include/prometheus/family.h", "prometheus-cpp-with-submodules/core/include/prometheus/gauge.h", "prometheus-cpp-with-submodules/core/include/prometheus/histogram.h", "prometheus-cpp-with-submodules/core/include/prometheus/info.h", "prometheus-cpp-with-submodules/core/include/prometheus/labels.h", "prometheus-cpp-with-submodules/core/include/prometheus/metric_family.h", "prometheus-cpp-with-submodules/core/include/prometheus/metric_type.h", "prometheus-cpp-with-submodules/core/include/prometheus/registry.h", "prometheus-cpp-with-submodules/core/include/prometheus/serializer.h", "prometheus-cpp-with-submodules/core/include/prometheus/summary.h", "prometheus-cpp-with-submodules/core/include/prometheus/text_serializer.h", "prometheus-cpp-with-submodules/pull/include/prometheus/exposer.h", "prometheus-cpp-with-submodules/push/include/prometheus/gateway.h"]
+include  = ["prometheus-cpp-with-submodules/core/include", "prometheus-cpp-with-submodules/pull/include", "prometheus-cpp-with-submodules/push/include", "prometheus-cpp-with-submodules/util/include", "../../../modules/prometheus_cpp/audit"]
+prefixes = ["PROMETHEUS_"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["prometheus"]
+exclude-namespaces = ["prometheus::detail"]
+
+[skip]

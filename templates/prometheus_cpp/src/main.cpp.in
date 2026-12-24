@@ -1,0 +1,16 @@
+// {{project.name}}: metrics through import mcpplibs.mwrap.prometheus_cpp. An Exposer listens on a loopback port the
+// system picks and the metrics are printed in the text format Prometheus reads. Keep the program running and point a
+// scraper at the port to serve them.
+import std;
+import mcpplibs.mwrap.prometheus_cpp;
+
+int main() {
+    prometheus::Exposer exposer{"127.0.0.1:0"};
+    auto registry = std::make_shared<prometheus::Registry>();
+    auto& requests = prometheus::BuildCounter().Name("requests_total").Help("Requests served").Register(*registry);
+    requests.Add({{"code", "200"}}).Increment(3);
+    exposer.RegisterCollectable(registry);
+    std::println("serving http://127.0.0.1:{}/metrics", exposer.GetListeningPorts().at(0));
+    std::print("{}", prometheus::TextSerializer{}.Serialize(registry->Collect()));
+    return 0;
+}
