@@ -42,6 +42,12 @@ package = {
             ["staticlib"] = { defines = { "ANTLR4CPP_STATIC", "ANTLR4CPP_VERSION_MAJOR=4", "ANTLR4CPP_VERSION_MINOR=13",
                                           "ANTLR4CPP_VERSION_PATCH=2" } },
         },
+        -- ProfilingATNSimulator.cpp uses std::chrono::high_resolution_clock without <chrono>, which the standard
+        -- library of Windows does not bring in by the way. cl.exe takes /FI where the others take -include.
+        target_cfg = {
+            ['cfg(all(windows, not(compiler = "msvc")))'] = { cxxflags = { "-include", "chrono" } },
+            ['cfg(compiler = "msvc")']                    = { cxxflags = { "/FIchrono" } },
+        },
         linux = {
             cxxflags = { "-pthread" },
             ldflags  = { "-pthread" },
