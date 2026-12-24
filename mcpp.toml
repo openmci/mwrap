@@ -359,6 +359,7 @@ earcut      = { sources = ["modules/earcut/src/*.cppm"] }
 fastnoiselite = { sources = ["modules/fastnoiselite/src/*.cppm"] }
 nuklear     = { sources = ["modules/nuklear/src/*.cppm"] }
 pegtl       = { sources = ["modules/pegtl/src/*.cppm"] }
+inja        = { sources = ["modules/inja/src/*.cppm"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
 # from a member), and replaces the default.
@@ -1070,6 +1071,10 @@ compat.nuklear = "4.13.4"
 
 [feature-deps.pegtl]
 compat.pegtl = { version = "4.0.2", patches = ["modules/pegtl/patches/0001-compile-fixes.patch"], patch_root = "PEGTL-4.0.2" }
+
+[feature-deps.inja]
+compat.inja = "3.5.0"
+compat.nlohmann-json = "3.12.0"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

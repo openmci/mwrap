@@ -2689,3 +2689,14 @@ category              = "parsing"
 kind                  = "builtin"
 upstream              = "4.0.2"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "inja"
+title                 = "Inja"
+summary               = "A template engine in the style of Jinja over JSON data: loops, conditions, includes, inheritance, callbacks"
+summary_zh            = "Jinja 风格的模板引擎，数据是 JSON：循环、条件、包含、继承、回调"
+homepage              = "https://github.com/pantor/inja"
+category              = "text"
+kind                  = "builtin"
+upstream              = "3.5.0"
+associate-maintainers = ["Sunrisepeak"]

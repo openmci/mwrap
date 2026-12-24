@@ -1,0 +1,3 @@
+[template]
+description  = "Text templates with import mcpplibs.mwrap.inja: a list rendered from JSON data"
+post_message = "Run `mcpp run`."

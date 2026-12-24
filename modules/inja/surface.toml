@@ -1,0 +1,13 @@
+# The export audit (tools/surface.py check inja).
+# Every header of include/inja. They are written over nlohmann/json, which another package provides:
+# audit/nlohmann/json.hpp declares what they name of it, for this audit alone.
+headers  = ["inja-3.5.0/include/inja/inja.hpp", "inja-3.5.0/include/inja/config.hpp", "inja-3.5.0/include/inja/environment.hpp", "inja-3.5.0/include/inja/exceptions.hpp", "inja-3.5.0/include/inja/function_storage.hpp", "inja-3.5.0/include/inja/json.hpp", "inja-3.5.0/include/inja/lexer.hpp", "inja-3.5.0/include/inja/node.hpp", "inja-3.5.0/include/inja/parser.hpp", "inja-3.5.0/include/inja/renderer.hpp", "inja-3.5.0/include/inja/statistics.hpp", "inja-3.5.0/include/inja/template.hpp", "inja-3.5.0/include/inja/throw.hpp", "inja-3.5.0/include/inja/token.hpp", "inja-3.5.0/include/inja/utils.hpp"]
+include  = ["inja-3.5.0/include", "../../../modules/inja/audit"]
+prefixes = ["INJA_"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["inja"]
+exclude-namespaces = []
+
+[skip]
+INJA_THROW = "how the headers raise their own errors, a build setting (define it before textual inclusion), not an interface"

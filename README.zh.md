@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 224 个库，23 个分类：内置 211 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 225 个库，23 个分类：内置 212 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -543,7 +543,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>文本、字体与编码 · 16</summary>
+<summary>文本、字体与编码 · 17</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -552,6 +552,7 @@ flowchart LR
 | GNU FriBidi | `fribidi` | Unicode 双向文本算法 | [`import mcpplibs.mwrap.fribidi;`](modules/fribidi/src/fribidi.cppm) | [1.0.16](https://github.com/fribidi/fribidi) |
 | GNU libiconv | `libiconv` | 字符集编码转换：GNU 的 iconv 实现，各平台一致 | [`import mcpplibs.mwrap.libiconv;`](modules/libiconv/src/libiconv.cppm) | [1.19.1](https://www.gnu.org/software/libiconv/) |
 | HarfBuzz | `harfbuzz` | 适用于各种文字的文本整形 | [`import mcpplibs.mwrap.harfbuzz;`](modules/harfbuzz/src/harfbuzz.cppm) | [14.3.0](https://github.com/harfbuzz/harfbuzz) |
+| Inja | `inja` | Jinja 风格的模板引擎，数据是 JSON：循环、条件、包含、继承、回调 | [`import mcpplibs.mwrap.inja;`](modules/inja/src/inja.cppm) | [3.5.0](https://github.com/pantor/inja) |
 | libintl (GNU gettext) | `libintl` | 按 .mo 语言目录翻译程序消息：gettext、复数形式与文本域（LGPL-2.1） | [`import mcpplibs.mwrap.libintl;`](modules/libintl/src/libintl.cppm) | [1.0](https://www.gnu.org/software/gettext/) |
 | libpsl | `libpsl` | 公共后缀表库，内置后缀列表：判断公共后缀、可注册域名和 Cookie 域名 | [`import mcpplibs.mwrap.libpsl;`](modules/libpsl/src/libpsl.cppm) | [0.23.3](https://github.com/rockdaboot/libpsl) |
 | libstemmer (Snowball) | `libstemmer` | Snowball 词干提取：把几十种语言的词归约为词干，用于全文检索 | [`import mcpplibs.mwrap.libstemmer;`](modules/libstemmer/src/libstemmer.cppm) | [3.2.1](https://snowballstem.org) |

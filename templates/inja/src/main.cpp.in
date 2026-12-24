@@ -1,0 +1,16 @@
+// {{project.name}}: render a template from JSON data through import mcpplibs.mwrap.inja.
+import std;
+import mcpplibs.mwrap.inja;
+
+int main() {
+    inja::json data;
+    data["title"] = "Planets";
+    data["planets"] = std::vector<std::string>{"Mercury", "Venus", "Earth"};
+    // Expressions in << >> here: mcpp's template reads double braces as its own.
+    inja::Environment env;
+    env.set_expression("<<", ">>");
+    const std::string text =
+        env.render("<< title >>:{% for p in planets %} << loop.index1 >>.<< p >>{% endfor %}", data);
+    std::println("{}", text);
+    return text == "Planets: 1.Mercury 2.Venus 3.Earth" ? 0 : 1;
+}

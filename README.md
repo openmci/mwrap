@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-224 libraries in 23 categories: 211 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+225 libraries in 23 categories: 212 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -555,7 +555,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Text, fonts and encodings · 16</summary>
+<summary>Text, fonts and encodings · 17</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -564,6 +564,7 @@ flowchart LR
 | GNU FriBidi | `fribidi` | The Unicode bidirectional algorithm | [`import mcpplibs.mwrap.fribidi;`](modules/fribidi/src/fribidi.cppm) | [1.0.16](https://github.com/fribidi/fribidi) |
 | GNU libiconv | `libiconv` | Conversion between character encodings: the iconv of GNU, on every platform | [`import mcpplibs.mwrap.libiconv;`](modules/libiconv/src/libiconv.cppm) | [1.19.1](https://www.gnu.org/software/libiconv/) |
 | HarfBuzz | `harfbuzz` | Text shaping for every script | [`import mcpplibs.mwrap.harfbuzz;`](modules/harfbuzz/src/harfbuzz.cppm) | [14.3.0](https://github.com/harfbuzz/harfbuzz) |
+| Inja | `inja` | A template engine in the style of Jinja over JSON data: loops, conditions, includes, inheritance, callbacks | [`import mcpplibs.mwrap.inja;`](modules/inja/src/inja.cppm) | [3.5.0](https://github.com/pantor/inja) |
 | libintl (GNU gettext) | `libintl` | Translated program messages from .mo catalogs: gettext, plural forms and text domains | [`import mcpplibs.mwrap.libintl;`](modules/libintl/src/libintl.cppm) | [1.0](https://www.gnu.org/software/gettext/) |
 | libpsl | `libpsl` | The Public Suffix List as a library, the list built in: cookie domains and registrable domains | [`import mcpplibs.mwrap.libpsl;`](modules/libpsl/src/libpsl.cppm) | [0.23.3](https://github.com/rockdaboot/libpsl) |
 | libstemmer (Snowball) | `libstemmer` | Snowball stemmers: reduce the words of some forty languages to their stems, for full-text search | [`import mcpplibs.mwrap.libstemmer;`](modules/libstemmer/src/libstemmer.cppm) | [3.2.1](https://snowballstem.org) |
