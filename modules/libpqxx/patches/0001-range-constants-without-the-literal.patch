@@ -1,0 +1,16 @@
+libpqxx 8.0.2: build the two constants of pqxx::range's string conversion with zview's constructor instead of the
+_zv literal. With cl.exe an importer cannot evaluate the literal in a constant expression (C2131).
+
+--- a/include/pqxx/range.hxx
++++ b/include/pqxx/range.hxx
+@@ -569,8 +569,8 @@
+   }
+ 
+ private:
+-  static constexpr zview s_empty{"empty"_zv};
+-  static constexpr auto s_overrun{"Not enough space in buffer for range."_zv};
++  static constexpr zview s_empty{"empty"};
++  static constexpr zview s_overrun{"Not enough space in buffer for range."};
+ 
+   /// Compose error message for invalid range input.
+   static std::string err_bad_input(std::string_view text)
