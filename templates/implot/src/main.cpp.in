@@ -1,0 +1,43 @@
+// {{project.name}}: ImPlot through import mcpplibs.mwrap.implot. No window: a frame is built in memory and the
+// vertices it would draw are counted. Give the frame to a Dear ImGui backend to show it.
+import std;
+import mcpplibs.mwrap.implot;
+
+int main() {
+    ImGui::CreateContext();
+    ImPlot::CreateContext();
+    ImGuiIO& io = ImGui::GetIO();
+    io.IniFilename = nullptr;
+    io.DisplaySize = ImVec2{800.0f, 600.0f};
+    unsigned char* pixels = nullptr;
+    int width = 0, height = 0;
+    io.Fonts->GetTexDataAsRGBA32(&pixels, &width, &height);
+
+    std::vector<float> xs, ys;
+    for (int i = 0; i <= 100; ++i) {
+        xs.push_back(static_cast<float>(i) / 10.0f);
+        ys.push_back(std::sin(xs.back()));
+    }
+
+    // Two frames: Dear ImGui hides a new window in the first, and ImPlot fits the axes to the data.
+    for (int frame = 0; frame < 2; ++frame) {
+        ImGui::NewFrame();
+        ImGui::Begin("window");
+        if (ImPlot::BeginPlot("sine", ImVec2{400.0f, 300.0f})) {
+            ImPlot::PlotLine("sin x", xs.data(), ys.data(), static_cast<int>(xs.size()));
+            if (frame == 1) {
+                const ImVec2 peak = ImPlot::PlotToPixels(1.5707963, 1.0);
+                std::println("the first peak is at pixel ({:.0f}, {:.0f})", peak.x, peak.y);
+            }
+            ImPlot::EndPlot();
+        }
+        ImGui::End();
+        ImGui::Render();
+    }
+    const int vertices = ImGui::GetDrawData()->TotalVtxCount;
+    std::println("{} vertices to draw", vertices);
+
+    ImPlot::DestroyContext();
+    ImGui::DestroyContext();
+    return vertices > 0 ? 0 : 1;
+}

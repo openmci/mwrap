@@ -1,0 +1,3 @@
+[template]
+description  = "ImPlot with import mcpplibs.mwrap.implot: draw a plot in a headless Dear ImGui frame"
+post_message = "Run `mcpp run`."

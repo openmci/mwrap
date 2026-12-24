@@ -1,0 +1,23 @@
+# The tests of the implot feature: a consumer of the collection, by path.
+[package]
+name    = "implot-tests"
+version = "0.0.0"
+
+[dependencies]
+mcpplibs.mwrap = { path = "../../..", features = ["implot"] }
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+# The sources are beside this manifest.
+discover = ["*.cpp"]
+
+# compat comes from this repository (docs/collection.md, "compat descriptors"), not from the published index.
+[indices]
+compat = { path = "../../../mcpp/index" }
+
+# implot turns on imgui, whose glfw needs the GL run-time libraries (xim:graphics); see modules/imgui/tests/mcpp.toml
+# (mcpp-community/mcpp#1081; remove this when that is fixed). Linux only.
+[xlings.workspace]
+"xim:graphics" = { linux = "" }

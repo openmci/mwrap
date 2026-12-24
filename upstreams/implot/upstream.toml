@@ -1,0 +1,17 @@
+# Where modules/implot comes from. tools/check_repo.py checks the documents below.
+name     = "ImPlot"
+version  = "1.1"
+license  = "MIT"
+source   = "https://github.com/epezent/implot/archive/refs/tags/v1.1.tar.gz"
+sha256   = "f13e1e111db2df1687e1568644429c2184eb5115867dc76bb0a8bd17a2e72ae8"
+provider = "compat.implot@1.1"
+
+[[document]]
+path   = "implot/LICENSE"
+source = "https://github.com/epezent/implot/blob/v1.1/LICENSE"
+sha256 = "38bd30c2111fe7e3d8fb86d8607491239659eff1df1b1004b9a8349e20a91967"
+
+[[document]]
+path   = "implot/README.md"
+source = "https://github.com/epezent/implot/blob/v1.1/README.md"
+sha256 = "ca3501ae82e2828b301ff3ac7f29b38862be95478edffe6c913f99833d8d609f"

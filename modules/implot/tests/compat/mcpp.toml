@@ -1,0 +1,19 @@
+# compat.implot by itself, through its headers: what its descriptor (mcpp/index) builds, linked and called. The
+# collection's own tests are in ../ and go through the module.
+[package]
+name    = "implot-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.implot = "1.1"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+# The sources are beside this manifest; a directory with a manifest of its own is another project.
+discover = ["*.cpp"]
+
+# compat comes from this repository (docs/collection.md, "compat descriptors"), not from the published index.
+[indices]
+compat = { path = "../../../../mcpp/index" }

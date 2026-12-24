@@ -3008,3 +3008,14 @@ category              = "net"
 kind                  = "builtin"
 upstream              = "20.79.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "implot"
+title                 = "ImPlot"
+summary               = "Plots for Dear ImGui: lines, bars, heatmaps, histograms, pie charts, with axes and legends"
+summary_zh            = "Dear ImGui 的绘图扩展：折线、柱状、热力图、直方图、饼图，带坐标轴与图例"
+homepage              = "https://github.com/epezent/implot"
+category              = "ui"
+kind                  = "builtin"
+upstream              = "1.1"
+associate-maintainers = ["Sunrisepeak"]

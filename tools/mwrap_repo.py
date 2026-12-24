@@ -93,6 +93,7 @@ NOT_ON = {
     "immer": {"windows-arm64": "cl.exe: C3861 and C3313 in immer/detail/rbts when its containers are instantiated"},
     "imgui": {"windows": _MTEST_GRAPH,
               "windows-arm64": "cl.exe: C1117, ImDrawData is defined twice when the module is imported"},
+    "implot": {"windows-arm64": "it turns on imgui, which cl.exe does not build there (C1117, above)"},
     "llamacpp": {"windows-arm64": "its package passes -include, which cl.exe ignores"},
     "noise_c": {"windows-arm64": "cl.exe does not compile the GNU C (__attribute__) of its Goldilocks sources"},
     "openblas": {"windows-arm64": "compat.openblas takes upstream's prebuilt x64 library on Windows; there is no ARM64 one"},
@@ -117,6 +118,8 @@ PROJECTS_NOT_ON = {
     "soci/tests/spdlog": {
         "windows": "compat.fmt, which compat.soci links, and the fmt spdlog bundles define the same symbols: link.exe and "
                    "lld-link reject that (LNK2005), so one program cannot use both features on Windows"},
+    # implot turns on imgui, which links GLFW: compat.implot's own test and the templates run on Windows.
+    "implot/tests": {"windows": _MTEST_GRAPH},
     # raylib needs GLFW: its templates and the umbrella build it on Windows, its mtest programs cannot.
     "raylib/tests": {"windows": _MTEST_GRAPH},
     "raylib/tests/compat": {"windows": _MTEST_GRAPH},

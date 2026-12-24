@@ -78,7 +78,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 - Data processing and analytics: `cfitsio`, `fast_float`, `flecs`, `hdf5`, `libxlsxwriter`, `rapidcsv`
 - Databases: `croaring`, `hiredis`, `leveldb`, `libmaxminddb`, `libpq`, `lmdb`, `mariadb_connector_c`, `mongo_c_driver`, `soci`, `sqlite3`, `sqlite_vec`, `sqlitecpp`, `unixodbc`
 - Geometry, physics and animation: `acl`, `box2d`, `cgltf`, `clipper2`, `h3`, `jolt`, `manifold`, `meshoptimizer`, `nanoflann`, `qhull`, `recastnavigation`, `tinygltf`
-- GUI and platform: `accesskit`, `glfw`, `godot_cpp`, `imgui`, `indicators`, `libinput`, `libx11`, `linenoise`, `ncurses`, `sdl3`, `slint`, `tinyfiledialogs`, `xcb`
+- GUI and platform: `accesskit`, `glfw`, `godot_cpp`, `imgui`, `implot`, `indicators`, `libinput`, `libx11`, `linenoise`, `ncurses`, `sdl3`, `slint`, `tinyfiledialogs`, `xcb`
 - Images: `basis_universal`, `giflib`, `lcms2`, `leptonica`, `libavif`, `libexif`, `libjpeg_turbo`, `libpng`, `libqrencode`, `libspng`, `libtiff`, `libwebp`, `lodepng`, `nanosvg`, `openjpeg`, `pixman`, `qoi`, `stb`, `wuffs`, `zxing_cpp`
 - LLM infrastructure: `llamacpp`
 - Logging, testing and tooling: `capstone`, `cxxopts`, `libgit2`, `spdlog`, `tinycc`, `tree_sitter`

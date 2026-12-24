@@ -1,0 +1,18 @@
+# The export audit (tools/surface.py check implot).
+# implot.h alone: implot_internal.h is ImPlot's internal interface, as imgui_internal.h is Dear ImGui's.
+# imgui.h, which implot.h includes, is compat.imgui's (the `also` archive).
+headers  = ["implot-1.1/implot.h"]
+include  = ["implot-1.1", "../ca0653454ed371b7a87e9b0bc29a5d15c9be7f7c0fbe778042fc48c71df1d3d8/imgui-1.92.8-docking"]
+prefixes = ["IMPLOT_"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["", "ImPlot"]
+exclude-namespaces = []
+also     = [{ source = "https://github.com/ocornut/imgui/archive/refs/tags/v1.92.8-docking.tar.gz", sha256 = "ca0653454ed371b7a87e9b0bc29a5d15c9be7f7c0fbe778042fc48c71df1d3d8" }]
+
+[skip]
+IMPLOT_AUTO = "an internal-linkage constant, re-declared in mcpplibs::mwrap::implot"
+IMPLOT_AUTO_COL = "an internal-linkage constant, re-declared in mcpplibs::mwrap::implot"
+IMPLOT_DEPRECATED = "a declaration helper of implot.h (export decoration, template head, deprecation mark)"
+IMPLOT_TMP = "a declaration helper of implot.h (export decoration, template head, deprecation mark)"
+"ImPlot::ShowDemoWindow" = "defined in implot_demo.cpp, which calls Dear ImGui's demo window (imgui_demo.cpp); compat.imgui does not build it"

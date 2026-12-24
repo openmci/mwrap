@@ -393,6 +393,7 @@ zxing_cpp   = { sources = ["modules/zxing_cpp/src/*.cppm"] }
 thorvg      = { sources = ["modules/thorvg/src/*.cppm"] }
 usockets    = { sources = ["modules/usockets/src/*.cppm"] }
 uwebsockets = { sources = ["modules/uwebsockets/src/*.cppm"], implies = ["usockets"] }
+implot      = { sources = ["modules/implot/src/*.cppm"], implies = ["imgui"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
 # from a member), and replaces the default.
@@ -1197,6 +1198,9 @@ compat.uwebsockets = { version = "20.79.0", patches = ["modules/uwebsockets/patc
 compat.usockets = "0.8.8"
 compat.libuv = "1.53.0"
 compat.zlib = "1.4"
+
+[feature-deps.implot]
+compat.implot = "1.1"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the
