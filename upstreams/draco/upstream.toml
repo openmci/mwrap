@@ -1,0 +1,17 @@
+# Where modules/draco comes from. tools/check_repo.py checks the documents below.
+name     = "Draco"
+version  = "1.5.9"
+license  = "Apache-2.0"
+source   = "https://github.com/google/draco/archive/refs/tags/1.5.9.tar.gz"
+sha256   = "5b84e0e212ccc7b03ace681760a65a66fe2481a5f54df65154cfc8f0cbb87148"
+provider = "compat.draco@1.5.9"
+
+[[document]]
+path   = "draco/LICENSE"
+source = "https://github.com/google/draco/blob/1.5.9/LICENSE"
+sha256 = "d3709b0fb4b8a94bbb1d02b8a2e484f258b0d9c5c5a01f940391f3fe662cd1a4"
+
+[[document]]
+path   = "draco/README.md"
+source = "https://github.com/google/draco/blob/1.5.9/README.md"
+sha256 = "ac65a4bf843716f5ba7b656377dc867a608bdf42075d2f8928adb43d44e6ac39"

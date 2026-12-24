@@ -1,0 +1,3 @@
+[template]
+description  = "Compress 3D geometry with Draco"
+post_message = "Run: mcpp run"

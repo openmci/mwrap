@@ -2711,3 +2711,14 @@ category              = "image"
 kind                  = "builtin"
 upstream              = "0.22.3"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "draco"
+title                 = "Draco"
+summary               = "Compression of 3D meshes and point clouds, the codec of glTF's Draco extension"
+summary_zh            = "3D 网格与点云压缩，glTF Draco 扩展所用的编解码器"
+homepage              = "https://github.com/google/draco"
+category              = "geometry"
+kind                  = "builtin"
+upstream              = "1.5.9"
+associate-maintainers = ["Sunrisepeak"]

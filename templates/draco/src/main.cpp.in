@@ -1,0 +1,13 @@
+import std;
+import mcpplibs.mwrap.draco;
+
+int main() {
+    draco::PointCloudBuilder builder;
+    builder.Start(1);
+    const int position = builder.AddAttribute(draco::GeometryAttribute::POSITION, 3, draco::DT_FLOAT32);
+    const float point[3] = {1, 2, 3};
+    builder.SetAttributeValueForPoint(position, draco::PointIndex(0), point);
+    draco::Encoder encoder;
+    draco::EncoderBuffer out;
+    if (encoder.EncodePointCloudToBuffer(*builder.Finalize(false), &out).ok()) std::println("{} bytes", out.size());
+}
