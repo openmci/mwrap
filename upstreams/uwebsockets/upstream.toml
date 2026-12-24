@@ -1,0 +1,17 @@
+# Where modules/uwebsockets comes from. tools/check_repo.py checks the documents below.
+name     = "uWebSockets"
+version  = "20.79.0"
+license  = "Apache-2.0"
+source   = "https://github.com/uNetworking/uWebSockets/archive/refs/tags/v20.79.0.tar.gz"
+sha256   = "d255491a19c26b3f1593c686d4c07d7d2cebe1ba68d42caad87c068cfed0bf84"
+provider = "compat.uwebsockets@20.79.0"
+
+[[document]]
+path   = "uwebsockets/LICENSE"
+source = "https://github.com/uNetworking/uWebSockets/blob/v20.79.0/LICENSE"
+sha256 = "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+
+[[document]]
+path   = "uwebsockets/README.md"
+source = "https://github.com/uNetworking/uWebSockets/blob/v20.79.0/README.md"
+sha256 = "36d7e3d9c02bebbce381b24277763d706f0cb7f68177930e67ecca0b39226d74"

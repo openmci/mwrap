@@ -1,0 +1,25 @@
+// {{project.name}}: one HTTP route and a WebSocket echo. `serve` keeps the server running.
+import std;
+import mcpplibs.mwrap.uwebsockets;
+
+int main(int argc, char** argv) {
+    const bool serve = argc > 1 && std::string_view(argv[1]) == "serve";
+    struct PerSocket {};
+    bool listening = false;
+    uWS::App app;
+    app.get("/", [](auto* response, auto*) { response->end("hello from {{project.name}}\n"); });
+    app.ws<PerSocket>("/echo", {.message = [](auto* socket, std::string_view message, uWS::OpCode code) {
+        socket->send(message, code);
+    }});
+    app.listen("127.0.0.1", serve ? 3000 : 0, [&](us_listen_socket_t* listener) {
+        listening = listener != nullptr;
+    });
+    if (!listening) return 1;
+    if (serve) std::println("http://127.0.0.1:3000/ and ws://127.0.0.1:3000/echo (Ctrl+C stops)");
+    else {
+        std::println("listening on 127.0.0.1; closing again");
+        app.close();
+    }
+    app.run();
+    return 0;
+}

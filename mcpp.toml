@@ -388,6 +388,7 @@ cfitsio     = { sources = ["modules/cfitsio/src/*.cppm"] }
 rnnoise     = { sources = ["modules/rnnoise/src/*.cppm"] }
 tinyfiledialogs = { sources = ["modules/tinyfiledialogs/src/*.cppm"] }
 usockets    = { sources = ["modules/usockets/src/*.cppm"] }
+uwebsockets = { sources = ["modules/uwebsockets/src/*.cppm"], implies = ["usockets"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
 # from a member), and replaces the default.
@@ -1172,6 +1173,12 @@ compat.tinyfiledialogs = "3.22.2"
 [feature-deps.usockets]
 compat.usockets = "0.8.8"
 compat.libuv = "1.53.0"
+
+[feature-deps.uwebsockets]
+compat.uwebsockets = { version = "20.79.0", patches = ["modules/uwebsockets/patches/0001-inline-linkage-for-modules.patch"], patch_root = "uWebSockets-20.79.0" }
+compat.usockets = "0.8.8"
+compat.libuv = "1.53.0"
+compat.zlib = "1.4"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

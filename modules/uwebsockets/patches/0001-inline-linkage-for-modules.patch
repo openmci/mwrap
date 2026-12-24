@@ -1,0 +1,195 @@
+--- a/src/ChunkedEncoding.h
++++ b/src/ChunkedEncoding.h
+@@ -30,11 +30,11 @@
+ 
+ namespace uWS {
+ 
+-    constexpr uint64_t STATE_HAS_SIZE = 1ull << (sizeof(uint64_t) * 8 - 1);//0x80000000;
+-    constexpr uint64_t STATE_IS_CHUNKED = 1ull << (sizeof(uint64_t) * 8 - 2);//0x40000000;
+-    constexpr uint64_t STATE_SIZE_MASK = ~(3ull << (sizeof(uint64_t) * 8 - 2));//0x3FFFFFFF;
+-    constexpr uint64_t STATE_IS_ERROR = ~0ull;//0xFFFFFFFF;
+-    constexpr uint64_t STATE_SIZE_OVERFLOW = 0x0Full << (sizeof(uint64_t) * 8 - 8);//0x0F000000;
++    inline constexpr uint64_t STATE_HAS_SIZE = 1ull << (sizeof(uint64_t) * 8 - 1);//0x80000000;
++    inline constexpr uint64_t STATE_IS_CHUNKED = 1ull << (sizeof(uint64_t) * 8 - 2);//0x40000000;
++    inline constexpr uint64_t STATE_SIZE_MASK = ~(3ull << (sizeof(uint64_t) * 8 - 2));//0x3FFFFFFF;
++    inline constexpr uint64_t STATE_IS_ERROR = ~0ull;//0xFFFFFFFF;
++    inline constexpr uint64_t STATE_SIZE_OVERFLOW = 0x0Full << (sizeof(uint64_t) * 8 - 8);//0x0F000000;
+ 
+     inline uint64_t chunkSize(uint64_t state) {
+         return state & STATE_SIZE_MASK;
+@@ -102,7 +102,7 @@
+     }
+ 
+     /* Returns next chunk (empty or not), or if all data was consumed, nullopt is returned. */
+-    static std::optional<std::string_view> getNextChunk(std::string_view &data, uint64_t &state, bool trailer = false) {
++    inline std::optional<std::string_view> getNextChunk(std::string_view &data, uint64_t &state, bool trailer = false) {
+ 
+         while (data.length()) {
+ 
+--- a/src/HttpErrors.h
++++ b/src/HttpErrors.h
+@@ -31,7 +31,7 @@
+ #ifndef UWS_HTTPRESPONSE_NO_WRITEMARK
+ 
+ /* Returned parser errors match this LUT. */
+-static constexpr std::string_view httpErrorResponses[] = {
++inline constexpr std::string_view httpErrorResponses[] = {
+     "", /* Zeroth place is no error so don't use it */
+     "HTTP/1.1 505 HTTP Version Not Supported\r\nConnection: close\r\n\r\n<h1>HTTP Version Not Supported</h1><p>This server does not support HTTP/1.0.</p><hr><i>uWebSockets/20 Server</i>",
+     "HTTP/1.1 431 Request Header Fields Too Large\r\nConnection: close\r\n\r\n<h1>Request Header Fields Too Large</h1><hr><i>uWebSockets/20 Server</i>",
+@@ -40,7 +40,7 @@
+ 
+ #else
+ /* Anonymized pages */
+-static constexpr std::string_view httpErrorResponses[] = {
++inline constexpr std::string_view httpErrorResponses[] = {
+     "", /* Zeroth place is no error so don't use it */
+     "HTTP/1.1 505 HTTP Version Not Supported\r\nConnection: close\r\n\r\n",
+     "HTTP/1.1 431 Request Header Fields Too Large\r\nConnection: close\r\n\r\n",
+--- a/src/HttpParser.h
++++ b/src/HttpParser.h
+@@ -39,8 +39,8 @@
+ namespace uWS {
+ 
+ /* We require at least this much post padding */
+-static const unsigned int MINIMUM_HTTP_POST_PADDING = 32;
+-static void *FULLPTR = (void *)~(uintptr_t)0;
++inline const unsigned int MINIMUM_HTTP_POST_PADDING = 32;
++inline void *FULLPTR = (void *)~(uintptr_t)0;
+ 
+ /* STL needs one of these */
+ template <typename T>
+@@ -48,7 +48,7 @@
+     return ptr ? std::optional<T *>(ptr) : std::nullopt;
+ }
+ 
+-static const size_t MAX_FALLBACK_SIZE = (size_t) atoi(optional_ptr(getenv("UWS_HTTP_MAX_HEADERS_SIZE")).value_or((char *) "4096"));
++inline const size_t MAX_FALLBACK_SIZE = (size_t) atoi(optional_ptr(getenv("UWS_HTTP_MAX_HEADERS_SIZE")).value_or((char *) "4096"));
+ #ifndef UWS_HTTP_MAX_HEADERS_COUNT
+ #define UWS_HTTP_MAX_HEADERS_COUNT 100
+ #endif
+--- a/src/HttpResponse.h
++++ b/src/HttpResponse.h
+@@ -38,10 +38,10 @@
+ namespace uWS {
+ 
+ /* Some pre-defined status constants to use with writeStatus */
+-static const char *HTTP_200_OK = "200 OK";
++inline const char *HTTP_200_OK = "200 OK";
+ 
+ /* The general timeout for HTTP sockets */
+-static const int HTTP_TIMEOUT_S = 10;
++inline const int HTTP_TIMEOUT_S = 10;
+ 
+ template <bool SSL>
+ struct HttpResponse : public AsyncSocket<SSL> {
+--- a/src/MessageParser.h
++++ b/src/MessageParser.h
+@@ -30,7 +30,7 @@
+ namespace uWS {
+ 
+     // should be templated on whether it needs at lest one header (http), or not (multipart)
+-    static inline unsigned int getHeaders(char *postPaddedBuffer, char *end, std::pair<std::string_view, std::string_view> *headers) {
++    inline unsigned int getHeaders(char *postPaddedBuffer, char *end, std::pair<std::string_view, std::string_view> *headers) {
+         char *preliminaryKey, *preliminaryValue, *start = postPaddedBuffer;
+ 
+         for (unsigned int i = 0; i < MAX_HEADERS; i++) {
+--- a/src/QueryParser.h
++++ b/src/QueryParser.h
+@@ -25,7 +25,7 @@
+ namespace uWS {
+ 
+     /* Takes raw query including initial '?' sign. Will inplace decode, so input will mutate */
+-    static inline std::string_view getDecodedQueryValue(std::string_view key, std::string_view rawQuery) {
++    inline std::string_view getDecodedQueryValue(std::string_view key, std::string_view rawQuery) {
+ 
+         /* Can't have a value without a key */
+         if (!key.length()) {
+--- a/src/WebSocketExtensions.h
++++ b/src/WebSocketExtensions.h
+@@ -141,7 +141,7 @@
+ };
+ 
+ /* Takes what we (the server) wants, returns what we got */
+-static inline std::tuple<bool, int, int, std::string_view> negotiateCompression(bool wantCompression, int wantedCompressionWindow, int wantedInflationWindow, std::string_view offer) {
++inline std::tuple<bool, int, int, std::string_view> negotiateCompression(bool wantCompression, int wantedCompressionWindow, int wantedInflationWindow, std::string_view offer) {
+ 
+     /* If we don't want compression then we are done here */
+     if (!wantCompression) {
+--- a/src/WebSocketProtocol.h
++++ b/src/WebSocketProtocol.h
+@@ -32,13 +32,13 @@
+ namespace uWS {
+ 
+ /* We should not overcomplicate these */
+-constexpr std::string_view ERR_TOO_BIG_MESSAGE("Received too big message");
+-constexpr std::string_view ERR_WEBSOCKET_TIMEOUT("WebSocket timed out from inactivity");
+-constexpr std::string_view ERR_INVALID_TEXT("Received invalid UTF-8");
+-constexpr std::string_view ERR_TOO_BIG_MESSAGE_INFLATION("Received too big message, or other inflation error");
+-constexpr std::string_view ERR_INVALID_CLOSE_PAYLOAD("Received invalid close payload");
+-constexpr std::string_view ERR_PROTOCOL("Received invalid WebSocket frame");
+-constexpr std::string_view ERR_TCP_FIN("Received TCP FIN before WebSocket close frame");
++inline constexpr std::string_view ERR_TOO_BIG_MESSAGE("Received too big message");
++inline constexpr std::string_view ERR_WEBSOCKET_TIMEOUT("WebSocket timed out from inactivity");
++inline constexpr std::string_view ERR_INVALID_TEXT("Received invalid UTF-8");
++inline constexpr std::string_view ERR_TOO_BIG_MESSAGE_INFLATION("Received too big message, or other inflation error");
++inline constexpr std::string_view ERR_INVALID_CLOSE_PAYLOAD("Received invalid close payload");
++inline constexpr std::string_view ERR_PROTOCOL("Received invalid WebSocket frame");
++inline constexpr std::string_view ERR_TCP_FIN("Received TCP FIN before WebSocket close frame");
+ 
+ enum OpCode : unsigned char {
+     CONTINUATION = 0,
+@@ -119,7 +119,7 @@
+ 
+ #ifdef UWS_USE_SIMDUTF
+ 
+-static bool isValidUtf8(unsigned char *s, size_t length)
++inline bool isValidUtf8(unsigned char *s, size_t length)
+ {
+     return simdutf::validate_utf8((const char *)s, length);
+ }
+@@ -130,7 +130,7 @@
+ // Optimized for predominantly 7-bit content by Alex Hultman, 2016
+ // Licensed as Zlib, like the rest of this project
+ // This runs about 40% faster than simdutf with g++ -mavx
+-static bool isValidUtf8(unsigned char *s, size_t length)
++inline bool isValidUtf8(unsigned char *s, size_t length)
+ {
+     for (unsigned char *e = s + length; s != e; ) {
+         if (s + 16 <= e) {
+@@ -180,7 +180,7 @@
+     size_t length;
+ };
+ 
+-static inline CloseFrame parseClosePayload(char *src, size_t length) {
++inline CloseFrame parseClosePayload(char *src, size_t length) {
+     /* If we get no code or message, default to reporting 1005 no status code present */
+     CloseFrame cf = {1005, nullptr, 0};
+     if (length >= 2) {
+@@ -195,7 +195,7 @@
+     return cf;
+ }
+ 
+-static inline size_t formatClosePayload(char *dst, uint16_t code, const char *message, size_t length) {
++inline size_t formatClosePayload(char *dst, uint16_t code, const char *message, size_t length) {
+     /* We could have more strict checks here, but never append code 0 or 1005 or 1006 */
+     if (code && code != 1005 && code != 1006) {
+         code = cond_byte_swap<uint16_t>(code);
+@@ -209,7 +209,7 @@
+     return 0;
+ }
+ 
+-static inline size_t messageFrameSize(size_t messageSize) {
++inline size_t messageFrameSize(size_t messageSize) {
+     if (messageSize < 126) {
+         return 2 + messageSize;
+     } else if (messageSize <= UINT16_MAX) {
+@@ -225,7 +225,7 @@
+ };
+ 
+ template <bool isServer>
+-static inline size_t formatMessage(char *dst, const char *src, size_t length, OpCode opCode, size_t reportedLength, bool compressed, bool fin) {
++inline size_t formatMessage(char *dst, const char *src, size_t length, OpCode opCode, size_t reportedLength, bool compressed, bool fin) {
+     size_t messageLength;
+     size_t headerLength;
+     if (reportedLength < 126) {

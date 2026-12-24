@@ -2953,3 +2953,14 @@ category              = "net"
 kind                  = "builtin"
 upstream              = "0.8.8"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "uwebsockets"
+title                 = "uWebSockets"
+summary               = "uWebSockets: HTTP and WebSocket servers with URL routing and permessage-deflate, on uSockets"
+summary_zh            = "uWebSockets：带 URL 路由与 permessage-deflate 的 HTTP / WebSocket 服务端，基于 uSockets"
+homepage              = "https://github.com/uNetworking/uWebSockets"
+category              = "net"
+kind                  = "builtin"
+upstream              = "20.79.0"
+associate-maintainers = ["Sunrisepeak"]

@@ -1,0 +1,16 @@
+# The export audit (tools/surface.py check uwebsockets).
+# <App.h> and the other server headers as compat.uwebsockets builds them: uSockets on libuv, no TLS, zlib.
+# `also`: <libusockets.h> and <zlib.h>, which the headers include. HTTP/3 (Http3App.h) needs lsquic. CachingApp.h and LocalCluster.h do not compile
+# in this release (a missing base class, a callback type uSockets 0.8.8 does not take): left out.
+headers  = ["uWebSockets-20.79.0/src/App.h", "uWebSockets-20.79.0/src/ClientApp.h", "uWebSockets-20.79.0/src/Multipart.h"]
+include  = ["uWebSockets-20.79.0/src", "../d14d2efe1df767dbebfb8d6f5b52aa952faf66b30c822fbe464debaa0c5c0b17/uSockets-0.8.8/src", "../4331355048e286908260fdbeaa0b8cf75ceaf2907c75855a093a6487c7032aaa/zlib-1.4"]
+prefixes = ["UWS_"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["uWS"]
+exclude-namespaces = []
+defines  = ["LIBUS_USE_LIBUV", "LIBUS_NO_SSL"]
+extra    = ["uWS::getDecodedQueryValue"]
+also     = [{ source = "https://github.com/uNetworking/uSockets/archive/refs/tags/v0.8.8.tar.gz", sha256 = "d14d2efe1df767dbebfb8d6f5b52aa952faf66b30c822fbe464debaa0c5c0b17" }, { source = "https://github.com/madler/zlib/archive/refs/tags/v1.4.tar.gz", sha256 = "4331355048e286908260fdbeaa0b8cf75ceaf2907c75855a093a6487c7032aaa" }]
+
+[skip]
