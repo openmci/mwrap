@@ -18,6 +18,8 @@ const xt::xarray<double> sum = a + row;
 
 ## What to know
 
+- **Not built with `cl.exe` on ARM64** (C2975 in `views/xstrided_view.hpp`: a layout constant is not a constant
+  expression in a unit that imports the module).
 - **Configuration is upstream's default**: row-major layout, no xsimd, no TBB, no OpenMP; `XTENSOR_*` definitions
   before an import have no effect on the module.
 - **Left out**: the JSON headers (`io/xjson.hpp`, `io/xmime.hpp`, `misc/xexpression_holder.hpp`; they need

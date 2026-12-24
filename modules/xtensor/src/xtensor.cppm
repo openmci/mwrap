@@ -936,8 +936,8 @@ using ::xt::aligned_mode;
 using ::xt::unaligned_mode;
 }
 
-// operator<< finds the printer by argument-dependent lookup from a template, and a compiler may discard from the
-// global module fragment what no declaration of the module names.
-namespace mcpplibs::mwrap::xtensor::reached {
+// operator<< finds the printer by argument-dependent lookup from a template. A compiler may discard from the global
+// module fragment what no declaration of the module names, and cl.exe finds it only when the module exports it.
+export namespace xt::detail {
 using ::xt::detail::xoutput;
 }

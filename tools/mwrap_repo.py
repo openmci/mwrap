@@ -101,6 +101,7 @@ NOT_ON = {
     "spdlog": {"windows-arm64": "cl.exe: internal compiler error C1001 in pattern_formatter-inl.h"},
     "wuffs": {"windows-arm64": "cl.exe: C2668, functions of the global module fragment are ambiguous in an importer"},
     "xsimd": {"windows-arm64": "cl.exe: C2440 in xsimd/arch/xsimd_neon64.hpp"},
+    "xtensor": {"windows-arm64": "cl.exe: C2975, a static_layout of xstrided_view is no constant in an importer"},
 }
 NOT_ON.update({name: {"windows": reason, "macos": reason} for name, reason in LINUX_ONLY.items()})
 NOT_ON.update({name: {"windows": reason} for name, reason in NO_WINDOWS.items()})
