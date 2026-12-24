@@ -1,0 +1,14 @@
+import std;
+import mcpplibs.mwrap.taglib;
+
+int main(int argc, char** argv) {
+    if (argc < 2) {
+        std::println("usage: taglib <audio file>");
+        return 0;
+    }
+    TagLib::FileRef file(argv[1]);
+    if (file.isNull() || file.tag() == nullptr) return 1;
+    std::println("{} - {}", file.tag()->artist().to8Bit(true), file.tag()->title().to8Bit(true));
+    if (const TagLib::AudioProperties* audio = file.audioProperties())
+        std::println("{} Hz, {} s", audio->sampleRate(), audio->lengthInSeconds());
+}

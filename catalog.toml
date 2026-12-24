@@ -2755,3 +2755,14 @@ category              = "media"
 kind                  = "builtin"
 upstream              = "0.8.11"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "taglib"
+title                 = "TagLib"
+summary               = "Reading and writing the metadata of audio files: ID3, Vorbis comments, MP4 atoms, APE, ASF and more"
+summary_zh            = "音频文件元数据读写：ID3、Vorbis 注释、MP4、APE、ASF 等"
+homepage              = "https://taglib.org"
+category              = "media"
+kind                  = "builtin"
+upstream              = "2.3.2"
+associate-maintainers = ["Sunrisepeak"]

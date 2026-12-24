@@ -361,6 +361,7 @@ libacl      = { sources = ["modules/libacl/src/*.cppm"] }
 portaudio   = { sources = ["modules/portaudio/src/*.cppm"] }
 antlr4_runtime = { sources = ["modules/antlr4_runtime/src/*.cppm"] }
 libraw      = { sources = ["modules/libraw/src/*.cppm"] }
+taglib      = { sources = ["modules/taglib/src/*.cppm"] }
 draco       = { sources = ["modules/draco/src/*.cppm"] }
 libyuv      = { sources = ["modules/libyuv/src/*.cppm"] }
 libheif     = { sources = ["modules/libheif/src/*.cppm"] }
@@ -1082,6 +1083,9 @@ compat.antlr4_runtime = "4.13.2"
 
 [feature-deps.libraw]
 compat.libraw = "0.22.3"
+
+[feature-deps.taglib]
+compat.taglib = "2.3.2"
 
 [feature-deps.draco]
 compat.draco = "1.5.9"

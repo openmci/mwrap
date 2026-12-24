@@ -1,0 +1,3 @@
+[template]
+description  = "Read and write audio tags with TagLib"
+post_message = "Run: mcpp run -- song.mp3"

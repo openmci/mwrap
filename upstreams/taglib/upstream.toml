@@ -1,0 +1,22 @@
+# Where modules/taglib comes from. tools/check_repo.py checks the documents below.
+name     = "TagLib"
+version  = "2.3.2"
+license  = "LGPL-2.1-only OR MPL-1.1"
+source   = "https://github.com/taglib/taglib/releases/download/v2.3.2/taglib-2.3.2.tar.gz"
+sha256   = "3ca2d8afaa7f1cf7f6ed10e511ebc368bfacd6dcaa3dbfa690b89e502e8963dc"
+provider = "compat.taglib@2.3.2"
+
+[[document]]
+path   = "taglib/COPYING.LGPL"
+source = "https://github.com/taglib/taglib/blob/v2.3.2/COPYING.LGPL"
+sha256 = "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+
+[[document]]
+path   = "taglib/COPYING.MPL"
+source = "https://github.com/taglib/taglib/blob/v2.3.2/COPYING.MPL"
+sha256 = "53692a2ed6c6a2c6ec9b32dd0b820dfae91e0a1fcdf625ca9ed0bdf8705fcc4f"
+
+[[document]]
+path   = "taglib/README.md"
+source = "https://github.com/taglib/taglib/blob/v2.3.2/README.md"
+sha256 = "ec37b4f7aecb12fcc19fc53d58caf155b9021919caca3fe0757e91bc0303a16e"
