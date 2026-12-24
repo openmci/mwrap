@@ -199,7 +199,9 @@ using ::libyuv::kRotateClockwise;
 using ::libyuv::kRotateCounterClockwise;
 using ::libyuv::kRotateNone;
 // functions
+#ifdef __aarch64__
 using ::libyuv::AArch64CpuCaps;
+#endif
 using ::libyuv::AB30ToI420;
 using ::libyuv::AB64ToARGB;
 using ::libyuv::ABGRToAR30;
