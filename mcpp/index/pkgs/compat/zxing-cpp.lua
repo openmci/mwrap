@@ -218,7 +218,13 @@ package = {
 
         -- core/src/librscpp/poly.h calls std::abs(int) without including <cstdlib>;
         -- libc++ 23 no longer supplies it transitively (same fix as compat.godot-cpp).
-        cxxflags = { "-DZXING_INTERNAL", "-include", "cstdlib" },
+        -- cl.exe spells the forced include /FI: it takes `-include cstdlib` for an
+        -- unknown switch and a source file named cstdlib.
+        cxxflags = { "-DZXING_INTERNAL" },
+        target_cfg = {
+            ['cfg(not(compiler = "msvc"))'] = { cxxflags = { "-include", "cstdlib" } },
+            ['cfg(compiler = "msvc")']      = { cxxflags = { "/FIcstdlib" } },
+        },
         cflags   = { "-DZXING_INTERNAL", "-DZINT_NO_PNG", "-DZUECI_EMBED_NO_TO_ECI" },
 
         -- Keep `*/core/src/libzint` private to this package's own TUs
