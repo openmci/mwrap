@@ -9,7 +9,7 @@ lang     = "c++"
 std      = "c++23"
 namespaces         = ["sol"]
 exclude-namespaces = ["sol::detail", "sol::meta", "sol::meta_detail", "sol::stack_detail", "sol::function_detail", "sol::u_detail", "sol::container_detail", "sol::policy_detail", "sol::call_detail", "sol::adl_barrier_detail", "sol::d", "sol::usertype_detail", "sol::stack::stack_detail"]
-extra    = ["sol::nullopt", "sol::adl_barrier_detail::tie"]
+extra    = ["sol::nullopt", "sol::adl_barrier_detail::tie", "sol::detail::handle_errors"]
 
 [skip]
 SOL_ALIGN_MEMORY_I_ = "a configuration value the headers compute for themselves (the _I_ switches), not an interface"

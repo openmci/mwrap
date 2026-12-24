@@ -484,6 +484,13 @@ using ::sol::nullopt;
 // sol::tie is declared in adl_barrier_detail and brought into sol with a using directive.
 using ::sol::adl_barrier_detail::tie;
 }
+
+// The container functions call handle_errors through argument-dependent lookup; cl.exe looks it up where the
+// template is instantiated and does not find it unless the module exports it (C3861).
+export namespace sol::detail {
+using ::sol::detail::handle_errors;
+}
+
 // GCC 16.2: sol2's handlers catch std::string, and a program that imports refers to its typeinfo without
 // emitting it. This unit emits it.
 #if defined(__GNUC__) && !defined(__clang__)
