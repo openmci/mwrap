@@ -33,7 +33,11 @@ package = {
         -- header in mcpp_generated/public. The sources and the private headers are in the same tree: it stays private.
         include_dirs = { "mcpp_generated/public", "*" },
         private_include_dirs = { "*" },
-        sources = { "*/asmjit/**/*.cpp", "!*/asmjit/**/*_test.cpp" },
+        -- jit_allocator.cpp has a line that begins with `module` (a variable of that name), which mcpp's
+        -- text scan takes for a module declaration; the compiler scan it then runs fails with GCC in CI.
+        -- A one-line unit compiles the file in its place.
+        sources = { "*/asmjit/**/*.cpp", "!*/asmjit/**/*_test.cpp", "!*/asmjit/core/jit_allocator.cpp",
+                    "mcpp_generated/jit_allocator_unit.cpp" },
         cxxflags = { "-DASMJIT_STATIC" },
         -- ASMJIT_STATIC is the consumer's too: without it the headers declare every entry point __declspec(dllimport)
         -- on Windows. A feature's `defines` reach the consumer; `default` implies it.
@@ -42,6 +46,7 @@ package = {
             ["static"]  = { defines = { "ASMJIT_STATIC" } },
         },
         generated_files = {
+            ["mcpp_generated/jit_allocator_unit.cpp"] = '#include "../asmjit-c5e044a02494a0f01c2399940b7cd50e59880d67/asmjit/core/jit_allocator.cpp"\n',
             ["mcpp_generated/public/asmjit/a64.h"] = '#include "../../../asmjit-c5e044a02494a0f01c2399940b7cd50e59880d67/asmjit/a64.h"\n',
             ["mcpp_generated/public/asmjit/arm.h"] = '#include "../../../asmjit-c5e044a02494a0f01c2399940b7cd50e59880d67/asmjit/arm.h"\n',
             ["mcpp_generated/public/asmjit/arm/a64_assembler.h"] = '#include "../../../../asmjit-c5e044a02494a0f01c2399940b7cd50e59880d67/asmjit/arm/a64_assembler.h"\n',
