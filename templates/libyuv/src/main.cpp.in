@@ -1,0 +1,8 @@
+import std;
+import mcpplibs.mwrap.libyuv;
+
+int main() {
+    std::vector<std::uint8_t> argb(64 * 64 * 4, 128), y(64 * 64), u(32 * 32), v(32 * 32);
+    libyuv::ARGBToI420(argb.data(), 64 * 4, y.data(), 64, u.data(), 32, v.data(), 32, 64, 64);
+    std::println("Y {} U {} V {}", y[0], u[0], v[0]);
+}

@@ -1,0 +1,3 @@
+[template]
+description  = "Convert images between YUV and RGB with libyuv"
+post_message = "Run: mcpp run"

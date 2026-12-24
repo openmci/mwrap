@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 227 个库，23 个分类：内置 214 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 228 个库，23 个分类：内置 215 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -350,7 +350,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>图像 · 19</summary>
+<summary>图像 · 20</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -365,6 +365,7 @@ flowchart LR
 | libspng | `libspng` | 基于 zlib 的简洁现代 PNG 编解码 C 库 | [`import mcpplibs.mwrap.libspng;`](modules/libspng/src/libspng.cppm) | [0.7.4](https://github.com/randy408/libspng) |
 | LibTIFF | `libtiff` | 读写 TIFF 与 BigTIFF 图像，支持 Deflate、LZW、LZMA、Zstandard、WebP 和传真编码 | [`import mcpplibs.mwrap.libtiff;`](modules/libtiff/src/libtiff.cppm) | [4.7.2](https://libtiff.gitlab.io/libtiff/) |
 | libwebp | `libwebp` | WebP 图像编解码 | [`import mcpplibs.mwrap.libwebp;`](modules/libwebp/src/libwebp.cppm) | [1.5.0](https://github.com/webmproject/libwebp) |
+| libyuv | `libyuv` | YUV 与 RGB 格式转换、缩放与旋转，按 CPU 分派，Chrome 与 WebRTC 使用 | [`import mcpplibs.mwrap.libyuv;`](modules/libyuv/src/libyuv.cppm) | [2026.12.22](https://chromium.googlesource.com/libyuv/libyuv) |
 | Little CMS | `lcms2` | Little CMS：ICC 色彩配置文件与色彩空间转换，含插件接口 | [`import mcpplibs.mwrap.lcms2;`](modules/lcms2/src/lcms2.cppm) | [2.20](https://www.littlecms.com/) |
 | LodePNG | `lodepng` | 零依赖 PNG 图像编解码库（同时提供 C 与 C++ 接口） | [`import mcpplibs.mwrap.lodepng;`](modules/lodepng/src/lodepng.cppm) | [2026.12.9](https://github.com/lvandeve/lodepng) |
 | NanoSVG | `nanosvg` | 轻量级单头文件 C SVG 解析与光栅化库，将路径展开为三次贝塞尔曲线并支持 RGBA 渲染 | [`import mcpplibs.mwrap.nanosvg;`](modules/nanosvg/src/nanosvg.cppm) | [2026.07.09](https://github.com/memononen/nanosvg) |

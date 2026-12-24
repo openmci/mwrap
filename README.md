@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-227 libraries in 23 categories: 214 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+228 libraries in 23 categories: 215 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -362,7 +362,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Images · 19</summary>
+<summary>Images · 20</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -377,6 +377,7 @@ flowchart LR
 | libspng | `libspng` | Simple, modern C library for decoding and encoding PNG images using zlib | [`import mcpplibs.mwrap.libspng;`](modules/libspng/src/libspng.cppm) | [0.7.4](https://github.com/randy408/libspng) |
 | LibTIFF | `libtiff` | Reading and writing TIFF and BigTIFF images, with Deflate, LZW, LZMA, Zstandard, WebP and fax codecs | [`import mcpplibs.mwrap.libtiff;`](modules/libtiff/src/libtiff.cppm) | [4.7.2](https://libtiff.gitlab.io/libtiff/) |
 | libwebp | `libwebp` | Encoding and decoding WebP images | [`import mcpplibs.mwrap.libwebp;`](modules/libwebp/src/libwebp.cppm) | [1.5.0](https://github.com/webmproject/libwebp) |
+| libyuv | `libyuv` | YUV and RGB format conversion, scaling and rotation with CPU dispatch, as used by Chrome and WebRTC | [`import mcpplibs.mwrap.libyuv;`](modules/libyuv/src/libyuv.cppm) | [2026.12.22](https://chromium.googlesource.com/libyuv/libyuv) |
 | Little CMS | `lcms2` | Little CMS: ICC colour profiles and colour space transforms, with the plug-in interface | [`import mcpplibs.mwrap.lcms2;`](modules/lcms2/src/lcms2.cppm) | [2.20](https://www.littlecms.com/) |
 | LodePNG | `lodepng` | Zero-dependency PNG image encoder and decoder with C and C++ APIs | [`import mcpplibs.mwrap.lodepng;`](modules/lodepng/src/lodepng.cppm) | [2026.12.9](https://github.com/lvandeve/lodepng) |
 | NanoSVG | `nanosvg` | Simple single-header C SVG parser that flattens paths to cubic beziers, with a scanline rasterizer | [`import mcpplibs.mwrap.nanosvg;`](modules/nanosvg/src/nanosvg.cppm) | [2026.07.09](https://github.com/memononen/nanosvg) |

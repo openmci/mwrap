@@ -1,0 +1,39 @@
+# The export audit (tools/surface.py check libyuv).
+# The public headers that <libyuv.h> includes, without the row kernels (row.h, scale_row.h, rotate_row.h,
+# compare_row.h, row_sve.h): the per-architecture inner loops the public functions dispatch to.
+headers  = ["libyuv-cb0dd29dd2203c27fa91d87dadee38106deb2c6f/include/libyuv/basic_types.h", "libyuv-cb0dd29dd2203c27fa91d87dadee38106deb2c6f/include/libyuv/compare.h", "libyuv-cb0dd29dd2203c27fa91d87dadee38106deb2c6f/include/libyuv/convert.h", "libyuv-cb0dd29dd2203c27fa91d87dadee38106deb2c6f/include/libyuv/convert_argb.h", "libyuv-cb0dd29dd2203c27fa91d87dadee38106deb2c6f/include/libyuv/convert_from.h", "libyuv-cb0dd29dd2203c27fa91d87dadee38106deb2c6f/include/libyuv/convert_from_argb.h", "libyuv-cb0dd29dd2203c27fa91d87dadee38106deb2c6f/include/libyuv/cpu_id.h", "libyuv-cb0dd29dd2203c27fa91d87dadee38106deb2c6f/include/libyuv/cpu_support.h", "libyuv-cb0dd29dd2203c27fa91d87dadee38106deb2c6f/include/libyuv/mjpeg_decoder.h", "libyuv-cb0dd29dd2203c27fa91d87dadee38106deb2c6f/include/libyuv/planar_functions.h", "libyuv-cb0dd29dd2203c27fa91d87dadee38106deb2c6f/include/libyuv/rotate.h", "libyuv-cb0dd29dd2203c27fa91d87dadee38106deb2c6f/include/libyuv/rotate_argb.h", "libyuv-cb0dd29dd2203c27fa91d87dadee38106deb2c6f/include/libyuv/scale.h", "libyuv-cb0dd29dd2203c27fa91d87dadee38106deb2c6f/include/libyuv/scale_argb.h", "libyuv-cb0dd29dd2203c27fa91d87dadee38106deb2c6f/include/libyuv/scale_rgb.h", "libyuv-cb0dd29dd2203c27fa91d87dadee38106deb2c6f/include/libyuv/scale_uv.h", "libyuv-cb0dd29dd2203c27fa91d87dadee38106deb2c6f/include/libyuv/version.h", "libyuv-cb0dd29dd2203c27fa91d87dadee38106deb2c6f/include/libyuv/video_common.h"]
+include  = ["libyuv-cb0dd29dd2203c27fa91d87dadee38106deb2c6f/include"]
+prefixes = [""]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["libyuv"]
+exclude-namespaces = []
+
+[skip]
+CLANG_HAS_ACEV1 = "a probe of the compiler's instruction support, used to select the row kernels"
+CLANG_HAS_AVX2 = "a probe of the compiler's instruction support, used to select the row kernels"
+CLANG_HAS_AVX512 = "a probe of the compiler's instruction support, used to select the row kernels"
+CLANG_HAS_AVXVNNI = "a probe of the compiler's instruction support, used to select the row kernels"
+I010AlphaToABGRMatrix = "pastes VU to the name of a constants table: it stays a macro in <mwrap/libyuv/macros.hpp>"
+I010ToAB30Matrix = "pastes VU to the name of a constants table: it stays a macro in <mwrap/libyuv/macros.hpp>"
+I010ToABGRMatrix = "pastes VU to the name of a constants table: it stays a macro in <mwrap/libyuv/macros.hpp>"
+I012ToAB30Matrix = "pastes VU to the name of a constants table: it stays a macro in <mwrap/libyuv/macros.hpp>"
+I210AlphaToABGRMatrix = "pastes VU to the name of a constants table: it stays a macro in <mwrap/libyuv/macros.hpp>"
+I210ToAB30Matrix = "pastes VU to the name of a constants table: it stays a macro in <mwrap/libyuv/macros.hpp>"
+I210ToABGRMatrix = "pastes VU to the name of a constants table: it stays a macro in <mwrap/libyuv/macros.hpp>"
+I410AlphaToABGRMatrix = "pastes VU to the name of a constants table: it stays a macro in <mwrap/libyuv/macros.hpp>"
+I410ToAB30Matrix = "pastes VU to the name of a constants table: it stays a macro in <mwrap/libyuv/macros.hpp>"
+I410ToABGRMatrix = "pastes VU to the name of a constants table: it stays a macro in <mwrap/libyuv/macros.hpp>"
+I420AlphaToABGRMatrix = "pastes VU to the name of a constants table: it stays a macro in <mwrap/libyuv/macros.hpp>"
+I422AlphaToABGRMatrix = "pastes VU to the name of a constants table: it stays a macro in <mwrap/libyuv/macros.hpp>"
+I444AlphaToABGRMatrix = "pastes VU to the name of a constants table: it stays a macro in <mwrap/libyuv/macros.hpp>"
+NV12ToABGRMatrix = "pastes VU to the name of a constants table: it stays a macro in <mwrap/libyuv/macros.hpp>"
+NV12ToRAWMatrix = "pastes VU to the name of a constants table: it stays a macro in <mwrap/libyuv/macros.hpp>"
+NV21ToABGRMatrix = "pastes VU to the name of a constants table: it stays a macro in <mwrap/libyuv/macros.hpp>"
+NV21ToRAWMatrix = "pastes VU to the name of a constants table: it stays a macro in <mwrap/libyuv/macros.hpp>"
+"libyuv::MJPGSize" = "needs libjpeg, which this build has not (libjpeg is a standalone library of the collection)"
+"libyuv::MJPGToARGB" = "needs libjpeg, which this build has not (libjpeg is a standalone library of the collection)"
+"libyuv::MJPGToI420" = "needs libjpeg, which this build has not (libjpeg is a standalone library of the collection)"
+"libyuv::MJPGToNV12" = "needs libjpeg, which this build has not (libjpeg is a standalone library of the collection)"
+"libyuv::MJPGToNV21" = "needs libjpeg, which this build has not (libjpeg is a standalone library of the collection)"
+"libyuv::MJpegDecoder" = "needs libjpeg, which this build has not (libjpeg is a standalone library of the collection)"

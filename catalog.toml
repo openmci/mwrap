@@ -2722,3 +2722,14 @@ category              = "geometry"
 kind                  = "builtin"
 upstream              = "1.5.9"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libyuv"
+title                 = "libyuv"
+summary               = "YUV and RGB format conversion, scaling and rotation with CPU dispatch, as used by Chrome and WebRTC"
+summary_zh            = "YUV 与 RGB 格式转换、缩放与旋转，按 CPU 分派，Chrome 与 WebRTC 使用"
+homepage              = "https://chromium.googlesource.com/libyuv/libyuv"
+category              = "image"
+kind                  = "builtin"
+upstream              = "2026.12.22"
+associate-maintainers = ["Sunrisepeak"]
