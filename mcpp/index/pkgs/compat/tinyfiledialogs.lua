@@ -36,7 +36,7 @@ package = {
         sources      = { "*/tinyfiledialogs.c" },
         targets      = { ["tinyfiledialogs"] = { kind = "lib" } },
         -- On Linux and macOS the dialogs are other programs the library starts (zenity, kdialog, osascript and
-        -- so on); only Windows links system libraries.
-        windows = { ldflags = { "-lcomdlg32", "-lole32", "-luser32", "-lshell32" } },
+        -- so on); only Windows links system libraries (link.exe ignores -l flags, so they are named as libraries).
+        windows = { runtime = { libraries = { "comdlg32", "gdi32", "ole32", "shell32", "user32" } } },
     },
 }
