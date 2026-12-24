@@ -10,6 +10,7 @@ lang     = "c++"
 std      = "c++23"
 namespaces         = ["tao::pegtl"]
 exclude-namespaces = ["tao::pegtl::internal", "tao::pegtl::action::internal", "tao::pegtl::binary::internal", "tao::pegtl::control::internal", "tao::pegtl::debug::internal", "tao::pegtl::extra::internal", "tao::pegtl::stream::internal", "tao::pegtl::unicode::internal", "tao::pegtl::parse_tree::internal"]
+extra    = ["tao::pegtl::internal::analyze_insert_impl"]
 preinclude = ["tao-pegtl-audit.hpp"]
 
 [skip]

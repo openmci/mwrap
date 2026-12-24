@@ -11,6 +11,7 @@ namespace macros = mcpplibs::mwrap::pegtl::macros;
 static_assert(macros::TAO_PEGTL_VERSION_MAJOR == 4 && macros::TAO_PEGTL_VERSION_MINOR == 0);
 static_assert(macros::TAO_PEGTL_DEFAULT_BUFFER_SIZE == pegtl::default_buffer_size);
 static_assert(macros::TAO_PEGTL_DEFAULT_CHUNK_SIZE == pegtl::default_chunk_size);
+static_assert(std::is_same_v<pegtl::ascii::alpha, pegtl::alpha>);
 static_assert(std::is_base_of_v<pegtl::ascii::scan::lf, macros::TAO_PEGTL_DEFAULT_EOL> ||
               std::is_same_v<pegtl::ascii::scan::lf_crlf, macros::TAO_PEGTL_DEFAULT_EOL>);
 
