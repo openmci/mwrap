@@ -1,0 +1,11 @@
+import std;
+import mcpplibs.mwrap.libopenmpt;
+
+int main(int argc, char** argv) {
+    std::println("libopenmpt {}", openmpt::string::get("library_version"));
+    if (argc < 2) return 0;
+    std::ifstream file(argv[1], std::ios::binary);
+    openmpt::module mod(file);
+    std::println("{}: {} channels, {:.1f} s", mod.get_metadata("title"), mod.get_num_channels(),
+                 mod.get_duration_seconds());
+}

@@ -364,6 +364,7 @@ libraw      = { sources = ["modules/libraw/src/*.cppm"] }
 draco       = { sources = ["modules/draco/src/*.cppm"] }
 libyuv      = { sources = ["modules/libyuv/src/*.cppm"] }
 libheif     = { sources = ["modules/libheif/src/*.cppm"] }
+libopenmpt  = { sources = ["modules/libopenmpt/src/*.cppm"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
 # from a member), and replaces the default.
@@ -1090,6 +1091,9 @@ compat.libyuv = "2026.12.22"
 
 [feature-deps.libheif]
 compat.libheif = "1.23.7"
+
+[feature-deps.libopenmpt]
+compat.libopenmpt = "0.8.11"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

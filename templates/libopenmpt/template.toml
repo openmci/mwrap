@@ -1,0 +1,3 @@
+[template]
+description  = "Decode tracker music with libopenmpt"
+post_message = "Run: mcpp run -- <song.xm>"

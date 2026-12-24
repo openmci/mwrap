@@ -1,0 +1,17 @@
+# Where modules/libopenmpt comes from. tools/check_repo.py checks the documents below.
+name     = "libopenmpt"
+version  = "0.8.11"
+license  = "BSD-3-Clause"
+source   = "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-0.8.11+release.autotools.tar.gz"
+sha256   = "8cb9e1952fa7dc362a31cce97a6c4586de22edf042de427121a8d4919d77e724"
+provider = "compat.libopenmpt@0.8.11"
+
+[[document]]
+path   = "libopenmpt/LICENSE"
+source = "https://github.com/OpenMPT/openmpt/blob/libopenmpt-0.8.11/LICENSE"
+sha256 = "2c999e99533c10a347916a72e075bacf10fcedeff793bd90d41d812b46161da2"
+
+[[document]]
+path   = "libopenmpt/README.md"
+source = "https://github.com/OpenMPT/openmpt/blob/libopenmpt-0.8.11/README.md"
+sha256 = "65ad30b01be2b95015ae72330342f6c56747f041c8bdad7c0464e28221551973"

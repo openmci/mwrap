@@ -1,0 +1,242 @@
+// mcpplibs.mwrap.libopenmpt.macros — the macros of libopenmpt's public headers, under their original names in
+// mcpplibs::mwrap::libopenmpt::macros.
+module;
+#include <cstdint>
+#include <libopenmpt/libopenmpt.h>
+#include <libopenmpt/libopenmpt.hpp>
+#include <libopenmpt/libopenmpt_config.h>
+#include <libopenmpt/libopenmpt_version.h>
+#include <libopenmpt/libopenmpt_ext.h>
+#include <libopenmpt/libopenmpt_ext.hpp>
+#include <libopenmpt/libopenmpt_stream_callbacks_buffer.h>
+#include <libopenmpt/libopenmpt_stream_callbacks_fd.h>
+#include <libopenmpt/libopenmpt_stream_callbacks_file.h>
+
+namespace mwrap_libopenmpt_capture {
+inline constexpr auto value_LIBOPENMPT_EXT_C_INTERFACE_INTERACTIVE = (LIBOPENMPT_EXT_C_INTERFACE_INTERACTIVE);
+inline constexpr auto value_LIBOPENMPT_EXT_C_INTERFACE_INTERACTIVE2 = (LIBOPENMPT_EXT_C_INTERFACE_INTERACTIVE2);
+inline constexpr auto value_LIBOPENMPT_EXT_C_INTERFACE_INTERACTIVE3 = (LIBOPENMPT_EXT_C_INTERFACE_INTERACTIVE3);
+inline constexpr auto value_LIBOPENMPT_EXT_C_INTERFACE_PATTERN_VIS = (LIBOPENMPT_EXT_C_INTERFACE_PATTERN_VIS);
+inline constexpr auto value_OPENMPT_API_VERSION = (OPENMPT_API_VERSION);
+inline constexpr auto value_OPENMPT_API_VERSION_IS_PREREL = (OPENMPT_API_VERSION_IS_PREREL);
+inline constexpr auto value_OPENMPT_API_VERSION_MAJOR = (OPENMPT_API_VERSION_MAJOR);
+inline constexpr auto value_OPENMPT_API_VERSION_MINOR = (OPENMPT_API_VERSION_MINOR);
+inline constexpr auto value_OPENMPT_API_VERSION_PATCH = (OPENMPT_API_VERSION_PATCH);
+inline constexpr auto value_OPENMPT_API_VERSION_PREREL = (OPENMPT_API_VERSION_PREREL);
+inline constexpr auto value_OPENMPT_API_VERSION_STRING = (OPENMPT_API_VERSION_STRING);
+inline constexpr auto value_OPENMPT_ERROR_ARGUMENT_NULL_POINTER = (OPENMPT_ERROR_ARGUMENT_NULL_POINTER);
+inline constexpr auto value_OPENMPT_ERROR_BASE = (OPENMPT_ERROR_BASE);
+inline constexpr auto value_OPENMPT_ERROR_DOMAIN = (OPENMPT_ERROR_DOMAIN);
+inline constexpr auto value_OPENMPT_ERROR_EXCEPTION = (OPENMPT_ERROR_EXCEPTION);
+inline constexpr auto value_OPENMPT_ERROR_FUNC_RESULT_DEFAULT = (OPENMPT_ERROR_FUNC_RESULT_DEFAULT);
+inline constexpr auto value_OPENMPT_ERROR_FUNC_RESULT_LOG = (OPENMPT_ERROR_FUNC_RESULT_LOG);
+inline constexpr auto value_OPENMPT_ERROR_FUNC_RESULT_NONE = (OPENMPT_ERROR_FUNC_RESULT_NONE);
+inline constexpr auto value_OPENMPT_ERROR_FUNC_RESULT_STORE = (OPENMPT_ERROR_FUNC_RESULT_STORE);
+inline constexpr auto value_OPENMPT_ERROR_GENERAL = (OPENMPT_ERROR_GENERAL);
+inline constexpr auto value_OPENMPT_ERROR_INVALID_ARGUMENT = (OPENMPT_ERROR_INVALID_ARGUMENT);
+inline constexpr auto value_OPENMPT_ERROR_INVALID_MODULE_POINTER = (OPENMPT_ERROR_INVALID_MODULE_POINTER);
+inline constexpr auto value_OPENMPT_ERROR_LENGTH = (OPENMPT_ERROR_LENGTH);
+inline constexpr auto value_OPENMPT_ERROR_LOGIC = (OPENMPT_ERROR_LOGIC);
+inline constexpr auto value_OPENMPT_ERROR_OK = (OPENMPT_ERROR_OK);
+inline constexpr auto value_OPENMPT_ERROR_OUT_OF_MEMORY = (OPENMPT_ERROR_OUT_OF_MEMORY);
+inline constexpr auto value_OPENMPT_ERROR_OUT_OF_RANGE = (OPENMPT_ERROR_OUT_OF_RANGE);
+inline constexpr auto value_OPENMPT_ERROR_OVERFLOW = (OPENMPT_ERROR_OVERFLOW);
+inline constexpr auto value_OPENMPT_ERROR_RANGE = (OPENMPT_ERROR_RANGE);
+inline constexpr auto value_OPENMPT_ERROR_RUNTIME = (OPENMPT_ERROR_RUNTIME);
+inline constexpr auto value_OPENMPT_ERROR_UNDERFLOW = (OPENMPT_ERROR_UNDERFLOW);
+inline constexpr auto value_OPENMPT_ERROR_UNKNOWN = (OPENMPT_ERROR_UNKNOWN);
+inline constexpr auto value_OPENMPT_MODULE_COMMAND_EFFECT = (OPENMPT_MODULE_COMMAND_EFFECT);
+inline constexpr auto value_OPENMPT_MODULE_COMMAND_INSTRUMENT = (OPENMPT_MODULE_COMMAND_INSTRUMENT);
+inline constexpr auto value_OPENMPT_MODULE_COMMAND_NOTE = (OPENMPT_MODULE_COMMAND_NOTE);
+inline constexpr auto value_OPENMPT_MODULE_COMMAND_PARAMETER = (OPENMPT_MODULE_COMMAND_PARAMETER);
+inline constexpr auto value_OPENMPT_MODULE_COMMAND_VOLUME = (OPENMPT_MODULE_COMMAND_VOLUME);
+inline constexpr auto value_OPENMPT_MODULE_COMMAND_VOLUMEEFFECT = (OPENMPT_MODULE_COMMAND_VOLUMEEFFECT);
+inline constexpr auto value_OPENMPT_MODULE_EXT_INTERFACE_PATTERN_VIS_EFFECT_TYPE_GENERAL = (OPENMPT_MODULE_EXT_INTERFACE_PATTERN_VIS_EFFECT_TYPE_GENERAL);
+inline constexpr auto value_OPENMPT_MODULE_EXT_INTERFACE_PATTERN_VIS_EFFECT_TYPE_GLOBAL = (OPENMPT_MODULE_EXT_INTERFACE_PATTERN_VIS_EFFECT_TYPE_GLOBAL);
+inline constexpr auto value_OPENMPT_MODULE_EXT_INTERFACE_PATTERN_VIS_EFFECT_TYPE_PANNING = (OPENMPT_MODULE_EXT_INTERFACE_PATTERN_VIS_EFFECT_TYPE_PANNING);
+inline constexpr auto value_OPENMPT_MODULE_EXT_INTERFACE_PATTERN_VIS_EFFECT_TYPE_PITCH = (OPENMPT_MODULE_EXT_INTERFACE_PATTERN_VIS_EFFECT_TYPE_PITCH);
+inline constexpr auto value_OPENMPT_MODULE_EXT_INTERFACE_PATTERN_VIS_EFFECT_TYPE_UNKNOWN = (OPENMPT_MODULE_EXT_INTERFACE_PATTERN_VIS_EFFECT_TYPE_UNKNOWN);
+inline constexpr auto value_OPENMPT_MODULE_EXT_INTERFACE_PATTERN_VIS_EFFECT_TYPE_VOLUME = (OPENMPT_MODULE_EXT_INTERFACE_PATTERN_VIS_EFFECT_TYPE_VOLUME);
+inline constexpr auto value_OPENMPT_MODULE_RENDER_INTERPOLATIONFILTER_LENGTH = (OPENMPT_MODULE_RENDER_INTERPOLATIONFILTER_LENGTH);
+inline constexpr auto value_OPENMPT_MODULE_RENDER_MASTERGAIN_MILLIBEL = (OPENMPT_MODULE_RENDER_MASTERGAIN_MILLIBEL);
+inline constexpr auto value_OPENMPT_MODULE_RENDER_STEREOSEPARATION_PERCENT = (OPENMPT_MODULE_RENDER_STEREOSEPARATION_PERCENT);
+inline constexpr auto value_OPENMPT_MODULE_RENDER_VOLUMERAMPING_STRENGTH = (OPENMPT_MODULE_RENDER_VOLUMERAMPING_STRENGTH);
+inline constexpr auto value_OPENMPT_PROBE_FILE_HEADER_FLAGS_CONTAINERS = (OPENMPT_PROBE_FILE_HEADER_FLAGS_CONTAINERS);
+inline constexpr auto value_OPENMPT_PROBE_FILE_HEADER_FLAGS_DEFAULT = (OPENMPT_PROBE_FILE_HEADER_FLAGS_DEFAULT);
+inline constexpr auto value_OPENMPT_PROBE_FILE_HEADER_FLAGS_MODULES = (OPENMPT_PROBE_FILE_HEADER_FLAGS_MODULES);
+inline constexpr auto value_OPENMPT_PROBE_FILE_HEADER_FLAGS_NONE = (OPENMPT_PROBE_FILE_HEADER_FLAGS_NONE);
+inline constexpr auto value_OPENMPT_PROBE_FILE_HEADER_RESULT_ERROR = (OPENMPT_PROBE_FILE_HEADER_RESULT_ERROR);
+inline constexpr auto value_OPENMPT_PROBE_FILE_HEADER_RESULT_FAILURE = (OPENMPT_PROBE_FILE_HEADER_RESULT_FAILURE);
+inline constexpr auto value_OPENMPT_PROBE_FILE_HEADER_RESULT_SUCCESS = (OPENMPT_PROBE_FILE_HEADER_RESULT_SUCCESS);
+inline constexpr auto value_OPENMPT_PROBE_FILE_HEADER_RESULT_WANTMOREDATA = (OPENMPT_PROBE_FILE_HEADER_RESULT_WANTMOREDATA);
+inline constexpr auto value_OPENMPT_STREAM_SEEK_CUR = (OPENMPT_STREAM_SEEK_CUR);
+inline constexpr auto value_OPENMPT_STREAM_SEEK_END = (OPENMPT_STREAM_SEEK_END);
+inline constexpr auto value_OPENMPT_STREAM_SEEK_SET = (OPENMPT_STREAM_SEEK_SET);
+inline constexpr auto value_OPENMPT_STRING_BUILD = (OPENMPT_STRING_BUILD);
+inline constexpr auto value_OPENMPT_STRING_CONTACT = (OPENMPT_STRING_CONTACT);
+inline constexpr auto value_OPENMPT_STRING_CORE_VERSION = (OPENMPT_STRING_CORE_VERSION);
+inline constexpr auto value_OPENMPT_STRING_CREDITS = (OPENMPT_STRING_CREDITS);
+inline constexpr auto value_OPENMPT_STRING_LIBRARY_FEATURES = (OPENMPT_STRING_LIBRARY_FEATURES);
+inline constexpr auto value_OPENMPT_STRING_LIBRARY_VERSION = (OPENMPT_STRING_LIBRARY_VERSION);
+inline constexpr auto value_OPENMPT_STRING_LICENSE = (OPENMPT_STRING_LICENSE);
+}  // namespace mwrap_libopenmpt_capture
+
+#undef LIBOPENMPT_EXT_C_INTERFACE_INTERACTIVE
+#undef LIBOPENMPT_EXT_C_INTERFACE_INTERACTIVE2
+#undef LIBOPENMPT_EXT_C_INTERFACE_INTERACTIVE3
+#undef LIBOPENMPT_EXT_C_INTERFACE_PATTERN_VIS
+#undef OPENMPT_API_VERSION
+#undef OPENMPT_API_VERSION_IS_PREREL
+#undef OPENMPT_API_VERSION_MAJOR
+#undef OPENMPT_API_VERSION_MINOR
+#undef OPENMPT_API_VERSION_PATCH
+#undef OPENMPT_API_VERSION_PREREL
+#undef OPENMPT_API_VERSION_STRING
+#undef OPENMPT_ERROR_ARGUMENT_NULL_POINTER
+#undef OPENMPT_ERROR_BASE
+#undef OPENMPT_ERROR_DOMAIN
+#undef OPENMPT_ERROR_EXCEPTION
+#undef OPENMPT_ERROR_FUNC_RESULT_DEFAULT
+#undef OPENMPT_ERROR_FUNC_RESULT_LOG
+#undef OPENMPT_ERROR_FUNC_RESULT_NONE
+#undef OPENMPT_ERROR_FUNC_RESULT_STORE
+#undef OPENMPT_ERROR_GENERAL
+#undef OPENMPT_ERROR_INVALID_ARGUMENT
+#undef OPENMPT_ERROR_INVALID_MODULE_POINTER
+#undef OPENMPT_ERROR_LENGTH
+#undef OPENMPT_ERROR_LOGIC
+#undef OPENMPT_ERROR_OK
+#undef OPENMPT_ERROR_OUT_OF_MEMORY
+#undef OPENMPT_ERROR_OUT_OF_RANGE
+#undef OPENMPT_ERROR_OVERFLOW
+#undef OPENMPT_ERROR_RANGE
+#undef OPENMPT_ERROR_RUNTIME
+#undef OPENMPT_ERROR_UNDERFLOW
+#undef OPENMPT_ERROR_UNKNOWN
+#undef OPENMPT_MODULE_COMMAND_EFFECT
+#undef OPENMPT_MODULE_COMMAND_INSTRUMENT
+#undef OPENMPT_MODULE_COMMAND_NOTE
+#undef OPENMPT_MODULE_COMMAND_PARAMETER
+#undef OPENMPT_MODULE_COMMAND_VOLUME
+#undef OPENMPT_MODULE_COMMAND_VOLUMEEFFECT
+#undef OPENMPT_MODULE_EXT_INTERFACE_PATTERN_VIS_EFFECT_TYPE_GENERAL
+#undef OPENMPT_MODULE_EXT_INTERFACE_PATTERN_VIS_EFFECT_TYPE_GLOBAL
+#undef OPENMPT_MODULE_EXT_INTERFACE_PATTERN_VIS_EFFECT_TYPE_PANNING
+#undef OPENMPT_MODULE_EXT_INTERFACE_PATTERN_VIS_EFFECT_TYPE_PITCH
+#undef OPENMPT_MODULE_EXT_INTERFACE_PATTERN_VIS_EFFECT_TYPE_UNKNOWN
+#undef OPENMPT_MODULE_EXT_INTERFACE_PATTERN_VIS_EFFECT_TYPE_VOLUME
+#undef OPENMPT_MODULE_RENDER_INTERPOLATIONFILTER_LENGTH
+#undef OPENMPT_MODULE_RENDER_MASTERGAIN_MILLIBEL
+#undef OPENMPT_MODULE_RENDER_STEREOSEPARATION_PERCENT
+#undef OPENMPT_MODULE_RENDER_VOLUMERAMPING_STRENGTH
+#undef OPENMPT_PROBE_FILE_HEADER_FLAGS_CONTAINERS
+#undef OPENMPT_PROBE_FILE_HEADER_FLAGS_DEFAULT
+#undef OPENMPT_PROBE_FILE_HEADER_FLAGS_MODULES
+#undef OPENMPT_PROBE_FILE_HEADER_FLAGS_NONE
+#undef OPENMPT_PROBE_FILE_HEADER_RESULT_ERROR
+#undef OPENMPT_PROBE_FILE_HEADER_RESULT_FAILURE
+#undef OPENMPT_PROBE_FILE_HEADER_RESULT_SUCCESS
+#undef OPENMPT_PROBE_FILE_HEADER_RESULT_WANTMOREDATA
+#undef OPENMPT_STREAM_SEEK_CUR
+#undef OPENMPT_STREAM_SEEK_END
+#undef OPENMPT_STREAM_SEEK_SET
+#undef OPENMPT_STRING_BUILD
+#undef OPENMPT_STRING_CONTACT
+#undef OPENMPT_STRING_CORE_VERSION
+#undef OPENMPT_STRING_CREDITS
+#undef OPENMPT_STRING_LIBRARY_FEATURES
+#undef OPENMPT_STRING_LIBRARY_VERSION
+#undef OPENMPT_STRING_LICENSE
+
+#undef OPENMPT_API_VERSION_AT_LEAST
+#undef OPENMPT_API_VERSION_BEFORE
+#undef OPENMPT_API_VERSION_MAKE
+#undef openmpt_stream_buffer_init_prefix_only
+#undef openmpt_stream_buffer_overflowed
+
+export module mcpplibs.mwrap.libopenmpt.macros;
+
+export namespace mcpplibs::mwrap::libopenmpt::macros {
+inline constexpr auto LIBOPENMPT_EXT_C_INTERFACE_INTERACTIVE = mwrap_libopenmpt_capture::value_LIBOPENMPT_EXT_C_INTERFACE_INTERACTIVE;
+inline constexpr auto LIBOPENMPT_EXT_C_INTERFACE_INTERACTIVE2 = mwrap_libopenmpt_capture::value_LIBOPENMPT_EXT_C_INTERFACE_INTERACTIVE2;
+inline constexpr auto LIBOPENMPT_EXT_C_INTERFACE_INTERACTIVE3 = mwrap_libopenmpt_capture::value_LIBOPENMPT_EXT_C_INTERFACE_INTERACTIVE3;
+inline constexpr auto LIBOPENMPT_EXT_C_INTERFACE_PATTERN_VIS = mwrap_libopenmpt_capture::value_LIBOPENMPT_EXT_C_INTERFACE_PATTERN_VIS;
+inline constexpr auto OPENMPT_API_VERSION = mwrap_libopenmpt_capture::value_OPENMPT_API_VERSION;
+inline constexpr auto OPENMPT_API_VERSION_IS_PREREL = mwrap_libopenmpt_capture::value_OPENMPT_API_VERSION_IS_PREREL;
+inline constexpr auto OPENMPT_API_VERSION_MAJOR = mwrap_libopenmpt_capture::value_OPENMPT_API_VERSION_MAJOR;
+inline constexpr auto OPENMPT_API_VERSION_MINOR = mwrap_libopenmpt_capture::value_OPENMPT_API_VERSION_MINOR;
+inline constexpr auto OPENMPT_API_VERSION_PATCH = mwrap_libopenmpt_capture::value_OPENMPT_API_VERSION_PATCH;
+inline constexpr auto OPENMPT_API_VERSION_PREREL = mwrap_libopenmpt_capture::value_OPENMPT_API_VERSION_PREREL;
+inline constexpr auto OPENMPT_API_VERSION_STRING = mwrap_libopenmpt_capture::value_OPENMPT_API_VERSION_STRING;
+inline constexpr auto OPENMPT_ERROR_ARGUMENT_NULL_POINTER = mwrap_libopenmpt_capture::value_OPENMPT_ERROR_ARGUMENT_NULL_POINTER;
+inline constexpr auto OPENMPT_ERROR_BASE = mwrap_libopenmpt_capture::value_OPENMPT_ERROR_BASE;
+inline constexpr auto OPENMPT_ERROR_DOMAIN = mwrap_libopenmpt_capture::value_OPENMPT_ERROR_DOMAIN;
+inline constexpr auto OPENMPT_ERROR_EXCEPTION = mwrap_libopenmpt_capture::value_OPENMPT_ERROR_EXCEPTION;
+inline constexpr auto OPENMPT_ERROR_FUNC_RESULT_DEFAULT = mwrap_libopenmpt_capture::value_OPENMPT_ERROR_FUNC_RESULT_DEFAULT;
+inline constexpr auto OPENMPT_ERROR_FUNC_RESULT_LOG = mwrap_libopenmpt_capture::value_OPENMPT_ERROR_FUNC_RESULT_LOG;
+inline constexpr auto OPENMPT_ERROR_FUNC_RESULT_NONE = mwrap_libopenmpt_capture::value_OPENMPT_ERROR_FUNC_RESULT_NONE;
+inline constexpr auto OPENMPT_ERROR_FUNC_RESULT_STORE = mwrap_libopenmpt_capture::value_OPENMPT_ERROR_FUNC_RESULT_STORE;
+inline constexpr auto OPENMPT_ERROR_GENERAL = mwrap_libopenmpt_capture::value_OPENMPT_ERROR_GENERAL;
+inline constexpr auto OPENMPT_ERROR_INVALID_ARGUMENT = mwrap_libopenmpt_capture::value_OPENMPT_ERROR_INVALID_ARGUMENT;
+inline constexpr auto OPENMPT_ERROR_INVALID_MODULE_POINTER = mwrap_libopenmpt_capture::value_OPENMPT_ERROR_INVALID_MODULE_POINTER;
+inline constexpr auto OPENMPT_ERROR_LENGTH = mwrap_libopenmpt_capture::value_OPENMPT_ERROR_LENGTH;
+inline constexpr auto OPENMPT_ERROR_LOGIC = mwrap_libopenmpt_capture::value_OPENMPT_ERROR_LOGIC;
+inline constexpr auto OPENMPT_ERROR_OK = mwrap_libopenmpt_capture::value_OPENMPT_ERROR_OK;
+inline constexpr auto OPENMPT_ERROR_OUT_OF_MEMORY = mwrap_libopenmpt_capture::value_OPENMPT_ERROR_OUT_OF_MEMORY;
+inline constexpr auto OPENMPT_ERROR_OUT_OF_RANGE = mwrap_libopenmpt_capture::value_OPENMPT_ERROR_OUT_OF_RANGE;
+inline constexpr auto OPENMPT_ERROR_OVERFLOW = mwrap_libopenmpt_capture::value_OPENMPT_ERROR_OVERFLOW;
+inline constexpr auto OPENMPT_ERROR_RANGE = mwrap_libopenmpt_capture::value_OPENMPT_ERROR_RANGE;
+inline constexpr auto OPENMPT_ERROR_RUNTIME = mwrap_libopenmpt_capture::value_OPENMPT_ERROR_RUNTIME;
+inline constexpr auto OPENMPT_ERROR_UNDERFLOW = mwrap_libopenmpt_capture::value_OPENMPT_ERROR_UNDERFLOW;
+inline constexpr auto OPENMPT_ERROR_UNKNOWN = mwrap_libopenmpt_capture::value_OPENMPT_ERROR_UNKNOWN;
+inline constexpr auto OPENMPT_MODULE_COMMAND_EFFECT = mwrap_libopenmpt_capture::value_OPENMPT_MODULE_COMMAND_EFFECT;
+inline constexpr auto OPENMPT_MODULE_COMMAND_INSTRUMENT = mwrap_libopenmpt_capture::value_OPENMPT_MODULE_COMMAND_INSTRUMENT;
+inline constexpr auto OPENMPT_MODULE_COMMAND_NOTE = mwrap_libopenmpt_capture::value_OPENMPT_MODULE_COMMAND_NOTE;
+inline constexpr auto OPENMPT_MODULE_COMMAND_PARAMETER = mwrap_libopenmpt_capture::value_OPENMPT_MODULE_COMMAND_PARAMETER;
+inline constexpr auto OPENMPT_MODULE_COMMAND_VOLUME = mwrap_libopenmpt_capture::value_OPENMPT_MODULE_COMMAND_VOLUME;
+inline constexpr auto OPENMPT_MODULE_COMMAND_VOLUMEEFFECT = mwrap_libopenmpt_capture::value_OPENMPT_MODULE_COMMAND_VOLUMEEFFECT;
+inline constexpr auto OPENMPT_MODULE_EXT_INTERFACE_PATTERN_VIS_EFFECT_TYPE_GENERAL = mwrap_libopenmpt_capture::value_OPENMPT_MODULE_EXT_INTERFACE_PATTERN_VIS_EFFECT_TYPE_GENERAL;
+inline constexpr auto OPENMPT_MODULE_EXT_INTERFACE_PATTERN_VIS_EFFECT_TYPE_GLOBAL = mwrap_libopenmpt_capture::value_OPENMPT_MODULE_EXT_INTERFACE_PATTERN_VIS_EFFECT_TYPE_GLOBAL;
+inline constexpr auto OPENMPT_MODULE_EXT_INTERFACE_PATTERN_VIS_EFFECT_TYPE_PANNING = mwrap_libopenmpt_capture::value_OPENMPT_MODULE_EXT_INTERFACE_PATTERN_VIS_EFFECT_TYPE_PANNING;
+inline constexpr auto OPENMPT_MODULE_EXT_INTERFACE_PATTERN_VIS_EFFECT_TYPE_PITCH = mwrap_libopenmpt_capture::value_OPENMPT_MODULE_EXT_INTERFACE_PATTERN_VIS_EFFECT_TYPE_PITCH;
+inline constexpr auto OPENMPT_MODULE_EXT_INTERFACE_PATTERN_VIS_EFFECT_TYPE_UNKNOWN = mwrap_libopenmpt_capture::value_OPENMPT_MODULE_EXT_INTERFACE_PATTERN_VIS_EFFECT_TYPE_UNKNOWN;
+inline constexpr auto OPENMPT_MODULE_EXT_INTERFACE_PATTERN_VIS_EFFECT_TYPE_VOLUME = mwrap_libopenmpt_capture::value_OPENMPT_MODULE_EXT_INTERFACE_PATTERN_VIS_EFFECT_TYPE_VOLUME;
+inline constexpr auto OPENMPT_MODULE_RENDER_INTERPOLATIONFILTER_LENGTH = mwrap_libopenmpt_capture::value_OPENMPT_MODULE_RENDER_INTERPOLATIONFILTER_LENGTH;
+inline constexpr auto OPENMPT_MODULE_RENDER_MASTERGAIN_MILLIBEL = mwrap_libopenmpt_capture::value_OPENMPT_MODULE_RENDER_MASTERGAIN_MILLIBEL;
+inline constexpr auto OPENMPT_MODULE_RENDER_STEREOSEPARATION_PERCENT = mwrap_libopenmpt_capture::value_OPENMPT_MODULE_RENDER_STEREOSEPARATION_PERCENT;
+inline constexpr auto OPENMPT_MODULE_RENDER_VOLUMERAMPING_STRENGTH = mwrap_libopenmpt_capture::value_OPENMPT_MODULE_RENDER_VOLUMERAMPING_STRENGTH;
+inline constexpr auto OPENMPT_PROBE_FILE_HEADER_FLAGS_CONTAINERS = mwrap_libopenmpt_capture::value_OPENMPT_PROBE_FILE_HEADER_FLAGS_CONTAINERS;
+inline constexpr auto OPENMPT_PROBE_FILE_HEADER_FLAGS_DEFAULT = mwrap_libopenmpt_capture::value_OPENMPT_PROBE_FILE_HEADER_FLAGS_DEFAULT;
+inline constexpr auto OPENMPT_PROBE_FILE_HEADER_FLAGS_MODULES = mwrap_libopenmpt_capture::value_OPENMPT_PROBE_FILE_HEADER_FLAGS_MODULES;
+inline constexpr auto OPENMPT_PROBE_FILE_HEADER_FLAGS_NONE = mwrap_libopenmpt_capture::value_OPENMPT_PROBE_FILE_HEADER_FLAGS_NONE;
+inline constexpr auto OPENMPT_PROBE_FILE_HEADER_RESULT_ERROR = mwrap_libopenmpt_capture::value_OPENMPT_PROBE_FILE_HEADER_RESULT_ERROR;
+inline constexpr auto OPENMPT_PROBE_FILE_HEADER_RESULT_FAILURE = mwrap_libopenmpt_capture::value_OPENMPT_PROBE_FILE_HEADER_RESULT_FAILURE;
+inline constexpr auto OPENMPT_PROBE_FILE_HEADER_RESULT_SUCCESS = mwrap_libopenmpt_capture::value_OPENMPT_PROBE_FILE_HEADER_RESULT_SUCCESS;
+inline constexpr auto OPENMPT_PROBE_FILE_HEADER_RESULT_WANTMOREDATA = mwrap_libopenmpt_capture::value_OPENMPT_PROBE_FILE_HEADER_RESULT_WANTMOREDATA;
+inline constexpr auto OPENMPT_STREAM_SEEK_CUR = mwrap_libopenmpt_capture::value_OPENMPT_STREAM_SEEK_CUR;
+inline constexpr auto OPENMPT_STREAM_SEEK_END = mwrap_libopenmpt_capture::value_OPENMPT_STREAM_SEEK_END;
+inline constexpr auto OPENMPT_STREAM_SEEK_SET = mwrap_libopenmpt_capture::value_OPENMPT_STREAM_SEEK_SET;
+inline constexpr auto OPENMPT_STRING_BUILD = mwrap_libopenmpt_capture::value_OPENMPT_STRING_BUILD;
+inline constexpr auto OPENMPT_STRING_CONTACT = mwrap_libopenmpt_capture::value_OPENMPT_STRING_CONTACT;
+inline constexpr auto OPENMPT_STRING_CORE_VERSION = mwrap_libopenmpt_capture::value_OPENMPT_STRING_CORE_VERSION;
+inline constexpr auto OPENMPT_STRING_CREDITS = mwrap_libopenmpt_capture::value_OPENMPT_STRING_CREDITS;
+inline constexpr auto OPENMPT_STRING_LIBRARY_FEATURES = mwrap_libopenmpt_capture::value_OPENMPT_STRING_LIBRARY_FEATURES;
+inline constexpr auto OPENMPT_STRING_LIBRARY_VERSION = mwrap_libopenmpt_capture::value_OPENMPT_STRING_LIBRARY_VERSION;
+inline constexpr auto OPENMPT_STRING_LICENSE = mwrap_libopenmpt_capture::value_OPENMPT_STRING_LICENSE;
+
+inline constexpr int OPENMPT_API_VERSION_MAKE(int major, int minor, int patch) {
+    return (major << 24) | (minor << 16) | patch;
+}
+inline constexpr bool OPENMPT_API_VERSION_AT_LEAST(int major, int minor, int patch) {
+    return OPENMPT_API_VERSION >= OPENMPT_API_VERSION_MAKE(major, minor, patch);
+}
+inline constexpr bool OPENMPT_API_VERSION_BEFORE(int major, int minor, int patch) {
+    return OPENMPT_API_VERSION < OPENMPT_API_VERSION_MAKE(major, minor, patch);
+}
+void openmpt_stream_buffer_init_prefix_only(::openmpt_stream_buffer* buffer, const void* prefix_data,
+                                            std::int64_t prefix_size, std::int64_t file_size) {
+    ::openmpt_stream_buffer_init(buffer, prefix_data, file_size);
+    buffer->prefix_size = prefix_size;
+}
+int openmpt_stream_buffer_overflowed(const ::openmpt_stream_buffer* buffer) { return buffer->overflow; }
+}  // namespace mcpplibs::mwrap::libopenmpt::macros

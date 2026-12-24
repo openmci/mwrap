@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-229 libraries in 23 categories: 216 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+230 libraries in 23 categories: 217 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -198,7 +198,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Audio and video · 15</summary>
+<summary>Audio and video · 16</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -209,6 +209,7 @@ flowchart LR
 | libass | `libass` | Render ASS and SSA subtitles: scripts, events and styles to positioned alpha bitmaps | [`import mcpplibs.mwrap.libass;`](modules/libass/src/libass.cppm) | [0.17.5](https://github.com/libass/libass) |
 | libFLAC | `flac` | Free Lossless Audio Codec C library (without Ogg container support) | [`import mcpplibs.mwrap.flac;`](modules/flac/src/flac.cppm) | [1.5.0](https://github.com/xiph/flac) |
 | libogg | `ogg` | The Ogg container: framing packets into pages and back, and the codecs' bit packer | [`import mcpplibs.mwrap.ogg;`](modules/ogg/src/ogg.cppm) | [1.3.6](https://xiph.org/ogg/) |
+| libopenmpt | `libopenmpt` | Decoding of tracker music (MOD, XM, S3M, IT and more) to PCM | [`import mcpplibs.mwrap.libopenmpt;`](modules/libopenmpt/src/libopenmpt.cppm) | [0.8.11](https://lib.openmpt.org/) |
 | libsamplerate | `libsamplerate` | Sample rate conversion of audio: band limited sinc, linear and zero order hold converters | [`import mcpplibs.mwrap.libsamplerate;`](modules/libsamplerate/src/libsamplerate.cppm) | [0.2.2](https://libsndfile.github.io/libsamplerate/) |
 | libsndfile | `libsndfile` | Reading and writing sound files: WAV, AIFF, FLAC, Ogg Vorbis, Opus and more | [`import mcpplibs.mwrap.libsndfile;`](modules/libsndfile/src/libsndfile.cppm) | [1.2.2](https://libsndfile.github.io/libsndfile/) |
 | libvorbis | `vorbis` | The Vorbis audio codec: encoding, decoding, and reading and seeking Ogg Vorbis files | [`import mcpplibs.mwrap.vorbis;`](modules/vorbis/src/vorbis.cppm) | [1.3.7](https://xiph.org/vorbis/) |

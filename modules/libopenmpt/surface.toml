@@ -1,0 +1,31 @@
+# The export audit (tools/surface.py check libopenmpt).
+# The installed headers of libopenmpt: the C and C++ APIs, the extension interfaces and the
+# stream callback helpers.
+headers  = ["libopenmpt-0.8.11+release.autotools/libopenmpt/libopenmpt.h", "libopenmpt-0.8.11+release.autotools/libopenmpt/libopenmpt.hpp", "libopenmpt-0.8.11+release.autotools/libopenmpt/libopenmpt_config.h", "libopenmpt-0.8.11+release.autotools/libopenmpt/libopenmpt_version.h", "libopenmpt-0.8.11+release.autotools/libopenmpt/libopenmpt_ext.h", "libopenmpt-0.8.11+release.autotools/libopenmpt/libopenmpt_ext.hpp", "libopenmpt-0.8.11+release.autotools/libopenmpt/libopenmpt_stream_callbacks_buffer.h", "libopenmpt-0.8.11+release.autotools/libopenmpt/libopenmpt_stream_callbacks_fd.h", "libopenmpt-0.8.11+release.autotools/libopenmpt/libopenmpt_stream_callbacks_file.h"]
+include  = ["libopenmpt-0.8.11+release.autotools"]
+prefixes = ["openmpt_", "OPENMPT_", "LIBOPENMPT_"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["", "openmpt"]
+exclude-namespaces = []
+
+[skip]
+LIBOPENMPT_API = "an export, visibility or deprecation attribute of the declarations, not a value"
+LIBOPENMPT_API_HELPER_EXPORT = "an export, visibility or deprecation attribute of the declarations, not a value"
+LIBOPENMPT_API_HELPER_EXPORT_CLASS = "an export, visibility or deprecation attribute of the declarations, not a value"
+LIBOPENMPT_API_HELPER_IMPORT = "an export, visibility or deprecation attribute of the declarations, not a value"
+LIBOPENMPT_API_HELPER_IMPORT_CLASS = "an export, visibility or deprecation attribute of the declarations, not a value"
+LIBOPENMPT_API_HELPER_LOCAL = "an export, visibility or deprecation attribute of the declarations, not a value"
+LIBOPENMPT_API_HELPER_LOCAL_CLASS = "an export, visibility or deprecation attribute of the declarations, not a value"
+LIBOPENMPT_API_HELPER_PUBLIC = "an export, visibility or deprecation attribute of the declarations, not a value"
+LIBOPENMPT_API_HELPER_PUBLIC_CLASS = "an export, visibility or deprecation attribute of the declarations, not a value"
+LIBOPENMPT_ATTR_DEPRECATED = "an export, visibility or deprecation attribute of the declarations, not a value"
+LIBOPENMPT_CXX_API = "an export, visibility or deprecation attribute of the declarations, not a value"
+LIBOPENMPT_CXX_API_CLASS = "an export, visibility or deprecation attribute of the declarations, not a value"
+LIBOPENMPT_CXX_API_MEMBER = "an export, visibility or deprecation attribute of the declarations, not a value"
+LIBOPENMPT_DECLARE_EXT_CXX_INTERFACE = "declares a class of libopenmpt_ext.hpp, for that header alone"
+LIBOPENMPT_DEPRECATED = "an export, visibility or deprecation attribute of the declarations, not a value"
+LIBOPENMPT_DEPRECATED_STRING = "marks upstream's deprecated string constants, not an interface"
+LIBOPENMPT_EXT_CXX_INTERFACE = "declares a class of libopenmpt_ext.hpp, for that header alone"
+OPENMPT_API_VERSION_HELPER_STRINGIZE = "stringizes its argument, to build OPENMPT_API_VERSION_STRING"
+OPENMPT_API_VERSION_STRINGIZE = "stringizes its argument, to build OPENMPT_API_VERSION_STRING"

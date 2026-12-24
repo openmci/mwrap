@@ -2744,3 +2744,14 @@ category              = "image"
 kind                  = "builtin"
 upstream              = "1.23.7"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libopenmpt"
+title                 = "libopenmpt"
+summary               = "Decoding of tracker music (MOD, XM, S3M, IT and more) to PCM"
+summary_zh            = "Tracker 模块音乐（MOD、XM、S3M、IT 等）解码为 PCM"
+homepage              = "https://lib.openmpt.org/"
+category              = "media"
+kind                  = "builtin"
+upstream              = "0.8.11"
+associate-maintainers = ["Sunrisepeak"]
