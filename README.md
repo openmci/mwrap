@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-219 libraries in 23 categories: 206 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+220 libraries in 23 categories: 207 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -442,7 +442,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Networking · 28</summary>
+<summary>Networking · 29</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -473,6 +473,7 @@ flowchart LR
 | OpenLDAP | `openldap` | x | [`import mcpplibs.mwrap.openldap;`](modules/openldap/src/openldap.cppm) | [2.6.16](https://www.openldap.org) |
 | rabbitmq-c | `rabbitmq_c` | AMQP 0-9-1 client for RabbitMQ: connections, channels, publishing and consuming; TLS as a sub-feature | [`import mcpplibs.mwrap.rabbitmq_c;`](modules/rabbitmq_c/src/rabbitmq_c.cppm) | [0.18.2](https://github.com/alanxz/rabbitmq-c) |
 | Trantor | `trantor` | Non-blocking TCP library on event loops, with timers, asynchronous logging and hashes (used by Drogon); TLS as a sub-feature | [`import mcpplibs.mwrap.trantor;`](modules/trantor/src/trantor.cppm) | [1.5.29](https://github.com/an-tao/trantor) |
+| usrsctp | `usrsctp` | SCTP in userland over UDP or a callback: the transport of WebRTC data channels | [`import mcpplibs.mwrap.usrsctp;`](modules/usrsctp/src/usrsctp.cppm) | [0.9.5.0](https://github.com/sctplab/usrsctp) |
 | wslay | `wslay` | WebSocket (RFC 6455) frames and events, the I/O left to callbacks | [`import mcpplibs.mwrap.wslay;`](modules/wslay/src/wslay.cppm) | [1.1.1](https://github.com/tatsuhiro-t/wslay) |
 
 </details>

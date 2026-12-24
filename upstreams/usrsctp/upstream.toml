@@ -1,0 +1,17 @@
+# Where modules/usrsctp comes from. tools/check_repo.py checks the documents below.
+name     = "usrsctp"
+version  = "0.9.5.0"
+license  = "BSD-3-Clause"
+source   = "https://github.com/sctplab/usrsctp/archive/refs/tags/0.9.5.0.tar.gz"
+sha256   = "260107caf318650a57a8caa593550e39bca6943e93f970c80d6c17e59d62cd92"
+provider = "compat.usrsctp@0.9.5.0"
+
+[[document]]
+path   = "usrsctp/LICENSE.md"
+source = "https://github.com/sctplab/usrsctp/blob/0.9.5.0/LICENSE.md"
+sha256 = "fa53711b25af4b9a9b8dadfea3cb38166ec4b96760c8d62b284055554537d9ef"
+
+[[document]]
+path   = "usrsctp/README.md"
+source = "https://github.com/sctplab/usrsctp/blob/0.9.5.0/README.md"
+sha256 = "e8143e8a48fb39b8bc0601dbce8e735dc445ea52f30dd657ecf8158913cfa074"

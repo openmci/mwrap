@@ -1,0 +1,3 @@
+[template]
+description  = "An SCTP association between two ends of one program with import mcpplibs.mwrap.usrsctp"
+post_message = "Run `mcpp run`."

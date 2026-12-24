@@ -1,0 +1,113 @@
+// {{project.name}}: usrsctp through import mcpplibs.mwrap.usrsctp. The program carries the packets itself (AF_CONN):
+// what one end writes, a thread hands to the other, as a transport such as DTLS would.
+#ifdef _WIN32
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#else
+#include <arpa/inet.h>
+#include <netinet/in.h>
+#include <sys/socket.h>
+#endif
+
+import std;
+import mcpplibs.mwrap.usrsctp;
+
+namespace macros = mcpplibs::mwrap::usrsctp::macros;
+using namespace std::chrono_literals;
+
+namespace {
+char client_end, server_end;  // the two AF_CONN addresses
+std::mutex mutex;
+std::condition_variable changed;
+std::deque<std::pair<void*, std::vector<char>>> packets;
+std::string answer;
+bool stop = false;
+
+int output(void* from, void* buffer, std::size_t length, std::uint8_t, std::uint8_t) {
+    const char* bytes = static_cast<const char*>(buffer);
+    std::lock_guard lock(mutex);
+    packets.emplace_back(from, std::vector<char>(bytes, bytes + length));
+    changed.notify_all();
+    return 0;
+}
+
+int receive(struct socket*, union sctp_sockstore, void* data, std::size_t length, struct sctp_rcvinfo, int flags, void*) {
+    if (data != nullptr) {
+        if (!(flags & macros::MSG_NOTIFICATION)) {
+            std::lock_guard lock(mutex);
+            answer.assign(static_cast<const char*>(data), length);
+            changed.notify_all();
+        }
+        std::free(data);
+    }
+    return 1;
+}
+
+sockaddr_conn address(void* end, std::uint16_t port) {
+    sockaddr_conn result{};
+    result.sconn_family = macros::AF_CONN;
+    result.sconn_port = htons(port);
+    result.sconn_addr = end;
+#ifdef __APPLE__
+    result.sconn_len = sizeof result;
+#endif
+    return result;
+}
+}  // namespace
+
+int main() {
+    usrsctp_init(0, output, nullptr);
+    usrsctp_register_address(&client_end);
+    usrsctp_register_address(&server_end);
+    std::thread wire([] {
+        std::unique_lock lock(mutex);
+        while (true) {
+            changed.wait(lock, [] { return stop || !packets.empty(); });
+            if (stop) return;
+            auto [from, data] = std::move(packets.front());
+            packets.pop_front();
+            lock.unlock();
+            usrsctp_conninput(from == &client_end ? static_cast<void*>(&server_end) : &client_end, data.data(),
+                              data.size(), 0);
+            lock.lock();
+        }
+    });
+
+    struct socket* server = usrsctp_socket(macros::AF_CONN, SOCK_STREAM, IPPROTO_SCTP, receive, nullptr, 0, nullptr);
+    struct socket* client = usrsctp_socket(macros::AF_CONN, SOCK_STREAM, IPPROTO_SCTP, nullptr, nullptr, 0, nullptr);
+    sockaddr_conn listen_at = address(&server_end, 5001), from = address(&client_end, 5000),
+                  to = address(&client_end, 5001);
+    usrsctp_bind(server, reinterpret_cast<sockaddr*>(&listen_at), sizeof listen_at);
+    usrsctp_listen(server, 1);
+    usrsctp_bind(client, reinterpret_cast<sockaddr*>(&from), sizeof from);
+    bool ok = usrsctp_connect(client, reinterpret_cast<sockaddr*>(&to), sizeof to) == 0;
+    struct socket* accepted = nullptr;
+    usrsctp_set_non_blocking(server, 1);
+    for (int i = 0; ok && i < 500 && accepted == nullptr; ++i) {
+        accepted = usrsctp_accept(server, nullptr, nullptr);
+        if (accepted == nullptr) std::this_thread::sleep_for(10ms);
+    }
+    if (accepted != nullptr) {
+        struct sctp_sndinfo info{};
+        const std::string message = "hello over SCTP";
+        usrsctp_sendv(client, message.data(), message.size(), nullptr, 0, &info, sizeof info,
+                      macros::SCTP_SENDV_SNDINFO, 0);
+        std::unique_lock lock(mutex);
+        ok = changed.wait_for(lock, 10s, [] { return !answer.empty(); });
+        std::println("received: {}", answer);
+        lock.unlock();
+        usrsctp_close(accepted);
+    } else {
+        ok = false;
+    }
+    usrsctp_close(client);
+    usrsctp_close(server);
+    for (int i = 0; i < 500 && usrsctp_finish() != 0; ++i) std::this_thread::sleep_for(10ms);
+    {
+        std::lock_guard lock(mutex);
+        stop = true;
+    }
+    changed.notify_all();
+    wire.join();
+    return ok ? 0 : 1;
+}

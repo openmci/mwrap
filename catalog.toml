@@ -2634,3 +2634,14 @@ category              = "base"
 kind                  = "builtin"
 upstream              = "0.16.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "usrsctp"
+title                 = "usrsctp"
+summary               = "SCTP in userland over UDP or a callback: the transport of WebRTC data channels"
+summary_zh            = "用户态 SCTP 协议栈（UDP 封装或回调传输），WebRTC 数据通道的传输层"
+homepage              = "https://github.com/sctplab/usrsctp"
+category              = "net"
+kind                  = "builtin"
+upstream              = "0.9.5.0"
+associate-maintainers = ["Sunrisepeak"]

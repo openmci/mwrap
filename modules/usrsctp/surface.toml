@@ -1,0 +1,13 @@
+# The export audit (tools/surface.py check usrsctp).
+# <usrsctp.h>, read without SCTP_DEBUG: compat.usrsctp is built without the debug output.
+headers  = ["usrsctp-0.9.5.0/usrsctplib/usrsctp.h"]
+include  = ["usrsctp-0.9.5.0/usrsctplib"]
+prefixes = ["usrsctp_", "USRSCTP_", "sctp_", "sctps_", "SCTP_", "SPP_", "PR_SCTP_", "sctp", "socket", "sockaddr_conn", "AF_CONN", "INVALID_SINFO_FLAG", "MSG_", "IPPROTO_SCTP", "EWOULDBLOCK", "EINPROGRESS", "SHUT_"]
+
+[skip]
+SCTP_PACKED = "a packing attribute the header defines for sctp_common_header and undefines again"
+USRSCTP_SYSCTL_DECL = "a declaration helper of the header, used to declare the usrsctp_sysctl_* and usrsctp_tunable_set_* functions"
+USRSCTP_TUNABLE_DECL = "a declaration helper of the header, used to declare the usrsctp_sysctl_* and usrsctp_tunable_set_* functions"
+usrsctp_sysctl_get_sctp_sendall_limit = "declared by the header, defined by no source of 0.9.5.0"
+usrsctp_sysctl_set_sctp_multiple_asconfs = "declared by the header, defined by no source of 0.9.5.0"
+usrsctp_sysctl_set_sctp_sendall_limit = "declared by the header, defined by no source of 0.9.5.0"
