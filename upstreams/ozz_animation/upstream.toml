@@ -1,0 +1,17 @@
+# Where modules/ozz_animation comes from. tools/check_repo.py checks the documents below.
+name     = "ozz-animation"
+version  = "0.17.0"
+license  = "MIT"
+source   = "https://github.com/guillaumeblanc/ozz-animation/archive/refs/tags/0.17.0.tar.gz"
+sha256   = "22b4401c77a2be68acb0a8aa2e857f94dbaccfed3ab25e304a1ddea4c546e86b"
+provider = "compat.ozz-animation@0.17.0"
+
+[[document]]
+path   = "ozz_animation/LICENSE.md"
+source = "https://github.com/guillaumeblanc/ozz-animation/blob/0.17.0/LICENSE.md"
+sha256 = "3ddd93e9888fe70b9d61675ceb1c4278a579dc67171678f015de114efe815852"
+
+[[document]]
+path   = "ozz_animation/README.md"
+source = "https://github.com/guillaumeblanc/ozz-animation/blob/0.17.0/README.md"
+sha256 = "d232578af20d80e38c74d2bcec5641f058f8be343a87b35c1c6ad6180a5a887a"

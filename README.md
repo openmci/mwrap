@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-217 libraries in 23 categories: 204 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+218 libraries in 23 categories: 205 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -181,7 +181,7 @@ flowchart LR
 | zlib | `zlib` | Deflate compression and gzip/zlib streams | [`import mcpplibs.mwrap.zlib;`](modules/zlib/src/zlib.cppm) | [1.4](https://github.com/madler/zlib) |
 
 <details>
-<summary>3D graphics and GPU · 10</summary>
+<summary>3D graphics and GPU · 11</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -190,6 +190,7 @@ flowchart LR
 | libdrm | `libdrm` | The userspace side of the Linux DRM and KMS interface: modesetting, buffers, sync files and the driver ioctl structures | [`import mcpplibs.mwrap.libdrm;`](modules/libdrm/src/libdrm.cppm) | [2.4.134](https://gitlab.freedesktop.org/mesa/drm) |
 | LVGL | `lvgl` | A graphics library for embedded and small displays: widgets, styles, layouts and animations | [`import mcpplibs.mwrap.lvgl;`](modules/lvgl/src/lvgl.cppm) | [9.6.1](https://lvgl.io) |
 | OpenCL | `opencl` | OpenCL: compute on GPUs and CPUs, through the Khronos ICD loader | [`import mcpplibs.mwrap.opencl;`](modules/opencl/src/opencl.cppm) | [2026.05.29](https://www.khronos.org/opencl/) |
+| ozz-animation | `ozz_animation` | Skeletal animation: sampling, blending, IK, skinning and offline builders | [`import mcpplibs.mwrap.ozz_animation;`](modules/ozz_animation/src/ozz_animation.cppm) | [0.17.0](https://guillaumeblanc.github.io/ozz-animation/) |
 | raylib | `raylib` | A simple library to learn videogame programming: windows, 2D and 3D drawing, audio and input | [`import mcpplibs.mwrap.raylib;`](modules/raylib/src/raylib.cppm) | [6.2](https://www.raylib.com) |
 | SPIRV-Cross | `spirv_cross` | SPIR-V reflection and translation to GLSL, HLSL, MSL and C++, with the C interface | [`import mcpplibs.mwrap.spirv_cross;`](modules/spirv_cross/src/spirv_cross.cppm) | [1.4.370.0](https://github.com/KhronosGroup/SPIRV-Cross) |
 | SPIRV-Reflect | `spirv_reflect` | Khronos reflection library for SPIR-V shader modules, descriptor sets and push constants | [`import mcpplibs.mwrap.spirv_reflect;`](modules/spirv_reflect/src/spirv_reflect.cppm) | [1.4.357.0](https://github.com/KhronosGroup/SPIRV-Reflect) |

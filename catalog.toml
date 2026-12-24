@@ -2612,3 +2612,14 @@ category              = "graphics"
 kind                  = "builtin"
 upstream              = "1.4.370.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "ozz_animation"
+title                 = "ozz-animation"
+summary               = "Skeletal animation: sampling, blending, IK, skinning and offline builders"
+summary_zh            = "骨骼动画:采样、混合、IK、蒙皮以及离线构建"
+homepage              = "https://guillaumeblanc.github.io/ozz-animation/"
+category              = "graphics"
+kind                  = "builtin"
+upstream              = "0.17.0"
+associate-maintainers = ["Sunrisepeak"]

@@ -69,7 +69,7 @@ The upstream's own documentation is the API reference: the names are the same.
 
 Turn on by name, `features = ["<feature>", ...]`:
 
-- 3D graphics and GPU: `cglm`, `glad`, `libdrm`, `lvgl`, `opencl`, `raylib`, `spirv_cross`, `spirv_reflect`, `tinyobjloader`, `volk`
+- 3D graphics and GPU: `cglm`, `glad`, `libdrm`, `lvgl`, `opencl`, `ozz_animation`, `raylib`, `spirv_cross`, `spirv_reflect`, `tinyobjloader`, `volk`
 - Audio and video: `alsa`, `dav1d`, `dr_libs`, `ffmpeg`, `flac`, `libass`, `libsamplerate`, `libsndfile`, `libvpx`, `miniaudio`, `ogg`, `opus`, `speexdsp`, `vorbis`
 - Base libraries and runtime: `abseil`, `boost`, `date`, `hidapi`, `libc`, `libcap`, `libgpiod`, `libseccomp`, `liburing`, `libusb`, `libuuid`
 - Compression: `brotli`, `bzip2`, `c_blosc2`, `libarchive`, `libdeflate`, `lz4`, `xz`, `zlib`, `zstd`

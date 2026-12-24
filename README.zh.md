@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 217 个库，23 个分类：内置 204 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 218 个库，23 个分类：内置 205 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -169,7 +169,7 @@ flowchart LR
 | zlib | `zlib` | Deflate 压缩与 gzip/zlib 流 | [`import mcpplibs.mwrap.zlib;`](modules/zlib/src/zlib.cppm) | [1.4](https://github.com/madler/zlib) |
 
 <details>
-<summary>3D 图形与 GPU · 10</summary>
+<summary>3D 图形与 GPU · 11</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -178,6 +178,7 @@ flowchart LR
 | libdrm | `libdrm` | Linux DRM/KMS 接口的用户态部分：显示模式设置、缓冲区、sync file 与各驱动的 ioctl 结构 | [`import mcpplibs.mwrap.libdrm;`](modules/libdrm/src/libdrm.cppm) | [2.4.134](https://gitlab.freedesktop.org/mesa/drm) |
 | LVGL | `lvgl` | 嵌入式与小屏幕图形界面库：控件、样式、布局与动画（MIT 许可） | [`import mcpplibs.mwrap.lvgl;`](modules/lvgl/src/lvgl.cppm) | [9.6.1](https://lvgl.io) |
 | OpenCL | `opencl` | OpenCL：经 Khronos ICD loader 在 GPU 与 CPU 上计算 | [`import mcpplibs.mwrap.opencl;`](modules/opencl/src/opencl.cppm) | [2026.05.29](https://www.khronos.org/opencl/) |
+| ozz-animation | `ozz_animation` | 骨骼动画:采样、混合、IK、蒙皮以及离线构建 | [`import mcpplibs.mwrap.ozz_animation;`](modules/ozz_animation/src/ozz_animation.cppm) | [0.17.0](https://guillaumeblanc.github.io/ozz-animation/) |
 | raylib | `raylib` | 学习游戏编程的简洁库：窗口、2D/3D 绘制、音频与输入（zlib 许可） | [`import mcpplibs.mwrap.raylib;`](modules/raylib/src/raylib.cppm) | [6.2](https://www.raylib.com) |
 | SPIRV-Cross | `spirv_cross` | SPIR-V 反射,以及转译为 GLSL、HLSL、MSL 和 C++,含 C 接口 | [`import mcpplibs.mwrap.spirv_cross;`](modules/spirv_cross/src/spirv_cross.cppm) | [1.4.370.0](https://github.com/KhronosGroup/SPIRV-Cross) |
 | SPIRV-Reflect | `spirv_reflect` | Khronos 官方 SPIR-V 着色器反射库，解析描述符集、绑定与推送常量 | [`import mcpplibs.mwrap.spirv_reflect;`](modules/spirv_reflect/src/spirv_reflect.cppm) | [1.4.357.0](https://github.com/KhronosGroup/SPIRV-Reflect) |

@@ -1,0 +1,39 @@
+// {{project.name}}: ozz-animation through import mcpplibs.mwrap.ozz_animation.
+import std;
+import mcpplibs.mwrap.ozz_animation;
+
+int main() {
+    namespace offline = ozz::animation::offline;
+    offline::RawSkeleton raw;
+    raw.roots.resize(1);
+    raw.roots[0].name = "hand";
+    raw.roots[0].transform = ozz::math::Transform::identity();
+
+    offline::RawAnimation wave;
+    wave.duration = 1.f;
+    wave.tracks.resize(1);
+    wave.tracks[0].translations.push_back({0.f, ozz::math::Float3(0.f, 0.f, 0.f)});
+    wave.tracks[0].translations.push_back({1.f, ozz::math::Float3(0.f, 1.f, 0.f)});
+
+    const auto skeleton = offline::SkeletonBuilder()(raw);
+    const auto animation = offline::AnimationBuilder()(wave);
+    if (!skeleton || !animation) return 1;
+
+    ozz::animation::SamplingJob::Context context(animation->num_tracks());
+    std::vector<ozz::math::SoaTransform> locals(static_cast<std::size_t>(skeleton->num_soa_joints()));
+    std::vector<ozz::math::Float4x4> models(static_cast<std::size_t>(skeleton->num_joints()));
+    for (const float ratio : {0.f, 0.5f, 1.f}) {
+        ozz::animation::SamplingJob sample;
+        sample.animation = animation.get();
+        sample.context = &context;
+        sample.ratio = ratio;
+        sample.output = ozz::make_span(locals);
+        ozz::animation::LocalToModelJob to_model;
+        to_model.skeleton = skeleton.get();
+        to_model.input = ozz::make_span(locals);
+        to_model.output = ozz::make_span(models);
+        if (!sample.Run() || !to_model.Run()) return 1;
+        std::println("t = {:.1f}: hand at height {:.2f}", ratio, ozz::math::GetY(models[0].cols[3]));
+    }
+    return 0;
+}

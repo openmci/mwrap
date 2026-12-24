@@ -1,0 +1,3 @@
+[template]
+description  = "Build a two-joint skeleton and sample it with import mcpplibs.mwrap.ozz_animation"
+post_message = "Run `mcpp run`."
