@@ -1,0 +1,36 @@
+// {{project.name}}: SDL_mixer through import mcpplibs.mwrap.sdl3_mixer. With a path, the file is played on
+// the default audio device; without one, a second of a 440 Hz tone is mixed into memory and no device is used.
+import std;
+import mcpplibs.mwrap.sdl3_mixer;
+
+int main(int argc, char** argv) {
+    if (!MIX_Init()) {
+        std::println(std::cerr, "MIX_Init: {}", SDL_GetError());
+        return 1;
+    }
+    const SDL_AudioSpec spec{SDL_AUDIO_F32, 2, 44100};
+    constexpr auto device = mcpplibs::mwrap::sdl3::macros::SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK;
+    MIX_Mixer* mixer = argc > 1 ? MIX_CreateMixerDevice(device, nullptr)
+                                : MIX_CreateMixer(&spec);
+    MIX_Audio* audio = !mixer ? nullptr
+                      : argc > 1 ? MIX_LoadAudio(mixer, argv[1], false)
+                                 : MIX_CreateSineWaveAudio(mixer, 440, 0.5f, 1000);
+    if (!audio || !MIX_PlayAudio(mixer, audio)) {
+        std::println(std::cerr, "{}", SDL_GetError());
+        MIX_Quit();
+        return 1;
+    }
+    if (argc > 1) {
+        const Sint64 ms = MIX_AudioFramesToMS(audio, MIX_GetAudioDuration(audio));
+        std::println("playing {} ({} ms)", argv[1], ms);
+        SDL_Delay(static_cast<Uint32>(std::max<Sint64>(ms, 0)));
+    } else {
+        std::vector<float> samples(44100 * 2);
+        const int bytes = MIX_Generate(mixer, samples.data(), static_cast<int>(samples.size() * sizeof(float)));
+        std::println("mixed {} bytes, peak {:.2f}", bytes, *std::ranges::max_element(samples));
+    }
+    MIX_DestroyAudio(audio);
+    MIX_DestroyMixer(mixer);
+    MIX_Quit();
+    return 0;
+}

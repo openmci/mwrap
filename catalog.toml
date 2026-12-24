@@ -3052,3 +3052,14 @@ category              = "text"
 kind                  = "builtin"
 upstream              = "3.2.2"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "sdl3_mixer"
+title                 = "SDL_mixer 3"
+summary               = "Audio for SDL 3: loads FLAC, Vorbis, Opus, MP3, WAV and MIDI, and mixes tracks with gain and position"
+summary_zh            = "SDL 3 的音频混音：解码 FLAC、Vorbis、Opus、MP3、WAV、MIDI，多轨混音、增益与声像定位"
+homepage              = "https://github.com/libsdl-org/SDL_mixer"
+category              = "media"
+kind                  = "builtin"
+upstream              = "3.2.6"
+associate-maintainers = ["Sunrisepeak"]

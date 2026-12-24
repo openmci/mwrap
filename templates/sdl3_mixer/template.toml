@@ -1,0 +1,3 @@
+[template]
+description  = "SDL_mixer with import mcpplibs.mwrap.sdl3_mixer: mix sounds into a buffer, or play a file"
+post_message = "Run `mcpp run`, or `mcpp run -- music.ogg` to play a file of yours."

@@ -1,0 +1,19 @@
+# The tests of the sdl3_mixer feature: a consumer of the collection, by path.
+[package]
+name    = "sdl3_mixer-tests"
+version = "0.0.0"
+
+[dependencies]
+# ogg, vorbis and opus make the Ogg Vorbis and Ogg Opus streams the decoders are given.
+mcpplibs.mwrap = { path = "../../..", features = ["sdl3_mixer", "ogg", "vorbis", "opus"] }
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+# The sources are beside this manifest.
+discover = ["*.cpp"]
+
+# compat comes from this repository (docs/collection.md, "compat descriptors"), not from the published index.
+[indices]
+compat = { path = "../../../mcpp/index" }

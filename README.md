@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-257 libraries in 23 categories: 244 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+258 libraries in 23 categories: 245 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -201,7 +201,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Audio and video · 17</summary>
+<summary>Audio and video · 18</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -221,6 +221,7 @@ flowchart LR
 | Opus | `opus` | The Opus speech and audio codec | [`import mcpplibs.mwrap.opus;`](modules/opus/src/opus.cppm) | [1.6.1](https://github.com/xiph/opus) |
 | PortAudio | `portaudio` | Cross-platform audio input and output: streams with callbacks or blocking reads and writes | [`import mcpplibs.mwrap.portaudio;`](modules/portaudio/src/portaudio.cppm) | [19.7.0](https://www.portaudio.com) |
 | RNNoise | `rnnoise` | Noise suppression for speech with a small recurrent neural network (RNNoise) | [`import mcpplibs.mwrap.rnnoise;`](modules/rnnoise/src/rnnoise.cppm) | [0.2](https://gitlab.xiph.org/xiph/rnnoise) |
+| SDL_mixer 3 | `sdl3_mixer` | Audio for SDL 3: loads FLAC, Vorbis, Opus, MP3, WAV and MIDI, and mixes tracks with gain and position | [`import mcpplibs.mwrap.sdl3_mixer;`](modules/sdl3_mixer/src/sdl3_mixer.cppm) | [3.2.6](https://github.com/libsdl-org/SDL_mixer) |
 | SpeexDSP | `speexdsp` | Speech processing: resampling, echo cancellation, noise suppression and a jitter buffer | [`import mcpplibs.mwrap.speexdsp;`](modules/speexdsp/src/speexdsp.cppm) | [1.2.1](https://www.speex.org/) |
 
 </details>

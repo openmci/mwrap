@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 257 个库，23 个分类：内置 244 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 258 个库，23 个分类：内置 245 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -189,7 +189,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>音频与视频 · 17</summary>
+<summary>音频与视频 · 18</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -209,6 +209,7 @@ flowchart LR
 | Opus | `opus` | Opus 语音与音频编解码 | [`import mcpplibs.mwrap.opus;`](modules/opus/src/opus.cppm) | [1.6.1](https://github.com/xiph/opus) |
 | PortAudio | `portaudio` | 跨平台音频输入输出：回调或阻塞读写的音频流 | [`import mcpplibs.mwrap.portaudio;`](modules/portaudio/src/portaudio.cppm) | [19.7.0](https://www.portaudio.com) |
 | RNNoise | `rnnoise` | 基于小型循环神经网络的语音降噪（RNNoise） | [`import mcpplibs.mwrap.rnnoise;`](modules/rnnoise/src/rnnoise.cppm) | [0.2](https://gitlab.xiph.org/xiph/rnnoise) |
+| SDL_mixer 3 | `sdl3_mixer` | SDL 3 的音频混音：解码 FLAC、Vorbis、Opus、MP3、WAV、MIDI，多轨混音、增益与声像定位 | [`import mcpplibs.mwrap.sdl3_mixer;`](modules/sdl3_mixer/src/sdl3_mixer.cppm) | [3.2.6](https://github.com/libsdl-org/SDL_mixer) |
 | SpeexDSP | `speexdsp` | 语音信号处理：重采样、回声消除、噪声抑制和抖动缓冲 | [`import mcpplibs.mwrap.speexdsp;`](modules/speexdsp/src/speexdsp.cppm) | [1.2.1](https://www.speex.org/) |
 
 </details>

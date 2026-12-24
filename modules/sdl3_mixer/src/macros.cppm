@@ -1,0 +1,134 @@
+// mcpplibs.mwrap.sdl3_mixer.macros — the macros of <SDL3_mixer/SDL_mixer.h> under their original names in
+// mcpplibs::mwrap::sdl3_mixer::macros (a named module cannot export a macro).
+module;
+#include <SDL3_mixer/SDL_mixer.h>
+
+namespace mwrap_sdl3_mixer_capture {
+inline constexpr auto value_MIX_DURATION_INFINITE = (MIX_DURATION_INFINITE);
+inline constexpr auto value_MIX_DURATION_UNKNOWN = (MIX_DURATION_UNKNOWN);
+inline constexpr auto value_MIX_PROP_AUDIO_DECODER_STRING = (MIX_PROP_AUDIO_DECODER_STRING);
+inline constexpr auto value_MIX_PROP_AUDIO_LOAD_CLOSEIO_BOOLEAN = (MIX_PROP_AUDIO_LOAD_CLOSEIO_BOOLEAN);
+inline constexpr auto value_MIX_PROP_AUDIO_LOAD_IGNORE_LOOPS_BOOLEAN = (MIX_PROP_AUDIO_LOAD_IGNORE_LOOPS_BOOLEAN);
+inline constexpr auto value_MIX_PROP_AUDIO_LOAD_IOSTREAM_POINTER = (MIX_PROP_AUDIO_LOAD_IOSTREAM_POINTER);
+inline constexpr auto value_MIX_PROP_AUDIO_LOAD_PREDECODE_BOOLEAN = (MIX_PROP_AUDIO_LOAD_PREDECODE_BOOLEAN);
+inline constexpr auto value_MIX_PROP_AUDIO_LOAD_PREFERRED_MIXER_POINTER = (MIX_PROP_AUDIO_LOAD_PREFERRED_MIXER_POINTER);
+inline constexpr auto value_MIX_PROP_AUDIO_LOAD_SKIP_METADATA_TAGS_BOOLEAN = (MIX_PROP_AUDIO_LOAD_SKIP_METADATA_TAGS_BOOLEAN);
+inline constexpr auto value_MIX_PROP_METADATA_ALBUM_STRING = (MIX_PROP_METADATA_ALBUM_STRING);
+inline constexpr auto value_MIX_PROP_METADATA_ARTIST_STRING = (MIX_PROP_METADATA_ARTIST_STRING);
+inline constexpr auto value_MIX_PROP_METADATA_COPYRIGHT_STRING = (MIX_PROP_METADATA_COPYRIGHT_STRING);
+inline constexpr auto value_MIX_PROP_METADATA_DURATION_FRAMES_NUMBER = (MIX_PROP_METADATA_DURATION_FRAMES_NUMBER);
+inline constexpr auto value_MIX_PROP_METADATA_DURATION_INFINITE_BOOLEAN = (MIX_PROP_METADATA_DURATION_INFINITE_BOOLEAN);
+inline constexpr auto value_MIX_PROP_METADATA_TITLE_STRING = (MIX_PROP_METADATA_TITLE_STRING);
+inline constexpr auto value_MIX_PROP_METADATA_TOTAL_TRACKS_NUMBER = (MIX_PROP_METADATA_TOTAL_TRACKS_NUMBER);
+inline constexpr auto value_MIX_PROP_METADATA_TRACK_NUMBER = (MIX_PROP_METADATA_TRACK_NUMBER);
+inline constexpr auto value_MIX_PROP_METADATA_YEAR_NUMBER = (MIX_PROP_METADATA_YEAR_NUMBER);
+inline constexpr auto value_MIX_PROP_MIXER_DEVICE_NUMBER = (MIX_PROP_MIXER_DEVICE_NUMBER);
+inline constexpr auto value_MIX_PROP_PLAY_APPEND_SILENCE_FRAMES_NUMBER = (MIX_PROP_PLAY_APPEND_SILENCE_FRAMES_NUMBER);
+inline constexpr auto value_MIX_PROP_PLAY_APPEND_SILENCE_MILLISECONDS_NUMBER = (MIX_PROP_PLAY_APPEND_SILENCE_MILLISECONDS_NUMBER);
+inline constexpr auto value_MIX_PROP_PLAY_FADE_IN_FRAMES_NUMBER = (MIX_PROP_PLAY_FADE_IN_FRAMES_NUMBER);
+inline constexpr auto value_MIX_PROP_PLAY_FADE_IN_MILLISECONDS_NUMBER = (MIX_PROP_PLAY_FADE_IN_MILLISECONDS_NUMBER);
+inline constexpr auto value_MIX_PROP_PLAY_FADE_IN_START_GAIN_FLOAT = (MIX_PROP_PLAY_FADE_IN_START_GAIN_FLOAT);
+inline constexpr auto value_MIX_PROP_PLAY_HALT_WHEN_EXHAUSTED_BOOLEAN = (MIX_PROP_PLAY_HALT_WHEN_EXHAUSTED_BOOLEAN);
+inline constexpr auto value_MIX_PROP_PLAY_LOOPS_NUMBER = (MIX_PROP_PLAY_LOOPS_NUMBER);
+inline constexpr auto value_MIX_PROP_PLAY_LOOP_START_FRAME_NUMBER = (MIX_PROP_PLAY_LOOP_START_FRAME_NUMBER);
+inline constexpr auto value_MIX_PROP_PLAY_LOOP_START_MILLISECOND_NUMBER = (MIX_PROP_PLAY_LOOP_START_MILLISECOND_NUMBER);
+inline constexpr auto value_MIX_PROP_PLAY_MAX_FRAME_NUMBER = (MIX_PROP_PLAY_MAX_FRAME_NUMBER);
+inline constexpr auto value_MIX_PROP_PLAY_MAX_MILLISECONDS_NUMBER = (MIX_PROP_PLAY_MAX_MILLISECONDS_NUMBER);
+inline constexpr auto value_MIX_PROP_PLAY_START_FRAME_NUMBER = (MIX_PROP_PLAY_START_FRAME_NUMBER);
+inline constexpr auto value_MIX_PROP_PLAY_START_MILLISECOND_NUMBER = (MIX_PROP_PLAY_START_MILLISECOND_NUMBER);
+inline constexpr auto value_MIX_PROP_PLAY_START_ORDER_NUMBER = (MIX_PROP_PLAY_START_ORDER_NUMBER);
+inline constexpr auto value_SDL_MIXER_MAJOR_VERSION = (SDL_MIXER_MAJOR_VERSION);
+inline constexpr auto value_SDL_MIXER_MICRO_VERSION = (SDL_MIXER_MICRO_VERSION);
+inline constexpr auto value_SDL_MIXER_MINOR_VERSION = (SDL_MIXER_MINOR_VERSION);
+inline constexpr auto value_SDL_MIXER_VERSION = (SDL_MIXER_VERSION);
+}  // namespace mwrap_sdl3_mixer_capture
+
+#undef MIX_DURATION_INFINITE
+#undef MIX_DURATION_UNKNOWN
+#undef MIX_PROP_AUDIO_DECODER_STRING
+#undef MIX_PROP_AUDIO_LOAD_CLOSEIO_BOOLEAN
+#undef MIX_PROP_AUDIO_LOAD_IGNORE_LOOPS_BOOLEAN
+#undef MIX_PROP_AUDIO_LOAD_IOSTREAM_POINTER
+#undef MIX_PROP_AUDIO_LOAD_PREDECODE_BOOLEAN
+#undef MIX_PROP_AUDIO_LOAD_PREFERRED_MIXER_POINTER
+#undef MIX_PROP_AUDIO_LOAD_SKIP_METADATA_TAGS_BOOLEAN
+#undef MIX_PROP_METADATA_ALBUM_STRING
+#undef MIX_PROP_METADATA_ARTIST_STRING
+#undef MIX_PROP_METADATA_COPYRIGHT_STRING
+#undef MIX_PROP_METADATA_DURATION_FRAMES_NUMBER
+#undef MIX_PROP_METADATA_DURATION_INFINITE_BOOLEAN
+#undef MIX_PROP_METADATA_TITLE_STRING
+#undef MIX_PROP_METADATA_TOTAL_TRACKS_NUMBER
+#undef MIX_PROP_METADATA_TRACK_NUMBER
+#undef MIX_PROP_METADATA_YEAR_NUMBER
+#undef MIX_PROP_MIXER_DEVICE_NUMBER
+#undef MIX_PROP_PLAY_APPEND_SILENCE_FRAMES_NUMBER
+#undef MIX_PROP_PLAY_APPEND_SILENCE_MILLISECONDS_NUMBER
+#undef MIX_PROP_PLAY_FADE_IN_FRAMES_NUMBER
+#undef MIX_PROP_PLAY_FADE_IN_MILLISECONDS_NUMBER
+#undef MIX_PROP_PLAY_FADE_IN_START_GAIN_FLOAT
+#undef MIX_PROP_PLAY_HALT_WHEN_EXHAUSTED_BOOLEAN
+#undef MIX_PROP_PLAY_LOOPS_NUMBER
+#undef MIX_PROP_PLAY_LOOP_START_FRAME_NUMBER
+#undef MIX_PROP_PLAY_LOOP_START_MILLISECOND_NUMBER
+#undef MIX_PROP_PLAY_MAX_FRAME_NUMBER
+#undef MIX_PROP_PLAY_MAX_MILLISECONDS_NUMBER
+#undef MIX_PROP_PLAY_START_FRAME_NUMBER
+#undef MIX_PROP_PLAY_START_MILLISECOND_NUMBER
+#undef MIX_PROP_PLAY_START_ORDER_NUMBER
+#undef SDL_MIXER_MAJOR_VERSION
+#undef SDL_MIXER_MICRO_VERSION
+#undef SDL_MIXER_MINOR_VERSION
+#undef SDL_MIXER_VERSION
+
+#undef SDL_MIXER_VERSION_ATLEAST
+
+export module mcpplibs.mwrap.sdl3_mixer.macros;
+
+export namespace mcpplibs::mwrap::sdl3_mixer::macros {
+inline constexpr auto MIX_DURATION_INFINITE = mwrap_sdl3_mixer_capture::value_MIX_DURATION_INFINITE;
+inline constexpr auto MIX_DURATION_UNKNOWN = mwrap_sdl3_mixer_capture::value_MIX_DURATION_UNKNOWN;
+inline constexpr auto MIX_PROP_AUDIO_DECODER_STRING = mwrap_sdl3_mixer_capture::value_MIX_PROP_AUDIO_DECODER_STRING;
+inline constexpr auto MIX_PROP_AUDIO_LOAD_CLOSEIO_BOOLEAN = mwrap_sdl3_mixer_capture::value_MIX_PROP_AUDIO_LOAD_CLOSEIO_BOOLEAN;
+inline constexpr auto MIX_PROP_AUDIO_LOAD_IGNORE_LOOPS_BOOLEAN = mwrap_sdl3_mixer_capture::value_MIX_PROP_AUDIO_LOAD_IGNORE_LOOPS_BOOLEAN;
+inline constexpr auto MIX_PROP_AUDIO_LOAD_IOSTREAM_POINTER = mwrap_sdl3_mixer_capture::value_MIX_PROP_AUDIO_LOAD_IOSTREAM_POINTER;
+inline constexpr auto MIX_PROP_AUDIO_LOAD_PREDECODE_BOOLEAN = mwrap_sdl3_mixer_capture::value_MIX_PROP_AUDIO_LOAD_PREDECODE_BOOLEAN;
+inline constexpr auto MIX_PROP_AUDIO_LOAD_PREFERRED_MIXER_POINTER = mwrap_sdl3_mixer_capture::value_MIX_PROP_AUDIO_LOAD_PREFERRED_MIXER_POINTER;
+inline constexpr auto MIX_PROP_AUDIO_LOAD_SKIP_METADATA_TAGS_BOOLEAN = mwrap_sdl3_mixer_capture::value_MIX_PROP_AUDIO_LOAD_SKIP_METADATA_TAGS_BOOLEAN;
+inline constexpr auto MIX_PROP_METADATA_ALBUM_STRING = mwrap_sdl3_mixer_capture::value_MIX_PROP_METADATA_ALBUM_STRING;
+inline constexpr auto MIX_PROP_METADATA_ARTIST_STRING = mwrap_sdl3_mixer_capture::value_MIX_PROP_METADATA_ARTIST_STRING;
+inline constexpr auto MIX_PROP_METADATA_COPYRIGHT_STRING = mwrap_sdl3_mixer_capture::value_MIX_PROP_METADATA_COPYRIGHT_STRING;
+inline constexpr auto MIX_PROP_METADATA_DURATION_FRAMES_NUMBER = mwrap_sdl3_mixer_capture::value_MIX_PROP_METADATA_DURATION_FRAMES_NUMBER;
+inline constexpr auto MIX_PROP_METADATA_DURATION_INFINITE_BOOLEAN = mwrap_sdl3_mixer_capture::value_MIX_PROP_METADATA_DURATION_INFINITE_BOOLEAN;
+inline constexpr auto MIX_PROP_METADATA_TITLE_STRING = mwrap_sdl3_mixer_capture::value_MIX_PROP_METADATA_TITLE_STRING;
+inline constexpr auto MIX_PROP_METADATA_TOTAL_TRACKS_NUMBER = mwrap_sdl3_mixer_capture::value_MIX_PROP_METADATA_TOTAL_TRACKS_NUMBER;
+inline constexpr auto MIX_PROP_METADATA_TRACK_NUMBER = mwrap_sdl3_mixer_capture::value_MIX_PROP_METADATA_TRACK_NUMBER;
+inline constexpr auto MIX_PROP_METADATA_YEAR_NUMBER = mwrap_sdl3_mixer_capture::value_MIX_PROP_METADATA_YEAR_NUMBER;
+inline constexpr auto MIX_PROP_MIXER_DEVICE_NUMBER = mwrap_sdl3_mixer_capture::value_MIX_PROP_MIXER_DEVICE_NUMBER;
+inline constexpr auto MIX_PROP_PLAY_APPEND_SILENCE_FRAMES_NUMBER = mwrap_sdl3_mixer_capture::value_MIX_PROP_PLAY_APPEND_SILENCE_FRAMES_NUMBER;
+inline constexpr auto MIX_PROP_PLAY_APPEND_SILENCE_MILLISECONDS_NUMBER = mwrap_sdl3_mixer_capture::value_MIX_PROP_PLAY_APPEND_SILENCE_MILLISECONDS_NUMBER;
+inline constexpr auto MIX_PROP_PLAY_FADE_IN_FRAMES_NUMBER = mwrap_sdl3_mixer_capture::value_MIX_PROP_PLAY_FADE_IN_FRAMES_NUMBER;
+inline constexpr auto MIX_PROP_PLAY_FADE_IN_MILLISECONDS_NUMBER = mwrap_sdl3_mixer_capture::value_MIX_PROP_PLAY_FADE_IN_MILLISECONDS_NUMBER;
+inline constexpr auto MIX_PROP_PLAY_FADE_IN_START_GAIN_FLOAT = mwrap_sdl3_mixer_capture::value_MIX_PROP_PLAY_FADE_IN_START_GAIN_FLOAT;
+inline constexpr auto MIX_PROP_PLAY_HALT_WHEN_EXHAUSTED_BOOLEAN = mwrap_sdl3_mixer_capture::value_MIX_PROP_PLAY_HALT_WHEN_EXHAUSTED_BOOLEAN;
+inline constexpr auto MIX_PROP_PLAY_LOOPS_NUMBER = mwrap_sdl3_mixer_capture::value_MIX_PROP_PLAY_LOOPS_NUMBER;
+inline constexpr auto MIX_PROP_PLAY_LOOP_START_FRAME_NUMBER = mwrap_sdl3_mixer_capture::value_MIX_PROP_PLAY_LOOP_START_FRAME_NUMBER;
+inline constexpr auto MIX_PROP_PLAY_LOOP_START_MILLISECOND_NUMBER = mwrap_sdl3_mixer_capture::value_MIX_PROP_PLAY_LOOP_START_MILLISECOND_NUMBER;
+inline constexpr auto MIX_PROP_PLAY_MAX_FRAME_NUMBER = mwrap_sdl3_mixer_capture::value_MIX_PROP_PLAY_MAX_FRAME_NUMBER;
+inline constexpr auto MIX_PROP_PLAY_MAX_MILLISECONDS_NUMBER = mwrap_sdl3_mixer_capture::value_MIX_PROP_PLAY_MAX_MILLISECONDS_NUMBER;
+inline constexpr auto MIX_PROP_PLAY_START_FRAME_NUMBER = mwrap_sdl3_mixer_capture::value_MIX_PROP_PLAY_START_FRAME_NUMBER;
+inline constexpr auto MIX_PROP_PLAY_START_MILLISECOND_NUMBER = mwrap_sdl3_mixer_capture::value_MIX_PROP_PLAY_START_MILLISECOND_NUMBER;
+inline constexpr auto MIX_PROP_PLAY_START_ORDER_NUMBER = mwrap_sdl3_mixer_capture::value_MIX_PROP_PLAY_START_ORDER_NUMBER;
+inline constexpr auto SDL_MIXER_MAJOR_VERSION = mwrap_sdl3_mixer_capture::value_SDL_MIXER_MAJOR_VERSION;
+inline constexpr auto SDL_MIXER_MICRO_VERSION = mwrap_sdl3_mixer_capture::value_SDL_MIXER_MICRO_VERSION;
+inline constexpr auto SDL_MIXER_MINOR_VERSION = mwrap_sdl3_mixer_capture::value_SDL_MIXER_MINOR_VERSION;
+inline constexpr auto SDL_MIXER_VERSION = mwrap_sdl3_mixer_capture::value_SDL_MIXER_VERSION;
+
+// True when the headers are SDL_mixer x.y.z or later.
+constexpr bool SDL_MIXER_VERSION_ATLEAST(int x, int y, int z) noexcept {
+    const int major = mwrap_sdl3_mixer_capture::value_SDL_MIXER_MAJOR_VERSION;
+    const int minor = mwrap_sdl3_mixer_capture::value_SDL_MIXER_MINOR_VERSION;
+    const int micro = mwrap_sdl3_mixer_capture::value_SDL_MIXER_MICRO_VERSION;
+    return major >= x && (major > x || minor >= y) && (major > x || minor > y || micro >= z);
+}
+}  // namespace mcpplibs::mwrap::sdl3_mixer::macros

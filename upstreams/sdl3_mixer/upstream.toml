@@ -1,0 +1,27 @@
+# Where modules/sdl3_mixer comes from. tools/check_repo.py checks the documents below.
+name     = "SDL_mixer 3"
+version  = "3.2.6"
+license  = "Zlib AND (Artistic-1.0-Perl OR LGPL-2.1-or-later)"
+source   = "https://github.com/libsdl-org/SDL_mixer/releases/download/release-3.2.6/SDL3_mixer-3.2.6.tar.gz"
+sha256   = "21ae2d101350e0aae075383c01a51aa5a66f18bf87181fd83df1707926b50569"
+provider = "compat.sdl3-mixer@3.2.6"
+
+[[document]]
+path   = "sdl3_mixer/LICENSE.txt"
+source = "https://github.com/libsdl-org/SDL_mixer/blob/release-3.2.6/LICENSE.txt"
+sha256 = "e36997fe492c48e7ed873065cc3a694f38e8189a328d3709099ffdc9a8843f4c"
+
+[[document]]
+path   = "sdl3_mixer/README.md"
+source = "https://github.com/libsdl-org/SDL_mixer/blob/release-3.2.6/README.md"
+sha256 = "41389c42b6227c35d1beabb44dc3b92acc78d669dded1cced24b580a797ad610"
+
+[[document]]
+path   = "sdl3_mixer/src/timidity/COPYING"
+source = "https://github.com/libsdl-org/SDL_mixer/blob/release-3.2.6/src/timidity/COPYING"
+sha256 = "8d5f797858a798017506078c66eac5e058016ece098573e7e03ad4702f32a9eb"
+
+[[document]]
+path   = "sdl3_mixer/src/timidity/COPYING.artistic"
+source = "https://github.com/libsdl-org/SDL_mixer/blob/release-3.2.6/src/timidity/COPYING.artistic"
+sha256 = "59450dd47663bc67c8a720aba0e3decc9fceb34b354a31a898ac7a65f7bd76ec"
