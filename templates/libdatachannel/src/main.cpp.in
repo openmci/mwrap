@@ -6,9 +6,10 @@ import mcpplibs.mwrap.libdatachannel;
 int main() {
     std::promise<std::string> message;
     auto received = message.get_future();
-    std::shared_ptr<rtc::DataChannel> incoming;
     bool ok = false;
     {
+        // Everything that refers to the library ends with this block, before rtc::Cleanup().
+        std::shared_ptr<rtc::DataChannel> incoming;
         rtc::Configuration config;
         config.bindAddress = "127.0.0.1";
         rtc::PeerConnection first(config), second(config);
@@ -25,10 +26,10 @@ int main() {
         auto channel = first.createDataChannel("greeting");
         channel->onOpen([&] { channel->send(std::string("Hello over WebRTC")); });
         if (received.wait_for(std::chrono::seconds(10)) == std::future_status::ready) {
-            std::println("received: {}", received.get());
+            std::cout << "received: " << received.get() << std::endl;
             ok = true;
         } else {
-            std::println("no message within ten seconds");
+            std::cout << "no message within ten seconds" << std::endl;
         }
         first.close();
         second.close();
