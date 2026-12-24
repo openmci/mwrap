@@ -29,8 +29,8 @@ int main() {
 
 ## What to know
 
-- **Module compatibility patch.** [patches/0001-std-headers-outside-extern-c.patch](patches/0001-std-headers-outside-extern-c.patch)
-  includes the C standard headers that `uv.h` uses before its `extern "C"` block, not inside it.
+- **`<uv.h>` as `compat.libuv` gives it.** A forwarding header includes the C standard headers that upstream's `uv.h`
+  uses before its `extern "C"` block, not inside it, then includes upstream's unchanged header.
 - **Platform-specific exports.** `uv__io_s` and `uv__io_t` are guarded by `#if !defined(_WIN32)`; the Windows-only
   `UV_REQ_TYPE_PRIVATE` enumerators (`UV_ACCEPT`, `UV_FS_EVENT_REQ`, `UV_POLL_REQ`, `UV_PROCESS_EXIT`) are omitted so
   the surface audit matches POSIX headers cleanly.

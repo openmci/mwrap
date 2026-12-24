@@ -638,7 +638,7 @@ compat.yaml-cpp = { version = "0.9.0", patches = ["modules/yaml_cpp/patches/0001
 compat.nghttp2 = "1.71.0"
 
 [feature-deps.libuv]
-compat.libuv = { version = "1.53.0", patches = ["modules/libuv/patches/0001-std-headers-outside-extern-c.patch"], patch_root = "libuv-1.53.0" }
+compat.libuv = "1.53.0"
 
 [feature-deps.oniguruma]
 compat.oniguruma = "6.9.10"
