@@ -172,6 +172,8 @@ package = {
                     CN     = "https://gitcode.com/mcpp-res/sdl3/releases/download/3.4.2/sdl3-3.4.2.tar.gz",
                 },
                 sha256 = "515ee4ad6e910e0ad8d8bbccb24ac52dd16c419e23eea3fb83541d20130c7aaa",
+                -- 1: Windows names its system libraries as runtime libraries, so that cl.exe links them.
+                revision = 1,
             },
             -- No CN mirror yet; plain-string url is the documented fallback
             -- (compat.ftxui does the same for its un-mirrored 7.0.3). Flip to
@@ -189,7 +191,8 @@ package = {
                 -- 3: posix_spawn_file_actions_addchdir by its _np name alone,
                 --    so a system C library older than glibc 2.40 builds it.
                 -- 4: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
-                revision = 4,
+                -- 5: Windows names its system libraries as runtime libraries, so that cl.exe links them.
+                revision = 5,
                 floor    = 3,
             },
             ["3.4.20"] = {
@@ -199,7 +202,8 @@ package = {
                 },
                 sha256 = "5cb56d4223a41283f3c2baf6f1263fba171692409ae405a50417a7c8e7e28deb",
                 -- 1: added CN mirror (gitcode mcpp-res); payload byte-identical, sha256 unchanged.
-                revision = 1,
+                -- 2: Windows names its system libraries as runtime libraries, so that cl.exe links them.
+                revision = 2,
             },
         },
         macosx = { ref = "linux" },
@@ -1111,11 +1115,12 @@ typedef unsigned int uintptr_t;
                 "*/src/tray/windows/*.c",
                 "*/src/video/windows/*.c",
             },
-            ldflags = {
-                "-luser32", "-lgdi32", "-lwinmm", "-limm32",
-                "-lole32", "-loleaut32", "-lshell32", "-lsetupapi",
-                "-lversion", "-luuid", "-ladvapi32", "-lcfgmgr32",
-            },
+            -- Runtime libraries: cl.exe's link.exe ignores `-l` flags.
+            runtime = { libraries = {
+                "user32", "gdi32", "winmm", "imm32",
+                "ole32", "oleaut32", "shell32", "setupapi",
+                "version", "uuid", "advapi32", "cfgmgr32",
+            } },
         },
     },
 }
