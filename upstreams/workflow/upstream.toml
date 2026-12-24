@@ -1,0 +1,17 @@
+# Where modules/workflow comes from. tools/check_repo.py checks the documents below.
+name     = "Workflow"
+version  = "1.1.1"
+license  = "Apache-2.0"
+source   = "https://github.com/sogou/workflow/archive/refs/tags/v1.1.1.tar.gz"
+sha256   = "8c264c209554fdb939c07228b02c4aa54e9e7f8b59e36be693abf23ebd158bf0"
+provider = "compat.workflow@1.1.1"
+
+[[document]]
+path   = "workflow/LICENSE"
+source = "https://github.com/sogou/workflow/blob/v1.1.1/LICENSE"
+sha256 = "53134ae81796db600fcf868692d38e9b428c4accc66675c95c7228a9fe94a443"
+
+[[document]]
+path   = "workflow/README.md"
+source = "https://github.com/sogou/workflow/blob/v1.1.1/README.md"
+sha256 = "8927ecc548705a8993a2a95b774355af7a652a9e2f188a12f626b9e97ca4138e"

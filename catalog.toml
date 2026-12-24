@@ -2700,3 +2700,14 @@ category              = "devtools"
 kind                  = "builtin"
 upstream              = "1.3.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "workflow"
+title                 = "Workflow"
+summary               = "C++ Workflow: asynchronous HTTP, Redis and MySQL servers and clients with task flows"
+summary_zh            = "C++ Workflow：异步 HTTP、Redis、MySQL 服务端与客户端及任务流框架"
+homepage              = "https://github.com/sogou/workflow"
+category              = "net"
+kind                  = "builtin"
+upstream              = "1.1.1"
+associate-maintainers = ["Sunrisepeak"]

@@ -1,0 +1,31 @@
+// {{project.name}}: Workflow through import mcpplibs.mwrap.workflow. An HTTP server listens on a loopback port the
+// system picks and an HTTP client task of the same program asks it.
+#include <arpa/inet.h>
+#include <netinet/in.h>
+#include <sys/socket.h>
+
+import std;
+import mcpplibs.mwrap.workflow;
+
+int main() {
+    WFHttpServer server([](WFHttpTask* task) { task->get_resp()->append_output_body("Hello from Workflow"); });
+    if (server.start("127.0.0.1", 0) != 0) return 1;
+    sockaddr_in address{};
+    socklen_t size = sizeof address;
+    server.get_listen_addr(reinterpret_cast<sockaddr*>(&address), &size);
+
+    WFFacilities::WaitGroup group(1);
+    bool ok = false;
+    WFHttpTask* request = WFTaskFactory::create_http_task(
+        std::format("http://127.0.0.1:{}/", ntohs(address.sin_port)), 0, 0, [&](WFHttpTask* task) {
+            const void* body = nullptr;
+            std::size_t length = 0;
+            ok = task->get_state() == WFT_STATE_SUCCESS && task->get_resp()->get_parsed_body(&body, &length);
+            if (ok) std::println("got: {}", std::string_view(static_cast<const char*>(body), length));
+            group.done();
+        });
+    request->start();
+    group.wait();
+    server.stop();
+    return ok ? 0 : 1;
+}

@@ -1,0 +1,3 @@
+[template]
+description  = "An HTTP server and client with import mcpplibs.mwrap.workflow"
+post_message = "Run `mcpp run`."

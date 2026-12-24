@@ -1,0 +1,1121 @@
+Workflow 1.1.1: the constants, series_of and the composition and stream operators its C++ headers give internal
+linkage (`static` at namespace scope), made `inline`. A C++ module cannot export them otherwise, and inline code of the
+same headers that names them fails in a unit that imports the module. Nothing else changes: the same definitions, one
+copy for the program. The `static inline` helpers of the C headers, which C sources compile too, are left as they are.
+
+diff --git a/src/factory/WFGraphTask.h b/src/factory/WFGraphTask.h
+--- a/src/factory/WFGraphTask.h
++++ b/src/factory/WFGraphTask.h
+@@ -51,24 +51,24 @@
+ 	friend class WFGraphTask;
+ };
+ 
+-static inline WFGraphNode& operator --(WFGraphNode& node, int)
++inline WFGraphNode& operator --(WFGraphNode& node, int)
+ {
+ 	return node;
+ }
+ 
+-static inline WFGraphNode& operator > (WFGraphNode& prec, WFGraphNode& succ)
++inline WFGraphNode& operator > (WFGraphNode& prec, WFGraphNode& succ)
+ {
+ 	prec.precede(succ);
+ 	return succ;
+ }
+ 
+-static inline WFGraphNode& operator < (WFGraphNode& succ, WFGraphNode& prec)
++inline WFGraphNode& operator < (WFGraphNode& succ, WFGraphNode& prec)
+ {
+ 	succ.succeed(prec);
+ 	return prec;
+ }
+ 
+-static inline WFGraphNode& operator --(WFGraphNode& node)
++inline WFGraphNode& operator --(WFGraphNode& node)
+ {
+ 	return node;
+ }
+diff --git a/src/factory/WFOperator.h b/src/factory/WFOperator.h
+--- a/src/factory/WFOperator.h
++++ b/src/factory/WFOperator.h
+@@ -30,308 +30,308 @@
+  * @brief      S=S>P
+  * @note       Equivalent to x.push_back(&y)
+ */
+-static inline SeriesWork& operator>(SeriesWork& x, ParallelWork& y);
++inline SeriesWork& operator>(SeriesWork& x, ParallelWork& y);
+ 
+ /**
+  * @brief      S=P>S
+  * @note       Equivalent to y.push_front(&x)
+ */
+-static inline SeriesWork& operator>(ParallelWork& x, SeriesWork& y);
++inline SeriesWork& operator>(ParallelWork& x, SeriesWork& y);
+ 
+ /**
+  * @brief      S=S>t
+  * @note       Equivalent to x.push_back(&y)
+ */
+-static inline SeriesWork& operator>(SeriesWork& x, SubTask& y);
++inline SeriesWork& operator>(SeriesWork& x, SubTask& y);
+ 
+ /**
+  * @brief      S=S>t
+  * @note       Equivalent to x.push_back(y)
+ */
+-static inline SeriesWork& operator>(SeriesWork& x, SubTask *y);
++inline SeriesWork& operator>(SeriesWork& x, SubTask *y);
+ 
+ /**
+  * @brief      S=t>S
+  * @note       Equivalent to y.push_front(&x)
+ */
+-static inline SeriesWork& operator>(SubTask& x, SeriesWork& y);
++inline SeriesWork& operator>(SubTask& x, SeriesWork& y);
+ 
+ /**
+  * @brief      S=t>S
+  * @note       Equivalent to y.push_front(x)
+ */
+-static inline SeriesWork& operator>(SubTask *x, SeriesWork& y);
++inline SeriesWork& operator>(SubTask *x, SeriesWork& y);
+ 
+ /**
+  * @brief      S=P>P
+  * @note       Equivalent to Workflow::create_series_work(&x, nullptr)->push_back(&y)
+ */
+-static inline SeriesWork& operator>(ParallelWork& x, ParallelWork& y);
++inline SeriesWork& operator>(ParallelWork& x, ParallelWork& y);
+ 
+ /**
+  * @brief      S=P>t
+  * @note       Equivalent to Workflow::create_series_work(&x, nullptr)->push_back(&y)
+ */
+-static inline SeriesWork& operator>(ParallelWork& x, SubTask& y);
++inline SeriesWork& operator>(ParallelWork& x, SubTask& y);
+ 
+ /**
+  * @brief      S=P>t
+  * @note       Equivalent to Workflow::create_series_work(&x, nullptr)->push_back(y)
+ */
+-static inline SeriesWork& operator>(ParallelWork& x, SubTask *y);
++inline SeriesWork& operator>(ParallelWork& x, SubTask *y);
+ 
+ /**
+  * @brief      S=t>P
+  * @note       Equivalent to Workflow::create_series_work(&x, nullptr)->push_back(&y)
+ */
+-static inline SeriesWork& operator>(SubTask& x, ParallelWork& y);
++inline SeriesWork& operator>(SubTask& x, ParallelWork& y);
+ 
+ /**
+  * @brief      S=t>P
+  * @note       Equivalent to Workflow::create_series_work(x, nullptr)->push_back(&y)
+ */
+-static inline SeriesWork& operator>(SubTask *x, ParallelWork& y);
++inline SeriesWork& operator>(SubTask *x, ParallelWork& y);
+ 
+ /**
+  * @brief      S=t>t
+  * @note       Equivalent to Workflow::create_series_work(&x, nullptr)->push_back(&y)
+ */
+-static inline SeriesWork& operator>(SubTask& x, SubTask& y);
++inline SeriesWork& operator>(SubTask& x, SubTask& y);
+ 
+ /**
+  * @brief      S=t>t
+  * @note       Equivalent to Workflow::create_series_work(&x, nullptr)->push_back(y)
+ */
+-static inline SeriesWork& operator>(SubTask& x, SubTask *y);
++inline SeriesWork& operator>(SubTask& x, SubTask *y);
+ 
+ /**
+  * @brief      S=t>t
+  * @note       Equivalent to Workflow::create_series_work(x, nullptr)->push_back(&y)
+ */
+-static inline SeriesWork& operator>(SubTask *x, SubTask& y);
+-//static inline SeriesWork& operator>(SubTask *x, SubTask *y);//compile error!
++inline SeriesWork& operator>(SubTask *x, SubTask& y);
++//inline SeriesWork& operator>(SubTask *x, SubTask *y);//compile error!
+ 
+ /**
+  * @brief      P=P*S
+  * @note       Equivalent to x.add_series(&y)
+ */
+-static inline ParallelWork& operator*(ParallelWork& x, SeriesWork& y);
++inline ParallelWork& operator*(ParallelWork& x, SeriesWork& y);
+ 
+ /**
+  * @brief      P=S*P
+  * @note       Equivalent to y.push_back(&x)
+ */
+-static inline ParallelWork& operator*(SeriesWork& x, ParallelWork& y);
++inline ParallelWork& operator*(SeriesWork& x, ParallelWork& y);
+ 
+ /**
+  * @brief      P=P*t
+  * @note       Equivalent to x.add_series(Workflow::create_series_work(&y, nullptr))
+ */
+-static inline ParallelWork& operator*(ParallelWork& x, SubTask& y);
++inline ParallelWork& operator*(ParallelWork& x, SubTask& y);
+ 
+ /**
+  * @brief      P=P*t
+  * @note       Equivalent to x.add_series(Workflow::create_series_work(y, nullptr))
+ */
+-static inline ParallelWork& operator*(ParallelWork& x, SubTask *y);
++inline ParallelWork& operator*(ParallelWork& x, SubTask *y);
+ 
+ /**
+  * @brief      P=t*P
+  * @note       Equivalent to y.add_series(Workflow::create_series_work(&x, nullptr))
+ */
+-static inline ParallelWork& operator*(SubTask& x, ParallelWork& y);
++inline ParallelWork& operator*(SubTask& x, ParallelWork& y);
+ 
+ /**
+  * @brief      P=t*P
+  * @note       Equivalent to y.add_series(Workflow::create_series_work(x, nullptr))
+ */
+-static inline ParallelWork& operator*(SubTask *x, ParallelWork& y);
++inline ParallelWork& operator*(SubTask *x, ParallelWork& y);
+ 
+ /**
+  * @brief      P=S*S
+  * @note       Equivalent to Workflow::create_parallel_work({&x, &y}, 2, nullptr)
+ */
+-static inline ParallelWork& operator*(SeriesWork& x, SeriesWork& y);
++inline ParallelWork& operator*(SeriesWork& x, SeriesWork& y);
+ 
+ /**
+  * @brief      P=S*t
+  * @note       Equivalent to Workflow::create_parallel_work({&y}, 1, nullptr)->add_series(&x)
+ */
+-static inline ParallelWork& operator*(SeriesWork& x, SubTask& y);
++inline ParallelWork& operator*(SeriesWork& x, SubTask& y);
+ 
+ /**
+  * @brief      P=S*t
+  * @note       Equivalent to Workflow::create_parallel_work({y}, 1, nullptr)->add_series(&x)
+ */
+-static inline ParallelWork& operator*(SeriesWork& x, SubTask *y);
++inline ParallelWork& operator*(SeriesWork& x, SubTask *y);
+ 
+ /**
+  * @brief      P=t*S
+  * @note       Equivalent to Workflow::create_parallel_work({&x}, 1, nullptr)->add_series(&y)
+ */
+-static inline ParallelWork& operator*(SubTask& x, SeriesWork& y);
++inline ParallelWork& operator*(SubTask& x, SeriesWork& y);
+ 
+ /**
+  * @brief      P=t*S
+  * @note       Equivalent to Workflow::create_parallel_work({x}, 1, nullptr)->add_series(&y)
+ */
+-static inline ParallelWork& operator*(SubTask *x, SeriesWork& y);
++inline ParallelWork& operator*(SubTask *x, SeriesWork& y);
+ 
+ /**
+  * @brief      P=t*t
+  * @note       Equivalent to Workflow::create_parallel_work({Workflow::create_series_work(&x, nullptr), Workflow::create_series_work(&y, nullptr)}, 2, nullptr)
+ */
+-static inline ParallelWork& operator*(SubTask& x, SubTask& y);
++inline ParallelWork& operator*(SubTask& x, SubTask& y);
+ 
+ /**
+  * @brief      P=t*t
+  * @note       Equivalent to Workflow::create_parallel_work({Workflow::create_series_work(&x, nullptr), Workflow::create_series_work(y, nullptr)}, 2, nullptr)
+ */
+-static inline ParallelWork& operator*(SubTask& x, SubTask *y);
++inline ParallelWork& operator*(SubTask& x, SubTask *y);
+ 
+ /**
+  * @brief      P=t*t
+  * @note       Equivalent to Workflow::create_parallel_work({Workflow::create_series_work(x, nullptr), Workflow::create_series_work(&y, nullptr)}, 2, nullptr)
+ */
+-static inline ParallelWork& operator*(SubTask *x, SubTask& y);
+-//static inline ParallelWork& operator*(SubTask *x, SubTask *y);//compile error!
++inline ParallelWork& operator*(SubTask *x, SubTask& y);
++//inline ParallelWork& operator*(SubTask *x, SubTask *y);//compile error!
+ 
+ 
+ //S=S>t
+-static inline SeriesWork& operator>(SeriesWork& x, SubTask& y)
++inline SeriesWork& operator>(SeriesWork& x, SubTask& y)
+ {
+ 	x.push_back(&y);
+ 	return x;
+ }
+-static inline SeriesWork& operator>(SeriesWork& x, SubTask *y)
++inline SeriesWork& operator>(SeriesWork& x, SubTask *y)
+ {
+ 	return x > *y;
+ }
+ //S=t>S
+-static inline SeriesWork& operator>(SubTask& x, SeriesWork& y)
++inline SeriesWork& operator>(SubTask& x, SeriesWork& y)
+ {
+ 	y.push_front(&x);
+ 	return y;
+ }
+-static inline SeriesWork& operator>(SubTask *x, SeriesWork& y)
++inline SeriesWork& operator>(SubTask *x, SeriesWork& y)
+ {
+ 	return *x > y;
+ }
+ //S=t>t
+-static inline SeriesWork& operator>(SubTask& x, SubTask& y)
++inline SeriesWork& operator>(SubTask& x, SubTask& y)
+ {
+ 	SeriesWork *series = Workflow::create_series_work(&x, nullptr);
+ 	series->push_back(&y);
+ 	return *series;
+ }
+-static inline SeriesWork& operator>(SubTask& x, SubTask *y)
++inline SeriesWork& operator>(SubTask& x, SubTask *y)
+ {
+ 	return x > *y;
+ }
+-static inline SeriesWork& operator>(SubTask *x, SubTask& y)
++inline SeriesWork& operator>(SubTask *x, SubTask& y)
+ {
+ 	return *x > y;
+ }
+ //S=S>P
+-static inline SeriesWork& operator>(SeriesWork& x, ParallelWork& y)
++inline SeriesWork& operator>(SeriesWork& x, ParallelWork& y)
+ {
+ 	return x > (SubTask&)y;
+ }
+ //S=P>S
+-static inline SeriesWork& operator>(ParallelWork& x, SeriesWork& y)
++inline SeriesWork& operator>(ParallelWork& x, SeriesWork& y)
+ {
+ 	return y > (SubTask&)x;
+ }
+ //S=P>P
+-static inline SeriesWork& operator>(ParallelWork& x, ParallelWork& y)
++inline SeriesWork& operator>(ParallelWork& x, ParallelWork& y)
+ {
+ 	return (SubTask&)x > (SubTask&)y;
+ }
+ //S=P>t
+-static inline SeriesWork& operator>(ParallelWork& x, SubTask& y)
++inline SeriesWork& operator>(ParallelWork& x, SubTask& y)
+ {
+ 	return (SubTask&)x > y;
+ }
+-static inline SeriesWork& operator>(ParallelWork& x, SubTask *y)
++inline SeriesWork& operator>(ParallelWork& x, SubTask *y)
+ {
+ 	return x > *y;
+ }
+ //S=t>P
+-static inline SeriesWork& operator>(SubTask& x, ParallelWork& y)
++inline SeriesWork& operator>(SubTask& x, ParallelWork& y)
+ {
+ 	return x > (SubTask&)y;
+ }
+-static inline SeriesWork& operator>(SubTask *x, ParallelWork& y)
++inline SeriesWork& operator>(SubTask *x, ParallelWork& y)
+ {
+ 	return *x > y;
+ }
+ 
+ //P=P*S
+-static inline ParallelWork& operator*(ParallelWork& x, SeriesWork& y)
++inline ParallelWork& operator*(ParallelWork& x, SeriesWork& y)
+ {
+ 	x.add_series(&y);
+ 	return x;
+ }
+ //P=S*P
+-static inline ParallelWork& operator*(SeriesWork& x, ParallelWork& y)
++inline ParallelWork& operator*(SeriesWork& x, ParallelWork& y)
+ {
+ 	return y * x;
+ }
+ //P=P*t
+-static inline ParallelWork& operator*(ParallelWork& x, SubTask& y)
++inline ParallelWork& operator*(ParallelWork& x, SubTask& y)
+ {
+ 	x.add_series(Workflow::create_series_work(&y, nullptr));
+ 	return x;
+ }
+-static inline ParallelWork& operator*(ParallelWork& x, SubTask *y)
++inline ParallelWork& operator*(ParallelWork& x, SubTask *y)
+ {
+ 	return x * (*y);
+ }
+ //P=t*P
+-static inline ParallelWork& operator*(SubTask& x, ParallelWork& y)
++inline ParallelWork& operator*(SubTask& x, ParallelWork& y)
+ {
+ 	return y * x;
+ }
+-static inline ParallelWork& operator*(SubTask *x, ParallelWork& y)
++inline ParallelWork& operator*(SubTask *x, ParallelWork& y)
+ {
+ 	return (*x) * y;
+ }
+ //P=S*S
+-static inline ParallelWork& operator*(SeriesWork& x, SeriesWork& y)
++inline ParallelWork& operator*(SeriesWork& x, SeriesWork& y)
+ {
+ 	SeriesWork *arr[2] = {&x, &y};
+ 	return *Workflow::create_parallel_work(arr, 2, nullptr);
+ }
+ //P=S*t
+-static inline ParallelWork& operator*(SeriesWork& x, SubTask& y)
++inline ParallelWork& operator*(SeriesWork& x, SubTask& y)
+ {
+ 	return x * (*Workflow::create_series_work(&y, nullptr));
+ }
+-static inline ParallelWork& operator*(SeriesWork& x, SubTask *y)
++inline ParallelWork& operator*(SeriesWork& x, SubTask *y)
+ {
+ 	return x * (*y);
+ }
+ //P=t*S
+-static inline ParallelWork& operator*(SubTask& x, SeriesWork& y)
++inline ParallelWork& operator*(SubTask& x, SeriesWork& y)
+ {
+ 	return y * x;
+ }
+-static inline ParallelWork& operator*(SubTask *x, SeriesWork& y)
++inline ParallelWork& operator*(SubTask *x, SeriesWork& y)
+ {
+ 	return (*x) * y;
+ }
+ //P=t*t
+-static inline ParallelWork& operator*(SubTask& x, SubTask& y)
++inline ParallelWork& operator*(SubTask& x, SubTask& y)
+ {
+ 	SeriesWork *arr[2] = {Workflow::create_series_work(&x, nullptr),
+ 						  Workflow::create_series_work(&y, nullptr)};
+ 	return *Workflow::create_parallel_work(arr, 2, nullptr);
+ }
+-static inline ParallelWork& operator*(SubTask& x, SubTask *y)
++inline ParallelWork& operator*(SubTask& x, SubTask *y)
+ {
+ 	return x * (*y);
+ }
+-static inline ParallelWork& operator*(SubTask *x, SubTask& y)
++inline ParallelWork& operator*(SubTask *x, SubTask& y)
+ {
+ 	return (*x) * y;
+ }
+diff --git a/src/factory/Workflow.h b/src/factory/Workflow.h
+--- a/src/factory/Workflow.h
++++ b/src/factory/Workflow.h
+@@ -159,17 +159,17 @@
+ 	friend class Workflow;
+ };
+ 
+-static inline SeriesWork *series_of(const SubTask *task)
++inline SeriesWork *series_of(const SubTask *task)
+ {
+ 	return (SeriesWork *)task->get_pointer();
+ }
+ 
+-static inline SeriesWork& operator *(const SubTask& task)
++inline SeriesWork& operator *(const SubTask& task)
+ {
+ 	return *series_of(&task);
+ }
+ 
+-static inline SeriesWork& operator << (SeriesWork& series, SubTask *task)
++inline SeriesWork& operator << (SeriesWork& series, SubTask *task)
+ {
+ 	series.push_back(task);
+ 	return series;
+diff --git a/src/include/workflow/EncodeStream.h b/src/include/workflow/EncodeStream.h
+--- a/src/include/workflow/EncodeStream.h
++++ b/src/include/workflow/EncodeStream.h
+@@ -106,28 +106,28 @@
+ 	struct list_head buf_list_;
+ };
+ 
+-static inline EncodeStream& operator << (EncodeStream& stream,
++inline EncodeStream& operator << (EncodeStream& stream,
+ 										 const char *data)
+ {
+ 	stream.append_nocopy(data, strlen(data));
+ 	return stream;
+ }
+ 
+-static inline EncodeStream& operator << (EncodeStream& stream,
++inline EncodeStream& operator << (EncodeStream& stream,
+ 										 const std::string& data)
+ {
+ 	stream.append_nocopy(data.c_str(), data.size());
+ 	return stream;
+ }
+ 
+-static inline EncodeStream& operator << (EncodeStream& stream,
++inline EncodeStream& operator << (EncodeStream& stream,
+ 								const std::pair<const char *, size_t>& data)
+ {
+ 	stream.append_nocopy(data.first, data.second);
+ 	return stream;
+ }
+ 
+-static inline EncodeStream& operator << (EncodeStream& stream,
++inline EncodeStream& operator << (EncodeStream& stream,
+ 										 int64_t intv)
+ {
+ 	stream.append_copy(std::to_string(intv));
+diff --git a/src/include/workflow/EndpointParams.h b/src/include/workflow/EndpointParams.h
+--- a/src/include/workflow/EndpointParams.h
++++ b/src/include/workflow/EndpointParams.h
+@@ -46,7 +46,7 @@
+ 	bool use_tls_sni;
+ };
+ 
+-static constexpr struct EndpointParams ENDPOINT_PARAMS_DEFAULT =
++inline constexpr struct EndpointParams ENDPOINT_PARAMS_DEFAULT =
+ {
+ 	.address_family			=	AF_UNSPEC,
+ 	.max_connections		=	200,
+diff --git a/src/include/workflow/WFDnsServer.h b/src/include/workflow/WFDnsServer.h
+--- a/src/include/workflow/WFDnsServer.h
++++ b/src/include/workflow/WFDnsServer.h
+@@ -28,7 +28,7 @@
+ using WFDnsServer = WFServer<protocol::DnsRequest,
+ 							 protocol::DnsResponse>;
+ 
+-static constexpr struct WFServerParams DNS_SERVER_PARAMS_DEFAULT =
++inline constexpr struct WFServerParams DNS_SERVER_PARAMS_DEFAULT =
+ {
+ 	.transport_type			=	TT_UDP,
+ 	.max_connections		=	2000,
+diff --git a/src/include/workflow/WFGlobal.h b/src/include/workflow/WFGlobal.h
+--- a/src/include/workflow/WFGlobal.h
++++ b/src/include/workflow/WFGlobal.h
+@@ -63,7 +63,7 @@
+ /**
+  * @brief   Default Workflow Library Global Settings
+  */
+-static constexpr struct WFGlobalSettings GLOBAL_SETTINGS_DEFAULT =
++inline constexpr struct WFGlobalSettings GLOBAL_SETTINGS_DEFAULT =
+ {
+ 	.endpoint_params	=	ENDPOINT_PARAMS_DEFAULT,
+ 	.dns_server_params	=	ENDPOINT_PARAMS_DEFAULT,
+diff --git a/src/include/workflow/WFGraphTask.h b/src/include/workflow/WFGraphTask.h
+--- a/src/include/workflow/WFGraphTask.h
++++ b/src/include/workflow/WFGraphTask.h
+@@ -51,24 +51,24 @@
+ 	friend class WFGraphTask;
+ };
+ 
+-static inline WFGraphNode& operator --(WFGraphNode& node, int)
++inline WFGraphNode& operator --(WFGraphNode& node, int)
+ {
+ 	return node;
+ }
+ 
+-static inline WFGraphNode& operator > (WFGraphNode& prec, WFGraphNode& succ)
++inline WFGraphNode& operator > (WFGraphNode& prec, WFGraphNode& succ)
+ {
+ 	prec.precede(succ);
+ 	return succ;
+ }
+ 
+-static inline WFGraphNode& operator < (WFGraphNode& succ, WFGraphNode& prec)
++inline WFGraphNode& operator < (WFGraphNode& succ, WFGraphNode& prec)
+ {
+ 	succ.succeed(prec);
+ 	return prec;
+ }
+ 
+-static inline WFGraphNode& operator --(WFGraphNode& node)
++inline WFGraphNode& operator --(WFGraphNode& node)
+ {
+ 	return node;
+ }
+diff --git a/src/include/workflow/WFHttpServer.h b/src/include/workflow/WFHttpServer.h
+--- a/src/include/workflow/WFHttpServer.h
++++ b/src/include/workflow/WFHttpServer.h
+@@ -28,7 +28,7 @@
+ using WFHttpServer = WFServer<protocol::HttpRequest,
+ 							  protocol::HttpResponse>;
+ 
+-static constexpr struct WFServerParams HTTP_SERVER_PARAMS_DEFAULT =
++inline constexpr struct WFServerParams HTTP_SERVER_PARAMS_DEFAULT =
+ {
+ 	.transport_type			=	TT_TCP,
+ 	.max_connections		=	2000,
+diff --git a/src/include/workflow/WFMySQLServer.h b/src/include/workflow/WFMySQLServer.h
+--- a/src/include/workflow/WFMySQLServer.h
++++ b/src/include/workflow/WFMySQLServer.h
+@@ -28,7 +28,7 @@
+ using mysql_process_t = std::function<void (WFMySQLTask *)>;
+ class MySQLServer;
+ 
+-static constexpr struct WFServerParams MYSQL_SERVER_PARAMS_DEFAULT =
++inline constexpr struct WFServerParams MYSQL_SERVER_PARAMS_DEFAULT =
+ {
+ 	.transport_type			=	TT_TCP,
+ 	.max_connections		=	2000,
+diff --git a/src/include/workflow/WFOperator.h b/src/include/workflow/WFOperator.h
+--- a/src/include/workflow/WFOperator.h
++++ b/src/include/workflow/WFOperator.h
+@@ -30,308 +30,308 @@
+  * @brief      S=S>P
+  * @note       Equivalent to x.push_back(&y)
+ */
+-static inline SeriesWork& operator>(SeriesWork& x, ParallelWork& y);
++inline SeriesWork& operator>(SeriesWork& x, ParallelWork& y);
+ 
+ /**
+  * @brief      S=P>S
+  * @note       Equivalent to y.push_front(&x)
+ */
+-static inline SeriesWork& operator>(ParallelWork& x, SeriesWork& y);
++inline SeriesWork& operator>(ParallelWork& x, SeriesWork& y);
+ 
+ /**
+  * @brief      S=S>t
+  * @note       Equivalent to x.push_back(&y)
+ */
+-static inline SeriesWork& operator>(SeriesWork& x, SubTask& y);
++inline SeriesWork& operator>(SeriesWork& x, SubTask& y);
+ 
+ /**
+  * @brief      S=S>t
+  * @note       Equivalent to x.push_back(y)
+ */
+-static inline SeriesWork& operator>(SeriesWork& x, SubTask *y);
++inline SeriesWork& operator>(SeriesWork& x, SubTask *y);
+ 
+ /**
+  * @brief      S=t>S
+  * @note       Equivalent to y.push_front(&x)
+ */
+-static inline SeriesWork& operator>(SubTask& x, SeriesWork& y);
++inline SeriesWork& operator>(SubTask& x, SeriesWork& y);
+ 
+ /**
+  * @brief      S=t>S
+  * @note       Equivalent to y.push_front(x)
+ */
+-static inline SeriesWork& operator>(SubTask *x, SeriesWork& y);
++inline SeriesWork& operator>(SubTask *x, SeriesWork& y);
+ 
+ /**
+  * @brief      S=P>P
+  * @note       Equivalent to Workflow::create_series_work(&x, nullptr)->push_back(&y)
+ */
+-static inline SeriesWork& operator>(ParallelWork& x, ParallelWork& y);
++inline SeriesWork& operator>(ParallelWork& x, ParallelWork& y);
+ 
+ /**
+  * @brief      S=P>t
+  * @note       Equivalent to Workflow::create_series_work(&x, nullptr)->push_back(&y)
+ */
+-static inline SeriesWork& operator>(ParallelWork& x, SubTask& y);
++inline SeriesWork& operator>(ParallelWork& x, SubTask& y);
+ 
+ /**
+  * @brief      S=P>t
+  * @note       Equivalent to Workflow::create_series_work(&x, nullptr)->push_back(y)
+ */
+-static inline SeriesWork& operator>(ParallelWork& x, SubTask *y);
++inline SeriesWork& operator>(ParallelWork& x, SubTask *y);
+ 
+ /**
+  * @brief      S=t>P
+  * @note       Equivalent to Workflow::create_series_work(&x, nullptr)->push_back(&y)
+ */
+-static inline SeriesWork& operator>(SubTask& x, ParallelWork& y);
++inline SeriesWork& operator>(SubTask& x, ParallelWork& y);
+ 
+ /**
+  * @brief      S=t>P
+  * @note       Equivalent to Workflow::create_series_work(x, nullptr)->push_back(&y)
+ */
+-static inline SeriesWork& operator>(SubTask *x, ParallelWork& y);
++inline SeriesWork& operator>(SubTask *x, ParallelWork& y);
+ 
+ /**
+  * @brief      S=t>t
+  * @note       Equivalent to Workflow::create_series_work(&x, nullptr)->push_back(&y)
+ */
+-static inline SeriesWork& operator>(SubTask& x, SubTask& y);
++inline SeriesWork& operator>(SubTask& x, SubTask& y);
+ 
+ /**
+  * @brief      S=t>t
+  * @note       Equivalent to Workflow::create_series_work(&x, nullptr)->push_back(y)
+ */
+-static inline SeriesWork& operator>(SubTask& x, SubTask *y);
++inline SeriesWork& operator>(SubTask& x, SubTask *y);
+ 
+ /**
+  * @brief      S=t>t
+  * @note       Equivalent to Workflow::create_series_work(x, nullptr)->push_back(&y)
+ */
+-static inline SeriesWork& operator>(SubTask *x, SubTask& y);
+-//static inline SeriesWork& operator>(SubTask *x, SubTask *y);//compile error!
++inline SeriesWork& operator>(SubTask *x, SubTask& y);
++//inline SeriesWork& operator>(SubTask *x, SubTask *y);//compile error!
+ 
+ /**
+  * @brief      P=P*S
+  * @note       Equivalent to x.add_series(&y)
+ */
+-static inline ParallelWork& operator*(ParallelWork& x, SeriesWork& y);
++inline ParallelWork& operator*(ParallelWork& x, SeriesWork& y);
+ 
+ /**
+  * @brief      P=S*P
+  * @note       Equivalent to y.push_back(&x)
+ */
+-static inline ParallelWork& operator*(SeriesWork& x, ParallelWork& y);
++inline ParallelWork& operator*(SeriesWork& x, ParallelWork& y);
+ 
+ /**
+  * @brief      P=P*t
+  * @note       Equivalent to x.add_series(Workflow::create_series_work(&y, nullptr))
+ */
+-static inline ParallelWork& operator*(ParallelWork& x, SubTask& y);
++inline ParallelWork& operator*(ParallelWork& x, SubTask& y);
+ 
+ /**
+  * @brief      P=P*t
+  * @note       Equivalent to x.add_series(Workflow::create_series_work(y, nullptr))
+ */
+-static inline ParallelWork& operator*(ParallelWork& x, SubTask *y);
++inline ParallelWork& operator*(ParallelWork& x, SubTask *y);
+ 
+ /**
+  * @brief      P=t*P
+  * @note       Equivalent to y.add_series(Workflow::create_series_work(&x, nullptr))
+ */
+-static inline ParallelWork& operator*(SubTask& x, ParallelWork& y);
++inline ParallelWork& operator*(SubTask& x, ParallelWork& y);
+ 
+ /**
+  * @brief      P=t*P
+  * @note       Equivalent to y.add_series(Workflow::create_series_work(x, nullptr))
+ */
+-static inline ParallelWork& operator*(SubTask *x, ParallelWork& y);
++inline ParallelWork& operator*(SubTask *x, ParallelWork& y);
+ 
+ /**
+  * @brief      P=S*S
+  * @note       Equivalent to Workflow::create_parallel_work({&x, &y}, 2, nullptr)
+ */
+-static inline ParallelWork& operator*(SeriesWork& x, SeriesWork& y);
++inline ParallelWork& operator*(SeriesWork& x, SeriesWork& y);
+ 
+ /**
+  * @brief      P=S*t
+  * @note       Equivalent to Workflow::create_parallel_work({&y}, 1, nullptr)->add_series(&x)
+ */
+-static inline ParallelWork& operator*(SeriesWork& x, SubTask& y);
++inline ParallelWork& operator*(SeriesWork& x, SubTask& y);
+ 
+ /**
+  * @brief      P=S*t
+  * @note       Equivalent to Workflow::create_parallel_work({y}, 1, nullptr)->add_series(&x)
+ */
+-static inline ParallelWork& operator*(SeriesWork& x, SubTask *y);
++inline ParallelWork& operator*(SeriesWork& x, SubTask *y);
+ 
+ /**
+  * @brief      P=t*S
+  * @note       Equivalent to Workflow::create_parallel_work({&x}, 1, nullptr)->add_series(&y)
+ */
+-static inline ParallelWork& operator*(SubTask& x, SeriesWork& y);
++inline ParallelWork& operator*(SubTask& x, SeriesWork& y);
+ 
+ /**
+  * @brief      P=t*S
+  * @note       Equivalent to Workflow::create_parallel_work({x}, 1, nullptr)->add_series(&y)
+ */
+-static inline ParallelWork& operator*(SubTask *x, SeriesWork& y);
++inline ParallelWork& operator*(SubTask *x, SeriesWork& y);
+ 
+ /**
+  * @brief      P=t*t
+  * @note       Equivalent to Workflow::create_parallel_work({Workflow::create_series_work(&x, nullptr), Workflow::create_series_work(&y, nullptr)}, 2, nullptr)
+ */
+-static inline ParallelWork& operator*(SubTask& x, SubTask& y);
++inline ParallelWork& operator*(SubTask& x, SubTask& y);
+ 
+ /**
+  * @brief      P=t*t
+  * @note       Equivalent to Workflow::create_parallel_work({Workflow::create_series_work(&x, nullptr), Workflow::create_series_work(y, nullptr)}, 2, nullptr)
+ */
+-static inline ParallelWork& operator*(SubTask& x, SubTask *y);
++inline ParallelWork& operator*(SubTask& x, SubTask *y);
+ 
+ /**
+  * @brief      P=t*t
+  * @note       Equivalent to Workflow::create_parallel_work({Workflow::create_series_work(x, nullptr), Workflow::create_series_work(&y, nullptr)}, 2, nullptr)
+ */
+-static inline ParallelWork& operator*(SubTask *x, SubTask& y);
+-//static inline ParallelWork& operator*(SubTask *x, SubTask *y);//compile error!
++inline ParallelWork& operator*(SubTask *x, SubTask& y);
++//inline ParallelWork& operator*(SubTask *x, SubTask *y);//compile error!
+ 
+ 
+ //S=S>t
+-static inline SeriesWork& operator>(SeriesWork& x, SubTask& y)
++inline SeriesWork& operator>(SeriesWork& x, SubTask& y)
+ {
+ 	x.push_back(&y);
+ 	return x;
+ }
+-static inline SeriesWork& operator>(SeriesWork& x, SubTask *y)
++inline SeriesWork& operator>(SeriesWork& x, SubTask *y)
+ {
+ 	return x > *y;
+ }
+ //S=t>S
+-static inline SeriesWork& operator>(SubTask& x, SeriesWork& y)
++inline SeriesWork& operator>(SubTask& x, SeriesWork& y)
+ {
+ 	y.push_front(&x);
+ 	return y;
+ }
+-static inline SeriesWork& operator>(SubTask *x, SeriesWork& y)
++inline SeriesWork& operator>(SubTask *x, SeriesWork& y)
+ {
+ 	return *x > y;
+ }
+ //S=t>t
+-static inline SeriesWork& operator>(SubTask& x, SubTask& y)
++inline SeriesWork& operator>(SubTask& x, SubTask& y)
+ {
+ 	SeriesWork *series = Workflow::create_series_work(&x, nullptr);
+ 	series->push_back(&y);
+ 	return *series;
+ }
+-static inline SeriesWork& operator>(SubTask& x, SubTask *y)
++inline SeriesWork& operator>(SubTask& x, SubTask *y)
+ {
+ 	return x > *y;
+ }
+-static inline SeriesWork& operator>(SubTask *x, SubTask& y)
++inline SeriesWork& operator>(SubTask *x, SubTask& y)
+ {
+ 	return *x > y;
+ }
+ //S=S>P
+-static inline SeriesWork& operator>(SeriesWork& x, ParallelWork& y)
++inline SeriesWork& operator>(SeriesWork& x, ParallelWork& y)
+ {
+ 	return x > (SubTask&)y;
+ }
+ //S=P>S
+-static inline SeriesWork& operator>(ParallelWork& x, SeriesWork& y)
++inline SeriesWork& operator>(ParallelWork& x, SeriesWork& y)
+ {
+ 	return y > (SubTask&)x;
+ }
+ //S=P>P
+-static inline SeriesWork& operator>(ParallelWork& x, ParallelWork& y)
++inline SeriesWork& operator>(ParallelWork& x, ParallelWork& y)
+ {
+ 	return (SubTask&)x > (SubTask&)y;
+ }
+ //S=P>t
+-static inline SeriesWork& operator>(ParallelWork& x, SubTask& y)
++inline SeriesWork& operator>(ParallelWork& x, SubTask& y)
+ {
+ 	return (SubTask&)x > y;
+ }
+-static inline SeriesWork& operator>(ParallelWork& x, SubTask *y)
++inline SeriesWork& operator>(ParallelWork& x, SubTask *y)
+ {
+ 	return x > *y;
+ }
+ //S=t>P
+-static inline SeriesWork& operator>(SubTask& x, ParallelWork& y)
++inline SeriesWork& operator>(SubTask& x, ParallelWork& y)
+ {
+ 	return x > (SubTask&)y;
+ }
+-static inline SeriesWork& operator>(SubTask *x, ParallelWork& y)
++inline SeriesWork& operator>(SubTask *x, ParallelWork& y)
+ {
+ 	return *x > y;
+ }
+ 
+ //P=P*S
+-static inline ParallelWork& operator*(ParallelWork& x, SeriesWork& y)
++inline ParallelWork& operator*(ParallelWork& x, SeriesWork& y)
+ {
+ 	x.add_series(&y);
+ 	return x;
+ }
+ //P=S*P
+-static inline ParallelWork& operator*(SeriesWork& x, ParallelWork& y)
++inline ParallelWork& operator*(SeriesWork& x, ParallelWork& y)
+ {
+ 	return y * x;
+ }
+ //P=P*t
+-static inline ParallelWork& operator*(ParallelWork& x, SubTask& y)
++inline ParallelWork& operator*(ParallelWork& x, SubTask& y)
+ {
+ 	x.add_series(Workflow::create_series_work(&y, nullptr));
+ 	return x;
+ }
+-static inline ParallelWork& operator*(ParallelWork& x, SubTask *y)
++inline ParallelWork& operator*(ParallelWork& x, SubTask *y)
+ {
+ 	return x * (*y);
+ }
+ //P=t*P
+-static inline ParallelWork& operator*(SubTask& x, ParallelWork& y)
++inline ParallelWork& operator*(SubTask& x, ParallelWork& y)
+ {
+ 	return y * x;
+ }
+-static inline ParallelWork& operator*(SubTask *x, ParallelWork& y)
++inline ParallelWork& operator*(SubTask *x, ParallelWork& y)
+ {
+ 	return (*x) * y;
+ }
+ //P=S*S
+-static inline ParallelWork& operator*(SeriesWork& x, SeriesWork& y)
++inline ParallelWork& operator*(SeriesWork& x, SeriesWork& y)
+ {
+ 	SeriesWork *arr[2] = {&x, &y};
+ 	return *Workflow::create_parallel_work(arr, 2, nullptr);
+ }
+ //P=S*t
+-static inline ParallelWork& operator*(SeriesWork& x, SubTask& y)
++inline ParallelWork& operator*(SeriesWork& x, SubTask& y)
+ {
+ 	return x * (*Workflow::create_series_work(&y, nullptr));
+ }
+-static inline ParallelWork& operator*(SeriesWork& x, SubTask *y)
++inline ParallelWork& operator*(SeriesWork& x, SubTask *y)
+ {
+ 	return x * (*y);
+ }
+ //P=t*S
+-static inline ParallelWork& operator*(SubTask& x, SeriesWork& y)
++inline ParallelWork& operator*(SubTask& x, SeriesWork& y)
+ {
+ 	return y * x;
+ }
+-static inline ParallelWork& operator*(SubTask *x, SeriesWork& y)
++inline ParallelWork& operator*(SubTask *x, SeriesWork& y)
+ {
+ 	return (*x) * y;
+ }
+ //P=t*t
+-static inline ParallelWork& operator*(SubTask& x, SubTask& y)
++inline ParallelWork& operator*(SubTask& x, SubTask& y)
+ {
+ 	SeriesWork *arr[2] = {Workflow::create_series_work(&x, nullptr),
+ 						  Workflow::create_series_work(&y, nullptr)};
+ 	return *Workflow::create_parallel_work(arr, 2, nullptr);
+ }
+-static inline ParallelWork& operator*(SubTask& x, SubTask *y)
++inline ParallelWork& operator*(SubTask& x, SubTask *y)
+ {
+ 	return x * (*y);
+ }
+-static inline ParallelWork& operator*(SubTask *x, SubTask& y)
++inline ParallelWork& operator*(SubTask *x, SubTask& y)
+ {
+ 	return (*x) * y;
+ }
+diff --git a/src/include/workflow/WFRedisServer.h b/src/include/workflow/WFRedisServer.h
+--- a/src/include/workflow/WFRedisServer.h
++++ b/src/include/workflow/WFRedisServer.h
+@@ -27,7 +27,7 @@
+ using WFRedisServer = WFServer<protocol::RedisRequest,
+ 							   protocol::RedisResponse>;
+ 
+-static constexpr struct WFServerParams REDIS_SERVER_PARAMS_DEFAULT =
++inline constexpr struct WFServerParams REDIS_SERVER_PARAMS_DEFAULT =
+ {
+ 	.transport_type			=	TT_TCP,
+ 	.max_connections		=	2000,
+diff --git a/src/include/workflow/WFServer.h b/src/include/workflow/WFServer.h
+--- a/src/include/workflow/WFServer.h
++++ b/src/include/workflow/WFServer.h
+@@ -42,7 +42,7 @@
+ 	int ssl_accept_timeout;	/* if not ssl, this will be ignored */
+ };
+ 
+-static constexpr struct WFServerParams SERVER_PARAMS_DEFAULT =
++inline constexpr struct WFServerParams SERVER_PARAMS_DEFAULT =
+ {
+ 	.transport_type			=	TT_TCP,
+ 	.max_connections		=	2000,
+diff --git a/src/include/workflow/WFServiceGovernance.h b/src/include/workflow/WFServiceGovernance.h
+--- a/src/include/workflow/WFServiceGovernance.h
++++ b/src/include/workflow/WFServiceGovernance.h
+@@ -46,7 +46,7 @@
+ 	int group_id;                          ///< -1 means no group. Backup without group will be backup for any main
+ };
+ 
+-static constexpr struct AddressParams ADDRESS_PARAMS_DEFAULT =
++inline constexpr struct AddressParams ADDRESS_PARAMS_DEFAULT =
+ {
+ 	.endpoint_params	=	ENDPOINT_PARAMS_DEFAULT,
+ 	.dns_ttl_default	=	12 * 3600,
+diff --git a/src/include/workflow/Workflow.h b/src/include/workflow/Workflow.h
+--- a/src/include/workflow/Workflow.h
++++ b/src/include/workflow/Workflow.h
+@@ -159,17 +159,17 @@
+ 	friend class Workflow;
+ };
+ 
+-static inline SeriesWork *series_of(const SubTask *task)
++inline SeriesWork *series_of(const SubTask *task)
+ {
+ 	return (SeriesWork *)task->get_pointer();
+ }
+ 
+-static inline SeriesWork& operator *(const SubTask& task)
++inline SeriesWork& operator *(const SubTask& task)
+ {
+ 	return *series_of(&task);
+ }
+ 
+-static inline SeriesWork& operator << (SeriesWork& series, SubTask *task)
++inline SeriesWork& operator << (SeriesWork& series, SubTask *task)
+ {
+ 	series.push_back(task);
+ 	return series;
+diff --git a/src/manager/EndpointParams.h b/src/manager/EndpointParams.h
+--- a/src/manager/EndpointParams.h
++++ b/src/manager/EndpointParams.h
+@@ -46,7 +46,7 @@
+ 	bool use_tls_sni;
+ };
+ 
+-static constexpr struct EndpointParams ENDPOINT_PARAMS_DEFAULT =
++inline constexpr struct EndpointParams ENDPOINT_PARAMS_DEFAULT =
+ {
+ 	.address_family			=	AF_UNSPEC,
+ 	.max_connections		=	200,
+diff --git a/src/manager/WFGlobal.h b/src/manager/WFGlobal.h
+--- a/src/manager/WFGlobal.h
++++ b/src/manager/WFGlobal.h
+@@ -63,7 +63,7 @@
+ /**
+  * @brief   Default Workflow Library Global Settings
+  */
+-static constexpr struct WFGlobalSettings GLOBAL_SETTINGS_DEFAULT =
++inline constexpr struct WFGlobalSettings GLOBAL_SETTINGS_DEFAULT =
+ {
+ 	.endpoint_params	=	ENDPOINT_PARAMS_DEFAULT,
+ 	.dns_server_params	=	ENDPOINT_PARAMS_DEFAULT,
+diff --git a/src/nameservice/WFServiceGovernance.h b/src/nameservice/WFServiceGovernance.h
+--- a/src/nameservice/WFServiceGovernance.h
++++ b/src/nameservice/WFServiceGovernance.h
+@@ -46,7 +46,7 @@
+ 	int group_id;                          ///< -1 means no group. Backup without group will be backup for any main
+ };
+ 
+-static constexpr struct AddressParams ADDRESS_PARAMS_DEFAULT =
++inline constexpr struct AddressParams ADDRESS_PARAMS_DEFAULT =
+ {
+ 	.endpoint_params	=	ENDPOINT_PARAMS_DEFAULT,
+ 	.dns_ttl_default	=	12 * 3600,
+diff --git a/src/server/WFDnsServer.h b/src/server/WFDnsServer.h
+--- a/src/server/WFDnsServer.h
++++ b/src/server/WFDnsServer.h
+@@ -28,7 +28,7 @@
+ using WFDnsServer = WFServer<protocol::DnsRequest,
+ 							 protocol::DnsResponse>;
+ 
+-static constexpr struct WFServerParams DNS_SERVER_PARAMS_DEFAULT =
++inline constexpr struct WFServerParams DNS_SERVER_PARAMS_DEFAULT =
+ {
+ 	.transport_type			=	TT_UDP,
+ 	.max_connections		=	2000,
+diff --git a/src/server/WFHttpServer.h b/src/server/WFHttpServer.h
+--- a/src/server/WFHttpServer.h
++++ b/src/server/WFHttpServer.h
+@@ -28,7 +28,7 @@
+ using WFHttpServer = WFServer<protocol::HttpRequest,
+ 							  protocol::HttpResponse>;
+ 
+-static constexpr struct WFServerParams HTTP_SERVER_PARAMS_DEFAULT =
++inline constexpr struct WFServerParams HTTP_SERVER_PARAMS_DEFAULT =
+ {
+ 	.transport_type			=	TT_TCP,
+ 	.max_connections		=	2000,
+diff --git a/src/server/WFMySQLServer.h b/src/server/WFMySQLServer.h
+--- a/src/server/WFMySQLServer.h
++++ b/src/server/WFMySQLServer.h
+@@ -28,7 +28,7 @@
+ using mysql_process_t = std::function<void (WFMySQLTask *)>;
+ class MySQLServer;
+ 
+-static constexpr struct WFServerParams MYSQL_SERVER_PARAMS_DEFAULT =
++inline constexpr struct WFServerParams MYSQL_SERVER_PARAMS_DEFAULT =
+ {
+ 	.transport_type			=	TT_TCP,
+ 	.max_connections		=	2000,
+diff --git a/src/server/WFRedisServer.h b/src/server/WFRedisServer.h
+--- a/src/server/WFRedisServer.h
++++ b/src/server/WFRedisServer.h
+@@ -27,7 +27,7 @@
+ using WFRedisServer = WFServer<protocol::RedisRequest,
+ 							   protocol::RedisResponse>;
+ 
+-static constexpr struct WFServerParams REDIS_SERVER_PARAMS_DEFAULT =
++inline constexpr struct WFServerParams REDIS_SERVER_PARAMS_DEFAULT =
+ {
+ 	.transport_type			=	TT_TCP,
+ 	.max_connections		=	2000,
+diff --git a/src/server/WFServer.h b/src/server/WFServer.h
+--- a/src/server/WFServer.h
++++ b/src/server/WFServer.h
+@@ -42,7 +42,7 @@
+ 	int ssl_accept_timeout;	/* if not ssl, this will be ignored */
+ };
+ 
+-static constexpr struct WFServerParams SERVER_PARAMS_DEFAULT =
++inline constexpr struct WFServerParams SERVER_PARAMS_DEFAULT =
+ {
+ 	.transport_type			=	TT_TCP,
+ 	.max_connections		=	2000,
+diff --git a/src/util/EncodeStream.h b/src/util/EncodeStream.h
+--- a/src/util/EncodeStream.h
++++ b/src/util/EncodeStream.h
+@@ -106,28 +106,28 @@
+ 	struct list_head buf_list_;
+ };
+ 
+-static inline EncodeStream& operator << (EncodeStream& stream,
++inline EncodeStream& operator << (EncodeStream& stream,
+ 										 const char *data)
+ {
+ 	stream.append_nocopy(data, strlen(data));
+ 	return stream;
+ }
+ 
+-static inline EncodeStream& operator << (EncodeStream& stream,
++inline EncodeStream& operator << (EncodeStream& stream,
+ 										 const std::string& data)
+ {
+ 	stream.append_nocopy(data.c_str(), data.size());
+ 	return stream;
+ }
+ 
+-static inline EncodeStream& operator << (EncodeStream& stream,
++inline EncodeStream& operator << (EncodeStream& stream,
+ 								const std::pair<const char *, size_t>& data)
+ {
+ 	stream.append_nocopy(data.first, data.second);
+ 	return stream;
+ }
+ 
+-static inline EncodeStream& operator << (EncodeStream& stream,
++inline EncodeStream& operator << (EncodeStream& stream,
+ 										 int64_t intv)
+ {
+ 	stream.append_copy(std::to_string(intv));

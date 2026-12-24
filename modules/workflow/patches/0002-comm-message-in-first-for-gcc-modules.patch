@@ -1,0 +1,29 @@
+Workflow 1.1.1: protocol::ProtocolMessage lists CommMessageIn before CommMessageOut. With CommMessageIn second,
+the covariant `ProtocolMessage *inner()` needs a return adjustment, and GCC 16.2 writes a module that no importer can
+read for such an override of a class from the global module fragment ("failed to read compiled module cluster: Bad file
+data"). Only the layout of the class changes; the library and the module are compiled against the same header.
+
+diff --git a/src/include/workflow/ProtocolMessage.h b/src/include/workflow/ProtocolMessage.h
+--- a/src/include/workflow/ProtocolMessage.h
++++ b/src/include/workflow/ProtocolMessage.h
+@@ -32,7 +32,7 @@
+ namespace protocol
+ {
+ 
+-class ProtocolMessage : public CommMessageOut, public CommMessageIn
++class ProtocolMessage : public CommMessageIn, public CommMessageOut
+ {
+ protected:
+ 	virtual int encode(struct iovec vectors[], int max)
+diff --git a/src/protocol/ProtocolMessage.h b/src/protocol/ProtocolMessage.h
+--- a/src/protocol/ProtocolMessage.h
++++ b/src/protocol/ProtocolMessage.h
+@@ -32,7 +32,7 @@
+ namespace protocol
+ {
+ 
+-class ProtocolMessage : public CommMessageOut, public CommMessageIn
++class ProtocolMessage : public CommMessageIn, public CommMessageOut
+ {
+ protected:
+ 	virtual int encode(struct iovec vectors[], int max)
