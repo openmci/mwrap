@@ -1,0 +1,31 @@
+// {{project.name}}: SDL_image through import mcpplibs.mwrap.sdl3_image. No window: with a path, the image is
+// loaded and described; without one, a gradient is written as a PNG in memory and read back.
+import std;
+import mcpplibs.mwrap.sdl3_image;
+
+int main(int argc, char** argv) {
+    SDL_Surface* picture = nullptr;
+    if (argc > 1) {
+        picture = IMG_Load(argv[1]);
+    } else {
+        SDL_Surface* gradient = SDL_CreateSurface(64, 64, SDL_PIXELFORMAT_RGBA32);
+        for (int y = 0; y < 64; ++y)
+            for (int x = 0; x < 64; ++x)
+                SDL_WriteSurfacePixel(gradient, x, y, static_cast<Uint8>(x * 4), static_cast<Uint8>(y * 4), 128, 255);
+        SDL_IOStream* png = SDL_IOFromDynamicMem();
+        if (IMG_SavePNG_IO(gradient, png, false)) {
+            std::println("the gradient is {} bytes of PNG", SDL_GetIOSize(png));
+            SDL_SeekIO(png, 0, SDL_IO_SEEK_SET);
+            picture = IMG_Load_IO(png, false);
+        }
+        SDL_CloseIO(png);
+        SDL_DestroySurface(gradient);
+    }
+    if (!picture) {
+        std::println(std::cerr, "no image: {}", SDL_GetError());
+        return 1;
+    }
+    std::println("{}x{} pixels, {}", picture->w, picture->h, SDL_GetPixelFormatName(picture->format));
+    SDL_DestroySurface(picture);
+    return 0;
+}

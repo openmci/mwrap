@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-255 libraries in 23 categories: 242 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+256 libraries in 23 categories: 243 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -377,7 +377,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Images · 20</summary>
+<summary>Images · 21</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -398,6 +398,7 @@ flowchart LR
 | OpenJPEG | `openjpeg` | JPEG 2000 encoding and decoding: J2K codestreams and JP2 files | [`import mcpplibs.mwrap.openjpeg;`](modules/openjpeg/src/openjpeg.cppm) | [2.5.4](https://www.openjpeg.org) |
 | pixman | `pixman` | Low-level pixel manipulation: compositing, image formats, regions, transforms, trapezoids and glyphs | [`import mcpplibs.mwrap.pixman;`](modules/pixman/src/pixman.cppm) | [0.46.4](https://www.pixman.org) |
 | QOI | `qoi` | Quite OK Image Format: fast, lossless RGB/RGBA image encoder and decoder | [`import mcpplibs.mwrap.qoi;`](modules/qoi/src/qoi.cppm) | [2026.9.27](https://github.com/phoboslab/qoi) |
+| SDL_image 3 | `sdl3_image` | Image loading and saving for SDL 3: PNG, JPEG, WebP, AVIF, TIFF, GIF, SVG and more, with animations | [`import mcpplibs.mwrap.sdl3_image;`](modules/sdl3_image/src/sdl3_image.cppm) | [3.4.10](https://github.com/libsdl-org/SDL_image) |
 | stb | `stb` | Single-file image, font, Vorbis, DXT, rect-pack and noise libraries | [`import mcpplibs.mwrap.stb;`](modules/stb/src/stb.cppm) | [2026.12.11](https://github.com/nothings/stb) |
 | Wuffs | `wuffs` | Memory-safe decoders for images and compressed data | [`import mcpplibs.mwrap.wuffs;`](modules/wuffs/src/wuffs.cppm) | [0.3.6](https://github.com/google/wuffs) |
 | ZXing-C++ | `zxing_cpp` | ZXing-C++: reading and writing of 1D and 2D barcodes (QR Code, Data Matrix, Aztec, PDF417, EAN, Code 128, ...) | [`import mcpplibs.mwrap.zxing_cpp;`](modules/zxing_cpp/src/zxing_cpp.cppm) | [3.1.1](https://github.com/zxing-cpp/zxing-cpp) |

@@ -3030,3 +3030,14 @@ category              = "ui"
 kind                  = "builtin"
 upstream              = "1.10"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "sdl3_image"
+title                 = "SDL_image 3"
+summary               = "Image loading and saving for SDL 3: PNG, JPEG, WebP, AVIF, TIFF, GIF, SVG and more, with animations"
+summary_zh            = "SDL 3 的图像读写：PNG、JPEG、WebP、AVIF、TIFF、GIF、SVG 等，含动画"
+homepage              = "https://github.com/libsdl-org/SDL_image"
+category              = "image"
+kind                  = "builtin"
+upstream              = "3.4.10"
+associate-maintainers = ["Sunrisepeak"]

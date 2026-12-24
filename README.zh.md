@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 255 个库，23 个分类：内置 242 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 256 个库，23 个分类：内置 243 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -365,7 +365,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>图像 · 20</summary>
+<summary>图像 · 21</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -386,6 +386,7 @@ flowchart LR
 | OpenJPEG | `openjpeg` | JPEG 2000 编解码：J2K 码流与 JP2 文件 | [`import mcpplibs.mwrap.openjpeg;`](modules/openjpeg/src/openjpeg.cppm) | [2.5.4](https://www.openjpeg.org) |
 | pixman | `pixman` | 底层像素处理库：合成、像素格式、区域运算、几何变换、梯形与字形 | [`import mcpplibs.mwrap.pixman;`](modules/pixman/src/pixman.cppm) | [0.46.4](https://www.pixman.org) |
 | QOI | `qoi` | QOI 无损图像编解码单头文件 C 库（快速、简洁的 RGB/RGBA 格式） | [`import mcpplibs.mwrap.qoi;`](modules/qoi/src/qoi.cppm) | [2026.9.27](https://github.com/phoboslab/qoi) |
+| SDL_image 3 | `sdl3_image` | SDL 3 的图像读写：PNG、JPEG、WebP、AVIF、TIFF、GIF、SVG 等，含动画 | [`import mcpplibs.mwrap.sdl3_image;`](modules/sdl3_image/src/sdl3_image.cppm) | [3.4.10](https://github.com/libsdl-org/SDL_image) |
 | stb | `stb` | 单头文件库:图像读写、字体、Vorbis、DXT、矩形打包、柏林噪声 | [`import mcpplibs.mwrap.stb;`](modules/stb/src/stb.cppm) | [2026.12.11](https://github.com/nothings/stb) |
 | Wuffs | `wuffs` | 内存安全的图像与压缩数据解码器 | [`import mcpplibs.mwrap.wuffs;`](modules/wuffs/src/wuffs.cppm) | [0.3.6](https://github.com/google/wuffs) |
 | ZXing-C++ | `zxing_cpp` | ZXing-C++：一维、二维条码的识别与生成（QR、Data Matrix、Aztec、PDF417、EAN、Code 128 等） | [`import mcpplibs.mwrap.zxing_cpp;`](modules/zxing_cpp/src/zxing_cpp.cppm) | [3.1.1](https://github.com/zxing-cpp/zxing-cpp) |

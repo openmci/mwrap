@@ -1,0 +1,3 @@
+[template]
+description  = "SDL_image with import mcpplibs.mwrap.sdl3_image: write an image and read it back, in memory"
+post_message = "Run `mcpp run`, or `mcpp run -- picture.png` to read a file of your own."

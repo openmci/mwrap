@@ -1,0 +1,8 @@
+# The export audit (tools/surface.py check sdl3_image).
+# SDL_image.h; the SDL headers it includes (the `also` archive) are the sdl3 package's.
+headers  = ["SDL3_image-3.4.10/include/SDL3_image/SDL_image.h"]
+include  = ["SDL3_image-3.4.10/include", "../c4b08b950bd29d83caae0ab8d884298d27046a9d30700fb42841c50992665c90/SDL-release-3.4.18/include"]
+prefixes = ["IMG_", "SDL_IMAGE_"]
+also     = [{ source = "https://github.com/libsdl-org/SDL/archive/refs/tags/release-3.4.18.tar.gz", sha256 = "c4b08b950bd29d83caae0ab8d884298d27046a9d30700fb42841c50992665c90" }]
+
+[skip]

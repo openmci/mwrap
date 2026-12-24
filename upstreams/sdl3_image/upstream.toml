@@ -1,0 +1,17 @@
+# Where modules/sdl3_image comes from. tools/check_repo.py checks the documents below.
+name     = "SDL_image 3"
+version  = "3.4.10"
+license  = "Zlib"
+source   = "https://github.com/libsdl-org/SDL_image/releases/download/release-3.4.10/SDL3_image-3.4.10.tar.gz"
+sha256   = "081f583c499b34e0b573d84b7e13cdb6f74328eb35510e1a38504f22a20f7ebb"
+provider = "compat.sdl3-image@3.4.10"
+
+[[document]]
+path   = "sdl3_image/LICENSE.txt"
+source = "https://github.com/libsdl-org/SDL_image/blob/release-3.4.10/LICENSE.txt"
+sha256 = "e36997fe492c48e7ed873065cc3a694f38e8189a328d3709099ffdc9a8843f4c"
+
+[[document]]
+path   = "sdl3_image/README.md"
+source = "https://github.com/libsdl-org/SDL_image/blob/release-3.4.10/README.md"
+sha256 = "20eb1b0788155613a37a2285b3a3de2e70fdca2d8a8931775d5ca8097f634db1"
