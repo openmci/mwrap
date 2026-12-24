@@ -71,7 +71,7 @@ Turn on by name, `features = ["<feature>", ...]`:
 
 - 3D graphics and GPU: `cglm`, `glad`, `libdrm`, `lvgl`, `opencl`, `raylib`, `spirv_reflect`, `thorvg`, `tinyobjloader`, `ufbx`, `vma`, `volk`
 - Audio and video: `alsa`, `dav1d`, `dr_libs`, `ffmpeg`, `flac`, `lame`, `libass`, `libsamplerate`, `libsndfile`, `libvpx`, `miniaudio`, `ogg`, `opus`, `portaudio`, `rnnoise`, `speexdsp`, `vorbis`
-- Base libraries and runtime: `abseil`, `boost`, `etl`, `frozen`, `hidapi`, `immer`, `libacl`, `libbsd`, `libc`, `libcap`, `libcoro`, `libgpiod`, `libseccomp`, `liburing`, `libusb`, `libuuid`, `ms_gsl`, `parallel_hashmap`
+- Base libraries and runtime: `abseil`, `boost`, `etl`, `frozen`, `hidapi`, `immer`, `libacl`, `libbsd`, `libc`, `libcap`, `libcoro`, `libgpiod`, `libseccomp`, `liburing`, `libusb`, `libuuid`, `ms_gsl`, `parallel_hashmap`, `range_v3`
 - Compression: `brotli`, `bzip2`, `c_blosc2`, `libarchive`, `libdeflate`, `libzip`, `lz4`, `xz`, `zlib`, `zstd`
 - Computer vision: `opencv`
 - Cryptography and hashing: `blake3`, `cyrus_sasl`, `jwt_cpp`, `libfido2`, `liboqs`, `libsecp256k1`, `libsodium`, `mbedtls`, `noise_c`, `openssl`, `xxhash`, `yara`

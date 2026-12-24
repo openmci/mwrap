@@ -1,0 +1,3 @@
+[template]
+description  = "range-v3 quickstart: lazy views and range algorithms"
+post_message = "Run: mcpp run"

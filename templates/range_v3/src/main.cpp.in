@@ -1,0 +1,11 @@
+import std;
+import mcpplibs.mwrap.range_v3;
+
+int main() {
+    namespace views = ranges::views;
+    const std::vector<std::string> words{"range", "views", "are", "lazy"};
+    const auto lengths = words | views::transform([](const std::string& w) { return w.size(); })
+                         | ranges::to_vector;
+    for (auto&& [word, length] : views::zip(words, lengths)) std::println("{} {}", word, length);
+    std::println("total {}", ranges::accumulate(lengths, std::size_t{0}));
+}

@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 253 个库，23 个分类：内置 240 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 254 个库，23 个分类：内置 241 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -214,7 +214,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>基础库与运行时 · 18</summary>
+<summary>基础库与运行时 · 19</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -236,6 +236,7 @@ flowchart LR
 | libuuid | `libuuid` | UUID：生成 RFC 9562 各版本、解析与格式化（Linux 与 macOS） | [`import mcpplibs.mwrap.libuuid;`](modules/libuuid/src/libuuid.cppm) | [2.42.4](https://github.com/util-linux/util-linux) |
 | Microsoft GSL | `ms_gsl` | C++ 核心指南支持库（not_null、span、narrow、finally、契约检查），微软实现 | [`import mcpplibs.mwrap.ms_gsl;`](modules/ms_gsl/src/ms_gsl.cppm) | [5.0.1](https://github.com/microsoft/GSL) |
 | parallel-hashmap | `parallel_hashmap` | 哈希表与哈希集合（flat、node、并行分片）以及 B 树容器，可替换 std::unordered_map 与 std::map | [`import mcpplibs.mwrap.parallel_hashmap;`](modules/parallel_hashmap/src/parallel_hashmap.cppm) | [2.1.0](https://github.com/greg7mdp/parallel-hashmap) |
+| range-v3 | `range_v3` | 区间库：惰性视图、就地动作与序列算法，std::ranges 的前身 | [`import mcpplibs.mwrap.range_v3;`](modules/range_v3/src/range_v3.cppm) | [0.12.0](https://github.com/ericniebler/range-v3) |
 
 </details>
 
