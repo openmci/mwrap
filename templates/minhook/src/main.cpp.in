@@ -1,0 +1,26 @@
+#include <windows.h>
+
+import std;
+import mcpplibs.mwrap.minhook;
+
+namespace {
+int (WINAPI* real_length)(LPCSTR) = nullptr;
+int calls = 0;
+
+int WINAPI counted_length(LPCSTR text) {
+    ++calls;
+    return real_length(text);
+}
+}
+
+int main() {
+    if (MH_Initialize() != MH_OK) return 1;
+    LPVOID target = nullptr;
+    if (MH_CreateHookApiEx(L"kernel32", "lstrlenA", reinterpret_cast<LPVOID>(&counted_length),
+                           reinterpret_cast<LPVOID*>(&real_length), &target) != MH_OK) return 1;
+    if (MH_EnableHook(target) != MH_OK) return 1;
+    const auto volatile length = reinterpret_cast<int(WINAPI*)(LPCSTR)>(target);
+    std::println("length {}, calls seen {}", length("hook"), calls);
+    MH_DisableHook(target);
+    return MH_Uninitialize() == MH_OK ? 0 : 1;
+}

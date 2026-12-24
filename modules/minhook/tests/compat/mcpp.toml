@@ -1,0 +1,16 @@
+# compat.minhook by itself, through its header. Windows on x86_64 only, as the package is.
+[package]
+name    = "minhook-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.minhook = "1.3.4"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

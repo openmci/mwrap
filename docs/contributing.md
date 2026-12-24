@@ -229,6 +229,15 @@ against POSIX) is handled the same way: list it with its reason in `NO_WINDOWS` 
 templates are then not run on Windows, and the umbrella's CI legs there turn it off. Its README says which platforms it
 has.
 
+## A library for Windows only
+
+A library whose `compat.<lib>` package has releases for Windows alone (it is about Win32) is the same the other way round:
+list it with its reason in `WINDOWS_ONLY` (`tools/mwrap_repo.py`). Its tests and templates are then not run on Linux or
+macOS, and the umbrella's CI legs there turn it off. A `NOT_ON` entry of its own for `windows-arm64` is kept beside it.
+The export audit runs on Linux, so the names its headers take from the Windows SDK are declared, as the SDK declares them,
+by stand-in headers under `modules/<lib>/audit/`, which `surface.toml` names in `include`; no build reads them. mcpp on a
+Linux host does not install a package that has no Linux release, so such a library is built and tested on Windows.
+
 ## Submitting a mwrap version to mcpp-index
 
 The compat descriptors go with it, in the same pull request, and a person opens it:

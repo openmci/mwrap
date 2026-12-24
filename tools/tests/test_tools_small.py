@@ -10,7 +10,8 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import surface  # noqa: E402
-from mwrap_repo import has_sources, module_names, project_not_on  # noqa: E402
+from mwrap_repo import NOT_ON, has_sources, module_names, not_on, project_not_on  # noqa: E402
+from mwrap_repo import WINDOWS_ONLY as WINDOWS_LIBRARIES  # noqa: E402
 from new_lib import document_url  # noqa: E402
 from umbrella_features import NO_WINDOWS, WINDOWS_ONLY, left_out, outside_group, without  # noqa: E402
 
@@ -68,6 +69,15 @@ class Umbrella(unittest.TestCase):
             self.assertEqual(left_out(features, features, ("linux",)), ["windows_thing"])
             self.assertEqual(left_out(features, features, ("macos",)), ["windows_thing"])
             self.assertEqual(left_out(features, features, ("windows",)), [])
+
+
+class WindowsOnly(unittest.TestCase):
+    def test_a_windows_only_library_is_not_run_elsewhere_and_keeps_its_own_entry(self):
+        for name in WINDOWS_LIBRARIES:
+            self.assertIsNotNone(not_on(name, ("linux",)), name)
+            self.assertIsNotNone(not_on(name, ("macos",)), name)
+            self.assertIsNone(not_on(name, ("windows",)), name)
+        self.assertIn("windows-arm64", NOT_ON["minhook"])
 
 
 class TestProjects(unittest.TestCase):

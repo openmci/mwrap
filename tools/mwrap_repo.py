@@ -54,6 +54,7 @@ LINUX_ONLY = {
 # The libraries that exist for Windows only. As for LINUX_ONLY, the other way round: NOT_ON holds them for Linux and macOS,
 # and the umbrella is built without them there, so CI runs tools/umbrella_features.py on Linux too.
 WINDOWS_ONLY: dict[str, str] = {
+    "minhook": "MinHook hooks Windows functions by rewriting x86 code: compat.minhook is a Windows package",
 }
 # The libraries of Linux and macOS whose compat package has no Windows release. As for LINUX_ONLY: turning the feature
 # on there is refused when the dependency is resolved, NOT_ON holds them for Windows, and the umbrella is built without
@@ -94,6 +95,7 @@ NOT_ON = {
     "imgui": {"windows": _MTEST_GRAPH,
               "windows-arm64": "cl.exe: C1117, ImDrawData is defined twice when the module is imported"},
     "llamacpp": {"windows-arm64": "its package passes -include, which cl.exe ignores"},
+    "minhook": {"windows-arm64": "MinHook rewrites x86 and x86_64 code only: MinHook.h stops any other processor with #error"},
     "noise_c": {"windows-arm64": "cl.exe does not compile the GNU C (__attribute__) of its Goldilocks sources"},
     "openblas": {"windows-arm64": "compat.openblas takes upstream's prebuilt x64 library on Windows; there is no ARM64 one"},
     "opencv": {"windows-arm64": _NASM},
@@ -110,7 +112,9 @@ NOT_ON = {
 }
 NOT_ON.update({name: {"windows": reason, "macos": reason} for name, reason in LINUX_ONLY.items()})
 NOT_ON.update({name: {"windows": reason} for name, reason in NO_WINDOWS.items()})
-NOT_ON.update({name: {"linux": reason, "macos": reason} for name, reason in WINDOWS_ONLY.items()})
+# A Windows-only library may have a NOT_ON entry of its own (for windows-arm64), which is kept.
+for _name, _reason in WINDOWS_ONLY.items():
+    NOT_ON[_name] = {"linux": _reason, "macos": _reason, **NOT_ON.get(_name, {})}
 # One test project of a library that a platform does not run, by its directory under modules/: the library is built and
 # tested there by its other test projects.
 PROJECTS_NOT_ON = {

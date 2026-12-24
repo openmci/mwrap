@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 253 个库，23 个分类：内置 240 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 254 个库，23 个分类：内置 241 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -552,7 +552,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>系统与设备 · 11</summary>
+<summary>系统与设备 · 12</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -565,6 +565,7 @@ flowchart LR
 | libsystemd | `libsystemd` | systemd 客户端库：服务就绪通知、journal、sd-bus、sd-event、设备与 ID | [`import mcpplibs.mwrap.libsystemd;`](modules/libsystemd/src/libsystemd.cppm) | [262.2](https://systemd.io) |
 | libunwind | `libunwind` | 调用栈回溯库：本进程、其他进程（ptrace）或 core 文件，可取函数名 | [`import mcpplibs.mwrap.libunwind;`](modules/libunwind/src/libunwind.cppm) | [1.8.3](https://www.nongnu.org/libunwind/) |
 | littlefs | `littlefs` | 面向 flash 的掉电安全小型文件系统，运行在程序提供的块设备之上 | [`import mcpplibs.mwrap.littlefs;`](modules/littlefs/src/littlefs.cppm) | [2.11.3](https://github.com/littlefs-project/littlefs) |
+| MinHook | `minhook` | Windows x86/x86_64 的 API 挂钩：改道一个函数并仍可调用原函数 | [`import mcpplibs.mwrap.minhook;`](modules/minhook/src/minhook.cppm) | [1.3.4](https://github.com/TsudaKageyu/minhook) |
 | mio | `mio` | 内存映射文件读写：只读和可写的文件映射 | [`import mcpplibs.mwrap.mio;`](modules/mio/src/mio.cppm) | [2023.3.3](https://github.com/vimpunk/mio) |
 | reproc | `reproc` | 启动子进程、写入输入、读取输出、等待与终止子进程 | [`import mcpplibs.mwrap.reproc;`](modules/reproc/src/reproc.cppm) | [14.2.8](https://github.com/DaanDeMeyer/reproc) |
 

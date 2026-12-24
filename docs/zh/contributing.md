@@ -188,6 +188,14 @@ mcpp 在 Windows ARM64 上用 cl.exe（`msvc@system`）构建；在 x86_64 上�
 （`tools/mwrap_repo.py`）里写明原因。它的测试和模板就不在 Windows 上运行，那里的伞模块 CI 作业会关掉它。README 写明支持的
 平台。
 
+## 只支持 Windows 的库
+
+`compat.<lib>` 包只有 Windows 版本的库（它本身就是关于 Win32 的），反过来按同样方式处理：在 `WINDOWS_ONLY`
+（`tools/mwrap_repo.py`）里写明原因。它的测试和模板就不在 Linux、macOS 上运行，那里的伞模块 CI 作业会关掉它。它自己为
+`windows-arm64` 写的 `NOT_ON` 条目同时保留。导出审计在 Linux 上运行，所以头文件从 Windows SDK 取用的名字，由
+`modules/<lib>/audit/` 下的替身头按 SDK 的声明给出，`surface.toml` 在 `include` 里指向它们；任何构建都不读这些文件。Linux
+主机上的 mcpp 不会安装没有 Linux 版本的包，所以这样的库在 Windows 上构建和测试。
+
 ## 把 mwrap 新版本提交到 mcpp-index
 
 compat 描述符随它一起，在同一个 PR 里，由人来开：

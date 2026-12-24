@@ -1,0 +1,3 @@
+[template]
+description  = "Count the calls of a Windows function with a MinHook detour"
+post_message = "mcpp run (Windows x86_64)"

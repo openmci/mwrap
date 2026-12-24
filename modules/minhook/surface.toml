@@ -1,0 +1,7 @@
+# The export audit (tools/surface.py check minhook).
+# audit/windows.h stands for the Windows SDK: the audit runs on Linux.
+headers  = ["minhook-1.3.4/include/MinHook.h"]
+include  = ["minhook-1.3.4/include", "../../../modules/minhook/audit"]
+prefixes = ["MH_"]
+
+[skip]
