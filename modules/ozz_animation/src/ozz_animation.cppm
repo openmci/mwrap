@@ -480,7 +480,10 @@ using ::ozz::math::operator>=;
 
 export namespace ozz::math::simd_float4 {
 // functions
+// The SSE header declares a DivX here as well as in ozz::math; the reference one does not.
+#if defined(OZZ_SIMD_SSEx)
 using ::ozz::math::simd_float4::DivX;
+#endif
 using ::ozz::math::simd_float4::FromInt;
 using ::ozz::math::simd_float4::Load;
 using ::ozz::math::simd_float4::Load1;
