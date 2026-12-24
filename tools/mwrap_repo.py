@@ -72,6 +72,7 @@ NOT_ON = {
     "abseil": {"windows-arm64": "cl.exe: C2752, a partial specialization of HasAbslStringify is ambiguous in an importer"},
     "accesskit": {"windows-arm64": "compat.accesskit links upstream's x86_64 Windows library only"},
     "bdwgc": {"windows-arm64": "compat.bdwgc takes the compiler's atomic builtins, which cl.exe does not have"},
+    "backward": {"windows-arm64": "cl.exe: C2039, backward.hpp reads the x86 registers Eip, Esp and Ebp of CONTEXT on ARM64"},
     "basis_universal": {"windows-arm64": "cl.exe: C2129, static functions of basisu.h are undefined in an importer"},
     "concurrentqueue": {"windows-arm64": "cl.exe: C2129, static functions of concurrentqueue.h are undefined in an importer"},
     "ffmpeg": {"windows-arm64": _NASM},

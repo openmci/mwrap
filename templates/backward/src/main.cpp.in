@@ -4,10 +4,11 @@
 import mcpplibs.mwrap.backward;
 
 int main() {
+    backward::Printer printer;  // first: on Windows it loads the symbols the stack walk needs
     backward::StackTrace trace;
     trace.load_here(16);
     std::ostringstream out;
-    backward::Printer{}.print(trace, out);
+    printer.print(trace, out);
     std::cout << out.str();
     return trace.size() > 0 ? 0 : 1;
 }

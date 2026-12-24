@@ -22,6 +22,8 @@ std::size_t nested(backward::StackTrace& trace) {
 } // namespace
 
 UTest backward_capture{"the frames of the current stack", tag{"api"}, [] {
+    // On Windows the stack walk needs the symbol tables, which a TraceResolver loads; elsewhere it costs nothing.
+    backward::TraceResolver symbols;
     std::size_t (*volatile call)(backward::StackTrace&) = &nested;
     backward::StackTrace trace;
     call(trace);
@@ -35,10 +37,10 @@ UTest backward_capture{"the frames of the current stack", tag{"api"}, [] {
 }};
 
 UTest backward_resolve{"a frame resolves to the object it is in", tag{"api"}, [] {
+    backward::TraceResolver resolver;
     backward::StackTrace trace;
     trace.load_here(8);
     expect(fatal(ge(trace.size(), 1u)));
-    backward::TraceResolver resolver;
     resolver.load_stacktrace(trace);
     bool in_an_object = false;
     for (std::size_t i = 0; i < trace.size(); ++i) {
@@ -50,10 +52,10 @@ UTest backward_resolve{"a frame resolves to the object it is in", tag{"api"}, []
 }};
 
 UTest backward_print{"the printer writes one line per frame", tag{"api"}, [] {
+    backward::Printer printer;
     backward::StackTrace trace;
     trace.load_here(6);
     expect(fatal(ge(trace.size(), 1u)));
-    backward::Printer printer;
     printer.color_mode = backward::ColorMode::never;
     printer.address = true;
     printer.snippet = false;
@@ -72,8 +74,12 @@ UTest backward_snippet{"the lines around a line of a file", tag{"api"}, [] {
         std::ofstream file{path};
         for (int i = 1; i <= 9; ++i) file << "line " << i << '\n';
     }
-    backward::SnippetFactory factory;
-    const auto lines = factory.get_snippet(path.string(), 5, 3);
+    backward::SnippetFactory::lines_t lines;
+    {
+        // The factory keeps the files it has read open, and Windows does not remove an open file.
+        backward::SnippetFactory factory;
+        lines = factory.get_snippet(path.string(), 5, 3);
+    }
     std::filesystem::remove(path);
     expect(fatal(eq(lines.size(), 3u)));
     expect(eq(lines[0].first, 4u));
