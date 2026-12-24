@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-225 libraries in 23 categories: 212 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+226 libraries in 23 categories: 213 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -220,7 +220,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Base libraries and runtime · 13</summary>
+<summary>Base libraries and runtime · 14</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -228,6 +228,7 @@ flowchart LR
 | Boost | [`boost`](modules/boost/README.md) | Peer-reviewed portable C++ libraries | [`import mcpplibs.mwrap.boost;`](https://github.com/mcpplibs/boost-m) | [1.92.0](https://www.boost.org/) |
 | C standard library | `libc` | The C standard library of ISO C17, from the target | [`import mcpplibs.mwrap.libc;`](modules/libc/src/libc.cppm) | [ISO C17](https://www.iso.org/standard/74528.html) |
 | Embedded Template Library | `etl` | Fixed-capacity containers, state machines and utilities that never allocate (ETL) | [`import mcpplibs.mwrap.etl;`](modules/etl/src/etl.cppm) | [20.49.0](https://www.etlcpp.com) |
+| EnTT | `entt` | Entity-component-system with signals, events, runtime reflection, type-safe containers and schedulers | [`import mcpplibs.mwrap.entt;`](modules/entt/src/entt.cppm) | [4.0.0](https://github.com/skypjack/entt) |
 | HIDAPI | `hidapi` | Cross-platform C library for communicating with USB and Bluetooth HID devices | [`import mcpplibs.mwrap.hidapi;`](modules/hidapi/src/hidapi.cppm) | [0.16.0](https://github.com/libusb/hidapi) |
 | libcap | `libcap` | Linux capabilities (POSIX.1e): read, change and print the capability sets of a process or a file (Linux) | [`import mcpplibs.mwrap.libcap;`](modules/libcap/src/libcap.cppm) | [2.78](https://sites.google.com/site/fullycapable/) |
 | libcoro | `libcoro` | libcoro, C++20 coroutine tasks, generators, a thread pool and awaitable synchronisation | [`import mcpplibs.mwrap.libcoro;`](modules/libcoro/src/libcoro.cppm) | [0.16.0](https://github.com/jbaldwin/libcoro) |

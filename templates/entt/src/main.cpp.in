@@ -1,0 +1,30 @@
+// {{project.name}}: entities that move, with EnTT.
+import std;
+import mcpplibs.mwrap.entt;
+
+namespace {
+struct Position {
+    float x, y;
+};
+struct Velocity {
+    float dx, dy;
+};
+}  // namespace
+
+int main() {
+    entt::registry registry;
+    for (int i = 0; i < 3; ++i) {
+        const auto entity = registry.create();
+        registry.emplace<Position>(entity, static_cast<float>(i), 0.0f);
+        registry.emplace<Velocity>(entity, 1.0f, 0.5f * static_cast<float>(i));
+    }
+    auto view = registry.view<Position, const Velocity>();
+    for (int step = 0; step < 10; ++step)
+        view.each([](auto& position, const auto& velocity) {
+            position.x += velocity.dx;
+            position.y += velocity.dy;
+        });
+    for (auto [entity, position, velocity] : view.each())
+        std::println("entity {} at ({}, {})", entt::to_integral(entity), position.x, position.y);
+    return view.size_hint() == 3 ? 0 : 1;
+}

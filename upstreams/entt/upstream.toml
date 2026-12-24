@@ -1,0 +1,17 @@
+# Where modules/entt comes from. tools/check_repo.py checks the documents below.
+name     = "EnTT"
+version  = "4.0.0"
+license  = "MIT"
+source   = "https://github.com/skypjack/entt/archive/refs/tags/v4.0.0.tar.gz"
+sha256   = "32a2ff2c72cb047dfd57306006ef238820b70da7c6ce4e7e8a507ac63365212e"
+provider = "compat.entt@4.0.0"
+
+[[document]]
+path   = "entt/LICENSE"
+source = "https://github.com/skypjack/entt/blob/v4.0.0/LICENSE"
+sha256 = "73547f6370ee16ea560665329bb62d4e2d8250f41eaa204b47a6c694ca3286ea"
+
+[[document]]
+path   = "entt/README.md"
+source = "https://github.com/skypjack/entt/blob/v4.0.0/README.md"
+sha256 = "50841ec971c9b0f55ff03d11afec19e2d5c94dee0f99e45d289ac1221c6dc7a5"

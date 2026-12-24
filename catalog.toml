@@ -2700,3 +2700,14 @@ category              = "text"
 kind                  = "builtin"
 upstream              = "3.5.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "entt"
+title                 = "EnTT"
+summary               = "Entity-component-system with signals, events, runtime reflection, type-safe containers and schedulers"
+summary_zh            = "实体组件系统（ECS），附信号与事件、运行时反射、类型安全容器与调度器"
+homepage              = "https://github.com/skypjack/entt"
+category              = "base"
+kind                  = "builtin"
+upstream              = "4.0.0"
+associate-maintainers = ["Sunrisepeak"]

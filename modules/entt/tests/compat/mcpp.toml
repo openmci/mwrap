@@ -1,0 +1,16 @@
+# compat.entt by itself, through its headers.
+[package]
+name    = "entt-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.entt = "4.0.0"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

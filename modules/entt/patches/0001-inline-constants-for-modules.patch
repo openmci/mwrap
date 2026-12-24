@@ -1,0 +1,33 @@
+--- a/src/entt/container/dense_map.hpp
++++ b/src/entt/container/dense_map.hpp
+@@ -27,7 +27,7 @@
+ /*! @cond ENTT_INTERNAL */
+ namespace internal {
+ 
+-static constexpr stl::size_t dense_map_placeholder_position = (stl::numeric_limits<stl::size_t>::max)();
++inline constexpr stl::size_t dense_map_placeholder_position = (stl::numeric_limits<stl::size_t>::max)();
+ 
+ template<typename Key, typename Type>
+ struct dense_map_node final {
+--- a/src/entt/container/dense_set.hpp
++++ b/src/entt/container/dense_set.hpp
+@@ -25,7 +25,7 @@
+ /*! @cond ENTT_INTERNAL */
+ namespace internal {
+ 
+-static constexpr stl::size_t dense_set_placeholder_position = (stl::numeric_limits<stl::size_t>::max)();
++inline constexpr stl::size_t dense_set_placeholder_position = (stl::numeric_limits<stl::size_t>::max)();
+ 
+ template<typename It>
+ class dense_set_iterator final {
+--- a/src/entt/entity/view.hpp
++++ b/src/entt/entity/view.hpp
+@@ -22,7 +22,7 @@
+ 
+ template<typename... Type>
+ // NOLINTNEXTLINE(misc-redundant-expression)
+-static constexpr bool tombstone_check_v = ((sizeof...(Type) == 1u) && ... && (Type::storage_policy == deletion_policy::in_place));
++inline constexpr bool tombstone_check_v = ((sizeof...(Type) == 1u) && ... && (Type::storage_policy == deletion_policy::in_place));
+ 
+ template<cvref_unqualified Type>
+ const Type *view_placeholder() {

@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 225 个库，23 个分类：内置 212 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 226 个库，23 个分类：内置 213 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -208,7 +208,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>基础库与运行时 · 13</summary>
+<summary>基础库与运行时 · 14</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -216,6 +216,7 @@ flowchart LR
 | Boost | [`boost`](modules/boost/README.md) | 经同行评审的可移植 C++ 库 | [`import mcpplibs.mwrap.boost;`](https://github.com/mcpplibs/boost-m) | [1.92.0](https://www.boost.org/) |
 | C standard library | `libc` | 目标平台提供的 ISO C17 标准库 | [`import mcpplibs.mwrap.libc;`](modules/libc/src/libc.cppm) | [ISO C17](https://www.iso.org/standard/74528.html) |
 | Embedded Template Library | `etl` | 定容容器、状态机等工具，全程不做堆分配（ETL） | [`import mcpplibs.mwrap.etl;`](modules/etl/src/etl.cppm) | [20.49.0](https://www.etlcpp.com) |
+| EnTT | `entt` | 实体组件系统（ECS），附信号与事件、运行时反射、类型安全容器与调度器 | [`import mcpplibs.mwrap.entt;`](modules/entt/src/entt.cppm) | [4.0.0](https://github.com/skypjack/entt) |
 | HIDAPI | `hidapi` | 跨平台 USB / 蓝牙 HID 设备通信 C 库 | [`import mcpplibs.mwrap.hidapi;`](modules/hidapi/src/hidapi.cppm) | [0.16.0](https://github.com/libusb/hidapi) |
 | libcap | `libcap` | Linux capabilities（POSIX.1e）：读取、修改与打印进程和文件的权限集合（仅 Linux） | [`import mcpplibs.mwrap.libcap;`](modules/libcap/src/libcap.cppm) | [2.78](https://sites.google.com/site/fullycapable/) |
 | libcoro | `libcoro` | libcoro：C++20 协程库（task、generator、线程池与可等待的同步原语） | [`import mcpplibs.mwrap.libcoro;`](modules/libcoro/src/libcoro.cppm) | [0.16.0](https://github.com/jbaldwin/libcoro) |

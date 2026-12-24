@@ -1,0 +1,42 @@
+# The export audit (tools/surface.py check entt).
+# Every public header of src/entt except tools/ (a debugging window that needs Dear ImGui). The namespaces
+# entt::internal and entt::stl (aliases of the standard library the headers use) are not the interface. The bit
+# operators of bitmask enumerations are declared at global scope; the module exports them by hand (extra).
+headers  = ["entt-4.0.0/src/entt/config/config.h", "entt-4.0.0/src/entt/config/macro.h", "entt-4.0.0/src/entt/config/version.h", "entt-4.0.0/src/entt/container/dense_map.hpp", "entt-4.0.0/src/entt/container/dense_set.hpp", "entt-4.0.0/src/entt/container/table.hpp", "entt-4.0.0/src/entt/core/algorithm.hpp", "entt-4.0.0/src/entt/core/any.hpp", "entt-4.0.0/src/entt/core/bit.hpp", "entt-4.0.0/src/entt/core/compressed_pair.hpp", "entt-4.0.0/src/entt/core/concepts.hpp", "entt-4.0.0/src/entt/core/enum.hpp", "entt-4.0.0/src/entt/core/family.hpp", "entt-4.0.0/src/entt/core/hashed_string.hpp", "entt-4.0.0/src/entt/core/ident.hpp", "entt-4.0.0/src/entt/core/iterator.hpp", "entt-4.0.0/src/entt/core/memory.hpp", "entt-4.0.0/src/entt/core/monostate.hpp", "entt-4.0.0/src/entt/core/ranges.hpp", "entt-4.0.0/src/entt/core/tuple.hpp", "entt-4.0.0/src/entt/core/type_info.hpp", "entt-4.0.0/src/entt/core/type_traits.hpp", "entt-4.0.0/src/entt/core/utility.hpp", "entt-4.0.0/src/entt/entity/component.hpp", "entt-4.0.0/src/entt/entity/entity.hpp", "entt-4.0.0/src/entt/entity/group.hpp", "entt-4.0.0/src/entt/entity/handle.hpp", "entt-4.0.0/src/entt/entity/helper.hpp", "entt-4.0.0/src/entt/entity/mixin.hpp", "entt-4.0.0/src/entt/entity/organizer.hpp", "entt-4.0.0/src/entt/entity/ranges.hpp", "entt-4.0.0/src/entt/entity/registry.hpp", "entt-4.0.0/src/entt/entity/runtime_view.hpp", "entt-4.0.0/src/entt/entity/snapshot.hpp", "entt-4.0.0/src/entt/entity/sparse_set.hpp", "entt-4.0.0/src/entt/entity/storage.hpp", "entt-4.0.0/src/entt/entity/view.hpp", "entt-4.0.0/src/entt/entt.hpp", "entt-4.0.0/src/entt/graph/adjacency_matrix.hpp", "entt-4.0.0/src/entt/graph/dot.hpp", "entt-4.0.0/src/entt/graph/flow.hpp", "entt-4.0.0/src/entt/locator/locator.hpp", "entt-4.0.0/src/entt/meta/adl_pointer.hpp", "entt-4.0.0/src/entt/meta/container.hpp", "entt-4.0.0/src/entt/meta/context.hpp", "entt-4.0.0/src/entt/meta/factory.hpp", "entt-4.0.0/src/entt/meta/meta.hpp", "entt-4.0.0/src/entt/meta/node.hpp", "entt-4.0.0/src/entt/meta/pointer.hpp", "entt-4.0.0/src/entt/meta/policy.hpp", "entt-4.0.0/src/entt/meta/range.hpp", "entt-4.0.0/src/entt/meta/resolve.hpp", "entt-4.0.0/src/entt/meta/template.hpp", "entt-4.0.0/src/entt/meta/type_traits.hpp", "entt-4.0.0/src/entt/meta/utility.hpp", "entt-4.0.0/src/entt/poly/poly.hpp", "entt-4.0.0/src/entt/process/process.hpp", "entt-4.0.0/src/entt/process/scheduler.hpp", "entt-4.0.0/src/entt/resource/cache.hpp", "entt-4.0.0/src/entt/resource/loader.hpp", "entt-4.0.0/src/entt/resource/resource.hpp", "entt-4.0.0/src/entt/signal/delegate.hpp", "entt-4.0.0/src/entt/signal/dispatcher.hpp", "entt-4.0.0/src/entt/signal/emitter.hpp", "entt-4.0.0/src/entt/signal/sigh.hpp", "entt-4.0.0/src/entt/stl/algorithm.hpp", "entt-4.0.0/src/entt/stl/array.hpp", "entt-4.0.0/src/entt/stl/atomic.hpp", "entt-4.0.0/src/entt/stl/bit.hpp", "entt-4.0.0/src/entt/stl/cmath.hpp", "entt-4.0.0/src/entt/stl/concepts.hpp", "entt-4.0.0/src/entt/stl/cstddef.hpp", "entt-4.0.0/src/entt/stl/cstdint.hpp", "entt-4.0.0/src/entt/stl/functional.hpp", "entt-4.0.0/src/entt/stl/ios.hpp", "entt-4.0.0/src/entt/stl/iterator.hpp", "entt-4.0.0/src/entt/stl/limits.hpp", "entt-4.0.0/src/entt/stl/memory.hpp", "entt-4.0.0/src/entt/stl/ostream.hpp", "entt-4.0.0/src/entt/stl/sstream.hpp", "entt-4.0.0/src/entt/stl/string.hpp", "entt-4.0.0/src/entt/stl/string_view.hpp", "entt-4.0.0/src/entt/stl/tuple.hpp", "entt-4.0.0/src/entt/stl/type_traits.hpp", "entt-4.0.0/src/entt/stl/utility.hpp", "entt-4.0.0/src/entt/stl/vector.hpp"]
+include  = ["entt-4.0.0/src"]
+prefixes = ["ENTT_"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["entt"]
+exclude-namespaces = ["entt::internal", "entt::stl"]
+extra    = ["operator|", "operator&", "operator^", "operator~", "operator!", "operator|=", "operator&=", "operator^="]
+
+[skip]
+ENTT_ASSERT = "an assertion hook of the headers, set by a definition before the include: the module is built with assert"
+ENTT_ASSERT_CONSTEXPR = "an assertion hook of the headers, set by a definition before the include: the module is built with assert"
+ENTT_CATCH = "the headers' own exception keywords (they follow the build), not an interface"
+ENTT_CONSTEVAL = "a compiler keyword or attribute the headers use on their declarations, not an interface"
+ENTT_ETO_TYPE = "a helper the headers use to declare their own entities, not an interface"
+ENTT_EXPORT = "a compiler keyword or attribute the headers use on their declarations, not an interface"
+ENTT_FAIL = "an assertion hook of the headers, set by a definition before the include: the module is built with assert"
+ENTT_HIDDEN = "a compiler keyword or attribute the headers use on their declarations, not an interface"
+ENTT_IMPORT = "a compiler keyword or attribute the headers use on their declarations, not an interface"
+ENTT_MAYBE_ATOMIC = "a helper the headers use to declare their own entities, not an interface"
+ENTT_PRETTY_FUNCTION = "the compiler's function-signature string and its delimiters, how type names are read, not an interface"
+ENTT_PRETTY_FUNCTION_PREFIX = "the compiler's function-signature string and its delimiters, how type names are read, not an interface"
+ENTT_PRETTY_FUNCTION_SUFFIX = "the compiler's function-signature string and its delimiters, how type names are read, not an interface"
+ENTT_STORAGE = "a helper the headers use to declare their own entities, not an interface"
+ENTT_STR = "preprocessor stringification, not an interface"
+ENTT_THROW = "the headers' own exception keywords (they follow the build), not an interface"
+ENTT_TRY = "the headers' own exception keywords (they follow the build), not an interface"
+ENTT_XSTR = "preprocessor stringification, not an interface"
+"entt::<deduction guide for basic_hashed_string>" = "a deduction guide, found with its class template, which is exported"
+"entt::<deduction guide for basic_view>" = "a deduction guide, found with its class template, which is exported"
+"entt::<deduction guide for compressed_pair>" = "a deduction guide, found with its class template, which is exported"
+"entt::<deduction guide for delegate>" = "a deduction guide, found with its class template, which is exported"
+"entt::<deduction guide for forward_apply>" = "a deduction guide, found with its class template, which is exported"
+"entt::<deduction guide for overloaded>" = "a deduction guide, found with its class template, which is exported"
+"entt::<deduction guide for sigh_helper>" = "a deduction guide, found with its class template, which is exported"
+"entt::<deduction guide for sink>" = "a deduction guide, found with its class template, which is exported"
+"entt::meta_iterator" = "read only from the out-of-class definitions of class members, not a namespace-scope name"
+"entt::set" = "read only from the out-of-class definitions of class members, not a namespace-scope name"

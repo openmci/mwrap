@@ -1,0 +1,3 @@
+[template]
+description  = "An entity-component-system with import mcpplibs.mwrap.entt"
+post_message = "Run `mcpp run`."
