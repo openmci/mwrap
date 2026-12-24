@@ -1,0 +1,3 @@
+[template]
+description  = "Zones and frame marks with import mcpplibs.mwrap.tracy, inert until tracy-enable is asked for"
+post_message = "Run `mcpp run`. Add the feature `tracy-enable` in mcpp.toml and connect the Tracy profiler to record."

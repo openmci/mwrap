@@ -2623,3 +2623,14 @@ category              = "graphics"
 kind                  = "builtin"
 upstream              = "0.17.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "tracy"
+title                 = "Tracy"
+summary               = "Client of the Tracy frame profiler: zones, frames, plots, messages and lock tracking, inert unless enabled"
+summary_zh            = "Tracy 帧剖析器客户端:区段、帧、曲线、消息与锁跟踪,未启用时无任何动作"
+homepage              = "https://github.com/wolfpld/tracy"
+category              = "devtools"
+kind                  = "builtin"
+upstream              = "0.15.1"
+associate-maintainers = ["Sunrisepeak"]

@@ -1,0 +1,25 @@
+// {{project.name}}: the Tracy client through import mcpplibs.mwrap.tracy. With the feature `tracy` alone the
+// macros are empty; add "tracy-enable" to the features in mcpp.toml to record.
+#include <mwrap/tracy/macros.hpp>
+
+import std;
+import mcpplibs.mwrap.tracy;
+
+namespace {
+double step(int frame) {
+    ZoneScoped;
+    double sum = 0;
+    for (int i = 1; i < 10'000; ++i) sum += std::sqrt(static_cast<double>(i + frame));
+    return sum;
+}
+}  // namespace
+
+int main() {
+    double total = 0;
+    for (int frame = 0; frame < 60; ++frame) {
+        total += step(frame);
+        FrameMark;
+    }
+    std::println("60 frames, checksum {:.0f}", total);
+    return 0;
+}

@@ -353,6 +353,12 @@ date        = { sources = ["modules/date/src/*.cppm"] }
 geographiclib = { sources = ["modules/geographiclib/src/*.cppm"] }
 spirv_cross = { sources = ["modules/spirv_cross/src/*.cppm"] }
 ozz_animation = { sources = ["modules/ozz_animation/src/*.cppm"] }
+tracy       = { sources = ["modules/tracy/src/*.cppm"] }
+# Upstream's options of the same names (compat.tracy). Without `tracy-enable` the macros are empty.
+tracy-enable         = { implies = ["tracy"], forward = ["compat.tracy/enable"] }
+tracy-on-demand      = { implies = ["tracy-enable"], forward = ["compat.tracy/on-demand"] }
+tracy-only-localhost = { implies = ["tracy-enable"], forward = ["compat.tracy/only-localhost"] }
+tracy-no-broadcast   = { implies = ["tracy-enable"], forward = ["compat.tracy/no-broadcast"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
 # from a member), and replaces the default.
@@ -1046,6 +1052,9 @@ compat.spirv-cross = "1.4.370.0"
 
 [feature-deps.ozz_animation]
 compat.ozz-animation = { version = "0.17.0", patches = ["modules/ozz_animation/patches/0001-inline-linkage-for-modules.patch"], patch_root = "ozz-animation-0.17.0" }
+
+[feature-deps.tracy]
+compat.tracy = "0.15.1"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

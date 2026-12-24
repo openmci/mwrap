@@ -1,0 +1,17 @@
+# Where modules/tracy comes from. tools/check_repo.py checks the documents below.
+name     = "Tracy"
+version  = "0.15.1"
+license  = "BSD-3-Clause"
+source   = "https://github.com/wolfpld/tracy/archive/refs/tags/v0.15.1.tar.gz"
+sha256   = "a76f40ad734dcbf1f0fcb9b010b20be7aa61799ccd1f0cfd9204d741055625a4"
+provider = "compat.tracy@0.15.1"
+
+[[document]]
+path   = "tracy/LICENSE"
+source = "https://github.com/wolfpld/tracy/blob/v0.15.1/LICENSE"
+sha256 = "27ab6b51e57f7e263a6e953d9c8984cd26e69d2f7606bde81e4b3048acf30732"
+
+[[document]]
+path   = "tracy/README.md"
+source = "https://github.com/wolfpld/tracy/blob/v0.15.1/README.md"
+sha256 = "76353c9e76766b92b4a8f633115d8ce98a43bb0d0f0b1d8179279bf88474f7d8"
