@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 280 个库，23 个分类：内置 267 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 281 个库，23 个分类：内置 268 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -169,7 +169,7 @@ flowchart LR
 | zlib | `zlib` | Deflate 压缩与 gzip/zlib 流 | [`import mcpplibs.mwrap.zlib;`](modules/zlib/src/zlib.cppm) | [1.4](https://github.com/madler/zlib) |
 
 <details>
-<summary>3D 图形与 GPU · 15</summary>
+<summary>3D 图形与 GPU · 16</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -180,6 +180,7 @@ flowchart LR
 | OpenCL | `opencl` | OpenCL：经 Khronos ICD loader 在 GPU 与 CPU 上计算 | [`import mcpplibs.mwrap.opencl;`](modules/opencl/src/opencl.cppm) | [2026.05.29](https://www.khronos.org/opencl/) |
 | ozz-animation | `ozz_animation` | 骨骼动画:采样、混合、IK、蒙皮以及离线构建 | [`import mcpplibs.mwrap.ozz_animation;`](modules/ozz_animation/src/ozz_animation.cppm) | [0.17.0](https://guillaumeblanc.github.io/ozz-animation/) |
 | raylib | `raylib` | 学习游戏编程的简洁库：窗口、2D/3D 绘制、音频与输入（zlib 许可） | [`import mcpplibs.mwrap.raylib;`](modules/raylib/src/raylib.cppm) | [6.2](https://www.raylib.com) |
+| sokol | `sokol` | 单头文件的 3D 图形、应用窗口、音频、计时、日志、文件流式读取与参数解析 | [`import mcpplibs.mwrap.sokol;`](modules/sokol/src/sokol.cppm) | [2026.12.23](https://github.com/floooh/sokol) |
 | SPIRV-Cross | `spirv_cross` | SPIR-V 反射,以及转译为 GLSL、HLSL、MSL 和 C++,含 C 接口 | [`import mcpplibs.mwrap.spirv_cross;`](modules/spirv_cross/src/spirv_cross.cppm) | [1.4.370.0](https://github.com/KhronosGroup/SPIRV-Cross) |
 | SPIRV-Reflect | `spirv_reflect` | Khronos 官方 SPIR-V 着色器反射库，解析描述符集、绑定与推送常量 | [`import mcpplibs.mwrap.spirv_reflect;`](modules/spirv_reflect/src/spirv_reflect.cppm) | [1.4.357.0](https://github.com/KhronosGroup/SPIRV-Reflect) |
 | ThorVG | `thorvg` | ThorVG：CPU 矢量图形引擎（图形、渐变、遮罩、场景特效）与 Lottie 动画 | [`import mcpplibs.mwrap.thorvg;`](modules/thorvg/src/thorvg.cppm) | [1.1.3](https://github.com/thorvg/thorvg) |

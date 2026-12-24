@@ -1,0 +1,29 @@
+// The parts of sokol that need no window: arguments, time, logging and file streaming. A window starts with
+// sapp_run(), see the README of the library.
+#include <cstdio>
+
+import mcpplibs.mwrap.sokol;
+
+static char buffer[64 * 1024];
+static bool done = false;
+
+static void loaded(const sfetch_response_t* response) {
+    if (response->fetched) std::printf("%s: %u bytes\n", response->path, static_cast<unsigned>(response->data.size));
+    if (response->failed) slog_func("app", 2, 0, "the file could not be loaded", __LINE__, nullptr, nullptr);
+    if (response->finished) done = true;
+}
+
+int main(int argc, char** argv) {
+    sargs_setup({.argc = argc, .argv = argv});
+    stm_setup();
+    const auto start = stm_now();
+
+    sfetch_setup({.num_channels = 1, .num_lanes = 1, .logger = {.func = slog_func}});
+    sfetch_send({.path = sargs_value_def("file", "mcpp.toml"), .callback = loaded, .buffer = {buffer, sizeof(buffer)}});
+    while (!done) sfetch_dowork();
+    sfetch_shutdown();
+
+    std::printf("repeat=%s, %.3f ms\n", sargs_value_def("repeat", "1"), stm_ms(stm_since(start)));
+    sargs_shutdown();
+    return 0;
+}

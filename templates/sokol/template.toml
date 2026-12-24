@@ -1,0 +1,3 @@
+[template]
+description  = "sokol with import mcpplibs.mwrap.sokol: read arguments, stream a file and time it, without a window"
+post_message = "Run `mcpp run -- repeat=3`."

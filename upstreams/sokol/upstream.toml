@@ -1,0 +1,17 @@
+# Where modules/sokol comes from. tools/check_repo.py checks the documents below.
+name     = "sokol"
+version  = "2026.12.23"
+license  = "Zlib"
+source   = "https://github.com/floooh/sokol/archive/9319c728a4eb46123c1f2ad16932e7b2693ba540.tar.gz"
+sha256   = "18a2697b5ed9b562e50eeeb681aa950623135b42eddd189abb57ca002b97b5ec"
+provider = "compat.sokol@2026.12.23"
+
+[[document]]
+path   = "sokol/LICENSE"
+source = "https://github.com/floooh/sokol/blob/9319c728a4eb46123c1f2ad16932e7b2693ba540/LICENSE"
+sha256 = "72f9367756dba68918b8955092c14503934681862eee33cc16495a02f40025ef"
+
+[[document]]
+path   = "sokol/README.md"
+source = "https://github.com/floooh/sokol/blob/9319c728a4eb46123c1f2ad16932e7b2693ba540/README.md"
+sha256 = "f789a5430b7da87bdcbece2ebd955aa2a0f1a7fd0fdcc8f3f69d2c0682080d26"

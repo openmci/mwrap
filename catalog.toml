@@ -3305,3 +3305,14 @@ category              = "parsing"
 kind                  = "builtin"
 upstream              = "12.4.4"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "sokol"
+title                 = "sokol"
+summary               = "3D graphics, application window, audio, time, logging, file streaming and arguments in single headers"
+summary_zh            = "单头文件的 3D 图形、应用窗口、音频、计时、日志、文件流式读取与参数解析"
+homepage              = "https://github.com/floooh/sokol"
+category              = "graphics"
+kind                  = "builtin"
+upstream              = "2026.12.23"
+associate-maintainers = ["Sunrisepeak"]

@@ -1,0 +1,7 @@
+# The export audit (tools/surface.py check sokol).
+# The public parts of the eight headers; their declarations do not depend on the backend macro.
+headers  = ["sokol-9319c728a4eb46123c1f2ad16932e7b2693ba540/sokol_gfx.h", "sokol-9319c728a4eb46123c1f2ad16932e7b2693ba540/sokol_app.h", "sokol-9319c728a4eb46123c1f2ad16932e7b2693ba540/sokol_glue.h", "sokol-9319c728a4eb46123c1f2ad16932e7b2693ba540/sokol_audio.h", "sokol-9319c728a4eb46123c1f2ad16932e7b2693ba540/sokol_time.h", "sokol-9319c728a4eb46123c1f2ad16932e7b2693ba540/sokol_log.h", "sokol-9319c728a4eb46123c1f2ad16932e7b2693ba540/sokol_fetch.h", "sokol-9319c728a4eb46123c1f2ad16932e7b2693ba540/sokol_args.h"]
+include  = ["sokol-9319c728a4eb46123c1f2ad16932e7b2693ba540"]
+prefixes = ["sg_", "SG_", "sapp_", "SAPP_", "sglue_", "saudio_", "SAUDIO_", "stm_", "slog_", "sfetch_", "SFETCH_", "sargs_", "SARGS_"]
+
+[skip]

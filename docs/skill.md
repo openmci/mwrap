@@ -69,7 +69,7 @@ The upstream's own documentation is the API reference: the names are the same.
 
 Turn on by name, `features = ["<feature>", ...]`:
 
-- 3D graphics and GPU: `cglm`, `glad`, `libdrm`, `lvgl`, `opencl`, `ozz_animation`, `raylib`, `spirv_cross`, `spirv_reflect`, `thorvg`, `tinyobjloader`, `ufbx`, `vk_bootstrap`, `vma`, `volk`
+- 3D graphics and GPU: `cglm`, `glad`, `libdrm`, `lvgl`, `opencl`, `ozz_animation`, `raylib`, `sokol`, `spirv_cross`, `spirv_reflect`, `thorvg`, `tinyobjloader`, `ufbx`, `vk_bootstrap`, `vma`, `volk`
 - Audio and video: `alsa`, `dav1d`, `dr_libs`, `ffmpeg`, `flac`, `lame`, `libass`, `libsamplerate`, `libsndfile`, `libvpx`, `miniaudio`, `ogg`, `opus`, `portaudio`, `rnnoise`, `speexdsp`, `vorbis`
 - Base libraries and runtime: `abseil`, `boost`, `date`, `entt`, `etl`, `frozen`, `hidapi`, `immer`, `libacl`, `libbsd`, `libc`, `libcap`, `libcoro`, `libgpiod`, `libseccomp`, `liburing`, `libusb`, `libuuid`, `minicoro`, `ms_gsl`, `parallel_hashmap`
 - Compression: `brotli`, `bzip2`, `c_blosc2`, `libarchive`, `libdeflate`, `libzip`, `lz4`, `snappy`, `xz`, `zlib`, `zstd`
