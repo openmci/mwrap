@@ -1,0 +1,17 @@
+# Where modules/sol2 comes from. tools/check_repo.py checks the documents below.
+name     = "sol2"
+version  = "2025.03.08"
+license  = "MIT"
+source   = "https://github.com/ThePhD/sol2/archive/c1f95a773c6f8f4fde8ca3efe872e7286afe4444.tar.gz"
+sha256   = "f3b7bff03c260c74c74bd55f812f7e174d5c357f576430ffaf12a206462d6356"
+provider = "compat.sol2@2025.03.08"
+
+[[document]]
+path   = "sol2/LICENSE.txt"
+source = "https://github.com/ThePhD/sol2/blob/c1f95a773c6f8f4fde8ca3efe872e7286afe4444/LICENSE.txt"
+sha256 = "4e171f2251b1170c0a6c9e836a36605565eee238cd64abf50ad43a01c9412ce4"
+
+[[document]]
+path   = "sol2/README.md"
+source = "https://github.com/ThePhD/sol2/blob/c1f95a773c6f8f4fde8ca3efe872e7286afe4444/README.md"
+sha256 = "b7f3c6f9cb6acba8704446d234baed60dd2d4396f2eada0c54fbb69826575d57"

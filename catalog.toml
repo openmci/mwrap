@@ -2711,3 +2711,14 @@ category              = "base"
 kind                  = "builtin"
 upstream              = "4.0.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "sol2"
+title                 = "sol2"
+summary               = "C++ bindings for Lua: states, tables, functions, user types, containers, coroutines"
+summary_zh            = "Lua 的 C++ 绑定：状态机、表、函数、用户类型、容器与协程"
+homepage              = "https://github.com/ThePhD/sol2"
+category              = "scripting"
+kind                  = "builtin"
+upstream              = "2025.03.08"
+associate-maintainers = ["Sunrisepeak"]

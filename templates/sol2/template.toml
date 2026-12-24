@@ -1,0 +1,3 @@
+[template]
+description  = "Lua scripting in C++ with import mcpplibs.mwrap.sol2"
+post_message = "Run `mcpp run`."

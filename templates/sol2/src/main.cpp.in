@@ -1,0 +1,14 @@
+// {{project.name}}: a script that calls C++ and C++ that calls the script, with sol2.
+import std;
+import mcpplibs.mwrap.sol2;
+
+int main() {
+    sol::state lua;
+    lua.open_libraries(sol::lib::base);
+    lua.set_function("twice", [](int value) { return value * 2; });
+    lua.script("function greet(name) return 'hello ' .. name .. ' ' .. twice(21) end");
+    const sol::function greet = lua["greet"];
+    const std::string text = greet("lua");
+    std::println("{}", text);
+    return text == "hello lua 42" ? 0 : 1;
+}

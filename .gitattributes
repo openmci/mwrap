@@ -6,3 +6,5 @@ upstreams/*/upstream.toml text whitespace
 modules/*/patches/*.patch text eol=lf
 # Eigen's PacketMathFP16.h is CRLF in the upstream archive: this patch keeps its bytes.
 modules/eigen/patches/0004-unaligned-accesses-through-memcpy.patch -text -whitespace
+# sol2 has CRLF headers upstream: this patch keeps their bytes.
+modules/sol2/patches/0001-fixes-for-modules.patch -text -whitespace

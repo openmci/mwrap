@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 226 个库，23 个分类：内置 213 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 227 个库，23 个分类：内置 214 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -497,7 +497,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>脚本与语言绑定 · 6</summary>
+<summary>脚本与语言绑定 · 7</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -506,6 +506,7 @@ flowchart LR
 | nanobind | [`nanobind`](modules/nanobind/README.md) | 小巧高效的 C++ Python 绑定 | [`import mcpplibs.mwrap.nanobind;`](https://github.com/mcpplibs/nanobind-m) | [3.1.0](https://github.com/wjakob/nanobind) |
 | PocketPy | `pocketpy` | 轻量的可嵌入 Python 解释器 | [`import mcpplibs.mwrap.pocketpy;`](modules/pocketpy/src/pocketpy.cppm) | [2.2.0](https://github.com/pocketpy/pocketpy) |
 | QuickJS-ng | `quickjs_ng` | 小巧的可嵌入 JavaScript 引擎 | [`import mcpplibs.mwrap.quickjs_ng;`](modules/quickjs_ng/src/quickjs_ng.cppm) | [0.17.0](https://github.com/quickjs-ng/quickjs) |
+| sol2 | `sol2` | Lua 的 C++ 绑定：状态机、表、函数、用户类型、容器与协程 | [`import mcpplibs.mwrap.sol2;`](modules/sol2/src/sol2.cppm) | [2025.03.08](https://github.com/ThePhD/sol2) |
 | WebAssembly Micro Runtime | `wamr` | 小型 WebAssembly 运行时：解释器、WASI、wasm C API（仅 Linux） | [`import mcpplibs.mwrap.wamr;`](modules/wamr/src/wamr.cppm) | [2.4.5](https://github.com/bytecodealliance/wasm-micro-runtime) |
 
 </details>

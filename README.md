@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-226 libraries in 23 categories: 213 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+227 libraries in 23 categories: 214 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -509,7 +509,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Scripting and language bindings · 6</summary>
+<summary>Scripting and language bindings · 7</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -518,6 +518,7 @@ flowchart LR
 | nanobind | [`nanobind`](modules/nanobind/README.md) | Small, fast Python bindings for C++ | [`import mcpplibs.mwrap.nanobind;`](https://github.com/mcpplibs/nanobind-m) | [3.1.0](https://github.com/wjakob/nanobind) |
 | PocketPy | `pocketpy` | A lightweight embeddable Python interpreter | [`import mcpplibs.mwrap.pocketpy;`](modules/pocketpy/src/pocketpy.cppm) | [2.2.0](https://github.com/pocketpy/pocketpy) |
 | QuickJS-ng | `quickjs_ng` | A small embeddable JavaScript engine | [`import mcpplibs.mwrap.quickjs_ng;`](modules/quickjs_ng/src/quickjs_ng.cppm) | [0.17.0](https://github.com/quickjs-ng/quickjs) |
+| sol2 | `sol2` | C++ bindings for Lua: states, tables, functions, user types, containers, coroutines | [`import mcpplibs.mwrap.sol2;`](modules/sol2/src/sol2.cppm) | [2025.03.08](https://github.com/ThePhD/sol2) |
 | WebAssembly Micro Runtime | `wamr` | A small WebAssembly runtime: interpreter, WASI, the wasm C API (Linux) | [`import mcpplibs.mwrap.wamr;`](modules/wamr/src/wamr.cppm) | [2.4.5](https://github.com/bytecodealliance/wasm-micro-runtime) |
 
 </details>
