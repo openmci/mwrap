@@ -51,7 +51,6 @@ module;
 #include <ozz/base/log.h>
 #include <ozz/base/maths/box.h>
 #include <ozz/base/maths/internal/simd_math_config.h>
-#include <ozz/base/maths/internal/simd_math_sse-inl.h>
 #include <ozz/base/maths/math_archive.h>
 #include <ozz/base/maths/math_constant.h>
 #include <ozz/base/maths/math_ex.h>
