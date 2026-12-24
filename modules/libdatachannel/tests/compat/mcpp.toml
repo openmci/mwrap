@@ -1,0 +1,22 @@
+# compat.libdatachannel, compat.libjuice and compat.plog through their headers: what their descriptors (mcpp/index)
+# build, linked and called.
+# The collection's own tests are in ../ and go through the module.
+[package]
+name    = "libdatachannel-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.libdatachannel = "0.25.0"
+compat.libjuice = "1.7.6"
+compat.plog = "1.1.11"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+# The sources are beside this manifest; a directory with a manifest of its own is another project.
+discover = ["*.cpp"]
+
+# compat comes from this repository (docs/collection.md, "compat descriptors"), not from the published index.
+[indices]
+compat = { path = "../../../../mcpp/index" }

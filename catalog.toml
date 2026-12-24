@@ -2656,3 +2656,14 @@ category              = "net"
 kind                  = "builtin"
 upstream              = "4.3.5"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libdatachannel"
+title                 = "libdatachannel"
+summary               = "WebRTC data channels and media transport, and WebSockets, in C++ with a C API"
+summary_zh            = "WebRTC 数据通道与媒体传输、WebSocket（C++ 接口及 C API）"
+homepage              = "https://libdatachannel.org"
+category              = "net"
+kind                  = "builtin"
+upstream              = "0.25.0"
+associate-maintainers = ["Sunrisepeak"]

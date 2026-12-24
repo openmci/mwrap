@@ -1,0 +1,3 @@
+[template]
+description  = "A data channel between two peers with import mcpplibs.mwrap.libdatachannel"
+post_message = "Run `mcpp run`."

@@ -1,0 +1,17 @@
+# Where modules/libdatachannel comes from. tools/check_repo.py checks the documents below.
+name     = "libdatachannel"
+version  = "0.25.0"
+license  = "MPL-2.0"
+source   = "https://github.com/paullouisageneau/libdatachannel/archive/refs/tags/v0.25.0.tar.gz"
+sha256   = "319a49bce81255bbac4ee28d1e3a8e12b1466030705319de4a4ed566541dc34a"
+provider = "compat.libdatachannel@0.25.0"
+
+[[document]]
+path   = "libdatachannel/LICENSE"
+source = "https://github.com/paullouisageneau/libdatachannel/blob/v0.25.0/LICENSE"
+sha256 = "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+
+[[document]]
+path   = "libdatachannel/README.md"
+source = "https://github.com/paullouisageneau/libdatachannel/blob/v0.25.0/README.md"
+sha256 = "fd31fa3e403a3891bd663a15226c7f497435cbdaf5133d1112937bc6aac7d0f8"

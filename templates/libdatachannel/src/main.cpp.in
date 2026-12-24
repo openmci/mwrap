@@ -1,0 +1,38 @@
+// {{project.name}}: WebRTC through import mcpplibs.mwrap.libdatachannel. Two peers of one program connect over loopback,
+// exchanging their descriptions and candidates directly, and one sends the other a message on a data channel.
+import std;
+import mcpplibs.mwrap.libdatachannel;
+
+int main() {
+    std::promise<std::string> message;
+    auto received = message.get_future();
+    std::shared_ptr<rtc::DataChannel> incoming;
+    bool ok = false;
+    {
+        rtc::Configuration config;
+        config.bindAddress = "127.0.0.1";
+        rtc::PeerConnection first(config), second(config);
+        first.onLocalDescription([&](rtc::Description d) { second.setRemoteDescription(d); });
+        first.onLocalCandidate([&](rtc::Candidate c) { second.addRemoteCandidate(c); });
+        second.onLocalDescription([&](rtc::Description d) { first.setRemoteDescription(d); });
+        second.onLocalCandidate([&](rtc::Candidate c) { first.addRemoteCandidate(c); });
+        second.onDataChannel([&](std::shared_ptr<rtc::DataChannel> channel) {
+            incoming = channel;
+            channel->onMessage([&](rtc::message_variant data) {
+                if (auto text = std::get_if<std::string>(&data)) message.set_value(*text);
+            });
+        });
+        auto channel = first.createDataChannel("greeting");
+        channel->onOpen([&] { channel->send(std::string("Hello over WebRTC")); });
+        if (received.wait_for(std::chrono::seconds(10)) == std::future_status::ready) {
+            std::println("received: {}", received.get());
+            ok = true;
+        } else {
+            std::println("no message within ten seconds");
+        }
+        first.close();
+        second.close();
+    }
+    rtc::Cleanup().wait();
+    return ok ? 0 : 1;
+}

@@ -1,0 +1,35 @@
+# The export audit (tools/surface.py check libdatachannel).
+# Every header of include/rtc: namespace rtc and the C API of rtc.h. Read as a static build.
+headers  = ["libdatachannel-0.25.0/include/rtc/rtc.h", "libdatachannel-0.25.0/include/rtc/rtc.hpp", "libdatachannel-0.25.0/include/rtc/av1rtpdepacketizer.hpp", "libdatachannel-0.25.0/include/rtc/av1rtppacketizer.hpp", "libdatachannel-0.25.0/include/rtc/candidate.hpp", "libdatachannel-0.25.0/include/rtc/channel.hpp", "libdatachannel-0.25.0/include/rtc/common.hpp", "libdatachannel-0.25.0/include/rtc/configuration.hpp", "libdatachannel-0.25.0/include/rtc/datachannel.hpp", "libdatachannel-0.25.0/include/rtc/dependencydescriptor.hpp", "libdatachannel-0.25.0/include/rtc/description.hpp", "libdatachannel-0.25.0/include/rtc/frameinfo.hpp", "libdatachannel-0.25.0/include/rtc/global.hpp", "libdatachannel-0.25.0/include/rtc/h264rtpdepacketizer.hpp", "libdatachannel-0.25.0/include/rtc/h264rtppacketizer.hpp", "libdatachannel-0.25.0/include/rtc/h265nalunit.hpp", "libdatachannel-0.25.0/include/rtc/h265rtpdepacketizer.hpp", "libdatachannel-0.25.0/include/rtc/h265rtppacketizer.hpp", "libdatachannel-0.25.0/include/rtc/iceudpmuxlistener.hpp", "libdatachannel-0.25.0/include/rtc/mediahandler.hpp", "libdatachannel-0.25.0/include/rtc/message.hpp", "libdatachannel-0.25.0/include/rtc/nalunit.hpp", "libdatachannel-0.25.0/include/rtc/pacinghandler.hpp", "libdatachannel-0.25.0/include/rtc/peerconnection.hpp", "libdatachannel-0.25.0/include/rtc/plihandler.hpp", "libdatachannel-0.25.0/include/rtc/reliability.hpp", "libdatachannel-0.25.0/include/rtc/rembhandler.hpp", "libdatachannel-0.25.0/include/rtc/rtcpapphandler.hpp", "libdatachannel-0.25.0/include/rtc/rtcpnackresponder.hpp", "libdatachannel-0.25.0/include/rtc/rtcpreceivingsession.hpp", "libdatachannel-0.25.0/include/rtc/rtcpsrreporter.hpp", "libdatachannel-0.25.0/include/rtc/rtpdepacketizer.hpp", "libdatachannel-0.25.0/include/rtc/rtp.hpp", "libdatachannel-0.25.0/include/rtc/rtppacketizationconfig.hpp", "libdatachannel-0.25.0/include/rtc/rtppacketizer.hpp", "libdatachannel-0.25.0/include/rtc/track.hpp", "libdatachannel-0.25.0/include/rtc/utils.hpp", "libdatachannel-0.25.0/include/rtc/version.h", "libdatachannel-0.25.0/include/rtc/video_layers_allocation.hpp", "libdatachannel-0.25.0/include/rtc/vp8rtpdepacketizer.hpp", "libdatachannel-0.25.0/include/rtc/vp8rtppacketizer.hpp", "libdatachannel-0.25.0/include/rtc/vp9rtpdepacketizer.hpp", "libdatachannel-0.25.0/include/rtc/vp9rtppacketizer.hpp", "libdatachannel-0.25.0/include/rtc/websocket.hpp", "libdatachannel-0.25.0/include/rtc/websocketserver.hpp"]
+include  = ["libdatachannel-0.25.0/include"]
+prefixes = ["RTC_"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["rtc", ""]
+exclude-namespaces = ["rtc::impl"]
+defines  = ["RTC_STATIC"]
+extra    = ["rtc::byte", "rtc::int16_t", "rtc::int32_t", "rtc::int64_t", "rtc::int8_t", "rtc::nullopt", "rtc::optional", "rtc::ptrdiff_t", "rtc::shared_ptr", "rtc::size_t", "rtc::string", "rtc::string_view", "rtc::uint16_t", "rtc::uint32_t", "rtc::uint64_t", "rtc::uint8_t", "rtc::unique_ptr", "rtc::variant", "rtc::weak_ptr"]
+
+[skip]
+RTC_DEPRECATED = "an attribute ([[deprecated]]) for declarations, not a value"
+"rtc::<deduction guide for overloaded>" = "a deduction guide: it comes with its class template rtc::overloaded"
+"rtc::sendBuffer" = "member templates of rtc::DataChannel defined outside the class, not namespace functions"
+"rtc::std::byte" = "surface.py's spelling of `using std::X` in namespace rtc; exported as rtc::X (below, and extra)"
+"rtc::std::int16_t" = "surface.py's spelling of `using std::X` in namespace rtc; exported as rtc::X (below, and extra)"
+"rtc::std::int32_t" = "surface.py's spelling of `using std::X` in namespace rtc; exported as rtc::X (below, and extra)"
+"rtc::std::int64_t" = "surface.py's spelling of `using std::X` in namespace rtc; exported as rtc::X (below, and extra)"
+"rtc::std::int8_t" = "surface.py's spelling of `using std::X` in namespace rtc; exported as rtc::X (below, and extra)"
+"rtc::std::nullopt" = "surface.py's spelling of `using std::X` in namespace rtc; exported as rtc::X (below, and extra)"
+"rtc::std::optional" = "surface.py's spelling of `using std::X` in namespace rtc; exported as rtc::X (below, and extra)"
+"rtc::std::ptrdiff_t" = "surface.py's spelling of `using std::X` in namespace rtc; exported as rtc::X (below, and extra)"
+"rtc::std::shared_ptr" = "surface.py's spelling of `using std::X` in namespace rtc; exported as rtc::X (below, and extra)"
+"rtc::std::size_t" = "surface.py's spelling of `using std::X` in namespace rtc; exported as rtc::X (below, and extra)"
+"rtc::std::string" = "surface.py's spelling of `using std::X` in namespace rtc; exported as rtc::X (below, and extra)"
+"rtc::std::string_view" = "surface.py's spelling of `using std::X` in namespace rtc; exported as rtc::X (below, and extra)"
+"rtc::std::uint16_t" = "surface.py's spelling of `using std::X` in namespace rtc; exported as rtc::X (below, and extra)"
+"rtc::std::uint32_t" = "surface.py's spelling of `using std::X` in namespace rtc; exported as rtc::X (below, and extra)"
+"rtc::std::uint64_t" = "surface.py's spelling of `using std::X` in namespace rtc; exported as rtc::X (below, and extra)"
+"rtc::std::uint8_t" = "surface.py's spelling of `using std::X` in namespace rtc; exported as rtc::X (below, and extra)"
+"rtc::std::unique_ptr" = "surface.py's spelling of `using std::X` in namespace rtc; exported as rtc::X (below, and extra)"
+"rtc::std::variant" = "surface.py's spelling of `using std::X` in namespace rtc; exported as rtc::X (below, and extra)"
+"rtc::std::weak_ptr" = "surface.py's spelling of `using std::X` in namespace rtc; exported as rtc::X (below, and extra)"
