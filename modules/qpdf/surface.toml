@@ -1,0 +1,36 @@
+# The export audit (tools/surface.py check qpdf).
+# Every header under include/qpdf, except QPDFObject.hh (it only stops the compiler with #error: obsolete) and the
+# auto_job_c_*.hh fragments QPDFJob.hh includes inside its classes. audit/jpeglib.h stands for libjpeg's header,
+# which <qpdf/Pl_DCT.hh> includes.
+headers  = ["qpdf-12.4.4/include/qpdf/Buffer.hh", "qpdf-12.4.4/include/qpdf/BufferInputSource.hh", "qpdf-12.4.4/include/qpdf/ClosedFileInputSource.hh", "qpdf-12.4.4/include/qpdf/Constants.h", "qpdf-12.4.4/include/qpdf/DLL.h", "qpdf-12.4.4/include/qpdf/FileInputSource.hh", "qpdf-12.4.4/include/qpdf/global.hh", "qpdf-12.4.4/include/qpdf/InputSource.hh", "qpdf-12.4.4/include/qpdf/JSON.hh", "qpdf-12.4.4/include/qpdf/ObjectHandle.hh", "qpdf-12.4.4/include/qpdf/PDFVersion.hh", "qpdf-12.4.4/include/qpdf/Pipeline.hh", "qpdf-12.4.4/include/qpdf/Pl_Buffer.hh", "qpdf-12.4.4/include/qpdf/Pl_Concatenate.hh", "qpdf-12.4.4/include/qpdf/Pl_Count.hh", "qpdf-12.4.4/include/qpdf/Pl_DCT.hh", "qpdf-12.4.4/include/qpdf/Pl_Discard.hh", "qpdf-12.4.4/include/qpdf/Pl_Flate.hh", "qpdf-12.4.4/include/qpdf/Pl_Function.hh", "qpdf-12.4.4/include/qpdf/Pl_OStream.hh", "qpdf-12.4.4/include/qpdf/Pl_QPDFTokenizer.hh", "qpdf-12.4.4/include/qpdf/Pl_RunLength.hh", "qpdf-12.4.4/include/qpdf/Pl_StdioFile.hh", "qpdf-12.4.4/include/qpdf/Pl_String.hh", "qpdf-12.4.4/include/qpdf/PointerHolder.hh", "qpdf-12.4.4/include/qpdf/QIntC.hh", "qpdf-12.4.4/include/qpdf/QPDF.hh", "qpdf-12.4.4/include/qpdf/QPDFAcroFormDocumentHelper.hh", "qpdf-12.4.4/include/qpdf/QPDFAnnotationObjectHelper.hh", "qpdf-12.4.4/include/qpdf/QPDFCryptoImpl.hh", "qpdf-12.4.4/include/qpdf/QPDFCryptoProvider.hh", "qpdf-12.4.4/include/qpdf/QPDFDocumentHelper.hh", "qpdf-12.4.4/include/qpdf/QPDFEFStreamObjectHelper.hh", "qpdf-12.4.4/include/qpdf/QPDFEmbeddedFileDocumentHelper.hh", "qpdf-12.4.4/include/qpdf/QPDFExc.hh", "qpdf-12.4.4/include/qpdf/QPDFFileSpecObjectHelper.hh", "qpdf-12.4.4/include/qpdf/QPDFFormFieldObjectHelper.hh", "qpdf-12.4.4/include/qpdf/QPDFJob.hh", "qpdf-12.4.4/include/qpdf/QPDFLogger.hh", "qpdf-12.4.4/include/qpdf/QPDFMatrix.hh", "qpdf-12.4.4/include/qpdf/QPDFNameTreeObjectHelper.hh", "qpdf-12.4.4/include/qpdf/QPDFNumberTreeObjectHelper.hh", "qpdf-12.4.4/include/qpdf/QPDFObjectHandle.hh", "qpdf-12.4.4/include/qpdf/QPDFObjectHelper.hh", "qpdf-12.4.4/include/qpdf/QPDFObjGen.hh", "qpdf-12.4.4/include/qpdf/QPDFOutlineDocumentHelper.hh", "qpdf-12.4.4/include/qpdf/QPDFOutlineObjectHelper.hh", "qpdf-12.4.4/include/qpdf/QPDFPageDocumentHelper.hh", "qpdf-12.4.4/include/qpdf/QPDFPageLabelDocumentHelper.hh", "qpdf-12.4.4/include/qpdf/QPDFPageObjectHelper.hh", "qpdf-12.4.4/include/qpdf/QPDFStreamFilter.hh", "qpdf-12.4.4/include/qpdf/QPDFSystemError.hh", "qpdf-12.4.4/include/qpdf/QPDFTokenizer.hh", "qpdf-12.4.4/include/qpdf/QPDFUsage.hh", "qpdf-12.4.4/include/qpdf/QPDFWriter.hh", "qpdf-12.4.4/include/qpdf/QPDFXRefEntry.hh", "qpdf-12.4.4/include/qpdf/QTC.hh", "qpdf-12.4.4/include/qpdf/QUtil.hh", "qpdf-12.4.4/include/qpdf/RandomDataProvider.hh", "qpdf-12.4.4/include/qpdf/Types.h", "qpdf-12.4.4/include/qpdf/qpdf-c.h", "qpdf-12.4.4/include/qpdf/qpdfjob-c.h", "qpdf-12.4.4/include/qpdf/qpdflogger-c.h"]
+include  = ["qpdf-12.4.4/include", "../../../modules/qpdf/audit"]
+prefixes = ["QPDF_", "POINTERHOLDER_"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["", "QUtil", "QIntC", "QTC", "qpdf"]
+exclude-namespaces = ["qpdf::impl"]
+
+[skip]
+JSON_array = "a member class (JSON::JSON_array, QPDFObjectHandle::QPDFArrayItems and QPDFDictItems) defined outside its class: reached through that class, not a name of the global namespace"
+NNTreeDetails = "a forward declaration of an internal class of libqpdf, which no public header defines"
+NNTreeImpl = "a forward declaration of an internal class of libqpdf, which no public header defines"
+NNTreeIterator = "a forward declaration of an internal class of libqpdf, which no public header defines"
+POINTERHOLDER_TRANSITION = "a switch a program sets before it includes a qpdf header; the module is built with upstream's default, 4 (no PointerHolder)"
+QPDFArrayItems = "a member class (JSON::JSON_array, QPDFObjectHandle::QPDFArrayItems and QPDFDictItems) defined outside its class: reached through that class, not a name of the global namespace"
+QPDFDictItems = "a member class (JSON::JSON_array, QPDFObjectHandle::QPDFArrayItems and QPDFDictItems) defined outside its class: reached through that class, not a name of the global namespace"
+QPDFObject = "a forward declaration of an internal class of libqpdf, which no public header defines"
+QPDF_Array = "a forward declaration of an internal class of libqpdf, which no public header defines"
+QPDF_Bool = "a forward declaration of an internal class of libqpdf, which no public header defines"
+QPDF_DLL = "the export and visibility annotation of the headers' declarations, not an interface"
+QPDF_DLL_CLASS = "the export and visibility annotation of the headers' declarations, not an interface"
+QPDF_DLL_PRIVATE = "the export and visibility annotation of the headers' declarations, not an interface"
+QPDF_Dictionary = "a forward declaration of an internal class of libqpdf, which no public header defines"
+QPDF_InlineImage = "a forward declaration of an internal class of libqpdf, which no public header defines"
+QPDF_Integer = "a forward declaration of an internal class of libqpdf, which no public header defines"
+QPDF_Name = "a forward declaration of an internal class of libqpdf, which no public header defines"
+QPDF_Null = "a forward declaration of an internal class of libqpdf, which no public header defines"
+QPDF_Operator = "a forward declaration of an internal class of libqpdf, which no public header defines"
+QPDF_Real = "a forward declaration of an internal class of libqpdf, which no public header defines"
+QPDF_Reserved = "a forward declaration of an internal class of libqpdf, which no public header defines"
+QPDF_Stream = "a forward declaration of an internal class of libqpdf, which no public header defines"
+QPDF_String = "a forward declaration of an internal class of libqpdf, which no public header defines"

@@ -1,0 +1,23 @@
+import std;
+import mcpplibs.mwrap.qpdf;
+
+int main() {
+    QPDF pdf;
+    pdf.emptyPDF();
+    auto page = pdf.makeIndirectObject("<< /Type /Page /MediaBox [0 0 612 792] /Resources << >> >>"_qpdf);
+    page.replaceKey("/Contents", pdf.newStream(std::string{"0 0 m 100 100 l S\n"}));
+    QPDFPageDocumentHelper(pdf).addPage(QPDFPageObjectHelper(page), false);
+
+    QPDFWriter writer(pdf);
+    writer.setOutputMemory();
+    writer.setR6EncryptionParameters("open sesame", "owner", true, true, true, true, true, true,
+                                     qpdf_r3p_full, true);
+    writer.write();
+    auto file = writer.getBufferSharedPointer();
+
+    QPDF read;
+    read.processMemoryFile("memory", reinterpret_cast<char const*>(file->getBuffer()), file->getSize(),
+                           "open sesame");
+    std::println("qpdf {}: {} bytes, encrypted {}, pages {}", QPDF::QPDFVersion(), file->getSize(),
+                 read.isEncrypted(), QPDFPageDocumentHelper(read).getAllPages().size());
+}

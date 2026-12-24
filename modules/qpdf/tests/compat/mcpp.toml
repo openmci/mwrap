@@ -1,0 +1,16 @@
+# compat.qpdf by itself, through its headers.
+[package]
+name    = "qpdf-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.qpdf = "12.4.4"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

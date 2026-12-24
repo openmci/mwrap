@@ -1,0 +1,22 @@
+# Where modules/qpdf comes from. tools/check_repo.py checks the documents below.
+name     = "qpdf"
+version  = "12.4.4"
+license  = "Apache-2.0"
+source   = "https://github.com/qpdf/qpdf/releases/download/v12.4.4/qpdf-12.4.4.tar.gz"
+sha256   = "a01a144904e591f075ffb9e9e559efb52996279badd88ac46d662d3bbc5e36ef"
+provider = "compat.qpdf@12.4.4"
+
+[[document]]
+path   = "qpdf/LICENSE.txt"
+source = "https://github.com/qpdf/qpdf/blob/v12.4.4/LICENSE.txt"
+sha256 = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+
+[[document]]
+path   = "qpdf/NOTICE.md"
+source = "https://github.com/qpdf/qpdf/blob/v12.4.4/NOTICE.md"
+sha256 = "b207f65a9e5491195ded63b2941199b19a4d30148871f2742c88eae7bfc513a6"
+
+[[document]]
+path   = "qpdf/README.md"
+source = "https://github.com/qpdf/qpdf/blob/v12.4.4/README.md"
+sha256 = "837ca7da5f3f857acb55a03786bdcb20762747eeb943df60c986587b759e10c6"

@@ -3019,3 +3019,14 @@ category              = "system"
 kind                  = "builtin"
 upstream              = "1.3.4"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "qpdf"
+title                 = "qpdf"
+summary               = "Reading, transforming, encrypting and rewriting PDF files without rendering them"
+summary_zh            = "读取、变换、加密与重写 PDF 文件（不做渲染）"
+homepage              = "https://github.com/qpdf/qpdf"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "12.4.4"
+associate-maintainers = ["Sunrisepeak"]

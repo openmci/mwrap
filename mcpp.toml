@@ -394,6 +394,7 @@ thorvg      = { sources = ["modules/thorvg/src/*.cppm"] }
 usockets    = { sources = ["modules/usockets/src/*.cppm"] }
 uwebsockets = { sources = ["modules/uwebsockets/src/*.cppm"], implies = ["usockets"] }
 minhook     = { sources = ["modules/minhook/src/*.cppm"] }
+qpdf        = { sources = ["modules/qpdf/src/*.cppm"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
 # from a member), and replaces the default.
@@ -1201,6 +1202,9 @@ compat.zlib = "1.4"
 
 [feature-deps.minhook]
 compat.minhook = "1.3.4"
+
+[feature-deps.qpdf]
+compat.qpdf = "12.4.4"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the
