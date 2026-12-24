@@ -1,0 +1,10 @@
+import std;
+import mcpplibs.mwrap.antlr4_runtime;
+
+int main() {
+    antlr4::ANTLRInputStream input("//expr/ID");
+    XPathLexer lexer(&input);  // a generated lexer that the runtime itself carries
+    antlr4::CommonTokenStream tokens(&lexer);
+    tokens.fill();
+    for (antlr4::Token* token : tokens.getTokens()) std::println("{} {}", token->getType(), token->getText());
+}

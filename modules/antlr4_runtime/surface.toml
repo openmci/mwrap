@@ -1,0 +1,25 @@
+# The export audit (tools/surface.py check antlr4_runtime).
+# The public C++ API: the umbrella antlr4-runtime.h, the global names of antlr4-common.h (Ref) and the
+# XPathLexer the runtime carries. antlr4::internal is not interface.
+headers  = ["antlr4-4.13.2/runtime/Cpp/runtime/src/antlr4-runtime.h", "antlr4-4.13.2/runtime/Cpp/runtime/src/antlr4-common.h", "antlr4-4.13.2/runtime/Cpp/runtime/src/tree/xpath/XPathLexer.h"]
+include  = ["antlr4-4.13.2/runtime/Cpp/runtime/src"]
+prefixes = ["ANTLR4CPP_", "ANTLRCPP_", "INVALID_INDEX"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["antlr4", "antlrcpp", ""]
+exclude-namespaces = ["antlr4::internal"]
+defines  = ["ANTLR4CPP_VERSION_MAJOR=4", "ANTLR4CPP_VERSION_MINOR=13", "ANTLR4CPP_VERSION_PATCH=2"]
+extra    = ["antlr4::atn::Lexer"]
+
+[skip]
+ANTLR4CPP_HAVE_BUILTIN = "preprocessor helpers of the headers (a compiler probe, stringification)"
+ANTLR4CPP_INTERNAL_STRINGIFY = "preprocessor helpers of the headers (a compiler probe, stringification)"
+ANTLR4CPP_STRINGIFY = "preprocessor helpers of the headers (a compiler probe, stringification)"
+ANTLR4CPP_USING_ABSEIL = "a build switch or include guard, not a value of the interface"
+"antlr4::atn::AND" = "a class nested in SemanticContext, whose out-of-class definition surface.py reads as a namespace's: it is SemanticContext::<name>, exported with SemanticContext"
+"antlr4::atn::Empty" = "a class nested in SemanticContext, whose out-of-class definition surface.py reads as a namespace's: it is SemanticContext::<name>, exported with SemanticContext"
+"antlr4::atn::OR" = "a class nested in SemanticContext, whose out-of-class definition surface.py reads as a namespace's: it is SemanticContext::<name>, exported with SemanticContext"
+"antlr4::atn::Operator" = "a class nested in SemanticContext, whose out-of-class definition surface.py reads as a namespace's: it is SemanticContext::<name>, exported with SemanticContext"
+"antlr4::atn::PrecedencePredicate" = "a class nested in SemanticContext, whose out-of-class definition surface.py reads as a namespace's: it is SemanticContext::<name>, exported with SemanticContext"
+"antlr4::atn::Predicate" = "a class nested in SemanticContext, whose out-of-class definition surface.py reads as a namespace's: it is SemanticContext::<name>, exported with SemanticContext"
+"antlr4::atn::antlr4::Lexer" = "`using antlr4::Lexer;` in antlr4::atn, which surface.py spells with the qualifier inside: the name antlr4::atn::Lexer is exported (extra)"

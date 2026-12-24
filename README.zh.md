@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 224 个库，23 个分类：内置 211 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 225 个库，23 个分类：内置 212 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -471,10 +471,11 @@ flowchart LR
 </details>
 
 <details>
-<summary>解析与数据格式 · 17</summary>
+<summary>解析与数据格式 · 18</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
+| ANTLR 4 C++ runtime | `antlr4_runtime` | ANTLR 4 解析器生成器的 C++ 运行时：输入流、词法与语法分析器、语法树、监听器与访问者 | [`import mcpplibs.mwrap.antlr4_runtime;`](modules/antlr4_runtime/src/antlr4_runtime.cppm) | [4.13.2](https://www.antlr.org) |
 | cJSON | `cjson` | 超轻量的 JSON 解析与输出 | [`import mcpplibs.mwrap.cjson;`](modules/cjson/src/cjson.cppm) | [1.7.19](https://github.com/DaveGamble/cJSON) |
 | Expat | `expat` | 高性能流式 XML 1.0 解析 C 库 | [`import mcpplibs.mwrap.expat;`](modules/expat/src/expat.cppm) | [2.7.1](https://github.com/libexpat/libexpat) |
 | gumbo-parser | `gumbo` | 纯 C99 HTML5 解析库（Google gumbo-parser，上游归档于 0.10.1） | [`import mcpplibs.mwrap.gumbo;`](modules/gumbo/src/gumbo.cppm) | [0.10.1](https://github.com/google/gumbo-parser) |

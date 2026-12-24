@@ -2689,3 +2689,14 @@ category              = "media"
 kind                  = "builtin"
 upstream              = "19.7.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "antlr4_runtime"
+title                 = "ANTLR 4 C++ runtime"
+summary               = "Runtime of the ANTLR 4 parser generator: streams, lexers, parsers, parse trees, listeners and visitors"
+summary_zh            = "ANTLR 4 解析器生成器的 C++ 运行时：输入流、词法与语法分析器、语法树、监听器与访问者"
+homepage              = "https://www.antlr.org"
+category              = "parsing"
+kind                  = "builtin"
+upstream              = "4.13.2"
+associate-maintainers = ["Sunrisepeak"]

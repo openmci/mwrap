@@ -1,0 +1,3 @@
+[template]
+description  = "Lex and parse with the ANTLR 4 runtime"
+post_message = "Run: mcpp run. Generate your parser with the ANTLR 4.13.2 tool."
