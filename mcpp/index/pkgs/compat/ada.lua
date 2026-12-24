@@ -33,10 +33,21 @@ package = {
         language      = "c++23",
         import_std    = false,
         license_files = { "*/LICENSE-APACHE", "*/LICENSE-MIT" },
+        generated_files = {
+            ["mcpp_generated/unicode_percent_encode.cpp"] = [==[
+// src/unicode_percent_encode.cpp as upstream has it, except under cl.exe on ARM64, which cannot brace-initialize a
+// NEON vector (error C2078 in neon_percent_mask): the file's scalar encoder is built there.
+#include "ada/common_defs.h"
+#if defined(_MSC_VER) && !defined(__clang__) && defined(_M_ARM64)
+#undef ADA_NEON
+#endif
+#include "../ada-4.1.1/src/unicode_percent_encode.cpp"
+]==],
+        },
         include_dirs  = { "*/include" },
         sources       = {
             "*/src/ada.cpp",
-            "*/src/unicode_percent_encode.cpp",
+            "mcpp_generated/unicode_percent_encode.cpp",
             "*/src/url_pattern_list.cpp",
         },
         cxxflags      = { "-DADA_PERCENT_ENCODE_SIMD_SEPARATE_TU=1", "-DADA_URL_PATTERN_LIST_SEPARATE_TU=1" },
