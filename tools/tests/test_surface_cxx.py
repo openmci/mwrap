@@ -169,5 +169,78 @@ class NewLibWritesTheAuditConfig(unittest.TestCase):
         self.assertEqual(config["skip"], {})
 
 
+# What the textual dump spells in its own way.
+AWKWARD = """
+#pragma once
+#define LIB_DECLARE(name) void name()
+#define LIB_GLUE(a, b) a##b
+namespace other { void borrowed(); struct lent {}; }
+namespace lib::inline abi::inner {
+struct outer { struct nested; static int member; void method(); friend void befriended(outer) {} };
+struct outer::nested {};
+int outer::member = 0;
+void outer::method() {}
+extern "C" { void c_linkage(void); }
+[[deprecated]] void old();
+template <class T> concept sized = sizeof(T) > 0;
+template <class T> struct trait {};
+template <> struct trait<int> {};
+template <class T> struct trait<T*> {};
+template <class T> inline constexpr int rank = 0;
+template <> inline constexpr int rank<int> = 1;
+template <class T> void generic(T) {}
+template <> void generic<int>(int) {}
+using other::borrowed;
+using other::lent;
+static constexpr int internal_constant = 1;
+inline constexpr int shared_constant = 2;
+constexpr int const_constant = 3;
+struct { int x; } unnamed_object;
+enum { anonymous_value };
+enum struct tagged : int { hidden_value };
+union either { int i; };
+LIB_DECLARE(from_macro);
+struct LIB_GLUE(glu, ed) {};
+inline const char* text = "static";
+template <class T> bool operator==(trait<T>, trait<T>);
+extern int declared_elsewhere;
+static inline void local_inline() {}
+auto trailing() -> decltype(sizeof(int));
+}
+"""
+
+
+@unittest.skipUnless(shutil.which(os.environ.get("CXX", "clang++")), "no clang++")
+class TextDump(unittest.TestCase):
+    def test_a_line_with_several_flags(self):
+        node = surface.text_node("CXXRecordDecl", "<col:1, col:8> col:8 implicit referenced used struct widget")
+        self.assertEqual((node["name"], node["isImplicit"], node["tagUsed"]), ("widget", True, "struct"))
+
+    def names(self, header: str, namespaces: list[str], **more) -> tuple[dict, dict]:
+        with tempfile.TemporaryDirectory() as scratch:
+            (Path(scratch) / "dependency.h").write_text("void apiForeign();\n", encoding="utf-8")
+            (Path(scratch) / "lib.h").write_text(header, encoding="utf-8")
+            config = {**CONFIG, "namespaces": namespaces, **more}
+            return (surface.header_names(Path(scratch), config),
+                    surface.header_names(Path(scratch), {**config, "dump": "text"}))
+
+    def test_it_gives_the_names_and_kinds_the_json_dump_gives(self):
+        as_json, as_text = self.names(HEADER, ["lib"])
+        self.assertEqual(as_text, as_json)
+
+    def test_the_spellings_the_two_dumps_differ_in(self):
+        as_json, as_text = self.names(AWKWARD, ["lib"], **{"exclude-namespaces": []})
+        for name in ("lib::inner::outer", "lib::inner::sized", "lib::inner::from_macro", "lib::inner::glued",
+                     "lib::inner::shared_constant", "lib::inner::operator==", "lib::inner::anonymous_value"):
+            self.assertIn(name, as_text)
+        for name in ("lib::inner::nested", "lib::inner::member", "lib::inner::method",
+                     "lib::inner::internal_constant", "lib::inner::local_inline", "lib::inner::befriended"):
+            self.assertNotIn(name, as_text)
+        # The JSON walk also reports definitions written outside their class, and names a using-declaration with
+        # its qualifier; the text reader leaves the first out and names what the second declares.
+        outside = {"lib::inner::nested", "lib::inner::member", "lib::inner::method"}
+        expected = {n.replace("::other::", "::"): k for n, k in as_json.items() if n not in outside}
+        self.assertEqual(as_text, expected)
+
 if __name__ == "__main__":
     unittest.main()

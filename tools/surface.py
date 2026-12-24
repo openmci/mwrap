@@ -24,6 +24,8 @@ by Clang's AST, the macros by its preprocessor):
     namespaces         = ["spdlog"]               # use "" for global declarations in the listed headers
     exclude-namespaces = ["spdlog::details"]      # inside them, what is not interface
     prefixes           = ["SPDLOG_"]              # macros only
+    dump               = "text"                   # read Clang's text AST dump line by line: for headers whose
+                                                  # JSON dump does not fit in memory (range-v3: 25 GB)
 
 A name of a C++ library is qualified (`spdlog::logger`, `spdlog::level::trace`; an inline namespace is left out of it),
 exported as `export namespace spdlog { using ::spdlog::logger; }`. One using-declaration exports every overload; an
@@ -54,6 +56,7 @@ A name the module exports that the headers do not declare is reported too (a sta
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import io
 import json
@@ -147,8 +150,9 @@ def is_cxx(config: dict) -> bool:
     return language == "c++"
 
 
-def compile_unit(archive: Path, config: dict, *extra: str) -> str:
-    """Run the compiler of the library's language over one unit that includes every header; its stdout."""
+@contextlib.contextmanager
+def compiler_command(archive: Path, config: dict, *extra: str):
+    """The command that runs the compiler of the library's language over one unit that includes every header."""
     headers = [archive / h for h in config["headers"]]
     for header in headers:
         if not header.is_file():
@@ -163,9 +167,15 @@ def compile_unit(archive: Path, config: dict, *extra: str) -> str:
         command += [f"-I{archive / i}" for i in config.get("include", [])]
         command += [f"-D{d}" for d in config.get("defines", [])]
         command.append(str(unit))
+        yield command
+
+
+def compile_unit(archive: Path, config: dict, *extra: str) -> str:
+    """Run that command; its stdout."""
+    with compiler_command(archive, config, *extra) as command:
         result = subprocess.run(command, capture_output=True, text=True)
         if result.returncode != 0:
-            raise SystemExit(f"{compiler} failed on {', '.join(config['headers'])}:\n{result.stderr}")
+            raise SystemExit(f"{command[0]} failed on {', '.join(config['headers'])}:\n{result.stderr}")
         return result.stdout
 
 
@@ -348,9 +358,117 @@ def written_in(children: list, headers: set[str], file: str | None) -> tuple[lis
     return members, file
 
 
+# The nodes of a textual AST dump that walk_namespace reads; the children of the first three are read too.
+TEXT_PARENTS = {"NamespaceDecl", "LinkageSpecDecl", "EnumDecl"}
+TEXT_NODES = TEXT_PARENTS | {"CXXRecordDecl", "FunctionDecl", "VarDecl", "EnumConstantDecl", *CXX_KINDS}
+TEXT_LINE = re.compile(r"([|` -]*)(\w+Decl) 0x[0-9a-f]+ ")
+TEXT_FLAGS = {"implicit", "referenced", "used", "constexpr", "consteval", "invalid", "hidden"}
+TEXT_LINKAGE = re.compile(r" (?:external|internal|module|unique-external)-linkage$")
+
+
+def after_range(text: str) -> str:
+    """What follows the `<...>` source range that `text` starts with (`<<built-in>:1:1, col:2>` nests)."""
+    depth = 0
+    for index, char in enumerate(text):
+        depth += {"<": 1, ">": -1}.get(char, 0)
+        if depth == 0:
+            return text[index + 1:]
+    return ""
+
+
+def text_node(kind: str, rest: str) -> dict | None:
+    """One line of a textual dump as the fields of the JSON node walk_namespace looks at. `rest` is what
+    follows the node's address. None for a declaration written outside its class (`parent 0x...`)."""
+    if rest.startswith("parent ") or "<" not in rest:
+        return None
+    node: dict = {"kind": kind, "name": "", "inner": []}
+    if kind == "LinkageSpecDecl":
+        return node
+    location = after_range(rest[rest.index("<"):]).lstrip()
+    if location.startswith("<"):  # a location in <built-in> or <scratch space>
+        location = after_range(location)
+    # The first token is the location of the name; newer clang ends the line with the linkage.
+    tokens = TEXT_LINKAGE.sub("", location).split(" ")[1:]
+    while tokens and tokens[0] in TEXT_FLAGS:
+        if tokens.pop(0) == "implicit":
+            node["isImplicit"] = True
+    if kind == "CXXRecordDecl" and tokens and tokens[0] in ("class", "struct", "union"):
+        node["tagUsed"] = tokens.pop(0)
+    if kind == "EnumDecl" and tokens and tokens[0] in ("class", "struct"):
+        node["scopedEnumTag"] = tokens.pop(0)
+    if kind == "NamespaceDecl":  # `<name> inline nested`, each part optional
+        node["isInline"] = "inline" in tokens
+        tokens = [t for t in tokens if t not in ("inline", "nested")]
+    text = " ".join(tokens)
+    name, quote, type_and_flags = text.partition(" '")
+    if quote and kind in ("FunctionDecl", "VarDecl") and "static" in type_and_flags.rsplit("'", 1)[-1].split():
+        node["storageClass"] = "static"
+    if kind in ("CXXRecordDecl", "NamespaceDecl", "NamespaceAliasDecl", "EnumDecl"):
+        name = name.split(" ", 1)[0]
+    if kind == "UsingDecl":  # `using a::b;` is printed with its qualifier and declares `b`
+        name = name.rsplit("::", 1)[-1]
+    if not (name.startswith("'") or kind == "CXXRecordDecl" and name == "definition"):
+        node["name"] = name
+    return node
+
+
+def text_tree(lines, tops: set[str]) -> list[dict]:
+    """The namespaces `tops` of a textual AST dump, pruned to the declarations directly in a namespace."""
+    root: dict = {"inner": []}
+    stack: list[tuple[int, dict]] = [(0, root)]
+    for line in lines:
+        if "Decl 0x" not in line:
+            continue
+        found = TEXT_LINE.match(line)
+        if not found:
+            continue
+        depth = len(found.group(1)) // 2
+        if depth == 0:  # the translation unit
+            continue
+        while stack[-1][0] >= depth:
+            stack.pop()
+        kind = found.group(2)
+        if depth != stack[-1][0] + 1 or kind not in TEXT_NODES:
+            continue
+        node = text_node(kind, line[found.end():].rstrip("\n"))
+        if node is None:
+            continue
+        in_namespace = any(held.get("kind") == "NamespaceDecl" for _, held in stack)
+        if not in_namespace and not (kind == "LinkageSpecDecl" or kind == "NamespaceDecl" and node["name"] in tops):
+            continue
+        stack[-1][1]["inner"].append(node)
+        if kind in TEXT_PARENTS:
+            stack.append((depth, node))
+    return root["inner"]
+
+
+def text_declarations(archive: Path, config: dict) -> dict[str, str]:
+    """cxx_declarations from the textual dump, which is read while the compiler writes it."""
+    tops = {n.split("::")[0] for n in config["namespaces"]}
+    if "" in tops:
+        raise SystemExit('surface.toml: dump = "text" reads named namespaces only')
+    with tempfile.TemporaryFile() as errors:
+        with compiler_command(archive, config, "-fsyntax-only", "-Xclang", "-skip-function-bodies",
+                              "-Xclang", "-ast-dump") as command:
+            with subprocess.Popen(command, stdout=subprocess.PIPE, stderr=errors, text=True,
+                                  encoding="utf-8", errors="replace") as process:
+                tree = text_tree(process.stdout, tops)
+                for _ in process.stdout:
+                    pass
+        if process.returncode != 0:
+            errors.seek(0)
+            raise SystemExit(f"{command[0]} failed on {', '.join(config['headers'])}:\n"
+                             f"{errors.read().decode(errors='replace')}")
+    names: dict[str, str] = {}
+    walk_namespace({"inner": tree}, [], config, names)
+    return names
+
+
 def cxx_declarations(archive: Path, config: dict) -> dict[str, str]:
     if not config.get("namespaces"):
         raise SystemExit("surface.toml: a C++ library names its `namespaces`")
+    if config.get("dump") == "text":
+        return text_declarations(archive, config)
     names: dict[str, str] = {}
     decoder = json.JSONDecoder()
     for top in sorted({n.split("::")[0] for n in config["namespaces"]}):
