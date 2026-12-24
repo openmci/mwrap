@@ -10,7 +10,7 @@ name: macOS
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, ci-test-base]
   schedule:
     - cron: "0 4 * * 1"
   workflow_dispatch:
