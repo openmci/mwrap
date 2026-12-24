@@ -74,7 +74,8 @@ UTest simdutf_detect{"encodings are recognised", tag{"api"}, [] {
 
 UTest simdutf_implementations{"every implementation the processor runs agrees", tag{"api"}, [] {
     const std::string text = "plain \xc3\xa9 text, long enough to reach the vector loops of each kernel ......";
-    expect(!simdutf::get_active_implementation()->name().empty());
+    expect(simdutf::validate_utf8(text.data(), text.size()));  // picks the active kernel
+    const simdutf::implementation* active = simdutf::get_active_implementation();
     int ran = 0;
     for (const simdutf::implementation* implementation : simdutf::get_available_implementations()) {
         if (!implementation->supported_by_runtime_system()) continue;
@@ -82,5 +83,6 @@ UTest simdutf_implementations{"every implementation the processor runs agrees", 
         expect(implementation->validate_utf8(text.data(), text.size())) << implementation->name();
     }
     expect(gt(ran, 0));
-    expect(simdutf::get_available_implementations()["fallback"] != nullptr);
+    // Which kernels are built depends on the target: "fallback" is left out where one always runs (ARM64).
+    expect(simdutf::get_available_implementations()[active->name()] == active) << active->name();
 }};
