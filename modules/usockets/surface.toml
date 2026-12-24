@@ -1,0 +1,12 @@
+# The export audit (tools/surface.py check usockets).
+# <libusockets.h> as compat.usockets builds it: the libuv backend, no TLS.
+headers  = ["uSockets-0.8.8/src/libusockets.h"]
+include  = ["uSockets-0.8.8/src"]
+prefixes = ["us_", "LIBUS_"]
+defines  = ["LIBUS_USE_LIBUV", "LIBUS_NO_SSL"]
+extra    = ["us_listen_socket_t"]
+
+[skip]
+us_poll_ext = "declared by libusockets.h, not defined by the libuv backend of uSockets 0.8.8"
+us_socket_send_buffer = "declared by libusockets.h, not defined by the libuv backend of uSockets 0.8.8"
+us_udp_socket_bind = "declared by libusockets.h, not defined by the libuv backend of uSockets 0.8.8"

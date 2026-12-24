@@ -1,0 +1,17 @@
+# Where modules/usockets comes from. tools/check_repo.py checks the documents below.
+name     = "uSockets"
+version  = "0.8.8"
+license  = "Apache-2.0"
+source   = "https://github.com/uNetworking/uSockets/archive/refs/tags/v0.8.8.tar.gz"
+sha256   = "d14d2efe1df767dbebfb8d6f5b52aa952faf66b30c822fbe464debaa0c5c0b17"
+provider = "compat.usockets@0.8.8"
+
+[[document]]
+path   = "usockets/LICENSE"
+source = "https://github.com/uNetworking/uSockets/blob/v0.8.8/LICENSE"
+sha256 = "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+
+[[document]]
+path   = "usockets/README.md"
+source = "https://github.com/uNetworking/uSockets/blob/v0.8.8/README.md"
+sha256 = "125eba7601cae0ffc5c4d2c377482e19e50026b965d811a75f1557c9c2b74479"

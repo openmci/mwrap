@@ -73,6 +73,7 @@ adopted = [
     "sqlitecpp",
     "tinygltf",
     "unixodbc",
+    "usockets",
     "utf8proc",
     "utfcpp",
     "vulkan-headers",

@@ -1,0 +1,3 @@
+[template]
+description  = "An event loop with import mcpplibs.mwrap.usockets: a timer that ticks three times"
+post_message = "Run `mcpp run`."

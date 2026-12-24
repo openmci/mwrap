@@ -1,0 +1,18 @@
+// {{project.name}}: a uSockets loop with one repeating timer.
+import std;
+import mcpplibs.mwrap.usockets;
+
+int main() {
+    us_loop_t* loop = us_create_loop(nullptr, [](us_loop_t*) {}, [](us_loop_t*) {}, [](us_loop_t*) {}, 0);
+    if (!loop) return 1;
+    us_timer_t* timer = us_create_timer(loop, 0, sizeof(int));
+    *static_cast<int*>(us_timer_ext(timer)) = 0;
+    us_timer_set(timer, [](us_timer_t* t) {
+        int& ticks = *static_cast<int*>(us_timer_ext(t));
+        std::println("tick {}", ++ticks);
+        if (ticks == 3) us_timer_close(t);
+    }, 100, 100);
+    us_loop_run(loop);
+    us_loop_free(loop);
+    return 0;
+}
