@@ -25,6 +25,10 @@ void frame() {
 
 ## What to know
 
+- **Module compatibility patch.** [patches/0001-inline-linkage-for-modules.patch](patches/0001-inline-linkage-for-modules.patch)
+  makes `tracy::has_callstack` `inline`: with a client enabled, what an importer instantiates calls it, which cl.exe
+  cannot link while it has internal linkage.
+
 - **An enabled client listens on the network** (port 8086) and broadcasts its presence on the local network, as
   upstream does, so that a profiler can find it. `tracy-only-localhost` and `tracy-no-broadcast` stop that.
 - On Linux an enabled client defines `dlclose` as a no-op for the whole program, as upstream does: a shared

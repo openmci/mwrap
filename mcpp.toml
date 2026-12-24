@@ -1055,7 +1055,7 @@ compat.spirv-cross = "1.4.370.0"
 compat.ozz-animation = { version = "0.17.0", patches = ["modules/ozz_animation/patches/0001-inline-linkage-for-modules.patch"], patch_root = "ozz-animation-0.17.0" }
 
 [feature-deps.tracy]
-compat.tracy = "0.15.1"
+compat.tracy = { version = "0.15.1", patches = ["modules/tracy/patches/0001-inline-linkage-for-modules.patch"], patch_root = "tracy-0.15.1" }
 
 [feature-deps.asmjit]
 compat.asmjit = { version = "2026.11.25", patches = ["modules/asmjit/patches/0001-inline-linkage-for-modules.patch"], patch_root = "asmjit-c5e044a02494a0f01c2399940b7cd50e59880d67" }
