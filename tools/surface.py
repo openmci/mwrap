@@ -448,8 +448,7 @@ def text_declarations(archive: Path, config: dict) -> dict[str, str]:
     if "" in tops:
         raise SystemExit('surface.toml: dump = "text" reads named namespaces only')
     with tempfile.TemporaryFile() as errors:
-        with compiler_command(archive, config, "-fsyntax-only", "-Xclang", "-skip-function-bodies",
-                              "-Xclang", "-ast-dump") as command:
+        with compiler_command(archive, config, "-fsyntax-only", "-Xclang", "-ast-dump") as command:
             with subprocess.Popen(command, stdout=subprocess.PIPE, stderr=errors, text=True,
                                   encoding="utf-8", errors="replace") as process:
                 tree = text_tree(process.stdout, tops)
