@@ -1,0 +1,11 @@
+--- a/core/src/Barcode.h
++++ b/core/src/Barcode.h
+@@ -38,7 +38,7 @@
+  * @brief String keys for the extra() metadata of Barcode. The values depend on the symbology and may not be present for all barcodes.
+  */
+ namespace BarcodeExtra {
+-	#define ZX_EXTRA(NAME) static constexpr auto NAME = #NAME
++	#define ZX_EXTRA(NAME) inline constexpr auto NAME = #NAME
+ 	ZX_EXTRA(DataMask); ///< QRCodes
+ 	ZX_EXTRA(Version);  ///< QRCodes, DataMatrix, MaxiCode (e.g. "12x12" for DataMatrix)
+ 	ZX_EXTRA(EanAddOn); ///< The EAN/UPC add-on content if detected

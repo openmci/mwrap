@@ -998,7 +998,7 @@ compat.vulkan-memory-allocator = "3.4.0"
 compat.vulkan-headers = "1.4.357.0"
 
 [feature-deps.zxing_cpp]
-compat.zxing-cpp = "3.1.1"
+compat.zxing-cpp = { version = "3.1.1", patches = ["modules/zxing_cpp/patches/0001-inline-linkage-for-modules.patch"], patch_root = "zxing-cpp-3.1.1" }
 
 [feature-deps.thorvg]
 compat.thorvg = "1.1.3"

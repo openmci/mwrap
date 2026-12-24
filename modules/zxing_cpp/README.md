@@ -22,6 +22,9 @@ std::println("{}", ZXing::ReadBarcode(image).text());
 
 - **`ZXing::BarcodeExtra`** (the keys of `barcode.extra()`) has internal linkage upstream: the module has the same
   names in `mcpplibs::mwrap::zxing_cpp::BarcodeExtra`.
+- **Module compatibility patch.** [patches/0001-inline-linkage-for-modules.patch](patches/0001-inline-linkage-for-modules.patch)
+  makes those keys `inline` in the header: inline members of `Barcode` name them, which cl.exe cannot link from an
+  importer otherwise.
 - **A UPC-A or UPC-E symbol reads as the 13 digits of EAN-13** (ISO/IEC 15420), so UPC-A `036000291452` comes back
   as `0036000291452`.
 - **`BarcodeFormatsFromString`** of 3.1.1 rejects a name followed by a space (`"EAN-8 | qrcode"`, although its
