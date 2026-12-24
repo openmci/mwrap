@@ -1,0 +1,11 @@
+import std;
+import mcpplibs.mwrap.libheif;
+
+int main(int argc, char** argv) {
+    std::println("libheif {}", heif_get_version());
+    if (argc < 2) return 0;
+    heif::Context context;
+    context.read_from_file(argv[1]);
+    heif::ImageHandle handle = context.get_primary_image_handle();
+    std::println("{}x{}", handle.get_width(), handle.get_height());
+}

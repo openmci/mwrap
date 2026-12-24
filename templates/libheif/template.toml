@@ -1,0 +1,3 @@
+[template]
+description  = "Read HEIF and AVIF images with libheif"
+post_message = "Run: mcpp run -- <file.heic>"

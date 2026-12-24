@@ -1,0 +1,17 @@
+# Where modules/libheif comes from. tools/check_repo.py checks the documents below.
+name     = "libheif"
+version  = "1.23.7"
+license  = "LGPL-3.0-or-later"
+source   = "https://github.com/strukturag/libheif/releases/download/v1.23.7/libheif-1.23.7.tar.gz"
+sha256   = "f7483e818503ea6224c8863e4a56ac02c7089021a98472c811c12aa19faf2475"
+provider = "compat.libheif@1.23.7"
+
+[[document]]
+path   = "libheif/COPYING"
+source = "https://github.com/strukturag/libheif/blob/v1.23.7/COPYING"
+sha256 = "fa81ce652315b013359d6e8e4744335f31a50c7c192907176d3632f78a3b4596"
+
+[[document]]
+path   = "libheif/README.md"
+source = "https://github.com/strukturag/libheif/blob/v1.23.7/README.md"
+sha256 = "df1689b9ba209b872bf2f4379fca88b76c315794b3c5789429e1c05ec198e834"

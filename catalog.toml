@@ -2733,3 +2733,14 @@ category              = "image"
 kind                  = "builtin"
 upstream              = "2026.12.22"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libheif"
+title                 = "libheif"
+summary               = "Reading and writing HEIF and AVIF image files, with HEVC and AV1 decoding"
+summary_zh            = "HEIF 与 AVIF 图像文件读写，含 HEVC 与 AV1 解码"
+homepage              = "https://github.com/strukturag/libheif"
+category              = "image"
+kind                  = "builtin"
+upstream              = "1.23.7"
+associate-maintainers = ["Sunrisepeak"]
