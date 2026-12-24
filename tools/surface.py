@@ -401,7 +401,9 @@ def header_names(archive: Path, config: dict) -> dict[str, str]:
 
 # ---------------------------------------------------------------------------- the module
 
-TOKENS = re.compile(r"export\s+namespace\s+[\w:]+\s*\{|export\s*\{|namespace\s+[\w:]+\s*\{|\{|\}|"
+# A nested definition may name an inline namespace (`a::inline b::c`): cl.exe needs it spelled to reopen it.
+TOKENS = re.compile(r"export\s+namespace\s+[\w:]+(?:inline\s+[\w:]+)*\s*\{|export\s*\{|"
+                    r"namespace\s+[\w:]+(?:inline\s+[\w:]+)*\s*\{|\{|\}|"
                     r"(export\s+)?using\s+::((?:\w+::)*(?:operator\s*[^\s;(]+|\w+))\s*;")
 
 

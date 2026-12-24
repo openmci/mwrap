@@ -88,6 +88,8 @@ export module mcpplibs.mwrap.asmjit;
 
 export import mcpplibs.mwrap.asmjit.macros;
 
+// Upstream declares everything in `inline namespace ASMJIT_ABI_NAMESPACE`: a nested block spells it, since cl.exe
+// otherwise opens a second namespace of the same name and finds the two ambiguous.
 export namespace asmjit {
 // types
 using ::asmjit::AddressTableEntry;
@@ -244,18 +246,18 @@ using ::asmjit::stringify_error;
 using ::asmjit::_arch_traits;
 }
 
-export namespace asmjit::ArchUtils {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::ArchUtils {
 // functions
 using ::asmjit::ArchUtils::type_id_to_reg_signature;
 }
 
-export namespace asmjit::DebugUtils {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::DebugUtils {
 // functions
 using ::asmjit::DebugUtils::assertion_failure;
 using ::asmjit::DebugUtils::debug_output;
 }
 
-export namespace asmjit::Formatter {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::Formatter {
 // functions
 using ::asmjit::Formatter::format_data;
 using ::asmjit::Formatter::format_data_type;
@@ -269,18 +271,18 @@ using ::asmjit::Formatter::format_register;
 using ::asmjit::Formatter::format_type_id;
 }
 
-export namespace asmjit::Globals {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::Globals {
 // types
 using ::asmjit::Globals::NoInit_;
 }
 
-export namespace asmjit::ImmUtils {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::ImmUtils {
 // functions
 using ::asmjit::ImmUtils::imm_value_from_t;
 using ::asmjit::ImmUtils::imm_value_to_t;
 }
 
-export namespace asmjit::InstAPI {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::InstAPI {
 // functions
 using ::asmjit::InstAPI::inst_id_to_string;
 using ::asmjit::InstAPI::query_features;
@@ -289,13 +291,13 @@ using ::asmjit::InstAPI::string_to_inst_id;
 using ::asmjit::InstAPI::validate;
 }
 
-export namespace asmjit::PAuthUtils {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::PAuthUtils {
 // functions
 using ::asmjit::PAuthUtils::sign_c_func_ptr;
 using ::asmjit::PAuthUtils::strip_c_func_ptr;
 }
 
-export namespace asmjit::Type {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::Type {
 // types
 using ::asmjit::Type::Bool;
 using ::asmjit::Type::Float32;
@@ -315,7 +317,7 @@ using ::asmjit::Type::Vec256;
 using ::asmjit::Type::Vec512;
 }
 
-export namespace asmjit::TypeUtils {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::TypeUtils {
 // types
 using ::asmjit::TypeUtils::TypeCategory;
 using ::asmjit::TypeUtils::TypeData;
@@ -333,7 +335,7 @@ using ::asmjit::TypeUtils::type_id_of_t;
 using ::asmjit::TypeUtils::_type_data;
 }
 
-export namespace asmjit::VirtMem {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::VirtMem {
 // types
 using ::asmjit::VirtMem::AddressRange;
 using ::asmjit::VirtMem::CachePolicy;
@@ -360,12 +362,12 @@ using ::asmjit::VirtMem::release;
 using ::asmjit::VirtMem::release_dual_mapping;
 }
 
-export namespace asmjit::a32 {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::a32 {
 // types
 using ::asmjit::a32::DataType;
 }
 
-export namespace asmjit::a64 {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::a64 {
 // types
 using ::asmjit::a64::Assembler;
 using ::asmjit::a64::Builder;
@@ -378,7 +380,7 @@ using ::asmjit::a64::Vec;
 using ::asmjit::a64::VecElementType;
 }
 
-export namespace asmjit::a64::Inst {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::a64::Inst {
 // types
 using ::asmjit::a64::Inst::Id;
 // enumerators
@@ -1181,7 +1183,7 @@ using ::asmjit::a64::Inst::kIdZip1_v;
 using ::asmjit::a64::Inst::kIdZip2_v;
 }
 
-export namespace asmjit::a64::InstDB {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::a64::InstDB {
 // types
 using ::asmjit::a64::InstDB::InstFlags;
 using ::asmjit::a64::InstDB::InstInfo;
@@ -1196,7 +1198,7 @@ using ::asmjit::a64::InstDB::kInstFlagVH0_15;
 using ::asmjit::a64::InstDB::_inst_info_table;
 }
 
-export namespace asmjit::a64::Predicate::AT {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::a64::Predicate::AT {
 // types
 using ::asmjit::a64::Predicate::AT::Value;
 // enumerators
@@ -1216,7 +1218,7 @@ using ::asmjit::a64::Predicate::AT::kS1E3R;
 using ::asmjit::a64::Predicate::AT::kS1E3W;
 }
 
-export namespace asmjit::a64::Predicate::BTI {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::a64::Predicate::BTI {
 // types
 using ::asmjit::a64::Predicate::BTI::Value;
 // enumerators
@@ -1226,7 +1228,7 @@ using ::asmjit::a64::Predicate::BTI::kJC;
 using ::asmjit::a64::Predicate::BTI::kNone;
 }
 
-export namespace asmjit::a64::Predicate::DB {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::a64::Predicate::DB {
 // types
 using ::asmjit::a64::Predicate::DB::Value;
 // enumerators
@@ -1244,7 +1246,7 @@ using ::asmjit::a64::Predicate::DB::kST;
 using ::asmjit::a64::Predicate::DB::kSY;
 }
 
-export namespace asmjit::a64::Predicate::DC {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::a64::Predicate::DC {
 // types
 using ::asmjit::a64::Predicate::DC::Value;
 // enumerators
@@ -1278,7 +1280,7 @@ using ::asmjit::a64::Predicate::DC::kIVAC;
 using ::asmjit::a64::Predicate::DC::kZVA;
 }
 
-export namespace asmjit::a64::Predicate::IC {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::a64::Predicate::IC {
 // types
 using ::asmjit::a64::Predicate::IC::Value;
 // enumerators
@@ -1287,14 +1289,14 @@ using ::asmjit::a64::Predicate::IC::kIALLUIS;
 using ::asmjit::a64::Predicate::IC::kIVAU;
 }
 
-export namespace asmjit::a64::Predicate::ISB {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::a64::Predicate::ISB {
 // types
 using ::asmjit::a64::Predicate::ISB::Value;
 // enumerators
 using ::asmjit::a64::Predicate::ISB::kSY;
 }
 
-export namespace asmjit::a64::Predicate::PRFOp {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::a64::Predicate::PRFOp {
 // types
 using ::asmjit::a64::Predicate::PRFOp::Value;
 // enumerators
@@ -1318,14 +1320,14 @@ using ::asmjit::a64::Predicate::PRFOp::kPSTL3KEEP;
 using ::asmjit::a64::Predicate::PRFOp::kPSTL3STRM;
 }
 
-export namespace asmjit::a64::Predicate::PSB {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::a64::Predicate::PSB {
 // types
 using ::asmjit::a64::Predicate::PSB::Value;
 // enumerators
 using ::asmjit::a64::Predicate::PSB::kCSYNC;
 }
 
-export namespace asmjit::a64::Predicate::PState {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::a64::Predicate::PState {
 // types
 using ::asmjit::a64::Predicate::PState::Value;
 // enumerators
@@ -1339,7 +1341,7 @@ using ::asmjit::a64::Predicate::PState::kTCO;
 using ::asmjit::a64::Predicate::PState::kUAO;
 }
 
-export namespace asmjit::a64::Predicate::SysReg {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::a64::Predicate::SysReg {
 // types
 using ::asmjit::a64::Predicate::SysReg::Fields;
 using ::asmjit::a64::Predicate::SysReg::Id;
@@ -2126,7 +2128,7 @@ using ::asmjit::a64::Predicate::SysReg::kZCR_EL2;
 using ::asmjit::a64::Predicate::SysReg::kZCR_EL3;
 }
 
-export namespace asmjit::a64::Predicate::TLBI {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::a64::Predicate::TLBI {
 // types
 using ::asmjit::a64::Predicate::TLBI::Value;
 // enumerators
@@ -2210,14 +2212,14 @@ using ::asmjit::a64::Predicate::TLBI::kVMALLS12E1IS;
 using ::asmjit::a64::Predicate::TLBI::kVMALLS12E1OS;
 }
 
-export namespace asmjit::a64::Predicate::TSB {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::a64::Predicate::TSB {
 // types
 using ::asmjit::a64::Predicate::TSB::Value;
 // enumerators
 using ::asmjit::a64::Predicate::TSB::kCSYNC;
 }
 
-export namespace asmjit::arm {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::arm {
 // types
 using ::asmjit::arm::CondCode;
 using ::asmjit::arm::OffsetMode;
@@ -2225,7 +2227,7 @@ using ::asmjit::arm::Shift;
 using ::asmjit::arm::ShiftOp;
 }
 
-export namespace asmjit::arm::Utils {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::arm::Utils {
 // types
 using ::asmjit::arm::Utils::LogicalImm;
 // functions
@@ -2234,7 +2236,7 @@ using ::asmjit::arm::Utils::is_byte_mask_imm;
 using ::asmjit::arm::Utils::is_fp_imm8_generic;
 }
 
-export namespace asmjit::axl {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::axl {
 // types
 using ::asmjit::axl::Add;
 using ::asmjit::axl::And;
@@ -2310,7 +2312,7 @@ using ::asmjit::axl::kIsLittleEndian;
 using ::asmjit::axl::kMaxTreeHeight;
 }
 
-export namespace asmjit::ujit {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::ujit {
 // types
 using ::asmjit::ujit::Alignment;
 using ::asmjit::ujit::BackendCompiler;
@@ -2361,13 +2363,13 @@ using ::asmjit::ujit::make_const;
 using ::asmjit::ujit::vec_const_table;
 }
 
-export namespace asmjit::ujit::OpUtils {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::ujit::OpUtils {
 // functions
 using ::asmjit::ujit::OpUtils::reset_var_array;
 using ::asmjit::ujit::OpUtils::reset_var_struct;
 }
 
-export namespace asmjit::x86 {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::x86 {
 // types
 using ::asmjit::x86::Assembler;
 using ::asmjit::x86::Builder;
@@ -2403,7 +2405,7 @@ using ::asmjit::x86::VReduceImm;
 using ::asmjit::x86::Vec;
 }
 
-export namespace asmjit::x86::Inst {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::x86::Inst {
 // types
 using ::asmjit::x86::Inst::Id;
 // enumerators
@@ -4095,7 +4097,7 @@ using ::asmjit::x86::Inst::kIdXsusldtrk;
 using ::asmjit::x86::Inst::kIdXtest;
 }
 
-export namespace asmjit::x86::InstDB {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::x86::InstDB {
 // types
 using ::asmjit::x86::InstDB::Avx512Flags;
 using ::asmjit::x86::InstDB::CommonInfo;
@@ -4128,7 +4130,7 @@ using ::asmjit::operator~;
 using ::asmjit::pauth_c_func;
 using ::asmjit::pauth_info;
 }
-export namespace asmjit::Globals {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::Globals {
 using ::asmjit::Globals::NoInit;
 using ::asmjit::Globals::kInvalidId;
 using ::asmjit::Globals::kMaxAlignment;
@@ -4144,16 +4146,16 @@ using ::asmjit::Globals::kNoSectionOffset;
 using ::asmjit::Globals::kNumVirtGroups;
 using ::asmjit::Globals::none;
 }
-export namespace asmjit::PAuthUtils {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::PAuthUtils {
 using ::asmjit::PAuthUtils::is_pauth_enforced;
 }
-export namespace asmjit::RegUtils {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::RegUtils {
 using ::asmjit::RegUtils::group_of;
 using ::asmjit::RegUtils::signature_of;
 using ::asmjit::RegUtils::signature_of_vec_by_size;
 using ::asmjit::RegUtils::type_id_of;
 }
-export namespace asmjit::TypeUtils {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::TypeUtils {
 using ::asmjit::TypeUtils::deabstract;
 using ::asmjit::TypeUtils::deabstract_delta_of_size;
 using ::asmjit::TypeUtils::is_abstract;
@@ -4196,7 +4198,7 @@ using ::asmjit::TypeUtils::scalar_of;
 using ::asmjit::TypeUtils::scalar_to_vector;
 using ::asmjit::TypeUtils::size_of;
 }
-export namespace asmjit::VirtMem {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::VirtMem {
 using ::asmjit::VirtMem::operator&;
 using ::asmjit::VirtMem::operator&=;
 using ::asmjit::VirtMem::operator^;
@@ -4205,10 +4207,10 @@ using ::asmjit::VirtMem::operator|;
 using ::asmjit::VirtMem::operator|=;
 using ::asmjit::VirtMem::operator~;
 }
-export namespace asmjit::a32 {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::a32 {
 using ::asmjit::a32::data_type_size;
 }
-export namespace asmjit::a64 {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::a64 {
 using ::asmjit::a64::asr;
 using ::asmjit::a64::lsl;
 using ::asmjit::a64::lsr;
@@ -4227,32 +4229,32 @@ using ::asmjit::a64::uxth;
 using ::asmjit::a64::uxtw;
 using ::asmjit::a64::uxtx;
 }
-export namespace asmjit::a64::Inst {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::a64::Inst {
 using ::asmjit::a64::Inst::is_defined_id;
 }
-export namespace asmjit::a64::InstDB {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::a64::InstDB {
 using ::asmjit::a64::InstDB::inst_info_by_id;
 }
-export namespace asmjit::a64::Predicate::AT {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::a64::Predicate::AT {
 using ::asmjit::a64::Predicate::AT::encode;
 }
-export namespace asmjit::a64::Predicate::DC {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::a64::Predicate::DC {
 using ::asmjit::a64::Predicate::DC::encode;
 }
-export namespace asmjit::a64::Predicate::IC {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::a64::Predicate::IC {
 using ::asmjit::a64::Predicate::IC::encode;
 }
-export namespace asmjit::a64::Predicate::PState {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::a64::Predicate::PState {
 using ::asmjit::a64::Predicate::PState::encode;
 }
-export namespace asmjit::a64::Predicate::SysReg {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::a64::Predicate::SysReg {
 using ::asmjit::a64::Predicate::SysReg::decode;
 using ::asmjit::a64::Predicate::SysReg::encode;
 }
-export namespace asmjit::a64::Predicate::TLBI {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::a64::Predicate::TLBI {
 using ::asmjit::a64::Predicate::TLBI::encode;
 }
-export namespace asmjit::a64::regs {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::a64::regs {
 using ::asmjit::a64::regs::b;
 using ::asmjit::a64::regs::b0;
 using ::asmjit::a64::regs::b1;
@@ -4522,12 +4524,12 @@ using ::asmjit::a64::regs::x8;
 using ::asmjit::a64::regs::x9;
 using ::asmjit::a64::regs::xzr;
 }
-export namespace asmjit::arm {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::arm {
 using ::asmjit::arm::_reverse_cond_table;
 using ::asmjit::arm::negate_cond;
 using ::asmjit::arm::reverse_cond;
 }
-export namespace asmjit::arm::Utils {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::arm::Utils {
 using ::asmjit::arm::Utils::encode_aarch32_imm;
 using ::asmjit::arm::Utils::encode_fp64_to_imm8;
 using ::asmjit::arm::Utils::encode_imm64_byte_mask_to_imm8;
@@ -4538,11 +4540,11 @@ using ::asmjit::arm::Utils::is_fp32_imm8;
 using ::asmjit::arm::Utils::is_fp64_imm8;
 using ::asmjit::arm::Utils::is_logical_imm;
 }
-export namespace asmjit::axl {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::axl {
 using ::asmjit::axl::kSuccess;
 using ::asmjit::axl::make_out_of_memory;
 }
-export namespace asmjit::ujit {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::ujit {
 using ::asmjit::ujit::add_c;
 using ::asmjit::ujit::add_nc;
 using ::asmjit::ujit::add_ns;
@@ -4582,17 +4584,17 @@ using ::asmjit::ujit::ucmp_lt;
 using ::asmjit::ujit::xor_nz;
 using ::asmjit::ujit::xor_z;
 }
-export namespace asmjit::ujit::OpUtils {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::ujit::OpUtils {
 using ::asmjit::ujit::OpUtils::count_op;
 using ::asmjit::ujit::OpUtils::first_op;
 }
-export namespace asmjit::ujit::VecWidthUtils {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::ujit::VecWidthUtils {
 using ::asmjit::ujit::VecWidthUtils::clone_vec_as;
 using ::asmjit::ujit::VecWidthUtils::signature_of;
 using ::asmjit::ujit::VecWidthUtils::type_id_of;
 using ::asmjit::ujit::VecWidthUtils::vec_width_of;
 }
-export namespace asmjit::x86 {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::x86 {
 using ::asmjit::x86::_reverse_cond_table;
 using ::asmjit::x86::byte_ptr;
 using ::asmjit::x86::byte_ptr_abs;
@@ -4677,7 +4679,7 @@ using ::asmjit::x86::zmmword_ptr;
 using ::asmjit::x86::zmmword_ptr_abs;
 using ::asmjit::x86::zmmword_ptr_rel;
 }
-export namespace asmjit::x86::Inst {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::x86::Inst {
 using ::asmjit::x86::Inst::_cmovcc_from_cond_table;
 using ::asmjit::x86::Inst::_jcc_from_cond_table;
 using ::asmjit::x86::Inst::_setcc_from_cond_table;
@@ -4686,7 +4688,7 @@ using ::asmjit::x86::Inst::is_defined_id;
 using ::asmjit::x86::Inst::jcc_from_cond;
 using ::asmjit::x86::Inst::setcc_from_cond;
 }
-export namespace asmjit::x86::InstDB {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::x86::InstDB {
 using ::asmjit::x86::InstDB::inst_info_by_id;
 using ::asmjit::x86::InstDB::mode_from_arch;
 using ::asmjit::x86::InstDB::operator&;
@@ -4697,7 +4699,7 @@ using ::asmjit::x86::InstDB::operator|;
 using ::asmjit::x86::InstDB::operator|=;
 using ::asmjit::x86::InstDB::operator~;
 }
-export namespace asmjit::x86::regs {
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::x86::regs {
 using ::asmjit::x86::regs::ah;
 using ::asmjit::x86::regs::al;
 using ::asmjit::x86::regs::ax;
@@ -4957,10 +4959,10 @@ using ::asmjit::x86::regs::zmm8;
 using ::asmjit::x86::regs::zmm9;
 }
 // The headers' using directives, so that asmjit::x86::eax, asmjit::a64::x0 and asmjit::a64::CondCode work.
-export namespace asmjit::x86 { using namespace ::asmjit::x86::regs; }
-export namespace asmjit::a64 { using namespace ::asmjit::a64::regs; }
-export namespace asmjit::a64 { using namespace ::asmjit::arm; }
-export namespace asmjit::a32 { using namespace ::asmjit::arm; }
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::x86 { using namespace ::asmjit::x86::regs; }
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::a64 { using namespace ::asmjit::a64::regs; }
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::a64 { using namespace ::asmjit::arm; }
+export namespace asmjit::inline ASMJIT_ABI_NAMESPACE::a32 { using namespace ::asmjit::arm; }
 // The namespace alias of <asmjit/host.h>, x86 or a64 by the target. tools/surface.py's skeleton writes it as a
 // using-declaration, which cannot name a namespace, so it is skipped there and declared here.
 export namespace asmjit { namespace host = ::asmjit::host; }
