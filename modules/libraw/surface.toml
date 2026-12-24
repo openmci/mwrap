@@ -1,0 +1,13 @@
+# The export audit (tools/surface.py check libraw).
+# The installed headers of LibRaw, <libraw/*.h>: the C API, the LibRaw class and the data structures.
+# Read as a build without libjpeg and without LittleCMS in the headers (USE_LCMS2 is the build's own).
+headers  = ["LibRaw-0.22.3/libraw/libraw.h", "LibRaw-0.22.3/libraw/libraw_alloc.h", "LibRaw-0.22.3/libraw/libraw_const.h", "LibRaw-0.22.3/libraw/libraw_datastream.h", "LibRaw-0.22.3/libraw/libraw_internal.h", "LibRaw-0.22.3/libraw/libraw_types.h", "LibRaw-0.22.3/libraw/libraw_version.h"]
+include  = ["LibRaw-0.22.3"]
+prefixes = ["LIBRAW_", "LibRaw"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = [""]
+exclude-namespaces = []
+
+[skip]
+LIBRAW_VERSION_TAIL = "the bare token `Release` that LIBRAW_VERSION_STR stringifies, not a value"

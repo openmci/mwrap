@@ -1,0 +1,13 @@
+import std;
+import mcpplibs.mwrap.libraw;
+
+int main(int argc, char** argv) {
+    std::println("LibRaw {}, {} cameras", libraw_version(), libraw_cameraCount());
+    if (argc < 2) return 0;
+    LibRaw raw;
+    if (raw.open_file(argv[1]) != LIBRAW_SUCCESS || raw.unpack() != LIBRAW_SUCCESS) return 1;
+    raw.dcraw_process();
+    raw.dcraw_ppm_tiff_writer("out.ppm");
+    std::println("{} {}: {}x{}", raw.imgdata.idata.make, raw.imgdata.idata.model, raw.imgdata.sizes.width,
+                 raw.imgdata.sizes.height);
+}

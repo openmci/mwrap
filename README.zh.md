@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 225 个库，23 个分类：内置 212 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 226 个库，23 个分类：内置 213 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -349,7 +349,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>图像 · 18</summary>
+<summary>图像 · 19</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -360,6 +360,7 @@ flowchart LR
 | libjpeg-turbo | [`libjpeg_turbo`](modules/libjpeg_turbo/README.md) | SIMD 加速的 JPEG 编解码 | [`import mcpplibs.mwrap.libjpeg_turbo;`](https://github.com/mcpplibs/libjpeg-turbo-m) | [3.2.1](https://github.com/libjpeg-turbo/libjpeg-turbo) |
 | libpng | `libpng` | 读写 PNG 图像 | [`import mcpplibs.mwrap.libpng;`](modules/libpng/src/libpng.cppm) | [1.6.43](https://github.com/pnggroup/libpng) |
 | libqrencode | `libqrencode` | 二维码（QR Code 与 Micro QR Code）编码库：把文本或字节编成模块矩阵（LGPL） | [`import mcpplibs.mwrap.libqrencode;`](modules/libqrencode/src/libqrencode.cppm) | [4.1.1](https://fukuchi.org/works/qrencode/) |
+| LibRaw | `libraw` | 相机 RAW 文件（CR3、NEF、ARW、DNG、RAF 等）解码，含去马赛克与色彩转换 | [`import mcpplibs.mwrap.libraw;`](modules/libraw/src/libraw.cppm) | [0.22.3](https://www.libraw.org) |
 | libspng | `libspng` | 基于 zlib 的简洁现代 PNG 编解码 C 库 | [`import mcpplibs.mwrap.libspng;`](modules/libspng/src/libspng.cppm) | [0.7.4](https://github.com/randy408/libspng) |
 | LibTIFF | `libtiff` | 读写 TIFF 与 BigTIFF 图像，支持 Deflate、LZW、LZMA、Zstandard、WebP 和传真编码 | [`import mcpplibs.mwrap.libtiff;`](modules/libtiff/src/libtiff.cppm) | [4.7.2](https://libtiff.gitlab.io/libtiff/) |
 | libwebp | `libwebp` | WebP 图像编解码 | [`import mcpplibs.mwrap.libwebp;`](modules/libwebp/src/libwebp.cppm) | [1.5.0](https://github.com/webmproject/libwebp) |

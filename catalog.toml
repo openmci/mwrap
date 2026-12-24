@@ -2700,3 +2700,14 @@ category              = "parsing"
 kind                  = "builtin"
 upstream              = "4.13.2"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libraw"
+title                 = "LibRaw"
+summary               = "Decoding of camera RAW files (CR3, NEF, ARW, DNG, RAF, ...) with demosaicing and colour conversion"
+summary_zh            = "相机 RAW 文件（CR3、NEF、ARW、DNG、RAF 等）解码，含去马赛克与色彩转换"
+homepage              = "https://www.libraw.org"
+category              = "image"
+kind                  = "builtin"
+upstream              = "0.22.3"
+associate-maintainers = ["Sunrisepeak"]

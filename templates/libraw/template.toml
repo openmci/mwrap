@@ -1,0 +1,3 @@
+[template]
+description  = "Read camera RAW files with LibRaw"
+post_message = "Run: mcpp run -- photo.cr3"
