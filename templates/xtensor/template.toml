@@ -1,0 +1,3 @@
+[template]
+description  = "Multidimensional arrays with import mcpplibs.mwrap.xtensor"
+post_message = "Run `mcpp run`."

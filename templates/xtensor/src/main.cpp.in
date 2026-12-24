@@ -1,0 +1,14 @@
+// {{project.name}}: broadcasting and reducers with xtensor.
+import std;
+import mcpplibs.mwrap.xtensor;
+
+int main() {
+    const xt::xarray<double> a{{1.0, 2.0, 3.0}, {4.0, 5.0, 6.0}};
+    const xt::xarray<double> row{10.0, 20.0, 30.0};
+    const xt::xarray<double> sum = a + row;
+    std::ostringstream text;
+    text << sum;
+    std::println("{}", text.str());
+    std::println("mean {}", xt::mean(sum)());
+    return xt::sum(sum)() == 141.0 ? 0 : 1;
+}

@@ -2722,3 +2722,14 @@ category              = "scripting"
 kind                  = "builtin"
 upstream              = "2025.03.08"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "xtensor"
+title                 = "xtensor"
+summary               = "Multidimensional arrays with NumPy-style broadcasting, views, lazy expressions and reducers"
+summary_zh            = "NumPy 风格的多维数组：广播、视图、惰性表达式与归约"
+homepage              = "https://github.com/xtensor-stack/xtensor"
+category              = "math"
+kind                  = "builtin"
+upstream              = "0.28.0"
+associate-maintainers = ["Sunrisepeak"]

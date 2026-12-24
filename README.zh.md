@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 227 个库，23 个分类：内置 214 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 228 个库，23 个分类：内置 215 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -405,7 +405,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>数学与数值 · 8</summary>
+<summary>数学与数值 · 9</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -417,6 +417,7 @@ flowchart LR
 | OpenBLAS | `openblas` | BLAS 线性代数库：向量、矩阵向量与矩阵乘法，提供 CBLAS 与 Fortran 两套接口 | [`import mcpplibs.mwrap.openblas;`](modules/openblas/src/openblas.cppm) | [0.3.33](http://www.openmathlib.org/OpenBLAS/) |
 | pocketfft | `pocketfft` | 任意长度、任意维度的 FFT、DCT、DST 与 Hartley 变换，只有头文件；各平台结果逐位相同 | [`import mcpplibs.mwrap.pocketfft;`](modules/pocketfft/src/pocketfft.cppm) | [2026.12.01](https://github.com/mreineck/pocketfft) |
 | xsimd | `xsimd` | 跨 SSE、AVX、NEON 等指令集的 SIMD 批量类型：算术、数学函数、运行时分派 | [`import mcpplibs.mwrap.xsimd;`](modules/xsimd/src/xsimd.cppm) | [14.3.0](https://github.com/xtensor-stack/xsimd) |
+| xtensor | `xtensor` | NumPy 风格的多维数组：广播、视图、惰性表达式与归约 | [`import mcpplibs.mwrap.xtensor;`](modules/xtensor/src/xtensor.cppm) | [0.28.0](https://github.com/xtensor-stack/xtensor) |
 
 </details>
 

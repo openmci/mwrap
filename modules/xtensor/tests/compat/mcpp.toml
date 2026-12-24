@@ -1,0 +1,17 @@
+# compat.xtensor and compat.xtl by themselves, through their headers.
+[package]
+name    = "xtensor-compat-tests"
+version = "0.0.0"
+
+[dependencies]
+compat.xtensor = "0.28.0"
+compat.xtl = "0.8.2"
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+[test]
+discover = ["*.cpp"]
+
+[indices]
+compat = { path = "../../../../mcpp/index" }

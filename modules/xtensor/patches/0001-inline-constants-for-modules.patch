@@ -1,0 +1,61 @@
+--- a/include/xtensor/reducers/xreducer.hpp
++++ b/include/xtensor/reducers/xreducer.hpp
+@@ -42,7 +42,7 @@
+     {
+     };
+ 
+-    constexpr auto keep_dims = std::tuple<keep_dims_type>{};
++    inline constexpr auto keep_dims = std::tuple<keep_dims_type>{};
+ 
+     template <class T = double>
+     struct xinitial : xt::detail::option_base
+--- a/include/xtensor/core/xexpression.hpp
++++ b/include/xtensor/core/xexpression.hpp
+@@ -229,13 +229,13 @@
+         {
+         };
+ 
+-        constexpr auto immediate = std::tuple<immediate_type>{};
++        inline constexpr auto immediate = std::tuple<immediate_type>{};
+ 
+         struct lazy_type : xt::detail::option_base
+         {
+         };
+ 
+-        constexpr auto lazy = std::tuple<lazy_type>{};
++        inline constexpr auto lazy = std::tuple<lazy_type>{};
+ 
+         /*
+         struct cached {};
+--- a/include/xtensor/views/xslice.hpp
++++ b/include/xtensor/views/xslice.hpp
+@@ -690,11 +690,11 @@
+             return nrng;
+         }
+ 
+-        constexpr xtuph _{};
+-        constexpr rangemaker<> _r = rangemaker<>({{0, 0, 0}});
+-        constexpr xall_tag _a{};
+-        constexpr xnewaxis_tag _n{};
+-        constexpr xellipsis_tag _e{};
++        inline constexpr xtuph _{};
++        inline constexpr rangemaker<> _r = rangemaker<>({{0, 0, 0}});
++        inline constexpr xall_tag _a{};
++        inline constexpr xnewaxis_tag _n{};
++        inline constexpr xellipsis_tag _e{};
+     }
+ 
+     inline auto xnone()
+--- a/include/xtensor/io/xnpy.hpp
++++ b/include/xtensor/io/xnpy.hpp
+@@ -41,8 +41,8 @@
+     namespace detail
+     {
+ 
+-        const char magic_string[] = "\x93NUMPY";
+-        const std::size_t magic_string_length = sizeof(magic_string) - 1;
++        inline const char magic_string[] = "\x93NUMPY";
++        inline const std::size_t magic_string_length = sizeof(magic_string) - 1;
+ 
+         template <class O>
+         inline void write_magic(O& ostream, unsigned char v_major = 1, unsigned char v_minor = 0)

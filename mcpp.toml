@@ -362,6 +362,7 @@ pegtl       = { sources = ["modules/pegtl/src/*.cppm"] }
 inja        = { sources = ["modules/inja/src/*.cppm"] }
 entt        = { sources = ["modules/entt/src/*.cppm"] }
 sol2        = { sources = ["modules/sol2/src/*.cppm"], implies = ["lua"] }
+xtensor     = { sources = ["modules/xtensor/src/*.cppm"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
 # from a member), and replaces the default.
@@ -1083,6 +1084,10 @@ compat.entt = { version = "4.0.0", patches = ["modules/entt/patches/0001-inline-
 
 [feature-deps.sol2]
 compat.sol2 = { version = "2025.03.08", patches = ["modules/sol2/patches/0001-fixes-for-modules.patch"], patch_root = "sol2-c1f95a773c6f8f4fde8ca3efe872e7286afe4444" }
+
+[feature-deps.xtensor]
+compat.xtl = "0.8.2"
+compat.xtensor = { version = "0.28.0", patches = ["modules/xtensor/patches/0001-inline-constants-for-modules.patch"], patch_root = "xtensor-062ac7c496afb4a7f5bf976b797b7b9ff6fe23d5" }
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

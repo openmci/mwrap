@@ -1,0 +1,17 @@
+# Where modules/xtensor comes from. tools/check_repo.py checks the documents below.
+name     = "xtensor"
+version  = "0.28.0"
+license  = "BSD-3-Clause"
+source   = "https://github.com/xtensor-stack/xtensor/archive/062ac7c496afb4a7f5bf976b797b7b9ff6fe23d5.tar.gz"
+sha256   = "660d49374e6e3ee5e491d8dcd5646957fbf63ab57440fd37c7729ec6f247b783"
+provider = "compat.xtensor@0.28.0"
+
+[[document]]
+path   = "xtensor/LICENSE"
+source = "https://github.com/xtensor-stack/xtensor/blob/062ac7c496afb4a7f5bf976b797b7b9ff6fe23d5/LICENSE"
+sha256 = "c810b7b1fe91f0f8ff2fa24c4016031c9e988a525e78d48f77d1bf9a9bd02556"
+
+[[document]]
+path   = "xtensor/README.md"
+source = "https://github.com/xtensor-stack/xtensor/blob/062ac7c496afb4a7f5bf976b797b7b9ff6fe23d5/README.md"
+sha256 = "0e3ab53855776319975394f40fc5d85a6d7e8b214abc45607b41684a9bce3fbd"
