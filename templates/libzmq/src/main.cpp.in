@@ -1,0 +1,32 @@
+// {{project.name}}: ZeroMQ through import mcpplibs.mwrap.libzmq. A reply socket listens on a port the system picks
+// and a request socket of the same program asks it.
+import std;
+import mcpplibs.mwrap.libzmq;
+
+namespace macros = mcpplibs::mwrap::libzmq::macros;
+
+int main() {
+    void* context = zmq_ctx_new();
+    void* server = zmq_socket(context, macros::ZMQ_REP);
+    void* client = zmq_socket(context, macros::ZMQ_REQ);
+    const int linger = 0, timeout = 5000;
+    for (void* socket : {server, client}) {
+        zmq_setsockopt(socket, macros::ZMQ_LINGER, &linger, sizeof linger);
+        zmq_setsockopt(socket, macros::ZMQ_RCVTIMEO, &timeout, sizeof timeout);
+    }
+    char endpoint[128] = {};
+    std::size_t size = sizeof endpoint;
+    bool ok = zmq_bind(server, "tcp://127.0.0.1:*") == 0 &&
+              zmq_getsockopt(server, macros::ZMQ_LAST_ENDPOINT, endpoint, &size) == 0 &&
+              zmq_connect(client, endpoint) == 0 && zmq_send(client, "Hello", 5, 0) == 5;
+    char buffer[64] = {};
+    ok = ok && zmq_recv(server, buffer, sizeof buffer - 1, 0) == 5 && zmq_send(server, "World", 5, 0) == 5;
+    if (ok) std::println("server got {}", buffer);
+    ok = ok && zmq_recv(client, buffer, sizeof buffer - 1, 0) == 5;
+    if (ok) std::println("client got {}", buffer);
+    else std::println("failed: {}", zmq_strerror(zmq_errno()));
+    zmq_close(client);
+    zmq_close(server);
+    zmq_ctx_term(context);
+    return ok ? 0 : 1;
+}

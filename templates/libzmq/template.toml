@@ -1,0 +1,3 @@
+[template]
+description  = "A request and a reply over loopback TCP with import mcpplibs.mwrap.libzmq"
+post_message = "Run `mcpp run`."

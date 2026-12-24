@@ -355,6 +355,9 @@ sqlitecpp   = { sources = ["modules/sqlitecpp/src/*.cppm"] }
 soci        = { sources = ["modules/soci/src/*.cppm"] }
 libcoro     = { sources = ["modules/libcoro/src/*.cppm"] }
 usrsctp     = { sources = ["modules/usrsctp/src/*.cppm"] }
+libzmq      = { sources = ["modules/libzmq/src/*.cppm"] }
+# CURVE security: compat.libzmq builds it over compat.libsodium; the module's names are the same.
+libzmq-libsodium = { implies = ["libzmq"], forward = ["compat.libzmq/libsodium"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
 # from a member), and replaces the default.
@@ -1054,6 +1057,9 @@ compat.libcoro = { version = "0.16.0", patches = ["modules/libcoro/patches/0001-
 
 [feature-deps.usrsctp]
 compat.usrsctp = "0.9.5.0"
+
+[feature-deps.libzmq]
+compat.libzmq = "4.3.5"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

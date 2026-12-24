@@ -1,0 +1,12 @@
+# The export audit (tools/surface.py check libzmq).
+# <zmq.h>, the stable API as compat.libzmq builds it (no ZMQ_BUILD_DRAFT_API). <zmq_utils.h>, the other
+# installed header, declares nothing: upstream moved its functions into zmq.h.
+headers  = ["zeromq-4.3.5/include/zmq.h"]
+include  = ["zeromq-4.3.5/include"]
+prefixes = ["zmq_", "ZMQ_", "EFSM", "ENOCOMPATPROTO", "ETERM", "EMTHREAD"]
+defines  = ["ZMQ_STATIC"]
+extra    = ["zmq_free_fn", "zmq_timer_fn", "zmq_thread_fn"]
+
+[skip]
+ZMQ_DEFINED_STDINT = "tells other headers that zmq.h has brought the fixed-width integer types"
+ZMQ_EXPORT = "the symbol visibility attribute of the declarations"

@@ -1,0 +1,17 @@
+# Where modules/libzmq comes from. tools/check_repo.py checks the documents below.
+name     = "ZeroMQ (libzmq)"
+version  = "4.3.5"
+license  = "MPL-2.0"
+source   = "https://github.com/zeromq/libzmq/releases/download/v4.3.5/zeromq-4.3.5.tar.gz"
+sha256   = "6653ef5910f17954861fe72332e68b03ca6e4d9c7160eb3a8de5a5a913bfab43"
+provider = "compat.libzmq@4.3.5"
+
+[[document]]
+path   = "libzmq/LICENSE"
+source = "https://github.com/zeromq/libzmq/blob/v4.3.5/LICENSE"
+sha256 = "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"
+
+[[document]]
+path   = "libzmq/README.md"
+source = "https://github.com/zeromq/libzmq/blob/v4.3.5/README.md"
+sha256 = "83bc9eef76bbdac701cf7360dbf61067c5d84dc1bff4d21718892c38becce404"

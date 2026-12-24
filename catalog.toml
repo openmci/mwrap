@@ -2645,3 +2645,14 @@ category              = "net"
 kind                  = "builtin"
 upstream              = "0.9.5.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libzmq"
+title                 = "ZeroMQ (libzmq)"
+summary               = "ZeroMQ: message sockets (request/reply, publish/subscribe, pipeline) over TCP, IPC and in-process"
+summary_zh            = "ZeroMQ 消息套接字：请求/应答、发布/订阅、管道模式，支持 TCP、IPC 与进程内传输"
+homepage              = "https://zeromq.org"
+category              = "net"
+kind                  = "builtin"
+upstream              = "4.3.5"
+associate-maintainers = ["Sunrisepeak"]
