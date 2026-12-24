@@ -31,3 +31,5 @@ acl_free(acl);
 
 Tests: [tests/](tests) (`python3 tools/test_module.py libacl`), on lists in memory and temporary files. Export
 audit: [surface.toml](surface.toml).
+
+The tests run on each platform of CI.
