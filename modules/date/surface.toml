@@ -11,7 +11,7 @@ std      = "c++23"
 namespaces         = ["date", "iso_week", "julian", "islamic", "solar_hijri", "Posix"]
 exclude-namespaces = ["date::detail", "date::clock_cast_detail", "date::ctc_detail", "Posix::detail", "solar_hijri::internal"]
 defines  = ["USE_OS_TZDB=1", "HAS_REMOTE_API=0", "HAS_CHRONO_20=0"]
-extra    = ["date::abs", "date::ceil", "date::floor", "date::round", "date::link", "date::reload_tzdb", "date::set_install", "date::time_zone_link"]
+extra    = ["date::detail::operator<<", "date::abs", "date::ceil", "date::floor", "date::round", "date::link", "date::reload_tzdb", "date::set_install", "date::time_zone_link"]
 
 [skip]
 "Posix::get_info" = "a member of a class, defined outside it, which the audit reads as a namespace member"

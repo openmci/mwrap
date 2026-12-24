@@ -418,6 +418,12 @@ using ::date::floor;
 using ::date::round;
 }
 
+// Streaming a duration or a time point writes its seconds through detail::decimal_format_seconds, whose operator<<
+// the importer instantiates: cl.exe finds it by argument-dependent lookup only if the module exports it.
+export namespace date::detail {
+using ::date::detail::operator<<;
+}
+
 // The text time zone database, which the build reads where the operating system has none (Windows).
 #if !USE_OS_TZDB
 export namespace date {
