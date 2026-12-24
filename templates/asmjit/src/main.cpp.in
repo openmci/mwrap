@@ -1,0 +1,26 @@
+// {{project.name}}: AsmJit through import mcpplibs.mwrap.asmjit. It assembles a function for the host
+// (x86-64) and calls it; on other hosts it prints the bytes of the same function.
+import std;
+import mcpplibs.mwrap.asmjit;
+
+int main() {
+    using namespace asmjit;
+    JitRuntime runtime;
+    CodeHolder code;
+    if (code.init(Environment(Arch::kX64)) != Error::kOk) return 1;
+    StringLogger logger;
+    code.set_logger(&logger);
+    x86::Assembler a(&code);
+    a.mov(x86::eax, 6);
+    a.imul(x86::eax, x86::eax, 7);
+    a.ret();
+    std::print("{}", logger.data());
+#if defined(__x86_64__) || defined(_M_X64)
+    int (*answer)() = nullptr;
+    if (runtime.add(&answer, &code) != Error::kOk) return 1;
+    std::println("answer() = {}", answer());
+    return answer() == 42 ? 0 : 1;
+#else
+    return 0;
+#endif
+}

@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 219 个库，23 个分类：内置 206 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 220 个库，23 个分类：内置 207 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -519,10 +519,11 @@ flowchart LR
 </details>
 
 <details>
-<summary>系统与设备 · 10</summary>
+<summary>系统与设备 · 11</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
+| AsmJit | `asmjit` | 运行时生成 x86、x86_64 与 AArch64 机器码,含带寄存器分配的编译器 | [`import mcpplibs.mwrap.asmjit;`](modules/asmjit/src/asmjit.cppm) | [2026.11.25](https://asmjit.com) |
 | cpu_features | `cpu_features` | Google 的运行时 CPU 特性检测：x86、ARM 等架构的指令集与缓存信息 | [`import mcpplibs.mwrap.cpu_features;`](modules/cpu_features/src/cpu_features.cppm) | [0.11.0](https://github.com/google/cpu_features) |
 | hwloc | `hwloc` | 机器硬件拓扑：处理器封装、核心、缓存、NUMA 节点与设备，以及绑定 | [`import mcpplibs.mwrap.hwloc;`](modules/hwloc/src/hwloc.cppm) | [2.16.0](https://www.open-mpi.org/projects/hwloc/) |
 | libbpf | `libbpf` | 加载与管理 eBPF 程序：bpf 系统调用、ELF 对象、BTF 与环形缓冲区（LGPL-2.1 或 BSD-2） | [`import mcpplibs.mwrap.libbpf;`](modules/libbpf/src/libbpf.cppm) | [1.8.0](https://github.com/libbpf/libbpf) |

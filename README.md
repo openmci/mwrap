@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-219 libraries in 23 categories: 206 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+220 libraries in 23 categories: 207 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -531,10 +531,11 @@ flowchart LR
 </details>
 
 <details>
-<summary>System and devices · 10</summary>
+<summary>System and devices · 11</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
+| AsmJit | `asmjit` | Machine code generation at run time for x86, x86_64 and AArch64, with a register-allocating compiler | [`import mcpplibs.mwrap.asmjit;`](modules/asmjit/src/asmjit.cppm) | [2026.11.25](https://asmjit.com) |
 | cpu_features | `cpu_features` | Google's CPU feature detection at run time: the instruction sets of x86, ARM and others, and cache sizes | [`import mcpplibs.mwrap.cpu_features;`](modules/cpu_features/src/cpu_features.cppm) | [0.11.0](https://github.com/google/cpu_features) |
 | hwloc | `hwloc` | Hardware topology of a machine: packages, cores, caches, NUMA nodes and devices, and binding to them | [`import mcpplibs.mwrap.hwloc;`](modules/hwloc/src/hwloc.cppm) | [2.16.0](https://www.open-mpi.org/projects/hwloc/) |
 | libbpf | `libbpf` | Loading and managing eBPF programs: the bpf system call, ELF objects, BTF and ring buffers | [`import mcpplibs.mwrap.libbpf;`](modules/libbpf/src/libbpf.cppm) | [1.8.0](https://github.com/libbpf/libbpf) |

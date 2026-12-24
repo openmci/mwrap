@@ -1,0 +1,17 @@
+# Where modules/asmjit comes from. tools/check_repo.py checks the documents below.
+name     = "AsmJit"
+version  = "2026.11.25"
+license  = "Zlib"
+source   = "https://github.com/asmjit/asmjit/archive/c5e044a02494a0f01c2399940b7cd50e59880d67.tar.gz"
+sha256   = "8d170bc40b5c8808ef3ebfa404e15b15f94c454f1ee4f25e4c8d9e2d9ac0fea2"
+provider = "compat.asmjit@2026.11.25"
+
+[[document]]
+path   = "asmjit/LICENSE.md"
+source = "https://github.com/asmjit/asmjit/blob/c5e044a02494a0f01c2399940b7cd50e59880d67/LICENSE.md"
+sha256 = "13870bd53bce53fb9a9bd72e72dcceeffc547c84d9a00d3d4833737a79651828"
+
+[[document]]
+path   = "asmjit/README.md"
+source = "https://github.com/asmjit/asmjit/blob/c5e044a02494a0f01c2399940b7cd50e59880d67/README.md"
+sha256 = "73820cead9750339d203ddd32c8b36608a2c28c7debb17f1c057c89fc901ab92"

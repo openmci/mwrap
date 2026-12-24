@@ -1,0 +1,3213 @@
+diff -ru a/asmjit/arm/a64_globals.h b/asmjit/arm/a64_globals.h
+--- a/asmjit/arm/a64_globals.h
++++ b/asmjit/arm/a64_globals.h
+@@ -826,14 +826,14 @@
+   };
+ 
+   //! Tests whether the `inst_id` is defined (counts also Inst::kIdNone, which must be zero).
+-  static ASMJIT_INLINE_NODEBUG bool is_defined_id(InstId inst_id) noexcept { return (inst_id & uint32_t(InstIdParts::kRealId)) < _kIdCount; }
++  ASMJIT_INLINE_NODEBUG bool is_defined_id(InstId inst_id) noexcept { return (inst_id & uint32_t(InstIdParts::kRealId)) < _kIdCount; }
+ }
+ 
+ namespace Predicate {
+ 
+ //! Address translate options (AT).
+ namespace AT {
+-  static ASMJIT_INLINE_CONSTEXPR uint32_t encode(uint32_t op1, uint32_t crn, uint32_t crm, uint32_t op2) noexcept {
++  ASMJIT_INLINE_CONSTEXPR uint32_t encode(uint32_t op1, uint32_t crn, uint32_t crm, uint32_t op2) noexcept {
+     return (op1 << 11) | (crn << 7) | (crm << 3) | (op2 << 0);
+   }
+ 
+@@ -902,7 +902,7 @@
+ 
+ //! Data cache maintenance options.
+ namespace DC {
+-  static ASMJIT_INLINE_CONSTEXPR uint32_t encode(uint32_t op1, uint32_t crn, uint32_t crm, uint32_t op2) noexcept {
++  ASMJIT_INLINE_CONSTEXPR uint32_t encode(uint32_t op1, uint32_t crn, uint32_t crm, uint32_t op2) noexcept {
+     return (op1 << 11) | (crn << 7) | (crm << 3) | (op2 << 0);
+   }
+ 
+@@ -941,7 +941,7 @@
+ 
+ //! Instruction cache maintenance options.
+ namespace IC {
+-  static ASMJIT_INLINE_CONSTEXPR uint32_t encode(uint32_t op1, uint32_t crn, uint32_t crm, uint32_t op2) noexcept {
++  ASMJIT_INLINE_CONSTEXPR uint32_t encode(uint32_t op1, uint32_t crn, uint32_t crm, uint32_t op2) noexcept {
+     return (op1 << 11) | (crn << 7) | (crm << 3) | (op2 << 0);
+   }
+ 
+@@ -995,7 +995,7 @@
+ }
+ 
+ namespace TLBI {
+-  static ASMJIT_INLINE_CONSTEXPR uint32_t encode(uint32_t op1, uint32_t crn, uint32_t crm, uint32_t op2) noexcept {
++  ASMJIT_INLINE_CONSTEXPR uint32_t encode(uint32_t op1, uint32_t crn, uint32_t crm, uint32_t op2) noexcept {
+     return (op1 << 11) | (crn << 7) | (crm << 3) | (op2 << 0);
+   }
+ 
+@@ -1094,7 +1094,7 @@
+ //! Processor state access through MSR.
+ namespace PState {
+   //! Encodes a pstate from `op0` and `op1`.
+-  static ASMJIT_INLINE_CONSTEXPR uint32_t encode(uint32_t op0, uint32_t op1) noexcept {
++  ASMJIT_INLINE_CONSTEXPR uint32_t encode(uint32_t op0, uint32_t op1) noexcept {
+     return (op0 << 3) | (op1 << 0);
+   }
+ 
+@@ -1123,17 +1123,17 @@
+   };
+ 
+   //! Encodes a system register from `op0`, `op1`, `crn`, `crm`, and `op2` fields.
+-  static ASMJIT_INLINE_CONSTEXPR uint32_t encode(uint32_t op0, uint32_t op1, uint32_t crn, uint32_t crm, uint32_t op2) noexcept {
++  ASMJIT_INLINE_CONSTEXPR uint32_t encode(uint32_t op0, uint32_t op1, uint32_t crn, uint32_t crm, uint32_t op2) noexcept {
+     return (op0 << 14) | (op1 << 11) | (crn << 7) | (crm << 3) | (op2 << 0);
+   }
+ 
+   //! Encodes a system register from `fields`.
+-  static ASMJIT_INLINE_CONSTEXPR uint32_t encode(const Fields& fields) noexcept {
++  ASMJIT_INLINE_CONSTEXPR uint32_t encode(const Fields& fields) noexcept {
+     return encode(fields.op0, fields.op1, fields.crn, fields.crm, fields.op2);
+   }
+ 
+   //! Decodes a system register to \ref Fields.
+-  static ASMJIT_INLINE_CONSTEXPR Fields decode(uint32_t id) noexcept {
++  ASMJIT_INLINE_CONSTEXPR Fields decode(uint32_t id) noexcept {
+     return Fields {
+       uint8_t((id >> 14) & 0x3u),
+       uint8_t((id >> 11) & 0x7u),
+diff -ru a/asmjit/arm/a64_inst_db.h b/asmjit/arm/a64_inst_db.h
+--- a/asmjit/arm/a64_inst_db.h
++++ b/asmjit/arm/a64_inst_db.h
+@@ -62,7 +62,7 @@
+ ASMJIT_VARAPI const InstInfo _inst_info_table[];
+ 
+ [[nodiscard]]
+-static ASMJIT_INLINE const InstInfo& inst_info_by_id(InstId inst_id) noexcept {
++ASMJIT_INLINE const InstInfo& inst_info_by_id(InstId inst_id) noexcept {
+   inst_id &= uint32_t(InstIdParts::kRealId);
+   ASMJIT_ASSERT(Inst::is_defined_id(inst_id));
+   return _inst_info_table[inst_id];
+diff -ru a/asmjit/arm/a64_operand.h b/asmjit/arm/a64_operand.h
+--- a/asmjit/arm/a64_operand.h
++++ b/asmjit/arm/a64_operand.h
+@@ -657,309 +657,309 @@
+ 
+ //! Creates a 32-bit W register operand.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Gp w(uint32_t id) noexcept { return Gp::make_r32(id); }
++ASMJIT_INLINE_CONSTEXPR Gp w(uint32_t id) noexcept { return Gp::make_r32(id); }
+ 
+ //! Creates a 32-bit W register operand.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Gp gp32(uint32_t id) noexcept { return Gp::make_r32(id); }
++ASMJIT_INLINE_CONSTEXPR Gp gp32(uint32_t id) noexcept { return Gp::make_r32(id); }
+ 
+ //! Creates a 64-bit X register operand.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Gp x(uint32_t id) noexcept { return Gp::make_r64(id); }
++ASMJIT_INLINE_CONSTEXPR Gp x(uint32_t id) noexcept { return Gp::make_r64(id); }
+ 
+ //! Creates a 64-bit X register operand.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Gp gp64(uint32_t id) noexcept { return Gp::make_r64(id); }
++ASMJIT_INLINE_CONSTEXPR Gp gp64(uint32_t id) noexcept { return Gp::make_r64(id); }
+ 
+ //! Creates an 8-bit B register operand.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Vec b(uint32_t id) noexcept { return Vec::make_v8(id); }
++ASMJIT_INLINE_CONSTEXPR Vec b(uint32_t id) noexcept { return Vec::make_v8(id); }
+ 
+ //! Creates a 16-bit H register operand.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Vec h(uint32_t id) noexcept { return Vec::make_v16(id); }
++ASMJIT_INLINE_CONSTEXPR Vec h(uint32_t id) noexcept { return Vec::make_v16(id); }
+ 
+ //! Creates a 32-bit S register operand.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Vec s(uint32_t id) noexcept { return Vec::make_v32(id); }
++ASMJIT_INLINE_CONSTEXPR Vec s(uint32_t id) noexcept { return Vec::make_v32(id); }
+ 
+ //! Creates a 64-bit D register operand.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Vec d(uint32_t id) noexcept { return Vec::make_v64(id); }
++ASMJIT_INLINE_CONSTEXPR Vec d(uint32_t id) noexcept { return Vec::make_v64(id); }
+ 
+ //! Creates a 128-bit Q register operand.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Vec q(uint32_t id) noexcept { return Vec::make_v128(id); }
++ASMJIT_INLINE_CONSTEXPR Vec q(uint32_t id) noexcept { return Vec::make_v128(id); }
+ 
+ //! Creates a 128-bit V register operand.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Vec v(uint32_t id) noexcept { return Vec::make_v128(id); }
++ASMJIT_INLINE_CONSTEXPR Vec v(uint32_t id) noexcept { return Vec::make_v128(id); }
+ 
+-static constexpr Gp w0 = Gp::make_r32(0);
+-static constexpr Gp w1 = Gp::make_r32(1);
+-static constexpr Gp w2 = Gp::make_r32(2);
+-static constexpr Gp w3 = Gp::make_r32(3);
+-static constexpr Gp w4 = Gp::make_r32(4);
+-static constexpr Gp w5 = Gp::make_r32(5);
+-static constexpr Gp w6 = Gp::make_r32(6);
+-static constexpr Gp w7 = Gp::make_r32(7);
+-static constexpr Gp w8 = Gp::make_r32(8);
+-static constexpr Gp w9 = Gp::make_r32(9);
+-static constexpr Gp w10 = Gp::make_r32(10);
+-static constexpr Gp w11 = Gp::make_r32(11);
+-static constexpr Gp w12 = Gp::make_r32(12);
+-static constexpr Gp w13 = Gp::make_r32(13);
+-static constexpr Gp w14 = Gp::make_r32(14);
+-static constexpr Gp w15 = Gp::make_r32(15);
+-static constexpr Gp w16 = Gp::make_r32(16);
+-static constexpr Gp w17 = Gp::make_r32(17);
+-static constexpr Gp w18 = Gp::make_r32(18);
+-static constexpr Gp w19 = Gp::make_r32(19);
+-static constexpr Gp w20 = Gp::make_r32(20);
+-static constexpr Gp w21 = Gp::make_r32(21);
+-static constexpr Gp w22 = Gp::make_r32(22);
+-static constexpr Gp w23 = Gp::make_r32(23);
+-static constexpr Gp w24 = Gp::make_r32(24);
+-static constexpr Gp w25 = Gp::make_r32(25);
+-static constexpr Gp w26 = Gp::make_r32(26);
+-static constexpr Gp w27 = Gp::make_r32(27);
+-static constexpr Gp w28 = Gp::make_r32(28);
+-static constexpr Gp w29 = Gp::make_r32(29);
+-static constexpr Gp w30 = Gp::make_r32(30);
+-static constexpr Gp wzr = Gp::make_r32(Gp::kIdZr);
+-static constexpr Gp wsp = Gp::make_r32(Gp::kIdSp);
+-
+-static constexpr Gp x0 = Gp::make_r64(0);
+-static constexpr Gp x1 = Gp::make_r64(1);
+-static constexpr Gp x2 = Gp::make_r64(2);
+-static constexpr Gp x3 = Gp::make_r64(3);
+-static constexpr Gp x4 = Gp::make_r64(4);
+-static constexpr Gp x5 = Gp::make_r64(5);
+-static constexpr Gp x6 = Gp::make_r64(6);
+-static constexpr Gp x7 = Gp::make_r64(7);
+-static constexpr Gp x8 = Gp::make_r64(8);
+-static constexpr Gp x9 = Gp::make_r64(9);
+-static constexpr Gp x10 = Gp::make_r64(10);
+-static constexpr Gp x11 = Gp::make_r64(11);
+-static constexpr Gp x12 = Gp::make_r64(12);
+-static constexpr Gp x13 = Gp::make_r64(13);
+-static constexpr Gp x14 = Gp::make_r64(14);
+-static constexpr Gp x15 = Gp::make_r64(15);
+-static constexpr Gp x16 = Gp::make_r64(16);
+-static constexpr Gp x17 = Gp::make_r64(17);
+-static constexpr Gp x18 = Gp::make_r64(18);
+-static constexpr Gp x19 = Gp::make_r64(19);
+-static constexpr Gp x20 = Gp::make_r64(20);
+-static constexpr Gp x21 = Gp::make_r64(21);
+-static constexpr Gp x22 = Gp::make_r64(22);
+-static constexpr Gp x23 = Gp::make_r64(23);
+-static constexpr Gp x24 = Gp::make_r64(24);
+-static constexpr Gp x25 = Gp::make_r64(25);
+-static constexpr Gp x26 = Gp::make_r64(26);
+-static constexpr Gp x27 = Gp::make_r64(27);
+-static constexpr Gp x28 = Gp::make_r64(28);
+-static constexpr Gp x29 = Gp::make_r64(29);
+-static constexpr Gp x30 = Gp::make_r64(30);
+-static constexpr Gp xzr = Gp::make_r64(Gp::kIdZr);
+-static constexpr Gp sp = Gp::make_r64(Gp::kIdSp);
+-
+-static constexpr Vec b0 = Vec::make_v8(0);
+-static constexpr Vec b1 = Vec::make_v8(1);
+-static constexpr Vec b2 = Vec::make_v8(2);
+-static constexpr Vec b3 = Vec::make_v8(3);
+-static constexpr Vec b4 = Vec::make_v8(4);
+-static constexpr Vec b5 = Vec::make_v8(5);
+-static constexpr Vec b6 = Vec::make_v8(6);
+-static constexpr Vec b7 = Vec::make_v8(7);
+-static constexpr Vec b8 = Vec::make_v8(8);
+-static constexpr Vec b9 = Vec::make_v8(9);
+-static constexpr Vec b10 = Vec::make_v8(10);
+-static constexpr Vec b11 = Vec::make_v8(11);
+-static constexpr Vec b12 = Vec::make_v8(12);
+-static constexpr Vec b13 = Vec::make_v8(13);
+-static constexpr Vec b14 = Vec::make_v8(14);
+-static constexpr Vec b15 = Vec::make_v8(15);
+-static constexpr Vec b16 = Vec::make_v8(16);
+-static constexpr Vec b17 = Vec::make_v8(17);
+-static constexpr Vec b18 = Vec::make_v8(18);
+-static constexpr Vec b19 = Vec::make_v8(19);
+-static constexpr Vec b20 = Vec::make_v8(20);
+-static constexpr Vec b21 = Vec::make_v8(21);
+-static constexpr Vec b22 = Vec::make_v8(22);
+-static constexpr Vec b23 = Vec::make_v8(23);
+-static constexpr Vec b24 = Vec::make_v8(24);
+-static constexpr Vec b25 = Vec::make_v8(25);
+-static constexpr Vec b26 = Vec::make_v8(26);
+-static constexpr Vec b27 = Vec::make_v8(27);
+-static constexpr Vec b28 = Vec::make_v8(28);
+-static constexpr Vec b29 = Vec::make_v8(29);
+-static constexpr Vec b30 = Vec::make_v8(30);
+-static constexpr Vec b31 = Vec::make_v8(31);
+-
+-static constexpr Vec h0 = Vec::make_v16(0);
+-static constexpr Vec h1 = Vec::make_v16(1);
+-static constexpr Vec h2 = Vec::make_v16(2);
+-static constexpr Vec h3 = Vec::make_v16(3);
+-static constexpr Vec h4 = Vec::make_v16(4);
+-static constexpr Vec h5 = Vec::make_v16(5);
+-static constexpr Vec h6 = Vec::make_v16(6);
+-static constexpr Vec h7 = Vec::make_v16(7);
+-static constexpr Vec h8 = Vec::make_v16(8);
+-static constexpr Vec h9 = Vec::make_v16(9);
+-static constexpr Vec h10 = Vec::make_v16(10);
+-static constexpr Vec h11 = Vec::make_v16(11);
+-static constexpr Vec h12 = Vec::make_v16(12);
+-static constexpr Vec h13 = Vec::make_v16(13);
+-static constexpr Vec h14 = Vec::make_v16(14);
+-static constexpr Vec h15 = Vec::make_v16(15);
+-static constexpr Vec h16 = Vec::make_v16(16);
+-static constexpr Vec h17 = Vec::make_v16(17);
+-static constexpr Vec h18 = Vec::make_v16(18);
+-static constexpr Vec h19 = Vec::make_v16(19);
+-static constexpr Vec h20 = Vec::make_v16(20);
+-static constexpr Vec h21 = Vec::make_v16(21);
+-static constexpr Vec h22 = Vec::make_v16(22);
+-static constexpr Vec h23 = Vec::make_v16(23);
+-static constexpr Vec h24 = Vec::make_v16(24);
+-static constexpr Vec h25 = Vec::make_v16(25);
+-static constexpr Vec h26 = Vec::make_v16(26);
+-static constexpr Vec h27 = Vec::make_v16(27);
+-static constexpr Vec h28 = Vec::make_v16(28);
+-static constexpr Vec h29 = Vec::make_v16(29);
+-static constexpr Vec h30 = Vec::make_v16(30);
+-static constexpr Vec h31 = Vec::make_v16(31);
+-
+-static constexpr Vec s0 = Vec::make_v32(0);
+-static constexpr Vec s1 = Vec::make_v32(1);
+-static constexpr Vec s2 = Vec::make_v32(2);
+-static constexpr Vec s3 = Vec::make_v32(3);
+-static constexpr Vec s4 = Vec::make_v32(4);
+-static constexpr Vec s5 = Vec::make_v32(5);
+-static constexpr Vec s6 = Vec::make_v32(6);
+-static constexpr Vec s7 = Vec::make_v32(7);
+-static constexpr Vec s8 = Vec::make_v32(8);
+-static constexpr Vec s9 = Vec::make_v32(9);
+-static constexpr Vec s10 = Vec::make_v32(10);
+-static constexpr Vec s11 = Vec::make_v32(11);
+-static constexpr Vec s12 = Vec::make_v32(12);
+-static constexpr Vec s13 = Vec::make_v32(13);
+-static constexpr Vec s14 = Vec::make_v32(14);
+-static constexpr Vec s15 = Vec::make_v32(15);
+-static constexpr Vec s16 = Vec::make_v32(16);
+-static constexpr Vec s17 = Vec::make_v32(17);
+-static constexpr Vec s18 = Vec::make_v32(18);
+-static constexpr Vec s19 = Vec::make_v32(19);
+-static constexpr Vec s20 = Vec::make_v32(20);
+-static constexpr Vec s21 = Vec::make_v32(21);
+-static constexpr Vec s22 = Vec::make_v32(22);
+-static constexpr Vec s23 = Vec::make_v32(23);
+-static constexpr Vec s24 = Vec::make_v32(24);
+-static constexpr Vec s25 = Vec::make_v32(25);
+-static constexpr Vec s26 = Vec::make_v32(26);
+-static constexpr Vec s27 = Vec::make_v32(27);
+-static constexpr Vec s28 = Vec::make_v32(28);
+-static constexpr Vec s29 = Vec::make_v32(29);
+-static constexpr Vec s30 = Vec::make_v32(30);
+-static constexpr Vec s31 = Vec::make_v32(31);
+-
+-static constexpr Vec d0 = Vec::make_v64(0);
+-static constexpr Vec d1 = Vec::make_v64(1);
+-static constexpr Vec d2 = Vec::make_v64(2);
+-static constexpr Vec d3 = Vec::make_v64(3);
+-static constexpr Vec d4 = Vec::make_v64(4);
+-static constexpr Vec d5 = Vec::make_v64(5);
+-static constexpr Vec d6 = Vec::make_v64(6);
+-static constexpr Vec d7 = Vec::make_v64(7);
+-static constexpr Vec d8 = Vec::make_v64(8);
+-static constexpr Vec d9 = Vec::make_v64(9);
+-static constexpr Vec d10 = Vec::make_v64(10);
+-static constexpr Vec d11 = Vec::make_v64(11);
+-static constexpr Vec d12 = Vec::make_v64(12);
+-static constexpr Vec d13 = Vec::make_v64(13);
+-static constexpr Vec d14 = Vec::make_v64(14);
+-static constexpr Vec d15 = Vec::make_v64(15);
+-static constexpr Vec d16 = Vec::make_v64(16);
+-static constexpr Vec d17 = Vec::make_v64(17);
+-static constexpr Vec d18 = Vec::make_v64(18);
+-static constexpr Vec d19 = Vec::make_v64(19);
+-static constexpr Vec d20 = Vec::make_v64(20);
+-static constexpr Vec d21 = Vec::make_v64(21);
+-static constexpr Vec d22 = Vec::make_v64(22);
+-static constexpr Vec d23 = Vec::make_v64(23);
+-static constexpr Vec d24 = Vec::make_v64(24);
+-static constexpr Vec d25 = Vec::make_v64(25);
+-static constexpr Vec d26 = Vec::make_v64(26);
+-static constexpr Vec d27 = Vec::make_v64(27);
+-static constexpr Vec d28 = Vec::make_v64(28);
+-static constexpr Vec d29 = Vec::make_v64(29);
+-static constexpr Vec d30 = Vec::make_v64(30);
+-static constexpr Vec d31 = Vec::make_v64(31);
+-
+-static constexpr Vec q0 = Vec::make_v128(0);
+-static constexpr Vec q1 = Vec::make_v128(1);
+-static constexpr Vec q2 = Vec::make_v128(2);
+-static constexpr Vec q3 = Vec::make_v128(3);
+-static constexpr Vec q4 = Vec::make_v128(4);
+-static constexpr Vec q5 = Vec::make_v128(5);
+-static constexpr Vec q6 = Vec::make_v128(6);
+-static constexpr Vec q7 = Vec::make_v128(7);
+-static constexpr Vec q8 = Vec::make_v128(8);
+-static constexpr Vec q9 = Vec::make_v128(9);
+-static constexpr Vec q10 = Vec::make_v128(10);
+-static constexpr Vec q11 = Vec::make_v128(11);
+-static constexpr Vec q12 = Vec::make_v128(12);
+-static constexpr Vec q13 = Vec::make_v128(13);
+-static constexpr Vec q14 = Vec::make_v128(14);
+-static constexpr Vec q15 = Vec::make_v128(15);
+-static constexpr Vec q16 = Vec::make_v128(16);
+-static constexpr Vec q17 = Vec::make_v128(17);
+-static constexpr Vec q18 = Vec::make_v128(18);
+-static constexpr Vec q19 = Vec::make_v128(19);
+-static constexpr Vec q20 = Vec::make_v128(20);
+-static constexpr Vec q21 = Vec::make_v128(21);
+-static constexpr Vec q22 = Vec::make_v128(22);
+-static constexpr Vec q23 = Vec::make_v128(23);
+-static constexpr Vec q24 = Vec::make_v128(24);
+-static constexpr Vec q25 = Vec::make_v128(25);
+-static constexpr Vec q26 = Vec::make_v128(26);
+-static constexpr Vec q27 = Vec::make_v128(27);
+-static constexpr Vec q28 = Vec::make_v128(28);
+-static constexpr Vec q29 = Vec::make_v128(29);
+-static constexpr Vec q30 = Vec::make_v128(30);
+-static constexpr Vec q31 = Vec::make_v128(31);
+-
+-static constexpr Vec v0 = Vec::make_v128(0);
+-static constexpr Vec v1 = Vec::make_v128(1);
+-static constexpr Vec v2 = Vec::make_v128(2);
+-static constexpr Vec v3 = Vec::make_v128(3);
+-static constexpr Vec v4 = Vec::make_v128(4);
+-static constexpr Vec v5 = Vec::make_v128(5);
+-static constexpr Vec v6 = Vec::make_v128(6);
+-static constexpr Vec v7 = Vec::make_v128(7);
+-static constexpr Vec v8 = Vec::make_v128(8);
+-static constexpr Vec v9 = Vec::make_v128(9);
+-static constexpr Vec v10 = Vec::make_v128(10);
+-static constexpr Vec v11 = Vec::make_v128(11);
+-static constexpr Vec v12 = Vec::make_v128(12);
+-static constexpr Vec v13 = Vec::make_v128(13);
+-static constexpr Vec v14 = Vec::make_v128(14);
+-static constexpr Vec v15 = Vec::make_v128(15);
+-static constexpr Vec v16 = Vec::make_v128(16);
+-static constexpr Vec v17 = Vec::make_v128(17);
+-static constexpr Vec v18 = Vec::make_v128(18);
+-static constexpr Vec v19 = Vec::make_v128(19);
+-static constexpr Vec v20 = Vec::make_v128(20);
+-static constexpr Vec v21 = Vec::make_v128(21);
+-static constexpr Vec v22 = Vec::make_v128(22);
+-static constexpr Vec v23 = Vec::make_v128(23);
+-static constexpr Vec v24 = Vec::make_v128(24);
+-static constexpr Vec v25 = Vec::make_v128(25);
+-static constexpr Vec v26 = Vec::make_v128(26);
+-static constexpr Vec v27 = Vec::make_v128(27);
+-static constexpr Vec v28 = Vec::make_v128(28);
+-static constexpr Vec v29 = Vec::make_v128(29);
+-static constexpr Vec v30 = Vec::make_v128(30);
+-static constexpr Vec v31 = Vec::make_v128(31);
++inline constexpr Gp w0 = Gp::make_r32(0);
++inline constexpr Gp w1 = Gp::make_r32(1);
++inline constexpr Gp w2 = Gp::make_r32(2);
++inline constexpr Gp w3 = Gp::make_r32(3);
++inline constexpr Gp w4 = Gp::make_r32(4);
++inline constexpr Gp w5 = Gp::make_r32(5);
++inline constexpr Gp w6 = Gp::make_r32(6);
++inline constexpr Gp w7 = Gp::make_r32(7);
++inline constexpr Gp w8 = Gp::make_r32(8);
++inline constexpr Gp w9 = Gp::make_r32(9);
++inline constexpr Gp w10 = Gp::make_r32(10);
++inline constexpr Gp w11 = Gp::make_r32(11);
++inline constexpr Gp w12 = Gp::make_r32(12);
++inline constexpr Gp w13 = Gp::make_r32(13);
++inline constexpr Gp w14 = Gp::make_r32(14);
++inline constexpr Gp w15 = Gp::make_r32(15);
++inline constexpr Gp w16 = Gp::make_r32(16);
++inline constexpr Gp w17 = Gp::make_r32(17);
++inline constexpr Gp w18 = Gp::make_r32(18);
++inline constexpr Gp w19 = Gp::make_r32(19);
++inline constexpr Gp w20 = Gp::make_r32(20);
++inline constexpr Gp w21 = Gp::make_r32(21);
++inline constexpr Gp w22 = Gp::make_r32(22);
++inline constexpr Gp w23 = Gp::make_r32(23);
++inline constexpr Gp w24 = Gp::make_r32(24);
++inline constexpr Gp w25 = Gp::make_r32(25);
++inline constexpr Gp w26 = Gp::make_r32(26);
++inline constexpr Gp w27 = Gp::make_r32(27);
++inline constexpr Gp w28 = Gp::make_r32(28);
++inline constexpr Gp w29 = Gp::make_r32(29);
++inline constexpr Gp w30 = Gp::make_r32(30);
++inline constexpr Gp wzr = Gp::make_r32(Gp::kIdZr);
++inline constexpr Gp wsp = Gp::make_r32(Gp::kIdSp);
++
++inline constexpr Gp x0 = Gp::make_r64(0);
++inline constexpr Gp x1 = Gp::make_r64(1);
++inline constexpr Gp x2 = Gp::make_r64(2);
++inline constexpr Gp x3 = Gp::make_r64(3);
++inline constexpr Gp x4 = Gp::make_r64(4);
++inline constexpr Gp x5 = Gp::make_r64(5);
++inline constexpr Gp x6 = Gp::make_r64(6);
++inline constexpr Gp x7 = Gp::make_r64(7);
++inline constexpr Gp x8 = Gp::make_r64(8);
++inline constexpr Gp x9 = Gp::make_r64(9);
++inline constexpr Gp x10 = Gp::make_r64(10);
++inline constexpr Gp x11 = Gp::make_r64(11);
++inline constexpr Gp x12 = Gp::make_r64(12);
++inline constexpr Gp x13 = Gp::make_r64(13);
++inline constexpr Gp x14 = Gp::make_r64(14);
++inline constexpr Gp x15 = Gp::make_r64(15);
++inline constexpr Gp x16 = Gp::make_r64(16);
++inline constexpr Gp x17 = Gp::make_r64(17);
++inline constexpr Gp x18 = Gp::make_r64(18);
++inline constexpr Gp x19 = Gp::make_r64(19);
++inline constexpr Gp x20 = Gp::make_r64(20);
++inline constexpr Gp x21 = Gp::make_r64(21);
++inline constexpr Gp x22 = Gp::make_r64(22);
++inline constexpr Gp x23 = Gp::make_r64(23);
++inline constexpr Gp x24 = Gp::make_r64(24);
++inline constexpr Gp x25 = Gp::make_r64(25);
++inline constexpr Gp x26 = Gp::make_r64(26);
++inline constexpr Gp x27 = Gp::make_r64(27);
++inline constexpr Gp x28 = Gp::make_r64(28);
++inline constexpr Gp x29 = Gp::make_r64(29);
++inline constexpr Gp x30 = Gp::make_r64(30);
++inline constexpr Gp xzr = Gp::make_r64(Gp::kIdZr);
++inline constexpr Gp sp = Gp::make_r64(Gp::kIdSp);
++
++inline constexpr Vec b0 = Vec::make_v8(0);
++inline constexpr Vec b1 = Vec::make_v8(1);
++inline constexpr Vec b2 = Vec::make_v8(2);
++inline constexpr Vec b3 = Vec::make_v8(3);
++inline constexpr Vec b4 = Vec::make_v8(4);
++inline constexpr Vec b5 = Vec::make_v8(5);
++inline constexpr Vec b6 = Vec::make_v8(6);
++inline constexpr Vec b7 = Vec::make_v8(7);
++inline constexpr Vec b8 = Vec::make_v8(8);
++inline constexpr Vec b9 = Vec::make_v8(9);
++inline constexpr Vec b10 = Vec::make_v8(10);
++inline constexpr Vec b11 = Vec::make_v8(11);
++inline constexpr Vec b12 = Vec::make_v8(12);
++inline constexpr Vec b13 = Vec::make_v8(13);
++inline constexpr Vec b14 = Vec::make_v8(14);
++inline constexpr Vec b15 = Vec::make_v8(15);
++inline constexpr Vec b16 = Vec::make_v8(16);
++inline constexpr Vec b17 = Vec::make_v8(17);
++inline constexpr Vec b18 = Vec::make_v8(18);
++inline constexpr Vec b19 = Vec::make_v8(19);
++inline constexpr Vec b20 = Vec::make_v8(20);
++inline constexpr Vec b21 = Vec::make_v8(21);
++inline constexpr Vec b22 = Vec::make_v8(22);
++inline constexpr Vec b23 = Vec::make_v8(23);
++inline constexpr Vec b24 = Vec::make_v8(24);
++inline constexpr Vec b25 = Vec::make_v8(25);
++inline constexpr Vec b26 = Vec::make_v8(26);
++inline constexpr Vec b27 = Vec::make_v8(27);
++inline constexpr Vec b28 = Vec::make_v8(28);
++inline constexpr Vec b29 = Vec::make_v8(29);
++inline constexpr Vec b30 = Vec::make_v8(30);
++inline constexpr Vec b31 = Vec::make_v8(31);
++
++inline constexpr Vec h0 = Vec::make_v16(0);
++inline constexpr Vec h1 = Vec::make_v16(1);
++inline constexpr Vec h2 = Vec::make_v16(2);
++inline constexpr Vec h3 = Vec::make_v16(3);
++inline constexpr Vec h4 = Vec::make_v16(4);
++inline constexpr Vec h5 = Vec::make_v16(5);
++inline constexpr Vec h6 = Vec::make_v16(6);
++inline constexpr Vec h7 = Vec::make_v16(7);
++inline constexpr Vec h8 = Vec::make_v16(8);
++inline constexpr Vec h9 = Vec::make_v16(9);
++inline constexpr Vec h10 = Vec::make_v16(10);
++inline constexpr Vec h11 = Vec::make_v16(11);
++inline constexpr Vec h12 = Vec::make_v16(12);
++inline constexpr Vec h13 = Vec::make_v16(13);
++inline constexpr Vec h14 = Vec::make_v16(14);
++inline constexpr Vec h15 = Vec::make_v16(15);
++inline constexpr Vec h16 = Vec::make_v16(16);
++inline constexpr Vec h17 = Vec::make_v16(17);
++inline constexpr Vec h18 = Vec::make_v16(18);
++inline constexpr Vec h19 = Vec::make_v16(19);
++inline constexpr Vec h20 = Vec::make_v16(20);
++inline constexpr Vec h21 = Vec::make_v16(21);
++inline constexpr Vec h22 = Vec::make_v16(22);
++inline constexpr Vec h23 = Vec::make_v16(23);
++inline constexpr Vec h24 = Vec::make_v16(24);
++inline constexpr Vec h25 = Vec::make_v16(25);
++inline constexpr Vec h26 = Vec::make_v16(26);
++inline constexpr Vec h27 = Vec::make_v16(27);
++inline constexpr Vec h28 = Vec::make_v16(28);
++inline constexpr Vec h29 = Vec::make_v16(29);
++inline constexpr Vec h30 = Vec::make_v16(30);
++inline constexpr Vec h31 = Vec::make_v16(31);
++
++inline constexpr Vec s0 = Vec::make_v32(0);
++inline constexpr Vec s1 = Vec::make_v32(1);
++inline constexpr Vec s2 = Vec::make_v32(2);
++inline constexpr Vec s3 = Vec::make_v32(3);
++inline constexpr Vec s4 = Vec::make_v32(4);
++inline constexpr Vec s5 = Vec::make_v32(5);
++inline constexpr Vec s6 = Vec::make_v32(6);
++inline constexpr Vec s7 = Vec::make_v32(7);
++inline constexpr Vec s8 = Vec::make_v32(8);
++inline constexpr Vec s9 = Vec::make_v32(9);
++inline constexpr Vec s10 = Vec::make_v32(10);
++inline constexpr Vec s11 = Vec::make_v32(11);
++inline constexpr Vec s12 = Vec::make_v32(12);
++inline constexpr Vec s13 = Vec::make_v32(13);
++inline constexpr Vec s14 = Vec::make_v32(14);
++inline constexpr Vec s15 = Vec::make_v32(15);
++inline constexpr Vec s16 = Vec::make_v32(16);
++inline constexpr Vec s17 = Vec::make_v32(17);
++inline constexpr Vec s18 = Vec::make_v32(18);
++inline constexpr Vec s19 = Vec::make_v32(19);
++inline constexpr Vec s20 = Vec::make_v32(20);
++inline constexpr Vec s21 = Vec::make_v32(21);
++inline constexpr Vec s22 = Vec::make_v32(22);
++inline constexpr Vec s23 = Vec::make_v32(23);
++inline constexpr Vec s24 = Vec::make_v32(24);
++inline constexpr Vec s25 = Vec::make_v32(25);
++inline constexpr Vec s26 = Vec::make_v32(26);
++inline constexpr Vec s27 = Vec::make_v32(27);
++inline constexpr Vec s28 = Vec::make_v32(28);
++inline constexpr Vec s29 = Vec::make_v32(29);
++inline constexpr Vec s30 = Vec::make_v32(30);
++inline constexpr Vec s31 = Vec::make_v32(31);
++
++inline constexpr Vec d0 = Vec::make_v64(0);
++inline constexpr Vec d1 = Vec::make_v64(1);
++inline constexpr Vec d2 = Vec::make_v64(2);
++inline constexpr Vec d3 = Vec::make_v64(3);
++inline constexpr Vec d4 = Vec::make_v64(4);
++inline constexpr Vec d5 = Vec::make_v64(5);
++inline constexpr Vec d6 = Vec::make_v64(6);
++inline constexpr Vec d7 = Vec::make_v64(7);
++inline constexpr Vec d8 = Vec::make_v64(8);
++inline constexpr Vec d9 = Vec::make_v64(9);
++inline constexpr Vec d10 = Vec::make_v64(10);
++inline constexpr Vec d11 = Vec::make_v64(11);
++inline constexpr Vec d12 = Vec::make_v64(12);
++inline constexpr Vec d13 = Vec::make_v64(13);
++inline constexpr Vec d14 = Vec::make_v64(14);
++inline constexpr Vec d15 = Vec::make_v64(15);
++inline constexpr Vec d16 = Vec::make_v64(16);
++inline constexpr Vec d17 = Vec::make_v64(17);
++inline constexpr Vec d18 = Vec::make_v64(18);
++inline constexpr Vec d19 = Vec::make_v64(19);
++inline constexpr Vec d20 = Vec::make_v64(20);
++inline constexpr Vec d21 = Vec::make_v64(21);
++inline constexpr Vec d22 = Vec::make_v64(22);
++inline constexpr Vec d23 = Vec::make_v64(23);
++inline constexpr Vec d24 = Vec::make_v64(24);
++inline constexpr Vec d25 = Vec::make_v64(25);
++inline constexpr Vec d26 = Vec::make_v64(26);
++inline constexpr Vec d27 = Vec::make_v64(27);
++inline constexpr Vec d28 = Vec::make_v64(28);
++inline constexpr Vec d29 = Vec::make_v64(29);
++inline constexpr Vec d30 = Vec::make_v64(30);
++inline constexpr Vec d31 = Vec::make_v64(31);
++
++inline constexpr Vec q0 = Vec::make_v128(0);
++inline constexpr Vec q1 = Vec::make_v128(1);
++inline constexpr Vec q2 = Vec::make_v128(2);
++inline constexpr Vec q3 = Vec::make_v128(3);
++inline constexpr Vec q4 = Vec::make_v128(4);
++inline constexpr Vec q5 = Vec::make_v128(5);
++inline constexpr Vec q6 = Vec::make_v128(6);
++inline constexpr Vec q7 = Vec::make_v128(7);
++inline constexpr Vec q8 = Vec::make_v128(8);
++inline constexpr Vec q9 = Vec::make_v128(9);
++inline constexpr Vec q10 = Vec::make_v128(10);
++inline constexpr Vec q11 = Vec::make_v128(11);
++inline constexpr Vec q12 = Vec::make_v128(12);
++inline constexpr Vec q13 = Vec::make_v128(13);
++inline constexpr Vec q14 = Vec::make_v128(14);
++inline constexpr Vec q15 = Vec::make_v128(15);
++inline constexpr Vec q16 = Vec::make_v128(16);
++inline constexpr Vec q17 = Vec::make_v128(17);
++inline constexpr Vec q18 = Vec::make_v128(18);
++inline constexpr Vec q19 = Vec::make_v128(19);
++inline constexpr Vec q20 = Vec::make_v128(20);
++inline constexpr Vec q21 = Vec::make_v128(21);
++inline constexpr Vec q22 = Vec::make_v128(22);
++inline constexpr Vec q23 = Vec::make_v128(23);
++inline constexpr Vec q24 = Vec::make_v128(24);
++inline constexpr Vec q25 = Vec::make_v128(25);
++inline constexpr Vec q26 = Vec::make_v128(26);
++inline constexpr Vec q27 = Vec::make_v128(27);
++inline constexpr Vec q28 = Vec::make_v128(28);
++inline constexpr Vec q29 = Vec::make_v128(29);
++inline constexpr Vec q30 = Vec::make_v128(30);
++inline constexpr Vec q31 = Vec::make_v128(31);
++
++inline constexpr Vec v0 = Vec::make_v128(0);
++inline constexpr Vec v1 = Vec::make_v128(1);
++inline constexpr Vec v2 = Vec::make_v128(2);
++inline constexpr Vec v3 = Vec::make_v128(3);
++inline constexpr Vec v4 = Vec::make_v128(4);
++inline constexpr Vec v5 = Vec::make_v128(5);
++inline constexpr Vec v6 = Vec::make_v128(6);
++inline constexpr Vec v7 = Vec::make_v128(7);
++inline constexpr Vec v8 = Vec::make_v128(8);
++inline constexpr Vec v9 = Vec::make_v128(9);
++inline constexpr Vec v10 = Vec::make_v128(10);
++inline constexpr Vec v11 = Vec::make_v128(11);
++inline constexpr Vec v12 = Vec::make_v128(12);
++inline constexpr Vec v13 = Vec::make_v128(13);
++inline constexpr Vec v14 = Vec::make_v128(14);
++inline constexpr Vec v15 = Vec::make_v128(15);
++inline constexpr Vec v16 = Vec::make_v128(16);
++inline constexpr Vec v17 = Vec::make_v128(17);
++inline constexpr Vec v18 = Vec::make_v128(18);
++inline constexpr Vec v19 = Vec::make_v128(19);
++inline constexpr Vec v20 = Vec::make_v128(20);
++inline constexpr Vec v21 = Vec::make_v128(21);
++inline constexpr Vec v22 = Vec::make_v128(22);
++inline constexpr Vec v23 = Vec::make_v128(23);
++inline constexpr Vec v24 = Vec::make_v128(24);
++inline constexpr Vec v25 = Vec::make_v128(25);
++inline constexpr Vec v26 = Vec::make_v128(26);
++inline constexpr Vec v27 = Vec::make_v128(27);
++inline constexpr Vec v28 = Vec::make_v128(28);
++inline constexpr Vec v29 = Vec::make_v128(29);
++inline constexpr Vec v30 = Vec::make_v128(30);
++inline constexpr Vec v31 = Vec::make_v128(31);
+ 
+ #ifndef _DOXYGEN
+ } // {regs}
+@@ -973,59 +973,59 @@
+ 
+ //! Constructs a `LSL #value` shift (logical shift left).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Shift lsl(uint32_t value) noexcept { return Shift(ShiftOp::kLSL, value); }
++ASMJIT_INLINE_CONSTEXPR Shift lsl(uint32_t value) noexcept { return Shift(ShiftOp::kLSL, value); }
+ 
+ //! Constructs a `LSR #value` shift (logical shift right).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Shift lsr(uint32_t value) noexcept { return Shift(ShiftOp::kLSR, value); }
++ASMJIT_INLINE_CONSTEXPR Shift lsr(uint32_t value) noexcept { return Shift(ShiftOp::kLSR, value); }
+ 
+ //! Constructs a `ASR #value` shift (arithmetic shift right).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Shift asr(uint32_t value) noexcept { return Shift(ShiftOp::kASR, value); }
++ASMJIT_INLINE_CONSTEXPR Shift asr(uint32_t value) noexcept { return Shift(ShiftOp::kASR, value); }
+ 
+ //! Constructs a `ROR #value` shift (rotate right).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Shift ror(uint32_t value) noexcept { return Shift(ShiftOp::kROR, value); }
++ASMJIT_INLINE_CONSTEXPR Shift ror(uint32_t value) noexcept { return Shift(ShiftOp::kROR, value); }
+ 
+ //! Constructs a `RRX` shift (rotate with carry by 1).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Shift rrx() noexcept { return Shift(ShiftOp::kRRX, 0); }
++ASMJIT_INLINE_CONSTEXPR Shift rrx() noexcept { return Shift(ShiftOp::kRRX, 0); }
+ 
+ //! Constructs a `MSL #value` shift (logical shift left filling ones).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Shift msl(uint32_t value) noexcept { return Shift(ShiftOp::kMSL, value); }
++ASMJIT_INLINE_CONSTEXPR Shift msl(uint32_t value) noexcept { return Shift(ShiftOp::kMSL, value); }
+ 
+ //! Constructs a `UXTB #value` extend and shift (unsigned byte extend) (AArch64).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Shift uxtb(uint32_t value) noexcept { return Shift(ShiftOp::kUXTB, value); }
++ASMJIT_INLINE_CONSTEXPR Shift uxtb(uint32_t value) noexcept { return Shift(ShiftOp::kUXTB, value); }
+ 
+ //! Constructs a `UXTH #value` extend and shift (unsigned hword extend) (AArch64).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Shift uxth(uint32_t value) noexcept { return Shift(ShiftOp::kUXTH, value); }
++ASMJIT_INLINE_CONSTEXPR Shift uxth(uint32_t value) noexcept { return Shift(ShiftOp::kUXTH, value); }
+ 
+ //! Constructs a `UXTW #value` extend and shift (unsigned word extend) (AArch64).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Shift uxtw(uint32_t value) noexcept { return Shift(ShiftOp::kUXTW, value); }
++ASMJIT_INLINE_CONSTEXPR Shift uxtw(uint32_t value) noexcept { return Shift(ShiftOp::kUXTW, value); }
+ 
+ //! Constructs a `UXTX #value` extend and shift (unsigned dword extend) (AArch64).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Shift uxtx(uint32_t value) noexcept { return Shift(ShiftOp::kUXTX, value); }
++ASMJIT_INLINE_CONSTEXPR Shift uxtx(uint32_t value) noexcept { return Shift(ShiftOp::kUXTX, value); }
+ 
+ //! Constructs a `SXTB #value` extend and shift (signed byte extend) (AArch64).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Shift sxtb(uint32_t value) noexcept { return Shift(ShiftOp::kSXTB, value); }
++ASMJIT_INLINE_CONSTEXPR Shift sxtb(uint32_t value) noexcept { return Shift(ShiftOp::kSXTB, value); }
+ 
+ //! Constructs a `SXTH #value` extend and shift (signed hword extend) (AArch64).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Shift sxth(uint32_t value) noexcept { return Shift(ShiftOp::kSXTH, value); }
++ASMJIT_INLINE_CONSTEXPR Shift sxth(uint32_t value) noexcept { return Shift(ShiftOp::kSXTH, value); }
+ 
+ //! Constructs a `SXTW #value` extend and shift (signed word extend) (AArch64).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Shift sxtw(uint32_t value) noexcept { return Shift(ShiftOp::kSXTW, value); }
++ASMJIT_INLINE_CONSTEXPR Shift sxtw(uint32_t value) noexcept { return Shift(ShiftOp::kSXTW, value); }
+ 
+ //! Constructs a `SXTX #value` extend and shift (signed dword extend) (AArch64).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Shift sxtx(uint32_t value) noexcept { return Shift(ShiftOp::kSXTX, value); }
++ASMJIT_INLINE_CONSTEXPR Shift sxtx(uint32_t value) noexcept { return Shift(ShiftOp::kSXTX, value); }
+ 
+ //! \}
+ 
+@@ -1034,49 +1034,49 @@
+ 
+ //! Creates `[base, offset]` memory operand (offset mode) (AArch64).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Mem ptr(const Gp& base, int32_t offset = 0) noexcept {
++ASMJIT_INLINE_CONSTEXPR Mem ptr(const Gp& base, int32_t offset = 0) noexcept {
+   return Mem(base, offset);
+ }
+ 
+ //! Creates `[base, offset]!` memory operand (pre-index mode) (AArch64).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Mem ptr_pre(const Gp& base, int32_t offset = 0) noexcept {
++ASMJIT_INLINE_CONSTEXPR Mem ptr_pre(const Gp& base, int32_t offset = 0) noexcept {
+   return Mem(base, offset, OperandSignature::from_value<Mem::kSignatureMemOffsetModeMask>(OffsetMode::kPreIndex));
+ }
+ 
+ //! Creates `[base], offset` memory operand (post-index mode) (AArch64).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Mem ptr_post(const Gp& base, int32_t offset = 0) noexcept {
++ASMJIT_INLINE_CONSTEXPR Mem ptr_post(const Gp& base, int32_t offset = 0) noexcept {
+   return Mem(base, offset, OperandSignature::from_value<Mem::kSignatureMemOffsetModeMask>(OffsetMode::kPostIndex));
+ }
+ 
+ //! Creates `[base, index]` memory operand (AArch64).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Mem ptr(const Gp& base, const Gp& index) noexcept {
++ASMJIT_INLINE_CONSTEXPR Mem ptr(const Gp& base, const Gp& index) noexcept {
+   return Mem(base, index);
+ }
+ 
+ //! Creates `[base, index]!` memory operand (pre-index mode) (AArch64).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Mem ptr_pre(const Gp& base, const Gp& index) noexcept {
++ASMJIT_INLINE_CONSTEXPR Mem ptr_pre(const Gp& base, const Gp& index) noexcept {
+   return Mem(base, index, OperandSignature::from_value<Mem::kSignatureMemOffsetModeMask>(OffsetMode::kPreIndex));
+ }
+ 
+ //! Creates `[base], index` memory operand (post-index mode) (AArch64).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Mem ptr_post(const Gp& base, const Gp& index) noexcept {
++ASMJIT_INLINE_CONSTEXPR Mem ptr_post(const Gp& base, const Gp& index) noexcept {
+   return Mem(base, index, OperandSignature::from_value<Mem::kSignatureMemOffsetModeMask>(OffsetMode::kPostIndex));
+ }
+ 
+ //! Creates `[base, index, SHIFT_OP #shift]` memory operand (AArch64).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Mem ptr(const Gp& base, const Gp& index, const Shift& shift) noexcept {
++ASMJIT_INLINE_CONSTEXPR Mem ptr(const Gp& base, const Gp& index, const Shift& shift) noexcept {
+   return Mem(base, index, shift);
+ }
+ 
+ //! Creates `[base, offset]` memory operand (AArch64).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Mem ptr(const Label& base, int32_t offset = 0) noexcept {
++ASMJIT_INLINE_CONSTEXPR Mem ptr(const Label& base, int32_t offset = 0) noexcept {
+   return Mem(base, offset);
+ }
+ 
+@@ -1086,12 +1086,12 @@
+ //! Absolute memory operands can only be used if it's known that the PC relative offset is encodable and that it
+ //! would be within the limits. Absolute address is also often output from disassemblers, so AsmJit supports it to
+ //! make it possible to assemble such output back.
+-static ASMJIT_INLINE_CONSTEXPR Mem ptr(uint64_t base) noexcept { return Mem(base); }
++ASMJIT_INLINE_CONSTEXPR Mem ptr(uint64_t base) noexcept { return Mem(base); }
+ 
+ // TODO: [ARM] PC + offset address.
+ #if 0
+ //! Creates `[PC + offset]` (relative) memory operand.
+-static ASMJIT_INLINE_CONSTEXPR Mem ptr(const PC& pc, int32_t offset = 0) noexcept {
++ASMJIT_INLINE_CONSTEXPR Mem ptr(const PC& pc, int32_t offset = 0) noexcept {
+   return Mem(pc, offset);
+ }
+ #endif
+diff -ru a/asmjit/arm/arm_utils.h b/asmjit/arm/arm_utils.h
+--- a/asmjit/arm/arm_utils.h
++++ b/asmjit/arm/arm_utils.h
+@@ -20,7 +20,7 @@
+ //! Encodes a 12-bit immediate part of opcode that ise used by a standard 32-bit ARM encoding.
+ [[maybe_unused]]
+ [[nodiscard]]
+-static ASMJIT_INLINE bool encode_aarch32_imm(uint64_t imm, Out<uint32_t> imm_out) noexcept {
++ASMJIT_INLINE bool encode_aarch32_imm(uint64_t imm, Out<uint32_t> imm_out) noexcept {
+   if (imm & 0xFFFFFFFF00000000u)
+     return false;
+ 
+@@ -76,7 +76,7 @@
+ //! ```
+ [[maybe_unused]]
+ [[nodiscard]]
+-static ASMJIT_INLINE bool encode_logical_imm(uint64_t imm, uint32_t width, Out<LogicalImm> out) noexcept {
++ASMJIT_INLINE bool encode_logical_imm(uint64_t imm, uint32_t width, Out<LogicalImm> out) noexcept {
+   // Determine the element width, which must be 2, 4, 8, 16, 32, or 64 bits.
+   do {
+     width /= 2u;
+@@ -127,7 +127,7 @@
+ //! value can be used with AND, ANDS, BIC, BICS, EON, EOR, ORN, and ORR instruction.
+ [[maybe_unused]]
+ [[nodiscard]]
+-static ASMJIT_INLINE bool is_logical_imm(uint64_t imm, uint32_t width) noexcept {
++ASMJIT_INLINE bool is_logical_imm(uint64_t imm, uint32_t width) noexcept {
+   LogicalImm dummy;
+   return encode_logical_imm(imm, width, Out(dummy));
+ }
+@@ -136,7 +136,7 @@
+ //! These two instructions can encode 12-bit immediate value optionally shifted left by 12 bits.
+ [[maybe_unused]]
+ [[nodiscard]]
+-static ASMJIT_INLINE bool is_add_sub_imm(uint64_t imm) noexcept {
++ASMJIT_INLINE bool is_add_sub_imm(uint64_t imm) noexcept {
+   return imm <= 0xFFFu || (imm & ~uint64_t(0xFFFu << 12)) == 0;
+ }
+ 
+@@ -145,7 +145,7 @@
+ //! to verify that the immediate is encodable before using the value.
+ template<typename T>
+ [[nodiscard]]
+-static ASMJIT_INLINE bool is_byte_mask_imm(const T& imm) noexcept {
++ASMJIT_INLINE bool is_byte_mask_imm(const T& imm) noexcept {
+   constexpr T kMask = T(0x0101010101010101 & axl::bit_ones<T>);
+   return imm == (imm & kMask) * T(255);
+ }
+@@ -153,7 +153,7 @@
+ // [.......A|B.......|.......C|D.......|.......E|F.......|.......G|H.......]
+ [[maybe_unused]]
+ [[nodiscard]]
+-static ASMJIT_INLINE uint32_t encode_imm64_byte_mask_to_imm8(uint64_t imm) noexcept {
++ASMJIT_INLINE uint32_t encode_imm64_byte_mask_to_imm8(uint64_t imm) noexcept {
+   return uint32_t(((imm >> (7  - 0)) & 0b00000011) | // [.......G|H.......]
+                   ((imm >> (23 - 2)) & 0b00001100) | // [.......E|F.......]
+                   ((imm >> (39 - 4)) & 0b00110000) | // [.......C|D.......]
+@@ -164,7 +164,7 @@
+ //! A generic implementation that checks whether a floating point value can be converted to ARM Imm8.
+ template<typename T, uint32_t kNumBBits, uint32_t kNumCDEFGHBits, uint32_t kNumZeroBits>
+ [[nodiscard]]
+-static ASMJIT_INLINE bool is_fp_imm8_generic(T val) noexcept {
++ASMJIT_INLINE bool is_fp_imm8_generic(T val) noexcept {
+   constexpr uint32_t kAllBsMask = axl::trailing_bits_run_const<uint32_t>(kNumBBits);
+   constexpr uint32_t kB0Pattern = axl::bit_mask<uint32_t>(kNumBBits - 1);
+   constexpr uint32_t kB1Pattern = kAllBsMask ^ kB0Pattern;
+@@ -186,7 +186,7 @@
+ //! [aBbbcdef|gh000000]
+ //! ```
+ [[nodiscard]]
+-static ASMJIT_INLINE bool is_fp16_imm8(uint32_t val) noexcept { return is_fp_imm8_generic<uint32_t, 3, 6, 6>(val); }
++ASMJIT_INLINE bool is_fp16_imm8(uint32_t val) noexcept { return is_fp_imm8_generic<uint32_t, 3, 6, 6>(val); }
+ 
+ //! Returns true if the given single precision floating point `val` can be encoded as ARM IMM8 value, which represents
+ //! a limited set of floating point immediate values, which can be used with FMOV instruction.
+@@ -197,11 +197,11 @@
+ //! [aBbbbbbc|defgh000|00000000|00000000]
+ //! ```
+ [[nodiscard]]
+-static ASMJIT_INLINE bool is_fp32_imm8(uint32_t val) noexcept { return is_fp_imm8_generic<uint32_t, 6, 6, 19>(val); }
++ASMJIT_INLINE bool is_fp32_imm8(uint32_t val) noexcept { return is_fp_imm8_generic<uint32_t, 6, 6, 19>(val); }
+ 
+ //! \overload
+ [[nodiscard]]
+-static ASMJIT_INLINE bool is_fp32_imm8(float val) noexcept { return is_fp32_imm8(std::bit_cast<uint32_t>(val)); }
++ASMJIT_INLINE bool is_fp32_imm8(float val) noexcept { return is_fp32_imm8(std::bit_cast<uint32_t>(val)); }
+ 
+ //! Returns true if the given double precision floating point `val` can be encoded as ARM IMM8 value, which represents
+ //! a limited set of floating point immediate values, which can be used with FMOV instruction.
+@@ -212,15 +212,15 @@
+ //! [aBbbbbbb|bbcdefgh|00000000|00000000|00000000|00000000|00000000|00000000]
+ //! ```
+ [[nodiscard]]
+-static ASMJIT_INLINE bool is_fp64_imm8(uint64_t val) noexcept { return is_fp_imm8_generic<uint64_t, 9, 6, 48>(val); }
++ASMJIT_INLINE bool is_fp64_imm8(uint64_t val) noexcept { return is_fp_imm8_generic<uint64_t, 9, 6, 48>(val); }
+ 
+ //! \overload
+ [[nodiscard]]
+-static ASMJIT_INLINE bool is_fp64_imm8(double val) noexcept { return is_fp64_imm8(std::bit_cast<uint64_t>(val)); }
++ASMJIT_INLINE bool is_fp64_imm8(double val) noexcept { return is_fp64_imm8(std::bit_cast<uint64_t>(val)); }
+ 
+ //! \cond
+ template<typename T, uint32_t kNumBBits, uint32_t kNumCDEFGHBits, uint32_t kNumZeroBits>
+-static ASMJIT_INLINE uint32_t encode_fp_to_imm8_generic(T val) noexcept {
++ASMJIT_INLINE uint32_t encode_fp_to_imm8_generic(T val) noexcept {
+   uint32_t bits = uint32_t(val >> kNumZeroBits);
+   return ((bits >> (kNumBBits + kNumCDEFGHBits - 7)) & 0x80u) | (bits & 0x7F);
+ }
+@@ -231,11 +231,11 @@
+ //! \note This function expects that `is_fp64_imm8(val) == true` so it doesn't perform any checks of the value and just
+ //! rearranges some bits into Imm8 order.
+ [[nodiscard]]
+-static ASMJIT_INLINE uint32_t encode_fp64_to_imm8(uint64_t val) noexcept { return encode_fp_to_imm8_generic<uint64_t, 9, 6, 48>(val); }
++ASMJIT_INLINE uint32_t encode_fp64_to_imm8(uint64_t val) noexcept { return encode_fp_to_imm8_generic<uint64_t, 9, 6, 48>(val); }
+ 
+ //! \overload
+ [[nodiscard]]
+-static ASMJIT_INLINE uint32_t encode_fp64_to_imm8(double val) noexcept { return encode_fp64_to_imm8(std::bit_cast<uint64_t>(val)); }
++ASMJIT_INLINE uint32_t encode_fp64_to_imm8(double val) noexcept { return encode_fp64_to_imm8(std::bit_cast<uint64_t>(val)); }
+ 
+ } // {Utils}
+ 
+diff -ru a/asmjit/axl/algorithm.h b/asmjit/axl/algorithm.h
+--- a/asmjit/axl/algorithm.h
++++ b/asmjit/axl/algorithm.h
+@@ -25,7 +25,7 @@
+ //! Searches for the first element in the partitioned source range which is not ordered before value.
+ template<typename T, typename Value, typename LessFn = Less>
+ [[nodiscard]]
+-static ASMJIT_INLINE size_t lower_bound(Span<T> span, const Value& value, LessFn&& less_than_fn = LessFn{}) noexcept {
++ASMJIT_INLINE size_t lower_bound(Span<T> span, const Value& value, LessFn&& less_than_fn = LessFn{}) noexcept {
+   size_t index = 0;
+   size_t size = span.size();
+   auto data = span.data();
+@@ -51,7 +51,7 @@
+ 
+ //! Insertion sort.
+ template<typename T, typename LessFn = Less>
+-static ASMJIT_INLINE void insertion_sort(Span<T> span, LessFn&& less_than_fn = LessFn{}) noexcept {
++ASMJIT_INLINE void insertion_sort(Span<T> span, LessFn&& less_than_fn = LessFn{}) noexcept {
+   T* base = span.data_mut();
+   size_t size = span.size();
+ 
+@@ -67,7 +67,7 @@
+ //! The main reason to provide a custom qsort implementation is that we needed something that will
+ //! never throw `bad_alloc` exception. This implementation doesn't use dynamic memory allocation.
+ template<typename T, class LessFn = Less>
+-static ASMJIT_INLINE_NODEBUG void sort(Span<T> span, LessFn&& less_than_fn = LessFn{}) noexcept {
++ASMJIT_INLINE_NODEBUG void sort(Span<T> span, LessFn&& less_than_fn = LessFn{}) noexcept {
+   constexpr size_t kStackSize = 64u * 2u;
+   constexpr size_t kISortThreshold = 7u;
+ 
+diff -ru a/asmjit/axl/bit_set_ops.h b/asmjit/axl/bit_set_ops.h
+--- a/asmjit/axl/bit_set_ops.h
++++ b/asmjit/axl/bit_set_ops.h
+@@ -14,7 +14,7 @@
+ //! \addtogroup asmjit_axl
+ //! \{
+ 
+-namespace {
++inline namespace mwrap_inline {
+ 
+ // BitCount <-> WordCount Conversion
+ // =================================
+@@ -75,7 +75,7 @@
+ //! \cond
+ namespace Internal {
+   template<typename T, class OperatorT, class FullWordOpT>
+-  static ASMJIT_INLINE void bit_vector_op(T* buf, size_t index, size_t count) noexcept {
++  ASMJIT_INLINE void bit_vector_op(T* buf, size_t index, size_t count) noexcept {
+     if (count == 0) {
+       return;
+     }
+@@ -110,7 +110,7 @@
+ 
+ //! Sets bit in a bit-vector `buf` at `index`.
+ template<typename T>
+-static ASMJIT_INLINE_NODEBUG bool bit_vector_get_bit(T* buf, size_t index) noexcept {
++ASMJIT_INLINE_NODEBUG bool bit_vector_get_bit(T* buf, size_t index) noexcept {
+   size_t word_index = index / bit_size_of<T>;
+   size_t bit_index = index % bit_size_of<T>;
+ 
+@@ -119,7 +119,7 @@
+ 
+ //! Sets bit in a bit-vector `buf` at `index` to `value`.
+ template<typename T>
+-static ASMJIT_INLINE_NODEBUG void bit_vector_set_bit(T* buf, size_t index, bool value) noexcept {
++ASMJIT_INLINE_NODEBUG void bit_vector_set_bit(T* buf, size_t index, bool value) noexcept {
+   size_t word_index = index / bit_size_of<T>;
+   size_t bit_index = index % bit_size_of<T>;
+ 
+@@ -131,7 +131,7 @@
+ 
+ //! Sets bit in a bit-vector `buf` at `index` to `value`.
+ template<typename T>
+-static ASMJIT_INLINE_NODEBUG void bit_vector_or_bit(T* buf, size_t index, bool value) noexcept {
++ASMJIT_INLINE_NODEBUG void bit_vector_or_bit(T* buf, size_t index, bool value) noexcept {
+   size_t word_index = index / bit_size_of<T>;
+   size_t bit_index = index % bit_size_of<T>;
+ 
+@@ -141,7 +141,7 @@
+ 
+ //! Sets bit in a bit-vector `buf` at `index` to `value`.
+ template<typename T>
+-static ASMJIT_INLINE_NODEBUG void bit_vector_xor_bit(T* buf, size_t index, bool value) noexcept {
++ASMJIT_INLINE_NODEBUG void bit_vector_xor_bit(T* buf, size_t index, bool value) noexcept {
+   size_t word_index = index / bit_size_of<T>;
+   size_t bit_index = index % bit_size_of<T>;
+ 
+@@ -151,14 +151,14 @@
+ 
+ //! Fills `count` bits in bit-vector `buf` starting at bit-index `index`.
+ template<typename T>
+-static ASMJIT_INLINE_NODEBUG void bit_vector_fill(T* buf, size_t index, size_t count) noexcept { Internal::bit_vector_op<T, Or, Set>(buf, index, count); }
++ASMJIT_INLINE_NODEBUG void bit_vector_fill(T* buf, size_t index, size_t count) noexcept { Internal::bit_vector_op<T, Or, Set>(buf, index, count); }
+ 
+ //! Clears `count` bits in bit-vector `buf` starting at bit-index `index`.
+ template<typename T>
+-static ASMJIT_INLINE_NODEBUG void bit_vector_clear(T* buf, size_t index, size_t count) noexcept { Internal::bit_vector_op<T, AndNot, SetNot>(buf, index, count); }
++ASMJIT_INLINE_NODEBUG void bit_vector_clear(T* buf, size_t index, size_t count) noexcept { Internal::bit_vector_op<T, AndNot, SetNot>(buf, index, count); }
+ 
+ template<typename T>
+-static ASMJIT_INLINE size_t bit_vector_index_of(T* buf, size_t start, bool value) noexcept {
++ASMJIT_INLINE size_t bit_vector_index_of(T* buf, size_t start, bool value) noexcept {
+   size_t word_index = start / bit_size_of<T>; // T[]
+   size_t bit_index = start % bit_size_of<T>; // T[][]
+ 
+@@ -404,7 +404,7 @@
+   }
+ };
+ 
+-} // {anonymous}
++} // {mwrap_inline}
+ 
+ //! \}
+ 
+diff -ru a/asmjit/axl/build_integration.h b/asmjit/axl/build_integration.h
+--- a/asmjit/axl/build_integration.h
++++ b/asmjit/axl/build_integration.h
+@@ -21,10 +21,10 @@
+ 
+ using Result = Error;
+ 
+-static constexpr Result kSuccess = Result::kOk;
++inline constexpr Result kSuccess = Result::kOk;
+ 
+ [[nodiscard]]
+-static constexpr Result make_out_of_memory() noexcept { return make_error(Error::kOutOfMemory); }
++inline constexpr Result make_out_of_memory() noexcept { return make_error(Error::kOutOfMemory); }
+ 
+ ASMJIT_END_SUB_NAMESPACE
+ 
+diff -ru a/asmjit/axl/commons.h b/asmjit/axl/commons.h
+--- a/asmjit/axl/commons.h
++++ b/asmjit/axl/commons.h
+@@ -203,7 +203,7 @@
+ // Anonymous
+ // =========
+ 
+-namespace {
++inline namespace mwrap_inline {
+ 
+ // Maybe Unused
+ // ============
+@@ -704,7 +704,7 @@
+ // =========
+ 
+ template<typename T>
+-static ASMJIT_INLINE T pair_bits(const T& bits) noexcept {
++ASMJIT_INLINE T pair_bits(const T& bits) noexcept {
+   using U = std_uint_t<sizeof(T)>;
+   return T(U(bits) | ((U(bits) & repeat_byte<U>(0x55u)) << 1) | ((U(bits) & repeat_byte<U>(0xAAu)) >> 1));
+ }
+@@ -814,7 +814,7 @@
+ 
+ template<typename T>
+ [[nodiscard]]
+-static ASMJIT_INLINE T bit_reverse(const T& x) noexcept {
++ASMJIT_INLINE T bit_reverse(const T& x) noexcept {
+   auto v = as_basic_uint(x);
+ 
+   auto m1 = as_basic_uint(T(0x5555555555555555u & bit_ones<T>));
+@@ -923,13 +923,13 @@
+ };
+ 
+ template<typename T>
+-static ASMJIT_INLINE_CONSTEXPR Enumerate<T> enumerate(T from, T to) {
++ASMJIT_INLINE_CONSTEXPR Enumerate<T> enumerate(T from, T to) {
+   using U = std::underlying_type_t<T>;
+   return Enumerate<T>{U(from), U(U(to) + U(1u))};
+ }
+ 
+ template<typename T>
+-static ASMJIT_INLINE_CONSTEXPR Enumerate<T> enumerate(T to = T::kMaxValue) {
++ASMJIT_INLINE_CONSTEXPR Enumerate<T> enumerate(T to = T::kMaxValue) {
+   return enumerate<T>(T(0), to);
+ }
+ 
+@@ -1314,7 +1314,7 @@
+   return bool_and(ptr >= base, ptr < end);
+ }
+ 
+-} // {anonymous}
++} // {mwrap_inline}
+ 
+ // Operators
+ // =========
+@@ -1343,14 +1343,14 @@
+ 
+ template<typename T>
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR uint32_t unpack_u32_at_0(T x) noexcept {
++ASMJIT_INLINE_CONSTEXPR uint32_t unpack_u32_at_0(T x) noexcept {
+   constexpr uint32_t kShift = kIsLittleEndian ? 0 : 32;
+   return uint32_t((uint64_t(x) >> kShift) & 0xFFFFFFFFu);
+ }
+ 
+ template<typename T>
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR uint32_t unpack_u32_at_1(T x) noexcept {
++ASMJIT_INLINE_CONSTEXPR uint32_t unpack_u32_at_1(T x) noexcept {
+   constexpr uint32_t kShift = kIsLittleEndian ? 32 : 0;
+   return uint32_t((uint64_t(x) >> kShift) & 0xFFFFFFFFu);
+ }
+diff -ru a/asmjit/axl/mem_alloc.h b/asmjit/axl/mem_alloc.h
+--- a/asmjit/axl/mem_alloc.h
++++ b/asmjit/axl/mem_alloc.h
+@@ -19,22 +19,22 @@
+ // =================
+ 
+ template<typename T = void>
+-static inline T* mem_alloc(size_t size) noexcept {
++inline T* mem_alloc(size_t size) noexcept {
+   return static_cast<T*>(::malloc(size));
+ }
+ 
+ template<typename T = void>
+-static inline T* mem_alloc_zeroed(size_t size) noexcept {
++inline T* mem_alloc_zeroed(size_t size) noexcept {
+   return static_cast<T*>(::calloc(size, 1u));
+ }
+ 
+ template<typename T = void>
+-static inline T* mem_realloc(T* ptr, size_t size) noexcept {
++inline T* mem_realloc(T* ptr, size_t size) noexcept {
+   return static_cast<T*>(::realloc(static_cast<void*>(ptr), size));
+ }
+ 
+ template<typename T>
+-static inline void mem_free(T* ptr) noexcept {
++inline void mem_free(T* ptr) noexcept {
+   return ::free(static_cast<void*>(ptr));
+ }
+ 
+diff -ru a/asmjit/axl/mem_ops.h b/asmjit/axl/mem_ops.h
+--- a/asmjit/axl/mem_ops.h
++++ b/asmjit/axl/mem_ops.h
+@@ -24,7 +24,7 @@
+                                                   (ASMJIT_TARGET_ARCH_ARM == 64) ||
+                                                   (ASMJIT_TARGET_ARCH_WASM != 0);
+ 
+-namespace {
++inline namespace mwrap_inline {
+ 
+ #if defined(__GNUC__) || defined(_MSC_VER)
+ #if defined(__GNUC__)
+@@ -338,7 +338,7 @@
+   }
+ }
+ 
+-} // {anonymous}
++} // {mwrap_inline}
+ } // {axl}
+ 
+ //! \}
+diff -ru a/asmjit/axl/string_index.h b/asmjit/axl/string_index.h
+--- a/asmjit/axl/string_index.h
++++ b/asmjit/axl/string_index.h
+@@ -15,7 +15,7 @@
+ //! \{
+ 
+ template<size_t IndexN, size_t StrN, typename IndexT = std_uint_t<(StrN < 256) ? 1 : (StrN < 65535) ? 2 : 4>>
+-static consteval InplaceArray<IndexT, IndexN> make_string_index(const char(&str)[StrN]) noexcept {
++inline consteval InplaceArray<IndexT, IndexN> make_string_index(const char(&str)[StrN]) noexcept {
+   InplaceArray<IndexT, IndexN> out;
+   for (size_t idx_i = 0, str_i = 0; idx_i < IndexN; idx_i++) {
+     out[idx_i] = IndexT(str_i);
+diff -ru a/asmjit/axl/string_utils.h b/asmjit/axl/string_utils.h
+--- a/asmjit/axl/string_utils.h
++++ b/asmjit/axl/string_utils.h
+@@ -11,7 +11,7 @@
+ 
+ ASMJIT_BEGIN_SUB_NAMESPACE(axl)
+ 
+-namespace {
++inline namespace mwrap_inline {
+ 
+ //! \addtogroup asmjit_axl
+ //! \{
+@@ -123,7 +123,7 @@
+ 
+ //! \}
+ 
+-} // {anonymous}
++} // {mwrap_inline}
+ 
+ ASMJIT_END_SUB_NAMESPACE
+ 
+diff -ru a/asmjit/core/arch_commons.h b/asmjit/core/arch_commons.h
+--- a/asmjit/core/arch_commons.h
++++ b/asmjit/core/arch_commons.h
+@@ -80,7 +80,7 @@
+ 
+ 
+ //! \cond
+-static constexpr CondCode _reverse_cond_table[] = {
++inline constexpr CondCode _reverse_cond_table[] = {
+   CondCode::kAL, // AL <- AL
+   CondCode::kNA, // NA <- NA
+   CondCode::kEQ, // EQ <- EQ
+@@ -102,11 +102,11 @@
+ 
+ //! Reverses a condition code (reverses the corresponding operands of a comparison).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR CondCode reverse_cond(CondCode cond) noexcept { return _reverse_cond_table[uint8_t(cond)]; }
++ASMJIT_INLINE_CONSTEXPR CondCode reverse_cond(CondCode cond) noexcept { return _reverse_cond_table[uint8_t(cond)]; }
+ 
+ //! Negates a condition code.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR CondCode negate_cond(CondCode cond) noexcept { return CondCode(uint8_t(cond) ^ uint8_t(1)); }
++ASMJIT_INLINE_CONSTEXPR CondCode negate_cond(CondCode cond) noexcept { return CondCode(uint8_t(cond) ^ uint8_t(1)); }
+ 
+ //! Memory offset mode.
+ //!
+@@ -254,7 +254,7 @@
+   kMaxValue = 15
+ };
+ 
+-static ASMJIT_INLINE_NODEBUG uint32_t data_type_size(DataType dt) noexcept {
++ASMJIT_INLINE_NODEBUG uint32_t data_type_size(DataType dt) noexcept {
+   static constexpr uint8_t table[] = { 0, 1, 2, 4, 8, 1, 2, 4, 8, 2, 4, 8, 1, 2, 8 };
+   return table[size_t(dt)];
+ }
+diff -ru a/asmjit/core/build_defs.h b/asmjit/core/build_defs.h
+--- a/asmjit/core/build_defs.h
++++ b/asmjit/core/build_defs.h
+@@ -661,29 +661,29 @@
+   #define ASMJIT_DEFINE_ENUM_FLAGS(T)
+ #else
+   #define ASMJIT_DEFINE_ENUM_FLAGS(T)                                          \
+-    static ASMJIT_INLINE_CONSTEXPR T operator~(T a) noexcept {                 \
++    ASMJIT_INLINE_CONSTEXPR       T operator~(T a) noexcept {                 \
+       return T(~std::underlying_type_t<T>(a));                                 \
+     }                                                                          \
+                                                                                \
+-    static ASMJIT_INLINE_CONSTEXPR T operator|(T a, T b) noexcept {            \
++    ASMJIT_INLINE_CONSTEXPR       T operator|(T a, T b) noexcept {            \
+       return T(std::underlying_type_t<T>(a) | std::underlying_type_t<T>(b));   \
+     }                                                                          \
+-    static ASMJIT_INLINE_CONSTEXPR T operator&(T a, T b) noexcept {            \
++    ASMJIT_INLINE_CONSTEXPR       T operator&(T a, T b) noexcept {            \
+       return T(std::underlying_type_t<T>(a) & std::underlying_type_t<T>(b));   \
+     }                                                                          \
+-    static ASMJIT_INLINE_CONSTEXPR T operator^(T a, T b) noexcept {            \
++    ASMJIT_INLINE_CONSTEXPR       T operator^(T a, T b) noexcept {            \
+       return T(std::underlying_type_t<T>(a) ^ std::underlying_type_t<T>(b));   \
+     }                                                                          \
+                                                                                \
+-    static ASMJIT_INLINE_CONSTEXPR T& operator|=(T& a, T b) noexcept {         \
++    ASMJIT_INLINE_CONSTEXPR       T& operator|=(T& a, T b) noexcept {         \
+       a = T(std::underlying_type_t<T>(a) | std::underlying_type_t<T>(b));      \
+       return a;                                                                \
+     }                                                                          \
+-    static ASMJIT_INLINE_CONSTEXPR T& operator&=(T& a, T b) noexcept {         \
++    ASMJIT_INLINE_CONSTEXPR       T& operator&=(T& a, T b) noexcept {         \
+       a = T(std::underlying_type_t<T>(a) & std::underlying_type_t<T>(b));      \
+       return a;                                                                \
+     }                                                                          \
+-    static ASMJIT_INLINE_CONSTEXPR T& operator^=(T& a, T b) noexcept {         \
++    ASMJIT_INLINE_CONSTEXPR       T& operator^=(T& a, T b) noexcept {         \
+       a = T(std::underlying_type_t<T>(a) ^ std::underlying_type_t<T>(b));      \
+       return a;                                                                \
+     }
+diff -ru a/asmjit/core/error.h b/asmjit/core/error.h
+--- a/asmjit/core/error.h
++++ b/asmjit/core/error.h
+@@ -229,19 +229,19 @@
+   //! \endcond
+ };
+ 
+-static inline constexpr Error kErrorOk = Error::kOk;
++inline constexpr Error kErrorOk = Error::kOk;
+ 
+ //! Returns the error `err` passed.
+ //!
+ //! Provided for debugging purposes. Putting a breakpoint inside `make_error` can help with tracing the origin of any
+ //! error reported or returned by AsmJit.
+ [[nodiscard]]
+-static constexpr Error make_error(Error err) noexcept { return err; }
++inline constexpr Error make_error(Error err) noexcept { return err; }
+ 
+ //! Combines two errors with the condition that they must be compatible. So, if both are errors, they must be the same
+ //! error. This is used in places where two functions can return the same error (usually `Error::kOutOfMemory`).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Error combine_compatible_errors(Error err1, Error err2) noexcept {
++ASMJIT_INLINE_CONSTEXPR Error combine_compatible_errors(Error err1, Error err2) noexcept {
+   return Error(uint32_t(err1) | uint32_t(err2));
+ }
+ 
+diff -ru a/asmjit/core/globals.h b/asmjit/core/globals.h
+--- a/asmjit/core/globals.h
++++ b/asmjit/core/globals.h
+@@ -20,45 +20,45 @@
+ namespace Globals {
+ 
+ //! Maximum number of operands per a single instruction.
+-static constexpr uint32_t kMaxOpCount = 6;
++inline constexpr uint32_t kMaxOpCount = 6;
+ 
+ //! Maximum arguments of a function supported by the Compiler / Function API.
+-static constexpr uint32_t kMaxFuncArgs = 32;
++inline constexpr uint32_t kMaxFuncArgs = 32;
+ 
+ //! The number of values that can be assigned to a single function argument or return value.
+-static constexpr uint32_t kMaxValuePack = 4;
++inline constexpr uint32_t kMaxValuePack = 4;
+ 
+ //! Maximum number of physical registers AsmJit can use per register group.
+-static constexpr uint32_t kMaxPhysRegs = 32;
++inline constexpr uint32_t kMaxPhysRegs = 32;
+ 
+ //! Maximum alignment.
+-static constexpr uint32_t kMaxAlignment = 64;
++inline constexpr uint32_t kMaxAlignment = 64;
+ 
+ //! Maximum label or symbol size in bytes.
+-static constexpr uint32_t kMaxLabelNameSize = 2048;
++inline constexpr uint32_t kMaxLabelNameSize = 2048;
+ 
+ //! Maximum section name size.
+-static constexpr uint32_t kMaxSectionNameSize = 35;
++inline constexpr uint32_t kMaxSectionNameSize = 35;
+ 
+ //! Maximum size of a comment.
+-static constexpr uint32_t kMaxCommentSize = 1024;
++inline constexpr uint32_t kMaxCommentSize = 1024;
+ 
+ //! Number of virtual register groups.
+-static constexpr uint32_t kNumVirtGroups = 4;
++inline constexpr uint32_t kNumVirtGroups = 4;
+ 
+ //! Invalid base address.
+-static constexpr uint64_t kNoBaseAddress = ~uint64_t(0);
++inline constexpr uint64_t kNoBaseAddress = ~uint64_t(0);
+ 
+ //! Invalid section offset.
+-static constexpr uint64_t kNoSectionOffset = ~uint64_t(0);
++inline constexpr uint64_t kNoSectionOffset = ~uint64_t(0);
+ 
+ //! Invalid identifier.
+-static constexpr uint32_t kInvalidId = 0xFFFFFFFFu;
++inline constexpr uint32_t kInvalidId = 0xFFFFFFFFu;
+ 
+ struct NoInit_ {};
+ 
+ //! A decorator used to not initialize.
+-static const constexpr NoInit_ NoInit {};
++inline constexpr const NoInit_ NoInit {};
+ 
+ } // {Globals}
+ 
+@@ -78,24 +78,24 @@
+ //! \cond INTERNAL
+ //! Cast designed to cast between function and void* pointers.
+ template<typename Dst, typename Src>
+-static inline Dst func_ptr_cast_impl(Src p) noexcept { return (Dst)p; }
++inline Dst func_ptr_cast_impl(Src p) noexcept { return (Dst)p; }
+ //! \endcond
+ 
+ //! Casts a `void*` pointer `func` to a function pointer `Func`.
+ template<typename Func>
+-static ASMJIT_INLINE_NODEBUG Func ptr_as_func(void* p) noexcept {
++ASMJIT_INLINE_NODEBUG Func ptr_as_func(void* p) noexcept {
+   return func_ptr_cast_impl<Func, void*>(p);
+ }
+ 
+ //! Casts a `void*` pointer `func` to a function pointer `Func`.
+ template<typename Func>
+-static ASMJIT_INLINE_NODEBUG Func ptr_as_func(void* p, size_t offset) noexcept {
++ASMJIT_INLINE_NODEBUG Func ptr_as_func(void* p, size_t offset) noexcept {
+   return func_ptr_cast_impl<Func, void*>(static_cast<void*>(static_cast<char*>(p) + offset));
+ }
+ 
+ //! Casts a function pointer `func` to a void pointer `void*`.
+ template<typename Func>
+-static ASMJIT_INLINE_NODEBUG void* func_as_ptr(Func func) noexcept {
++ASMJIT_INLINE_NODEBUG void* func_as_ptr(Func func) noexcept {
+   return func_ptr_cast_impl<void*, Func>(func);
+ }
+ //! \}
+diff -ru a/asmjit/core/operand.h b/asmjit/core/operand.h
+--- a/asmjit/core/operand.h
++++ b/asmjit/core/operand.h
+@@ -1200,7 +1200,7 @@
+ namespace RegUtils {
+ 
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR OperandSignature signature_of(RegType reg_type) noexcept {
++ASMJIT_INLINE_CONSTEXPR OperandSignature signature_of(RegType reg_type) noexcept {
+   constexpr uint32_t signature_table[] = {
+     RegTraits<RegType( 0)>::kSignature, RegTraits<RegType( 1)>::kSignature, RegTraits<RegType( 2)>::kSignature, RegTraits<RegType( 3)>::kSignature,
+     RegTraits<RegType( 4)>::kSignature, RegTraits<RegType( 5)>::kSignature, RegTraits<RegType( 6)>::kSignature, RegTraits<RegType( 7)>::kSignature,
+@@ -1215,13 +1215,13 @@
+ }
+ 
+ [[nodiscard]]
+-static ASMJIT_INLINE_NODEBUG OperandSignature signature_of_vec_by_size(uint32_t size) noexcept {
++ASMJIT_INLINE_NODEBUG OperandSignature signature_of_vec_by_size(uint32_t size) noexcept {
+   RegType reg_type = RegType(axl::ctz((size | 0x40u) & 0x0Fu) - 4u + uint32_t(RegType::kVec128));
+   return signature_of(reg_type);
+ }
+ 
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR RegGroup group_of(RegType reg_type) noexcept {
++ASMJIT_INLINE_CONSTEXPR RegGroup group_of(RegType reg_type) noexcept {
+   constexpr RegGroup reg_group_table[] = {
+     RegTraits<RegType( 0)>::kGroup, RegTraits<RegType( 1)>::kGroup, RegTraits<RegType( 2)>::kGroup, RegTraits<RegType( 3)>::kGroup,
+     RegTraits<RegType( 4)>::kGroup, RegTraits<RegType( 5)>::kGroup, RegTraits<RegType( 6)>::kGroup, RegTraits<RegType( 7)>::kGroup,
+@@ -1236,7 +1236,7 @@
+ }
+ 
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR TypeId type_id_of(RegType reg_type) noexcept {
++ASMJIT_INLINE_CONSTEXPR TypeId type_id_of(RegType reg_type) noexcept {
+   constexpr TypeId type_id_table[] = {
+     RegTraits<RegType( 0)>::kTypeId, RegTraits<RegType( 1)>::kTypeId, RegTraits<RegType( 2)>::kTypeId, RegTraits<RegType( 3)>::kTypeId,
+     RegTraits<RegType( 4)>::kTypeId, RegTraits<RegType( 5)>::kTypeId, RegTraits<RegType( 6)>::kTypeId, RegTraits<RegType( 7)>::kTypeId,
+@@ -2400,7 +2400,7 @@
+ 
+ template<typename T>
+ [[nodiscard]]
+-static ASMJIT_INLINE_NODEBUG int64_t imm_value_from_t(const T& x) noexcept {
++ASMJIT_INLINE_NODEBUG int64_t imm_value_from_t(const T& x) noexcept {
+   if constexpr (std::is_floating_point_v<T>) {
+     return int64_t(std::bit_cast<uint64_t>(double(x)));
+   }
+@@ -2411,7 +2411,7 @@
+ 
+ template<typename T>
+ [[nodiscard]]
+-static ASMJIT_INLINE_NODEBUG T imm_value_to_t(int64_t x) noexcept {
++ASMJIT_INLINE_NODEBUG T imm_value_to_t(int64_t x) noexcept {
+   if constexpr (std::is_floating_point_v<T>) {
+     return T(std::bit_cast<double>(x));
+   }
+@@ -2625,7 +2625,7 @@
+ //! Creates a new immediate operand.
+ template<typename T>
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Imm imm(const T& val) noexcept { return Imm(val); }
++ASMJIT_INLINE_CONSTEXPR Imm imm(const T& val) noexcept { return Imm(val); }
+ 
+ //! \}
+ 
+@@ -2633,7 +2633,7 @@
+   //! \ingroup asmjit_assembler
+   //!
+   //! A default-constructed operand of `Operand_::kOpNone` type.
+-  static constexpr const Operand none;
++  inline constexpr const Operand none;
+ }
+ 
+ //! \cond INTERNAL
+diff -ru a/asmjit/core/pauth.h b/asmjit/core/pauth.h
+--- a/asmjit/core/pauth.h
++++ b/asmjit/core/pauth.h
+@@ -86,23 +86,23 @@
+ };
+ 
+ //! Creates a pointer authentication information that has the given `key` and `modifier`.
+-static ASMJIT_INLINE_CONSTEXPR PAuthInfo pauth_info(PAuthKey key, uint64_t modifier = 0u) noexcept {
++ASMJIT_INLINE_CONSTEXPR PAuthInfo pauth_info(PAuthKey key, uint64_t modifier = 0u) noexcept {
+   return {key, PAuthFlags::kNone, modifier};
+ }
+ 
+ //! Creates a pointer authentication information that has the given `key`, `flags`, and `modifier`.
+-static ASMJIT_INLINE_CONSTEXPR PAuthInfo pauth_info(PAuthKey key, PAuthFlags flags, uint64_t modifier) noexcept {
++ASMJIT_INLINE_CONSTEXPR PAuthInfo pauth_info(PAuthKey key, PAuthFlags flags, uint64_t modifier) noexcept {
+   return {key, flags, modifier};
+ }
+ 
+-static ASMJIT_INLINE_CONSTEXPR PAuthInfo pauth_c_func(uint64_t modifier = 0u) noexcept {
++ASMJIT_INLINE_CONSTEXPR PAuthInfo pauth_c_func(uint64_t modifier = 0u) noexcept {
+   return pauth_info(PAuthKey::kFuncPtr, PAuthFlags::kNone, modifier);
+ }
+ 
+ //! Pointer authentication utilities.
+ namespace PAuthUtils {
+ 
+-static constexpr bool is_pauth_enforced() noexcept {
++inline constexpr bool is_pauth_enforced() noexcept {
+ #if defined(__APPLE__) && defined(__arm64e__)
+   return true;
+ #else
+diff -ru a/asmjit/core/type.h b/asmjit/core/type.h
+--- a/asmjit/core/type.h
++++ b/asmjit/core/type.h
+@@ -163,163 +163,163 @@
+ 
+ //! Returns the scalar type of `type_id`.
+ [[nodiscard]]
+-static ASMJIT_INLINE_NODEBUG TypeId scalar_of(TypeId type_id) noexcept { return _type_data.scalar_of[uint32_t(type_id)]; }
++ASMJIT_INLINE_NODEBUG TypeId scalar_of(TypeId type_id) noexcept { return _type_data.scalar_of[uint32_t(type_id)]; }
+ 
+ //! Returns the size [in bytes] of `type_id`.
+ [[nodiscard]]
+-static ASMJIT_INLINE_NODEBUG uint32_t size_of(TypeId type_id) noexcept { return _type_data.size_of[uint32_t(type_id)]; }
++ASMJIT_INLINE_NODEBUG uint32_t size_of(TypeId type_id) noexcept { return _type_data.size_of[uint32_t(type_id)]; }
+ 
+ //! Tests whether a given type `type_id` is between `a` and `b`.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_between(TypeId type_id, TypeId a, TypeId b) noexcept {
++ASMJIT_INLINE_CONSTEXPR bool is_between(TypeId type_id, TypeId a, TypeId b) noexcept {
+   return axl::is_between(uint32_t(type_id), uint32_t(a), uint32_t(b));
+ }
+ 
+ //! Tests whether a given type `type_id` is \ref TypeId::kVoid.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_void(TypeId type_id) noexcept { return type_id == TypeId::kVoid; }
++ASMJIT_INLINE_CONSTEXPR bool is_void(TypeId type_id) noexcept { return type_id == TypeId::kVoid; }
+ 
+ //! Tests whether a given type `type_id` is a valid non-void type.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_valid(TypeId type_id) noexcept { return is_between(type_id, TypeId::_kIntStart, TypeId::_kVec512End); }
++ASMJIT_INLINE_CONSTEXPR bool is_valid(TypeId type_id) noexcept { return is_between(type_id, TypeId::_kIntStart, TypeId::_kVec512End); }
+ 
+ //! Tests whether a given type `type_id` is scalar (has no vector part).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_scalar(TypeId type_id) noexcept { return is_between(type_id, TypeId::_kBaseStart, TypeId::_kBaseEnd); }
++ASMJIT_INLINE_CONSTEXPR bool is_scalar(TypeId type_id) noexcept { return is_between(type_id, TypeId::_kBaseStart, TypeId::_kBaseEnd); }
+ 
+ //! Tests whether a given type `type_id` is abstract, which means that its size depends on register size.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_abstract(TypeId type_id) noexcept { return is_between(type_id, TypeId::kIntPtr, TypeId::kUIntPtr); }
++ASMJIT_INLINE_CONSTEXPR bool is_abstract(TypeId type_id) noexcept { return is_between(type_id, TypeId::kIntPtr, TypeId::kUIntPtr); }
+ 
+ //! Tests whether a given type is a scalar integer (signed or unsigned) of any size.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_int(TypeId type_id) noexcept { return is_between(type_id, TypeId::_kIntStart, TypeId::_kIntEnd); }
++ASMJIT_INLINE_CONSTEXPR bool is_int(TypeId type_id) noexcept { return is_between(type_id, TypeId::_kIntStart, TypeId::_kIntEnd); }
+ 
+ //! Tests whether a given type is a scalar 8-bit integer (signed).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_int8(TypeId type_id) noexcept { return type_id == TypeId::kInt8; }
++ASMJIT_INLINE_CONSTEXPR bool is_int8(TypeId type_id) noexcept { return type_id == TypeId::kInt8; }
+ 
+ //! Tests whether a given type is a scalar 8-bit integer (unsigned).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_uint8(TypeId type_id) noexcept { return type_id == TypeId::kUInt8; }
++ASMJIT_INLINE_CONSTEXPR bool is_uint8(TypeId type_id) noexcept { return type_id == TypeId::kUInt8; }
+ 
+ //! Tests whether a given type is a scalar 16-bit integer (signed).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_int16(TypeId type_id) noexcept { return type_id == TypeId::kInt16; }
++ASMJIT_INLINE_CONSTEXPR bool is_int16(TypeId type_id) noexcept { return type_id == TypeId::kInt16; }
+ 
+ //! Tests whether a given type is a scalar 16-bit integer (unsigned).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_uint16(TypeId type_id) noexcept { return type_id == TypeId::kUInt16; }
++ASMJIT_INLINE_CONSTEXPR bool is_uint16(TypeId type_id) noexcept { return type_id == TypeId::kUInt16; }
+ 
+ //! Tests whether a given type is a scalar 32-bit integer (signed).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_int32(TypeId type_id) noexcept { return type_id == TypeId::kInt32; }
++ASMJIT_INLINE_CONSTEXPR bool is_int32(TypeId type_id) noexcept { return type_id == TypeId::kInt32; }
+ 
+ //! Tests whether a given type is a scalar 32-bit integer (unsigned).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_uint32(TypeId type_id) noexcept { return type_id == TypeId::kUInt32; }
++ASMJIT_INLINE_CONSTEXPR bool is_uint32(TypeId type_id) noexcept { return type_id == TypeId::kUInt32; }
+ 
+ //! Tests whether a given type is a scalar 64-bit integer (signed).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_int64(TypeId type_id) noexcept { return type_id == TypeId::kInt64; }
++ASMJIT_INLINE_CONSTEXPR bool is_int64(TypeId type_id) noexcept { return type_id == TypeId::kInt64; }
+ 
+ //! Tests whether a given type is a scalar 64-bit integer (unsigned).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_uint64(TypeId type_id) noexcept { return type_id == TypeId::kUInt64; }
++ASMJIT_INLINE_CONSTEXPR bool is_uint64(TypeId type_id) noexcept { return type_id == TypeId::kUInt64; }
+ 
+ //! Tests whether a given type is an 8-bit general purpose register representing either signed or unsigned 8-bit integer.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_gp8(TypeId type_id) noexcept { return is_between(type_id, TypeId::kInt8, TypeId::kUInt8); }
++ASMJIT_INLINE_CONSTEXPR bool is_gp8(TypeId type_id) noexcept { return is_between(type_id, TypeId::kInt8, TypeId::kUInt8); }
+ 
+ //! Tests whether a given type is a 16-bit general purpose register representing either signed or unsigned 16-bit integer
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_gp16(TypeId type_id) noexcept { return is_between(type_id, TypeId::kInt16, TypeId::kUInt16); }
++ASMJIT_INLINE_CONSTEXPR bool is_gp16(TypeId type_id) noexcept { return is_between(type_id, TypeId::kInt16, TypeId::kUInt16); }
+ 
+ //! Tests whether a given type is a 32-bit general purpose register representing either signed or unsigned 32-bit integer
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_gp32(TypeId type_id) noexcept { return is_between(type_id, TypeId::kInt32, TypeId::kUInt32); }
++ASMJIT_INLINE_CONSTEXPR bool is_gp32(TypeId type_id) noexcept { return is_between(type_id, TypeId::kInt32, TypeId::kUInt32); }
+ 
+ //! Tests whether a given type is a 64-bit general purpose register representing either signed or unsigned 64-bit integer
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_gp64(TypeId type_id) noexcept { return is_between(type_id, TypeId::kInt64, TypeId::kUInt64); }
++ASMJIT_INLINE_CONSTEXPR bool is_gp64(TypeId type_id) noexcept { return is_between(type_id, TypeId::kInt64, TypeId::kUInt64); }
+ 
+ //! Tests whether a given type is a scalar floating point of any size.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_float(TypeId type_id) noexcept { return is_between(type_id, TypeId::_kFloatStart, TypeId::_kFloatEnd); }
++ASMJIT_INLINE_CONSTEXPR bool is_float(TypeId type_id) noexcept { return is_between(type_id, TypeId::_kFloatStart, TypeId::_kFloatEnd); }
+ 
+ //! Tests whether a given type is a scalar 32-bit float.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_float32(TypeId type_id) noexcept { return type_id == TypeId::kFloat32; }
++ASMJIT_INLINE_CONSTEXPR bool is_float32(TypeId type_id) noexcept { return type_id == TypeId::kFloat32; }
+ 
+ //! Tests whether a given type is a scalar 64-bit float.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_float64(TypeId type_id) noexcept { return type_id == TypeId::kFloat64; }
++ASMJIT_INLINE_CONSTEXPR bool is_float64(TypeId type_id) noexcept { return type_id == TypeId::kFloat64; }
+ 
+ //! Tests whether a given type is a scalar 80-bit float.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_float80(TypeId type_id) noexcept { return type_id == TypeId::kFloat80; }
++ASMJIT_INLINE_CONSTEXPR bool is_float80(TypeId type_id) noexcept { return type_id == TypeId::kFloat80; }
+ 
+ //! Tests whether a given type is a mask register of any size.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_mask(TypeId type_id) noexcept { return is_between(type_id, TypeId::_kMaskStart, TypeId::_kMaskEnd); }
++ASMJIT_INLINE_CONSTEXPR bool is_mask(TypeId type_id) noexcept { return is_between(type_id, TypeId::_kMaskStart, TypeId::_kMaskEnd); }
+ 
+ //! Tests whether a given type is an 8-bit mask register.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_mask8(TypeId type_id) noexcept { return type_id == TypeId::kMask8; }
++ASMJIT_INLINE_CONSTEXPR bool is_mask8(TypeId type_id) noexcept { return type_id == TypeId::kMask8; }
+ 
+ //! Tests whether a given type is an 16-bit mask register.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_mask16(TypeId type_id) noexcept { return type_id == TypeId::kMask16; }
++ASMJIT_INLINE_CONSTEXPR bool is_mask16(TypeId type_id) noexcept { return type_id == TypeId::kMask16; }
+ 
+ //! Tests whether a given type is an 32-bit mask register.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_mask32(TypeId type_id) noexcept { return type_id == TypeId::kMask32; }
++ASMJIT_INLINE_CONSTEXPR bool is_mask32(TypeId type_id) noexcept { return type_id == TypeId::kMask32; }
+ 
+ //! Tests whether a given type is an 64-bit mask register.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_mask64(TypeId type_id) noexcept { return type_id == TypeId::kMask64; }
++ASMJIT_INLINE_CONSTEXPR bool is_mask64(TypeId type_id) noexcept { return type_id == TypeId::kMask64; }
+ 
+ //! Tests whether a given type is an MMX register.
+ //!
+ //! \note MMX functionality is in general deprecated on X86 architecture. AsmJit provides it just for completeness.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_mmx(TypeId type_id) noexcept { return is_between(type_id, TypeId::_kMmxStart, TypeId::_kMmxEnd); }
++ASMJIT_INLINE_CONSTEXPR bool is_mmx(TypeId type_id) noexcept { return is_between(type_id, TypeId::_kMmxStart, TypeId::_kMmxEnd); }
+ 
+ //! Tests whether a given type is an MMX register, which only uses the low 32 bits of data (only specific cases).
+ //!
+ //! \note MMX functionality is in general deprecated on X86 architecture. AsmJit provides it just for completeness.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_mmx32(TypeId type_id) noexcept { return type_id == TypeId::kMmx32; }
++ASMJIT_INLINE_CONSTEXPR bool is_mmx32(TypeId type_id) noexcept { return type_id == TypeId::kMmx32; }
+ 
+ //! Tests whether a given type is an MMX register, which uses 64 bits of data (default).
+ //!
+ //! \note MMX functionality is in general deprecated on X86 architecture. AsmJit provides it just for completeness.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_mmx64(TypeId type_id) noexcept { return type_id == TypeId::kMmx64; }
++ASMJIT_INLINE_CONSTEXPR bool is_mmx64(TypeId type_id) noexcept { return type_id == TypeId::kMmx64; }
+ 
+ //! Tests whether a given type is a vector register of any size.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_vec(TypeId type_id) noexcept { return is_between(type_id, TypeId::_kVec32Start, TypeId::_kVec512End); }
++ASMJIT_INLINE_CONSTEXPR bool is_vec(TypeId type_id) noexcept { return is_between(type_id, TypeId::_kVec32Start, TypeId::_kVec512End); }
+ 
+ //! Tests whether a given type is a 32-bit or 32-bit view of a vector register.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_vec32(TypeId type_id) noexcept { return is_between(type_id, TypeId::_kVec32Start, TypeId::_kVec32End); }
++ASMJIT_INLINE_CONSTEXPR bool is_vec32(TypeId type_id) noexcept { return is_between(type_id, TypeId::_kVec32Start, TypeId::_kVec32End); }
+ 
+ //! Tests whether a given type is a 64-bit or 64-bit view of a vector register.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_vec64(TypeId type_id) noexcept { return is_between(type_id, TypeId::_kVec64Start, TypeId::_kVec64End); }
++ASMJIT_INLINE_CONSTEXPR bool is_vec64(TypeId type_id) noexcept { return is_between(type_id, TypeId::_kVec64Start, TypeId::_kVec64End); }
+ 
+ //! Tests whether a given type is a 128-bit or 128-bit view of a vector register.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_vec128(TypeId type_id) noexcept { return is_between(type_id, TypeId::_kVec128Start, TypeId::_kVec128End); }
++ASMJIT_INLINE_CONSTEXPR bool is_vec128(TypeId type_id) noexcept { return is_between(type_id, TypeId::_kVec128Start, TypeId::_kVec128End); }
+ 
+ //! Tests whether a given type is a 256-bit or 256-bit view of a vector register.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_vec256(TypeId type_id) noexcept { return is_between(type_id, TypeId::_kVec256Start, TypeId::_kVec256End); }
++ASMJIT_INLINE_CONSTEXPR bool is_vec256(TypeId type_id) noexcept { return is_between(type_id, TypeId::_kVec256Start, TypeId::_kVec256End); }
+ 
+ //! Tests whether a given type is a 512-bit or 512-bit view of a vector register.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR bool is_vec512(TypeId type_id) noexcept { return is_between(type_id, TypeId::_kVec512Start, TypeId::_kVec512End); }
++ASMJIT_INLINE_CONSTEXPR bool is_vec512(TypeId type_id) noexcept { return is_between(type_id, TypeId::_kVec512Start, TypeId::_kVec512End); }
+ 
+ //! \cond
+ enum TypeCategory : uint32_t {
+@@ -395,7 +395,7 @@
+ 
+ //! Returns a corresponding \ref TypeId of `T` type.
+ template<typename T>
+-static ASMJIT_INLINE_CONSTEXPR TypeId type_id_of_t() noexcept { return TypeId(TypeIdOfT<T>::kTypeId); }
++ASMJIT_INLINE_CONSTEXPR TypeId type_id_of_t() noexcept { return TypeId(TypeIdOfT<T>::kTypeId); }
+ 
+ //! Returns offset needed to convert a `kIntPtr` and `kUIntPtr` TypeId into a type that matches `register_size`
+ //! (general-purpose register size). If you find such TypeId it's then only about adding the offset to it.
+@@ -415,7 +415,7 @@
+ //! type_id = TypeUtils::deabstract(type_id, deabstract_delta);
+ //! ```
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR uint32_t deabstract_delta_of_size(uint32_t register_size) noexcept {
++ASMJIT_INLINE_CONSTEXPR uint32_t deabstract_delta_of_size(uint32_t register_size) noexcept {
+   return register_size >= 8 ? uint32_t(TypeId::kInt64) - uint32_t(TypeId::kIntPtr)
+                             : uint32_t(TypeId::kInt32) - uint32_t(TypeId::kIntPtr);
+ }
+@@ -423,12 +423,12 @@
+ //! Deabstracts a given `type_id` into a native type by using `deabstract_delta`, which was previously
+ //! calculated by calling \ref deabstract_delta_of_size() with a target native register size.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR TypeId deabstract(TypeId type_id, uint32_t deabstract_delta) noexcept {
++ASMJIT_INLINE_CONSTEXPR TypeId deabstract(TypeId type_id, uint32_t deabstract_delta) noexcept {
+   return is_abstract(type_id) ? TypeId(uint32_t(type_id) + deabstract_delta) : type_id;
+ }
+ 
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR TypeId scalar_to_vector(TypeId scalar_type_id, TypeId vec_start_id) noexcept {
++ASMJIT_INLINE_CONSTEXPR TypeId scalar_to_vector(TypeId scalar_type_id, TypeId vec_start_id) noexcept {
+   return TypeId(uint32_t(vec_start_id) + uint32_t(scalar_type_id) - uint32_t(TypeId::kInt8));
+ }
+ 
+diff -ru a/asmjit/ujit/ujit_base.h b/asmjit/ujit/ujit_base.h
+--- a/asmjit/ujit/ujit_base.h
++++ b/asmjit/ujit/ujit_base.h
+@@ -36,15 +36,15 @@
+ using Vec = host::Vec;
+ 
+ #if defined(ASMJIT_UJIT_X86)
+-static ASMJIT_INLINE_NODEBUG Mem mem_ptr(const Label& label, int32_t disp = 0) noexcept { return x86::ptr(label, disp); }
+-static ASMJIT_INLINE_NODEBUG Mem mem_ptr(const UniGp& base, int32_t disp = 0) noexcept { return x86::ptr(base.as<Gp>(), disp); }
+-static ASMJIT_INLINE_NODEBUG Mem mem_ptr(const UniGp& base, const UniGp& index, uint32_t shift = 0, int32_t disp = 0) noexcept { return x86::ptr(base.as<Gp>(), index.as<Gp>(), shift, disp); }
++ASMJIT_INLINE_NODEBUG Mem mem_ptr(const Label& label, int32_t disp = 0) noexcept { return x86::ptr(label, disp); }
++ASMJIT_INLINE_NODEBUG Mem mem_ptr(const UniGp& base, int32_t disp = 0) noexcept { return x86::ptr(base.as<Gp>(), disp); }
++ASMJIT_INLINE_NODEBUG Mem mem_ptr(const UniGp& base, const UniGp& index, uint32_t shift = 0, int32_t disp = 0) noexcept { return x86::ptr(base.as<Gp>(), index.as<Gp>(), shift, disp); }
+ #endif
+ 
+ #if defined(ASMJIT_UJIT_AARCH64)
+-static ASMJIT_INLINE_NODEBUG Mem mem_ptr(const Label& label, int32_t disp = 0) noexcept { return a64::ptr(label, disp); }
+-static ASMJIT_INLINE_NODEBUG Mem mem_ptr(const UniGp& base, int32_t disp = 0) noexcept { return a64::ptr(base.as<Gp>(), disp); }
+-static ASMJIT_INLINE_NODEBUG Mem mem_ptr(const UniGp& base, const UniGp& index, uint32_t shift = 0) noexcept { return a64::ptr(base.as<Gp>(), index.as<Gp>(), a64::lsl(shift)); }
++ASMJIT_INLINE_NODEBUG Mem mem_ptr(const Label& label, int32_t disp = 0) noexcept { return a64::ptr(label, disp); }
++ASMJIT_INLINE_NODEBUG Mem mem_ptr(const UniGp& base, int32_t disp = 0) noexcept { return a64::ptr(base.as<Gp>(), disp); }
++ASMJIT_INLINE_NODEBUG Mem mem_ptr(const UniGp& base, const UniGp& index, uint32_t shift = 0) noexcept { return a64::ptr(base.as<Gp>(), index.as<Gp>(), a64::lsl(shift)); }
+ #endif
+ 
+ // Types & Enums
+@@ -132,14 +132,14 @@
+ 
+ namespace VecWidthUtils {
+ 
+-static ASMJIT_INLINE OperandSignature signature_of(VecWidth vw) noexcept {
++ASMJIT_INLINE OperandSignature signature_of(VecWidth vw) noexcept {
+   RegType reg_type = RegType(uint32_t(RegType::kVec128) + uint32_t(vw));
+   uint32_t reg_size = 16u << uint32_t(vw);
+ 
+   return OperandSignature::from_op_type(OperandType::kReg) | OperandSignature::from_reg_type_and_group(reg_type, RegGroup::kVec) | OperandSignature::from_size(reg_size);
+ }
+ 
+-static ASMJIT_INLINE TypeId type_id_of(VecWidth vw) noexcept {
++ASMJIT_INLINE TypeId type_id_of(VecWidth vw) noexcept {
+ #if defined(ASMJIT_UJIT_X86)
+   static const TypeId table[] = {
+     TypeId::kInt32x4,
+@@ -156,15 +156,15 @@
+ #endif
+ }
+ 
+-static ASMJIT_INLINE_NODEBUG VecWidth vec_width_of(const Vec& reg) noexcept {
++ASMJIT_INLINE_NODEBUG VecWidth vec_width_of(const Vec& reg) noexcept {
+   return VecWidth(uint32_t(reg.reg_type()) - uint32_t(RegType::kVec128));
+ }
+ 
+-static ASMJIT_INLINE_NODEBUG VecWidth vec_width_of(VecWidth vw, DataWidth data_width, uint32_t n) noexcept {
++ASMJIT_INLINE_NODEBUG VecWidth vec_width_of(VecWidth vw, DataWidth data_width, uint32_t n) noexcept {
+   return VecWidth(axl::min<uint32_t>((n << uint32_t(data_width)) >> 5, uint32_t(vw)));
+ }
+ 
+-static ASMJIT_INLINE Vec clone_vec_as(const Vec& src, VecWidth vw) noexcept {
++ASMJIT_INLINE Vec clone_vec_as(const Vec& src, VecWidth vw) noexcept {
+   Vec result(src);
+   result.set_signature(signature_of(vw));
+   return result;
+@@ -622,21 +622,21 @@
+ namespace OpUtils {
+ 
+ template<typename T>
+-static ASMJIT_INLINE void reset_var_array(T* array, size_t size) noexcept {
++ASMJIT_INLINE void reset_var_array(T* array, size_t size) noexcept {
+   for (size_t i = 0; i < size; i++)
+     array[i].reset();
+ }
+ 
+ template<typename T>
+-static ASMJIT_INLINE void reset_var_struct(T* data, size_t size = sizeof(T)) noexcept {
++ASMJIT_INLINE void reset_var_struct(T* data, size_t size = sizeof(T)) noexcept {
+   reset_var_array(reinterpret_cast<Reg*>(data), size / sizeof(Reg));
+ }
+ 
+-static ASMJIT_INLINE_NODEBUG const Operand_& first_op(const Operand_& operand) noexcept { return operand; }
+-static ASMJIT_INLINE_NODEBUG const Operand_& first_op(const OpArray& op_array) noexcept { return op_array[0]; }
++ASMJIT_INLINE_NODEBUG const Operand_& first_op(const Operand_& operand) noexcept { return operand; }
++ASMJIT_INLINE_NODEBUG const Operand_& first_op(const OpArray& op_array) noexcept { return op_array[0]; }
+ 
+-static ASMJIT_INLINE_NODEBUG size_t count_op(const Operand_&) noexcept { return 1u; }
+-static ASMJIT_INLINE_NODEBUG size_t count_op(const OpArray& op_array) noexcept { return op_array.size(); }
++ASMJIT_INLINE_NODEBUG size_t count_op(const Operand_&) noexcept { return 1u; }
++ASMJIT_INLINE_NODEBUG size_t count_op(const OpArray& op_array) noexcept { return op_array.size(); }
+ 
+ } // {OpUtils}
+ 
+@@ -658,12 +658,12 @@
+ };
+ 
+ //! Constructs a backend-independent 2-element vector swizzle parameter.
+-static ASMJIT_INLINE_CONSTEXPR Swizzle2 swizzle(uint8_t b, uint8_t a) noexcept {
++ASMJIT_INLINE_CONSTEXPR Swizzle2 swizzle(uint8_t b, uint8_t a) noexcept {
+   return Swizzle2{(uint32_t(b) << 8) | a};
+ }
+ 
+ //! Constructs a backend-independent 4-element vector swizzle parameter.
+-static ASMJIT_INLINE_CONSTEXPR Swizzle4 swizzle(uint8_t d, uint8_t c, uint8_t b, uint8_t a) noexcept {
++ASMJIT_INLINE_CONSTEXPR Swizzle4 swizzle(uint8_t d, uint8_t c, uint8_t b, uint8_t a) noexcept {
+   return Swizzle4{(uint32_t(d) << 24) | (uint32_t(c) << 16) | (uint32_t(b) << 8) | a};
+ }
+ 
+@@ -678,7 +678,7 @@
+ //! Constructs a backend-independent permutation of 128-bit lanes.
+ //!
+ //! \note This is currently only used by AVX2 and AVX-512 backends.
+-static ASMJIT_INLINE_CONSTEXPR uint8_t perm_2x128_imm(Perm2x128 hi, Perm2x128 lo) noexcept {
++ASMJIT_INLINE_CONSTEXPR uint8_t perm_2x128_imm(Perm2x128 hi, Perm2x128 lo) noexcept {
+   return uint8_t((uint32_t(hi) << 4) | (uint32_t(lo)));
+ }
+ 
+diff -ru a/asmjit/ujit/uni_condition.h b/asmjit/ujit/uni_condition.h
+--- a/asmjit/ujit/uni_condition.h
++++ b/asmjit/ujit/uni_condition.h
+@@ -51,242 +51,242 @@
+ };
+ 
+ //! Constructs a condition that would be `true` when `a = (a & b)` becomes zero.
+-static ASMJIT_INLINE UniCondition and_z(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignAnd, CondCode::kZero, a, b); }
++ASMJIT_INLINE UniCondition and_z(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignAnd, CondCode::kZero, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a & b)` becomes zero.
+-static ASMJIT_INLINE UniCondition and_z(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignAnd, CondCode::kZero, a, b); }
++ASMJIT_INLINE UniCondition and_z(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignAnd, CondCode::kZero, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a & b)` becomes zero.
+-static ASMJIT_INLINE UniCondition and_z(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignAnd, CondCode::kZero, a, b); }
++ASMJIT_INLINE UniCondition and_z(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignAnd, CondCode::kZero, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a & b)` becomes non-zero.
+-static ASMJIT_INLINE UniCondition and_nz(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignAnd, CondCode::kNotZero, a, b); }
++ASMJIT_INLINE UniCondition and_nz(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignAnd, CondCode::kNotZero, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a & b)` becomes non-zero.
+-static ASMJIT_INLINE UniCondition and_nz(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignAnd, CondCode::kNotZero, a, b); }
++ASMJIT_INLINE UniCondition and_nz(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignAnd, CondCode::kNotZero, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a & b)` becomes non-zero.
+-static ASMJIT_INLINE UniCondition and_nz(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignAnd, CondCode::kNotZero, a, b); }
++ASMJIT_INLINE UniCondition and_nz(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignAnd, CondCode::kNotZero, a, b); }
+ 
+ //! Constructs a condition that would be `true` when `a = (a | b)` becomes zero.
+-static ASMJIT_INLINE UniCondition or_z(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignOr, CondCode::kZero, a, b); }
++ASMJIT_INLINE UniCondition or_z(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignOr, CondCode::kZero, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a | b)` becomes zero.
+-static ASMJIT_INLINE UniCondition or_z(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignOr, CondCode::kZero, a, b); }
++ASMJIT_INLINE UniCondition or_z(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignOr, CondCode::kZero, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a | b)` becomes zero.
+-static ASMJIT_INLINE UniCondition or_z(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignOr, CondCode::kZero, a, b); }
++ASMJIT_INLINE UniCondition or_z(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignOr, CondCode::kZero, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a | b)` becomes non-zero.
+-static ASMJIT_INLINE UniCondition or_nz(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignOr, CondCode::kNotZero, a, b); }
++ASMJIT_INLINE UniCondition or_nz(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignOr, CondCode::kNotZero, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a | b)` becomes non-zero.
+-static ASMJIT_INLINE UniCondition or_nz(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignOr, CondCode::kNotZero, a, b); }
++ASMJIT_INLINE UniCondition or_nz(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignOr, CondCode::kNotZero, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a | b)` becomes non-zero.
+-static ASMJIT_INLINE UniCondition or_nz(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignOr, CondCode::kNotZero, a, b); }
++ASMJIT_INLINE UniCondition or_nz(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignOr, CondCode::kNotZero, a, b); }
+ 
+ //! Constructs a condition that would be `true` when `a = (a ^ b)` becomes zero.
+-static ASMJIT_INLINE UniCondition xor_z(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignXor, CondCode::kZero, a, b); }
++ASMJIT_INLINE UniCondition xor_z(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignXor, CondCode::kZero, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a ^ b)` becomes zero.
+-static ASMJIT_INLINE UniCondition xor_z(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignXor, CondCode::kZero, a, b); }
++ASMJIT_INLINE UniCondition xor_z(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignXor, CondCode::kZero, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a ^ b)` becomes zero.
+-static ASMJIT_INLINE UniCondition xor_z(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignXor, CondCode::kZero, a, b); }
++ASMJIT_INLINE UniCondition xor_z(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignXor, CondCode::kZero, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a ^ b)` becomes non-zero.
+-static ASMJIT_INLINE UniCondition xor_nz(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignXor, CondCode::kNotZero, a, b); }
++ASMJIT_INLINE UniCondition xor_nz(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignXor, CondCode::kNotZero, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a ^ b)` becomes non-zero.
+-static ASMJIT_INLINE UniCondition xor_nz(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignXor, CondCode::kNotZero, a, b); }
++ASMJIT_INLINE UniCondition xor_nz(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignXor, CondCode::kNotZero, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a ^ b)` becomes non-zero.
+-static ASMJIT_INLINE UniCondition xor_nz(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignXor, CondCode::kNotZero, a, b); }
++ASMJIT_INLINE UniCondition xor_nz(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignXor, CondCode::kNotZero, a, b); }
+ 
+ //! Constructs a condition that would be `true` when `a = (a + b)` becomes zero.
+-static ASMJIT_INLINE UniCondition add_z(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kZero, a, b); }
++ASMJIT_INLINE UniCondition add_z(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kZero, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a + b)` becomes zero.
+-static ASMJIT_INLINE UniCondition add_z(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kZero, a, b); }
++ASMJIT_INLINE UniCondition add_z(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kZero, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a + b)` becomes zero.
+-static ASMJIT_INLINE UniCondition add_z(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kZero, a, b); }
++ASMJIT_INLINE UniCondition add_z(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kZero, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a + b)` becomes non-zero.
+-static ASMJIT_INLINE UniCondition add_nz(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kNotZero, a, b); }
++ASMJIT_INLINE UniCondition add_nz(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kNotZero, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a + b)` becomes non-zero.
+-static ASMJIT_INLINE UniCondition add_nz(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kNotZero, a, b); }
++ASMJIT_INLINE UniCondition add_nz(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kNotZero, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a + b)` becomes non-zero.
+-static ASMJIT_INLINE UniCondition add_nz(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kNotZero, a, b); }
++ASMJIT_INLINE UniCondition add_nz(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kNotZero, a, b); }
+ 
+ //! Constructs a condition that would be `true` when `a = (a + b)` wraps (sets carry flag).
+-static ASMJIT_INLINE UniCondition add_c(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kCarry, a, b); }
++ASMJIT_INLINE UniCondition add_c(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kCarry, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a + b)` wraps (sets carry flag).
+-static ASMJIT_INLINE UniCondition add_c(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kCarry, a, b); }
++ASMJIT_INLINE UniCondition add_c(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kCarry, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a + b)` wraps (sets carry flag).
+-static ASMJIT_INLINE UniCondition add_c(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kCarry, a, b); }
++ASMJIT_INLINE UniCondition add_c(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kCarry, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a + b)` doesn't wrap (doesn't set carry flag).
+-static ASMJIT_INLINE UniCondition add_nc(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kNotCarry, a, b); }
++ASMJIT_INLINE UniCondition add_nc(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kNotCarry, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a + b)` doesn't wrap (doesn't set carry flag).
+-static ASMJIT_INLINE UniCondition add_nc(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kNotCarry, a, b); }
++ASMJIT_INLINE UniCondition add_nc(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kNotCarry, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a + b)` doesn't wrap (doesn't set carry flag).
+-static ASMJIT_INLINE UniCondition add_nc(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kNotCarry, a, b); }
++ASMJIT_INLINE UniCondition add_nc(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kNotCarry, a, b); }
+ 
+ //! Constructs a condition that would be `true` when `a = (a + b)` ends with the msb/sign bit set.
+-static ASMJIT_INLINE UniCondition add_s(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kSign, a, b); }
++ASMJIT_INLINE UniCondition add_s(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kSign, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a + b)` ends with the msb/sign bit set.
+-static ASMJIT_INLINE UniCondition add_s(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kSign, a, b); }
++ASMJIT_INLINE UniCondition add_s(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kSign, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a + b)` ends with the msb/sign bit set.
+-static ASMJIT_INLINE UniCondition add_s(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kSign, a, b); }
++ASMJIT_INLINE UniCondition add_s(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kSign, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a + b)` ends with the msb/sign bit unset.
+-static ASMJIT_INLINE UniCondition add_ns(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kNotSign, a, b); }
++ASMJIT_INLINE UniCondition add_ns(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kNotSign, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a + b)` ends with the msb/sign bit unset.
+-static ASMJIT_INLINE UniCondition add_ns(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kNotSign, a, b); }
++ASMJIT_INLINE UniCondition add_ns(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kNotSign, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a + b)` ends with the msb/sign bit unset.
+-static ASMJIT_INLINE UniCondition add_ns(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kNotSign, a, b); }
++ASMJIT_INLINE UniCondition add_ns(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignAdd, CondCode::kNotSign, a, b); }
+ 
+ //! Constructs a condition that would be `true` when `a = (a - b)` becomes zero.
+-static ASMJIT_INLINE UniCondition sub_z(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kZero, a, b); }
++ASMJIT_INLINE UniCondition sub_z(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kZero, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a - b)` becomes zero.
+-static ASMJIT_INLINE UniCondition sub_z(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kZero, a, b); }
++ASMJIT_INLINE UniCondition sub_z(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kZero, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a - b)` becomes zero.
+-static ASMJIT_INLINE UniCondition sub_z(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kZero, a, b); }
++ASMJIT_INLINE UniCondition sub_z(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kZero, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a - b)` becomes non-zero.
+-static ASMJIT_INLINE UniCondition sub_nz(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kNotZero, a, b); }
++ASMJIT_INLINE UniCondition sub_nz(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kNotZero, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a - b)` becomes non-zero.
+-static ASMJIT_INLINE UniCondition sub_nz(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kNotZero, a, b); }
++ASMJIT_INLINE UniCondition sub_nz(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kNotZero, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a - b)` becomes non-zero.
+-static ASMJIT_INLINE UniCondition sub_nz(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kNotZero, a, b); }
++ASMJIT_INLINE UniCondition sub_nz(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kNotZero, a, b); }
+ 
+ //! Constructs a condition that would be `true` when `a = (a - b)` wraps.
+-static ASMJIT_INLINE UniCondition sub_c(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kUnsignedLT, a, b); }
++ASMJIT_INLINE UniCondition sub_c(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kUnsignedLT, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a - b)` wraps.
+-static ASMJIT_INLINE UniCondition sub_c(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kUnsignedLT, a, b); }
++ASMJIT_INLINE UniCondition sub_c(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kUnsignedLT, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a - b)` wraps.
+-static ASMJIT_INLINE UniCondition sub_c(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kUnsignedLT, a, b); }
++ASMJIT_INLINE UniCondition sub_c(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kUnsignedLT, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a - b)` doesn't wrap.
+-static ASMJIT_INLINE UniCondition sub_nc(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kUnsignedGE, a, b); }
++ASMJIT_INLINE UniCondition sub_nc(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kUnsignedGE, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a - b)` doesn't wrap.
+-static ASMJIT_INLINE UniCondition sub_nc(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kUnsignedGE, a, b); }
++ASMJIT_INLINE UniCondition sub_nc(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kUnsignedGE, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a - b)` doesn't wrap.
+-static ASMJIT_INLINE UniCondition sub_nc(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kUnsignedGE, a, b); }
++ASMJIT_INLINE UniCondition sub_nc(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kUnsignedGE, a, b); }
+ 
+ //! Constructs a condition that would be `true` when `a = (a - b)` ends with the msb/sign bit set.
+-static ASMJIT_INLINE UniCondition sub_s(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kSign, a, b); }
++ASMJIT_INLINE UniCondition sub_s(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kSign, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a - b)` ends with the msb/sign bit set.
+-static ASMJIT_INLINE UniCondition sub_s(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kSign, a, b); }
++ASMJIT_INLINE UniCondition sub_s(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kSign, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a - b)` ends with the msb/sign bit set.
+-static ASMJIT_INLINE UniCondition sub_s(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kSign, a, b); }
++ASMJIT_INLINE UniCondition sub_s(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kSign, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a - b)` ends with the msb/sign bit unset.
+-static ASMJIT_INLINE UniCondition sub_ns(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kNotSign, a, b); }
++ASMJIT_INLINE UniCondition sub_ns(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kNotSign, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a - b)` ends with the msb/sign bit unset.
+-static ASMJIT_INLINE UniCondition sub_ns(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kNotSign, a, b); }
++ASMJIT_INLINE UniCondition sub_ns(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kNotSign, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a - b)` ends with the msb/sign bit unset.
+-static ASMJIT_INLINE UniCondition sub_ns(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kNotSign, a, b); }
++ASMJIT_INLINE UniCondition sub_ns(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kNotSign, a, b); }
+ 
+ //! Constructs a condition that would be `true` when `a = (a - b)` is greater than zero (and didn't wrap-around).
+-static ASMJIT_INLINE UniCondition sub_ugt(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kUnsignedGT, a, b); }
++ASMJIT_INLINE UniCondition sub_ugt(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kUnsignedGT, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a - b)` is greater than zero (and didn't wrap-around).
+-static ASMJIT_INLINE UniCondition sub_ugt(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kUnsignedGT, a, b); }
++ASMJIT_INLINE UniCondition sub_ugt(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kUnsignedGT, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a - b)` is greater than zero (and didn't wrap-around).
+-static ASMJIT_INLINE UniCondition sub_ugt(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kUnsignedGT, a, b); }
++ASMJIT_INLINE UniCondition sub_ugt(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignSub, CondCode::kUnsignedGT, a, b); }
+ 
+ //! Constructs a condition that would be `true` when `a = (a << b)` becomes zero.
+-static ASMJIT_INLINE UniCondition shr_z(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignShr, CondCode::kZero, a, b); }
++ASMJIT_INLINE UniCondition shr_z(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignShr, CondCode::kZero, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a << b)` becomes zero.
+-static ASMJIT_INLINE UniCondition shr_z(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignShr, CondCode::kZero, a, b); }
++ASMJIT_INLINE UniCondition shr_z(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignShr, CondCode::kZero, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a << b)` becomes zero.
+-static ASMJIT_INLINE UniCondition shr_z(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignShr, CondCode::kZero, a, b); }
++ASMJIT_INLINE UniCondition shr_z(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignShr, CondCode::kZero, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a << b)` becomes non-zero.
+-static ASMJIT_INLINE UniCondition shr_nz(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignShr, CondCode::kNotZero, a, b); }
++ASMJIT_INLINE UniCondition shr_nz(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kAssignShr, CondCode::kNotZero, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a << b)` becomes non-zero.
+-static ASMJIT_INLINE UniCondition shr_nz(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignShr, CondCode::kNotZero, a, b); }
++ASMJIT_INLINE UniCondition shr_nz(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kAssignShr, CondCode::kNotZero, a, b); }
+ //! Constructs a condition that would be `true` when `a = (a << b)` becomes non-zero.
+-static ASMJIT_INLINE UniCondition shr_nz(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignShr, CondCode::kNotZero, a, b); }
++ASMJIT_INLINE UniCondition shr_nz(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kAssignShr, CondCode::kNotZero, a, b); }
+ 
+ //! Constructs a condition that would be `true` when `a == b)`.
+-static ASMJIT_INLINE UniCondition cmp_eq(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kEqual, a, b); }
++ASMJIT_INLINE UniCondition cmp_eq(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kEqual, a, b); }
+ //! Constructs a condition that would be `true` when `a == b)`.
+-static ASMJIT_INLINE UniCondition cmp_eq(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kEqual, a, b); }
++ASMJIT_INLINE UniCondition cmp_eq(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kEqual, a, b); }
+ //! Constructs a condition that would be `true` when `a == b)`.
+-static ASMJIT_INLINE UniCondition cmp_eq(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kEqual, a, b); }
++ASMJIT_INLINE UniCondition cmp_eq(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kEqual, a, b); }
+ 
+ //! Constructs a condition that would be `true` when `a != b)`.
+-static ASMJIT_INLINE UniCondition cmp_ne(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kNotEqual, a, b); }
++ASMJIT_INLINE UniCondition cmp_ne(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kNotEqual, a, b); }
+ //! Constructs a condition that would be `true` when `a != b)`.
+-static ASMJIT_INLINE UniCondition cmp_ne(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kNotEqual, a, b); }
++ASMJIT_INLINE UniCondition cmp_ne(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kNotEqual, a, b); }
+ //! Constructs a condition that would be `true` when `a != b)`.
+-static ASMJIT_INLINE UniCondition cmp_ne(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kNotEqual, a, b); }
++ASMJIT_INLINE UniCondition cmp_ne(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kNotEqual, a, b); }
+ 
+ //! Constructs a condition that would be `true` when `a < b` (signed comparison).
+-static ASMJIT_INLINE UniCondition scmp_lt(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kSignedLT, a, b); }
++ASMJIT_INLINE UniCondition scmp_lt(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kSignedLT, a, b); }
+ //! Constructs a condition that would be `true` when `a < b` (signed comparison).
+-static ASMJIT_INLINE UniCondition scmp_lt(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kSignedLT, a, b); }
++ASMJIT_INLINE UniCondition scmp_lt(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kSignedLT, a, b); }
+ //! Constructs a condition that would be `true` when `a < b` (signed comparison).
+-static ASMJIT_INLINE UniCondition scmp_lt(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kSignedLT, a, b); }
++ASMJIT_INLINE UniCondition scmp_lt(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kSignedLT, a, b); }
+ 
+ //! Constructs a condition that would be `true` when `a <= b` (signed comparison).
+-static ASMJIT_INLINE UniCondition scmp_le(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kSignedLE, a, b); }
++ASMJIT_INLINE UniCondition scmp_le(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kSignedLE, a, b); }
+ //! Constructs a condition that would be `true` when `a <= b` (signed comparison).
+-static ASMJIT_INLINE UniCondition scmp_le(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kSignedLE, a, b); }
++ASMJIT_INLINE UniCondition scmp_le(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kSignedLE, a, b); }
+ //! Constructs a condition that would be `true` when `a <= b` (signed comparison).
+-static ASMJIT_INLINE UniCondition scmp_le(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kSignedLE, a, b); }
++ASMJIT_INLINE UniCondition scmp_le(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kSignedLE, a, b); }
+ 
+ //! Constructs a condition that would be `true` when `a > b` (signed comparison).
+-static ASMJIT_INLINE UniCondition scmp_gt(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kSignedGT, a, b); }
++ASMJIT_INLINE UniCondition scmp_gt(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kSignedGT, a, b); }
+ //! Constructs a condition that would be `true` when `a > b` (signed comparison).
+-static ASMJIT_INLINE UniCondition scmp_gt(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kSignedGT, a, b); }
++ASMJIT_INLINE UniCondition scmp_gt(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kSignedGT, a, b); }
+ //! Constructs a condition that would be `true` when `a > b` (signed comparison).
+-static ASMJIT_INLINE UniCondition scmp_gt(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kSignedGT, a, b); }
++ASMJIT_INLINE UniCondition scmp_gt(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kSignedGT, a, b); }
+ 
+ //! Constructs a condition that would be `true` when `a >= b` (signed comparison).
+-static ASMJIT_INLINE UniCondition scmp_ge(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kSignedGE, a, b); }
++ASMJIT_INLINE UniCondition scmp_ge(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kSignedGE, a, b); }
+ //! Constructs a condition that would be `true` when `a >= b` (signed comparison).
+-static ASMJIT_INLINE UniCondition scmp_ge(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kSignedGE, a, b); }
++ASMJIT_INLINE UniCondition scmp_ge(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kSignedGE, a, b); }
+ //! Constructs a condition that would be `true` when `a >= b` (signed comparison).
+-static ASMJIT_INLINE UniCondition scmp_ge(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kSignedGE, a, b); }
++ASMJIT_INLINE UniCondition scmp_ge(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kSignedGE, a, b); }
+ 
+ //! Constructs a condition that would be `true` when `a < b` (unsigned comparison).
+-static ASMJIT_INLINE UniCondition ucmp_lt(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kUnsignedLT, a, b); }
++ASMJIT_INLINE UniCondition ucmp_lt(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kUnsignedLT, a, b); }
+ //! Constructs a condition that would be `true` when `a < b` (unsigned comparison).
+-static ASMJIT_INLINE UniCondition ucmp_lt(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kUnsignedLT, a, b); }
++ASMJIT_INLINE UniCondition ucmp_lt(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kUnsignedLT, a, b); }
+ //! Constructs a condition that would be `true` when `a < b` (unsigned comparison).
+-static ASMJIT_INLINE UniCondition ucmp_lt(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kUnsignedLT, a, b); }
++ASMJIT_INLINE UniCondition ucmp_lt(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kUnsignedLT, a, b); }
+ 
+ //! Constructs a condition that would be `true` when `a <= b` (unsigned comparison).
+-static ASMJIT_INLINE UniCondition ucmp_le(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kUnsignedLE, a, b); }
++ASMJIT_INLINE UniCondition ucmp_le(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kUnsignedLE, a, b); }
+ //! Constructs a condition that would be `true` when `a <= b` (unsigned comparison).
+-static ASMJIT_INLINE UniCondition ucmp_le(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kUnsignedLE, a, b); }
++ASMJIT_INLINE UniCondition ucmp_le(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kUnsignedLE, a, b); }
+ //! Constructs a condition that would be `true` when `a <= b` (unsigned comparison).
+-static ASMJIT_INLINE UniCondition ucmp_le(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kUnsignedLE, a, b); }
++ASMJIT_INLINE UniCondition ucmp_le(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kUnsignedLE, a, b); }
+ 
+ //! Constructs a condition that would be `true` when `a > b` (unsigned comparison).
+-static ASMJIT_INLINE UniCondition ucmp_gt(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kUnsignedGT, a, b); }
++ASMJIT_INLINE UniCondition ucmp_gt(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kUnsignedGT, a, b); }
+ //! Constructs a condition that would be `true` when `a > b` (unsigned comparison).
+-static ASMJIT_INLINE UniCondition ucmp_gt(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kUnsignedGT, a, b); }
++ASMJIT_INLINE UniCondition ucmp_gt(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kUnsignedGT, a, b); }
+ //! Constructs a condition that would be `true` when `a > b` (unsigned comparison).
+-static ASMJIT_INLINE UniCondition ucmp_gt(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kUnsignedGT, a, b); }
++ASMJIT_INLINE UniCondition ucmp_gt(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kUnsignedGT, a, b); }
+ 
+ //! Constructs a condition that would be `true` when `a >= b` (unsigned comparison).
+-static ASMJIT_INLINE UniCondition ucmp_ge(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kUnsignedGE, a, b); }
++ASMJIT_INLINE UniCondition ucmp_ge(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kUnsignedGE, a, b); }
+ //! Constructs a condition that would be `true` when `a >= b` (unsigned comparison).
+-static ASMJIT_INLINE UniCondition ucmp_ge(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kUnsignedGE, a, b); }
++ASMJIT_INLINE UniCondition ucmp_ge(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kUnsignedGE, a, b); }
+ //! Constructs a condition that would be `true` when `a >= b` (unsigned comparison).
+-static ASMJIT_INLINE UniCondition ucmp_ge(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kUnsignedGE, a, b); }
++ASMJIT_INLINE UniCondition ucmp_ge(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kUnsignedGE, a, b); }
+ 
+ //! Constructs a condition that would be `true` when `a` is zero.
+-static ASMJIT_INLINE UniCondition test_z(const UniGp& a) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kEqual, a, Imm(0)); }
++ASMJIT_INLINE UniCondition test_z(const UniGp& a) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kEqual, a, Imm(0)); }
+ //! Constructs a condition that would be `true` when `a` is non-zero.
+-static ASMJIT_INLINE UniCondition test_nz(const UniGp& a) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kNotEqual, a, Imm(0)); }
++ASMJIT_INLINE UniCondition test_nz(const UniGp& a) noexcept { return UniCondition(UniOpCond::kCompare, CondCode::kNotEqual, a, Imm(0)); }
+ 
+ //! Constructs a condition that would be `true` when `a & b` is zero.
+-static ASMJIT_INLINE UniCondition test_z(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kTest, CondCode::kZero, a, b); }
++ASMJIT_INLINE UniCondition test_z(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kTest, CondCode::kZero, a, b); }
+ //! Constructs a condition that would be `true` when `a & b` is zero.
+-static ASMJIT_INLINE UniCondition test_z(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kTest, CondCode::kZero, a, b); }
++ASMJIT_INLINE UniCondition test_z(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kTest, CondCode::kZero, a, b); }
+ //! Constructs a condition that would be `true` when `a & b` is zero.
+-static ASMJIT_INLINE UniCondition test_z(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kTest, CondCode::kZero, a, b); }
++ASMJIT_INLINE UniCondition test_z(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kTest, CondCode::kZero, a, b); }
+ //! Constructs a condition that would be `true` when `a & b` is non-zero.
+-static ASMJIT_INLINE UniCondition test_nz(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kTest, CondCode::kNotZero, a, b); }
++ASMJIT_INLINE UniCondition test_nz(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kTest, CondCode::kNotZero, a, b); }
+ //! Constructs a condition that would be `true` when `a & b` is non-zero.
+-static ASMJIT_INLINE UniCondition test_nz(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kTest, CondCode::kNotZero, a, b); }
++ASMJIT_INLINE UniCondition test_nz(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kTest, CondCode::kNotZero, a, b); }
+ //! Constructs a condition that would be `true` when `a & b` is non-zero.
+-static ASMJIT_INLINE UniCondition test_nz(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kTest, CondCode::kNotZero, a, b); }
++ASMJIT_INLINE UniCondition test_nz(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kTest, CondCode::kNotZero, a, b); }
+ 
+ //! Constructs a condition that would be `true` when a bit in `a` at `b` is zero (`((a >> b) & 1) == 0`).
+-static ASMJIT_INLINE UniCondition bt_z(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kBitTest, CondCode::kBTZero, a, b); }
++ASMJIT_INLINE UniCondition bt_z(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kBitTest, CondCode::kBTZero, a, b); }
+ //! Constructs a condition that would be `true` when a bit in `a` at `b` is zero (`((a >> b) & 1) == 0`).
+-static ASMJIT_INLINE UniCondition bt_z(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kBitTest, CondCode::kBTZero, a, b); }
++ASMJIT_INLINE UniCondition bt_z(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kBitTest, CondCode::kBTZero, a, b); }
+ //! Constructs a condition that would be `true` when a bit in `a` at `b` is zero (`((a >> b) & 1) == 0`).
+-static ASMJIT_INLINE UniCondition bt_z(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kBitTest, CondCode::kBTZero, a, b); }
++ASMJIT_INLINE UniCondition bt_z(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kBitTest, CondCode::kBTZero, a, b); }
+ //! Constructs a condition that would be `true` when a bit in `a` at `b` is non-zero (`((a >> b) & 1) == 1`).
+-static ASMJIT_INLINE UniCondition bt_nz(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kBitTest, CondCode::kBTNotZero, a, b); }
++ASMJIT_INLINE UniCondition bt_nz(const UniGp& a, const UniGp& b) noexcept { return UniCondition(UniOpCond::kBitTest, CondCode::kBTNotZero, a, b); }
+ //! Constructs a condition that would be `true` when a bit in `a` at `b` is non-zero (`((a >> b) & 1) == 1`).
+-static ASMJIT_INLINE UniCondition bt_nz(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kBitTest, CondCode::kBTNotZero, a, b); }
++ASMJIT_INLINE UniCondition bt_nz(const UniGp& a, const Mem& b) noexcept { return UniCondition(UniOpCond::kBitTest, CondCode::kBTNotZero, a, b); }
+ //! Constructs a condition that would be `true` when a bit in `a` at `b` is non-zero (`((a >> b) & 1) == 1`).
+-static ASMJIT_INLINE UniCondition bt_nz(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kBitTest, CondCode::kBTNotZero, a, b); }
++ASMJIT_INLINE UniCondition bt_nz(const UniGp& a, const Imm& b) noexcept { return UniCondition(UniOpCond::kBitTest, CondCode::kBTNotZero, a, b); }
+ 
+ //! \}
+ 
+diff -ru a/asmjit/ujit/vec_const_table.h b/asmjit/ujit/vec_const_table.h
+--- a/asmjit/ujit/vec_const_table.h
++++ b/asmjit/ujit/vec_const_table.h
+@@ -119,7 +119,7 @@
+ #endif
+ 
+ template<typename V, typename T = typename V::ElementType>
+-static ASMJIT_INLINE_CONSTEXPR V make_const(T v) noexcept {
++ASMJIT_INLINE_CONSTEXPR V make_const(T v) noexcept {
+   static_assert(V::kElementCount == 1u  ||
+                 V::kElementCount == 2u  ||
+                 V::kElementCount == 4u  ||
+@@ -177,7 +177,7 @@
+ }
+ 
+ template<typename V, typename T = typename V::ElementType>
+-static ASMJIT_INLINE_CONSTEXPR V make_const(T h, T l) noexcept {
++ASMJIT_INLINE_CONSTEXPR V make_const(T h, T l) noexcept {
+   static_assert(V::kElementCount == 2u  ||
+                 V::kElementCount == 4u  ||
+                 V::kElementCount == 8u  ||
+@@ -229,7 +229,7 @@
+ }
+ 
+ template<typename V, typename T = typename V::ElementType>
+-static ASMJIT_INLINE_CONSTEXPR V make_const(T d, T c, T b, T a) noexcept {
++ASMJIT_INLINE_CONSTEXPR V make_const(T d, T c, T b, T a) noexcept {
+   static_assert(V::kElementCount == 4u  ||
+                 V::kElementCount == 8u  ||
+                 V::kElementCount == 16u ||
+@@ -275,7 +275,7 @@
+ }
+ 
+ template<typename V, typename T = typename V::ElementType>
+-static ASMJIT_INLINE_CONSTEXPR V make_const(T h, T g, T f, T e, T d, T c, T b, T a) noexcept {
++ASMJIT_INLINE_CONSTEXPR V make_const(T h, T g, T f, T e, T d, T c, T b, T a) noexcept {
+   static_assert(V::kElementCount == 8u  ||
+                 V::kElementCount == 16u ||
+                 V::kElementCount == 32u ||
+@@ -315,7 +315,7 @@
+ }
+ 
+ template<typename V, typename T = typename V::ElementType>
+-static ASMJIT_INLINE_CONSTEXPR V make_const(
++ASMJIT_INLINE_CONSTEXPR V make_const(
+   T p, T o, T n, T m, T l, T k, T j, T i, T h, T g, T f, T e, T d, T c, T b, T a
+ ) noexcept {
+   static_assert(V::kElementCount == 16u ||
+@@ -351,7 +351,7 @@
+ }
+ 
+ template<typename V, typename T = typename V::ElementType>
+-static ASMJIT_INLINE_CONSTEXPR V make_const(
++ASMJIT_INLINE_CONSTEXPR V make_const(
+   T p1, T o1, T n1, T m1, T l1, T k1, T j1, T i1, T h1, T g1, T f1, T e1, T d1, T c1, T b1, T a1,
+   T p0, T o0, T n0, T m0, T l0, T k0, T j0, T i0, T h0, T g0, T f0, T e0, T d0, T c0, T b0, T a0
+ ) noexcept {
+@@ -381,7 +381,7 @@
+ }
+ 
+ template<typename V, typename T = typename V::ElementType>
+-static ASMJIT_INLINE_CONSTEXPR V make_const(
++ASMJIT_INLINE_CONSTEXPR V make_const(
+   T p3, T o3, T n3, T m3, T l3, T k3, T j3, T i3, T h3, T g3, T f3, T e3, T d3, T c3, T b3, T a3,
+   T p2, T o2, T n2, T m2, T l2, T k2, T j2, T i2, T h2, T g2, T f2, T e2, T d2, T c2, T b2, T a2,
+   T p1, T o1, T n1, T m1, T l1, T k1, T j1, T i1, T h1, T g1, T f1, T e1, T d1, T c1, T b1, T a1,
+diff -ru a/asmjit/x86/x86_globals.h b/asmjit/x86/x86_globals.h
+--- a/asmjit/x86/x86_globals.h
++++ b/asmjit/x86/x86_globals.h
+@@ -90,7 +90,7 @@
+ };
+ 
+ //! \cond
+-static constexpr CondCode _reverse_cond_table[] = {
++inline constexpr CondCode _reverse_cond_table[] = {
+   CondCode::kO,  // O  <- O
+   CondCode::kNO, // NO <- NO
+   CondCode::kA , // A  <- B
+@@ -111,9 +111,9 @@
+ //! \endcond
+ 
+ //! Reverses a condition code (reverses the corresponding operands of a comparison).
+-static ASMJIT_INLINE_CONSTEXPR CondCode reverse_cond(CondCode cond) noexcept { return _reverse_cond_table[uint8_t(cond)]; }
++ASMJIT_INLINE_CONSTEXPR CondCode reverse_cond(CondCode cond) noexcept { return _reverse_cond_table[uint8_t(cond)]; }
+ //! Negates a condition code.
+-static ASMJIT_INLINE_CONSTEXPR CondCode negate_cond(CondCode cond) noexcept { return CondCode(uint8_t(cond) ^ 1u); }
++ASMJIT_INLINE_CONSTEXPR CondCode negate_cond(CondCode cond) noexcept { return CondCode(uint8_t(cond) ^ 1u); }
+ 
+ //! Instruction.
+ //!
+@@ -1814,7 +1814,7 @@
+   };
+ 
+   //! Tests whether the `inst_id` is defined.
+-  static ASMJIT_INLINE_CONSTEXPR bool is_defined_id(InstId inst_id) noexcept { return inst_id < _kIdCount; }
++  ASMJIT_INLINE_CONSTEXPR bool is_defined_id(InstId inst_id) noexcept { return inst_id < _kIdCount; }
+ 
+   //! \cond
+   #define ASMJIT_INST_FROM_COND(ID) \
+@@ -1823,19 +1823,19 @@
+     ID##s, ID##ns, ID##p , ID##np , \
+     ID##l, ID##nl, ID##le, ID##nle
+ 
+-    static constexpr uint16_t _jcc_from_cond_table[] = { ASMJIT_INST_FROM_COND(Inst::kIdJ) };
+-    static constexpr uint16_t _setcc_from_cond_table[] = { ASMJIT_INST_FROM_COND(Inst::kIdSet) };
+-    static constexpr uint16_t _cmovcc_from_cond_table[] = { ASMJIT_INST_FROM_COND(Inst::kIdCmov) };
++    inline constexpr uint16_t _jcc_from_cond_table[] = { ASMJIT_INST_FROM_COND(Inst::kIdJ) };
++    inline constexpr uint16_t _setcc_from_cond_table[] = { ASMJIT_INST_FROM_COND(Inst::kIdSet) };
++    inline constexpr uint16_t _cmovcc_from_cond_table[] = { ASMJIT_INST_FROM_COND(Inst::kIdCmov) };
+ 
+   #undef ASMJIT_INST_FROM_COND
+   //! \endcond
+ 
+   //! Translates a condition code `cond` to a `jcc` instruction id.
+-  static ASMJIT_INLINE_CONSTEXPR InstId jcc_from_cond(CondCode cond) noexcept { return _jcc_from_cond_table[uint8_t(cond)]; }
++  ASMJIT_INLINE_CONSTEXPR InstId jcc_from_cond(CondCode cond) noexcept { return _jcc_from_cond_table[uint8_t(cond)]; }
+   //! Translates a condition code `cond` to a `setcc` instruction id.
+-  static ASMJIT_INLINE_CONSTEXPR InstId setcc_from_cond(CondCode cond) noexcept { return _setcc_from_cond_table[uint8_t(cond)]; }
++  ASMJIT_INLINE_CONSTEXPR InstId setcc_from_cond(CondCode cond) noexcept { return _setcc_from_cond_table[uint8_t(cond)]; }
+   //! Translates a condition code `cond` to a `cmovcc` instruction id.
+-  static ASMJIT_INLINE_CONSTEXPR InstId cmovcc_from_cond(CondCode cond) noexcept { return _cmovcc_from_cond_table[uint8_t(cond)]; }
++  ASMJIT_INLINE_CONSTEXPR InstId cmovcc_from_cond(CondCode cond) noexcept { return _cmovcc_from_cond_table[uint8_t(cond)]; }
+ } // {Inst}
+ 
+ //! FPU status word bits.
+@@ -2115,7 +2115,7 @@
+ ASMJIT_DEFINE_ENUM_FLAGS(VReduceImm)
+ 
+ //! Creates a \ref VReduceImm from a combination of `flags` and `fixed_point_length`.
+-static ASMJIT_INLINE_CONSTEXPR VReduceImm vreduce_imm(VReduceImm flags, uint32_t fixed_point_length) noexcept {
++ASMJIT_INLINE_CONSTEXPR VReduceImm vreduce_imm(VReduceImm flags, uint32_t fixed_point_length) noexcept {
+   return flags | VReduceImm(fixed_point_length << 4);
+ }
+ 
+@@ -2149,7 +2149,7 @@
+ ASMJIT_DEFINE_ENUM_FLAGS(TLogImm)
+ 
+ //! Creates an immediate that can be used by VPTERNLOG[D|Q] instructions.
+-static ASMJIT_INLINE_CONSTEXPR TLogImm tlog_from_bits(uint8_t b000, uint8_t b001, uint8_t b010, uint8_t b011, uint8_t b100, uint8_t b101, uint8_t b110, uint8_t b111) noexcept {
++ASMJIT_INLINE_CONSTEXPR TLogImm tlog_from_bits(uint8_t b000, uint8_t b001, uint8_t b010, uint8_t b011, uint8_t b100, uint8_t b101, uint8_t b110, uint8_t b111) noexcept {
+   return TLogImm(uint8_t(b000 << 0) |
+                  uint8_t(b001 << 1) |
+                  uint8_t(b010 << 2) |
+@@ -2161,7 +2161,7 @@
+ }
+ 
+ //! Creates an if/else logic that can be used by VPTERNLOG[D|Q] instructions.
+-static ASMJIT_INLINE_CONSTEXPR TLogImm tlog_if_else(TLogImm condition, TLogImm a, TLogImm b) noexcept { return (condition & a) | (~condition & b); }
++ASMJIT_INLINE_CONSTEXPR TLogImm tlog_if_else(TLogImm condition, TLogImm a, TLogImm b) noexcept { return (condition & a) | (~condition & b); }
+ 
+ //! Creates a shuffle immediate value that be used with SSE/AVX/AVX-512 instructions to shuffle 2 elements in a vector.
+ //!
+@@ -2170,7 +2170,7 @@
+ //!
+ //! Shuffle constants can be used to encode an immediate for these instructions:
+ //!   - `shufpd|vshufpd`
+-static ASMJIT_INLINE_CONSTEXPR uint32_t shuffle_imm(uint32_t a, uint32_t b) noexcept {
++ASMJIT_INLINE_CONSTEXPR uint32_t shuffle_imm(uint32_t a, uint32_t b) noexcept {
+   return (a << 1) | b;
+ }
+ 
+@@ -2187,7 +2187,7 @@
+ //!   - `pshufhw|vpshufhw`
+ //!   - `pshufd|vpshufd`
+ //!   - `shufps|vshufps`
+-static ASMJIT_INLINE_CONSTEXPR uint32_t shuffle_imm(uint32_t a, uint32_t b, uint32_t c, uint32_t d) noexcept {
++ASMJIT_INLINE_CONSTEXPR uint32_t shuffle_imm(uint32_t a, uint32_t b, uint32_t c, uint32_t d) noexcept {
+   return (a << 6) | (b << 4) | (c << 2) | d;
+ }
+ 
+diff -ru a/asmjit/x86/x86_inst_db.h b/asmjit/x86/x86_inst_db.h
+--- a/asmjit/x86/x86_inst_db.h
++++ b/asmjit/x86/x86_inst_db.h
+@@ -31,7 +31,7 @@
+ ASMJIT_DEFINE_ENUM_FLAGS(Mode)
+ 
+ //! Converts architecture to operation mode, see \ref Mode.
+-static ASMJIT_INLINE_CONSTEXPR Mode mode_from_arch(Arch arch) noexcept {
++ASMJIT_INLINE_CONSTEXPR Mode mode_from_arch(Arch arch) noexcept {
+   return arch == Arch::kX86 ? Mode::kX86 :
+          arch == Arch::kX64 ? Mode::kX64 : Mode::kNone;
+ }
+@@ -654,7 +654,7 @@
+ ASMJIT_VARAPI const InstInfo _inst_info_table[];
+ 
+ [[nodiscard]]
+-static inline const InstInfo& inst_info_by_id(InstId inst_id) noexcept {
++inline const InstInfo& inst_info_by_id(InstId inst_id) noexcept {
+   ASMJIT_ASSERT(Inst::is_defined_id(inst_id));
+   return _inst_info_table[inst_id];
+ }
+diff -ru a/asmjit/x86/x86_operand.h b/asmjit/x86/x86_operand.h
+--- a/asmjit/x86/x86_operand.h
++++ b/asmjit/x86/x86_operand.h
+@@ -257,305 +257,305 @@
+ #endif
+ 
+ //! Creates an 8-bit low GPB register operand.
+-[[nodiscard]] static ASMJIT_INLINE_CONSTEXPR Gp gpb(uint32_t reg_id) noexcept { return Gp::make_r8(reg_id); }
++[[nodiscard]] ASMJIT_INLINE_CONSTEXPR Gp gpb(uint32_t reg_id) noexcept { return Gp::make_r8(reg_id); }
+ //! Creates an 8-bit low GPB register operand.
+-[[nodiscard]] static ASMJIT_INLINE_CONSTEXPR Gp gp8(uint32_t reg_id) noexcept { return Gp::make_r8(reg_id); }
++[[nodiscard]] ASMJIT_INLINE_CONSTEXPR Gp gp8(uint32_t reg_id) noexcept { return Gp::make_r8(reg_id); }
+ //! Creates an 8-bit low GPB register operand.
+-[[nodiscard]] static ASMJIT_INLINE_CONSTEXPR Gp gpb_lo(uint32_t reg_id) noexcept { return Gp::make_r8_lo(reg_id); }
++[[nodiscard]] ASMJIT_INLINE_CONSTEXPR Gp gpb_lo(uint32_t reg_id) noexcept { return Gp::make_r8_lo(reg_id); }
+ //! Creates an 8-bit low GPB register operand.
+-[[nodiscard]] static ASMJIT_INLINE_CONSTEXPR Gp gp8_lo(uint32_t reg_id) noexcept { return Gp::make_r8_lo(reg_id); }
++[[nodiscard]] ASMJIT_INLINE_CONSTEXPR Gp gp8_lo(uint32_t reg_id) noexcept { return Gp::make_r8_lo(reg_id); }
+ //! Creates an 8-bit high GPB register operand.
+-[[nodiscard]] static ASMJIT_INLINE_CONSTEXPR Gp gpb_hi(uint32_t reg_id) noexcept { return Gp::make_r8_hi(reg_id); }
++[[nodiscard]] ASMJIT_INLINE_CONSTEXPR Gp gpb_hi(uint32_t reg_id) noexcept { return Gp::make_r8_hi(reg_id); }
+ //! Creates an 8-bit high GPB register operand.
+-[[nodiscard]] static ASMJIT_INLINE_CONSTEXPR Gp gp8_hi(uint32_t reg_id) noexcept { return Gp::make_r8_hi(reg_id); }
++[[nodiscard]] ASMJIT_INLINE_CONSTEXPR Gp gp8_hi(uint32_t reg_id) noexcept { return Gp::make_r8_hi(reg_id); }
+ //! Creates a 16-bit GPW register operand.
+-[[nodiscard]] static ASMJIT_INLINE_CONSTEXPR Gp gpw(uint32_t reg_id) noexcept { return Gp::make_r16(reg_id); }
++[[nodiscard]] ASMJIT_INLINE_CONSTEXPR Gp gpw(uint32_t reg_id) noexcept { return Gp::make_r16(reg_id); }
+ //! Creates a 16-bit GPW register operand.
+-[[nodiscard]] static ASMJIT_INLINE_CONSTEXPR Gp gp16(uint32_t reg_id) noexcept { return Gp::make_r16(reg_id); }
++[[nodiscard]] ASMJIT_INLINE_CONSTEXPR Gp gp16(uint32_t reg_id) noexcept { return Gp::make_r16(reg_id); }
+ //! Creates a 32-bit GPD register operand.
+-[[nodiscard]] static ASMJIT_INLINE_CONSTEXPR Gp gpd(uint32_t reg_id) noexcept { return Gp::make_r32(reg_id); }
++[[nodiscard]] ASMJIT_INLINE_CONSTEXPR Gp gpd(uint32_t reg_id) noexcept { return Gp::make_r32(reg_id); }
+ //! Creates a 32-bit GPD register operand.
+-[[nodiscard]] static ASMJIT_INLINE_CONSTEXPR Gp gp32(uint32_t reg_id) noexcept { return Gp::make_r32(reg_id); }
++[[nodiscard]] ASMJIT_INLINE_CONSTEXPR Gp gp32(uint32_t reg_id) noexcept { return Gp::make_r32(reg_id); }
+ //! Creates a 64-bit GPQ register operand (64-bit).
+-[[nodiscard]] static ASMJIT_INLINE_CONSTEXPR Gp gpq(uint32_t reg_id) noexcept { return Gp::make_r64(reg_id); }
++[[nodiscard]] ASMJIT_INLINE_CONSTEXPR Gp gpq(uint32_t reg_id) noexcept { return Gp::make_r64(reg_id); }
+ //! Creates a 64-bit GPQ register operand (64-bit).
+-[[nodiscard]] static ASMJIT_INLINE_CONSTEXPR Gp gp64(uint32_t reg_id) noexcept { return Gp::make_r64(reg_id); }
++[[nodiscard]] ASMJIT_INLINE_CONSTEXPR Gp gp64(uint32_t reg_id) noexcept { return Gp::make_r64(reg_id); }
+ 
+ //! Creates a 128-bit XMM register operand.
+-[[nodiscard]] static ASMJIT_INLINE_CONSTEXPR Vec xmm(uint32_t reg_id) noexcept { return Vec::make_v128(reg_id); }
++[[nodiscard]] ASMJIT_INLINE_CONSTEXPR Vec xmm(uint32_t reg_id) noexcept { return Vec::make_v128(reg_id); }
+ //! Creates a 256-bit YMM register operand.
+-[[nodiscard]] static ASMJIT_INLINE_CONSTEXPR Vec ymm(uint32_t reg_id) noexcept { return Vec::make_v256(reg_id); }
++[[nodiscard]] ASMJIT_INLINE_CONSTEXPR Vec ymm(uint32_t reg_id) noexcept { return Vec::make_v256(reg_id); }
+ //! Creates a 512-bit ZMM register operand.
+-[[nodiscard]] static ASMJIT_INLINE_CONSTEXPR Vec zmm(uint32_t reg_id) noexcept { return Vec::make_v512(reg_id); }
++[[nodiscard]] ASMJIT_INLINE_CONSTEXPR Vec zmm(uint32_t reg_id) noexcept { return Vec::make_v512(reg_id); }
+ 
+ //! Creates a 64-bit K register operand.
+-[[nodiscard]] static ASMJIT_INLINE_CONSTEXPR KReg k(uint32_t reg_id) noexcept { return KReg(reg_id); }
++[[nodiscard]] ASMJIT_INLINE_CONSTEXPR KReg k(uint32_t reg_id) noexcept { return KReg(reg_id); }
+ 
+ //! Creates an 80-bit st register operand.
+-[[nodiscard]] static ASMJIT_INLINE_CONSTEXPR St st(uint32_t reg_id) noexcept { return St(reg_id); }
++[[nodiscard]] ASMJIT_INLINE_CONSTEXPR St st(uint32_t reg_id) noexcept { return St(reg_id); }
+ //! Creates a 64-bit MM register operand.
+-[[nodiscard]] static ASMJIT_INLINE_CONSTEXPR Mm mm(uint32_t reg_id) noexcept { return Mm(reg_id); }
++[[nodiscard]] ASMJIT_INLINE_CONSTEXPR Mm mm(uint32_t reg_id) noexcept { return Mm(reg_id); }
+ 
+ //! Creates a 32-bit or 64-bit control register operand.
+-[[nodiscard]] static ASMJIT_INLINE_CONSTEXPR CReg cr(uint32_t reg_id) noexcept { return CReg(reg_id); }
++[[nodiscard]] ASMJIT_INLINE_CONSTEXPR CReg cr(uint32_t reg_id) noexcept { return CReg(reg_id); }
+ //! Creates a 32-bit or 64-bit debug register operand.
+-[[nodiscard]] static ASMJIT_INLINE_CONSTEXPR DReg dr(uint32_t reg_id) noexcept { return DReg(reg_id); }
++[[nodiscard]] ASMJIT_INLINE_CONSTEXPR DReg dr(uint32_t reg_id) noexcept { return DReg(reg_id); }
+ 
+ 
+ //! Creates a TMM register operand.
+-[[nodiscard]] static ASMJIT_INLINE_CONSTEXPR Tmm tmm(uint32_t reg_id) noexcept { return Tmm(reg_id); }
++[[nodiscard]] ASMJIT_INLINE_CONSTEXPR Tmm tmm(uint32_t reg_id) noexcept { return Tmm(reg_id); }
+ 
+-static constexpr Gp al = Gp::make_r8(Gp::kIdAx);
+-static constexpr Gp bl = Gp::make_r8(Gp::kIdBx);
+-static constexpr Gp cl = Gp::make_r8(Gp::kIdCx);
+-static constexpr Gp dl = Gp::make_r8(Gp::kIdDx);
+-static constexpr Gp spl = Gp::make_r8(Gp::kIdSp);
+-static constexpr Gp bpl = Gp::make_r8(Gp::kIdBp);
+-static constexpr Gp sil = Gp::make_r8(Gp::kIdSi);
+-static constexpr Gp dil = Gp::make_r8(Gp::kIdDi);
+-static constexpr Gp r8b = Gp::make_r8(Gp::kIdR8);
+-static constexpr Gp r9b = Gp::make_r8(Gp::kIdR9);
+-static constexpr Gp r10b = Gp::make_r8(Gp::kIdR10);
+-static constexpr Gp r11b = Gp::make_r8(Gp::kIdR11);
+-static constexpr Gp r12b = Gp::make_r8(Gp::kIdR12);
+-static constexpr Gp r13b = Gp::make_r8(Gp::kIdR13);
+-static constexpr Gp r14b = Gp::make_r8(Gp::kIdR14);
+-static constexpr Gp r15b = Gp::make_r8(Gp::kIdR15);
+-
+-static constexpr Gp ah = Gp::make_r8_hi(Gp::kIdAx);
+-static constexpr Gp bh = Gp::make_r8_hi(Gp::kIdBx);
+-static constexpr Gp ch = Gp::make_r8_hi(Gp::kIdCx);
+-static constexpr Gp dh = Gp::make_r8_hi(Gp::kIdDx);
+-
+-static constexpr Gp ax = Gp::make_r16(Gp::kIdAx);
+-static constexpr Gp bx = Gp::make_r16(Gp::kIdBx);
+-static constexpr Gp cx = Gp::make_r16(Gp::kIdCx);
+-static constexpr Gp dx = Gp::make_r16(Gp::kIdDx);
+-static constexpr Gp sp = Gp::make_r16(Gp::kIdSp);
+-static constexpr Gp bp = Gp::make_r16(Gp::kIdBp);
+-static constexpr Gp si = Gp::make_r16(Gp::kIdSi);
+-static constexpr Gp di = Gp::make_r16(Gp::kIdDi);
+-static constexpr Gp r8w = Gp::make_r16(Gp::kIdR8);
+-static constexpr Gp r9w = Gp::make_r16(Gp::kIdR9);
+-static constexpr Gp r10w = Gp::make_r16(Gp::kIdR10);
+-static constexpr Gp r11w = Gp::make_r16(Gp::kIdR11);
+-static constexpr Gp r12w = Gp::make_r16(Gp::kIdR12);
+-static constexpr Gp r13w = Gp::make_r16(Gp::kIdR13);
+-static constexpr Gp r14w = Gp::make_r16(Gp::kIdR14);
+-static constexpr Gp r15w = Gp::make_r16(Gp::kIdR15);
+-
+-static constexpr Gp eax = Gp::make_r32(Gp::kIdAx);
+-static constexpr Gp ebx = Gp::make_r32(Gp::kIdBx);
+-static constexpr Gp ecx = Gp::make_r32(Gp::kIdCx);
+-static constexpr Gp edx = Gp::make_r32(Gp::kIdDx);
+-static constexpr Gp esp = Gp::make_r32(Gp::kIdSp);
+-static constexpr Gp ebp = Gp::make_r32(Gp::kIdBp);
+-static constexpr Gp esi = Gp::make_r32(Gp::kIdSi);
+-static constexpr Gp edi = Gp::make_r32(Gp::kIdDi);
+-static constexpr Gp r8d = Gp::make_r32(Gp::kIdR8);
+-static constexpr Gp r9d = Gp::make_r32(Gp::kIdR9);
+-static constexpr Gp r10d = Gp::make_r32(Gp::kIdR10);
+-static constexpr Gp r11d = Gp::make_r32(Gp::kIdR11);
+-static constexpr Gp r12d = Gp::make_r32(Gp::kIdR12);
+-static constexpr Gp r13d = Gp::make_r32(Gp::kIdR13);
+-static constexpr Gp r14d = Gp::make_r32(Gp::kIdR14);
+-static constexpr Gp r15d = Gp::make_r32(Gp::kIdR15);
+-
+-static constexpr Gp rax = Gp::make_r64(Gp::kIdAx);
+-static constexpr Gp rbx = Gp::make_r64(Gp::kIdBx);
+-static constexpr Gp rcx = Gp::make_r64(Gp::kIdCx);
+-static constexpr Gp rdx = Gp::make_r64(Gp::kIdDx);
+-static constexpr Gp rsp = Gp::make_r64(Gp::kIdSp);
+-static constexpr Gp rbp = Gp::make_r64(Gp::kIdBp);
+-static constexpr Gp rsi = Gp::make_r64(Gp::kIdSi);
+-static constexpr Gp rdi = Gp::make_r64(Gp::kIdDi);
+-static constexpr Gp r8 = Gp::make_r64(Gp::kIdR8);
+-static constexpr Gp r9 = Gp::make_r64(Gp::kIdR9);
+-static constexpr Gp r10 = Gp::make_r64(Gp::kIdR10);
+-static constexpr Gp r11 = Gp::make_r64(Gp::kIdR11);
+-static constexpr Gp r12 = Gp::make_r64(Gp::kIdR12);
+-static constexpr Gp r13 = Gp::make_r64(Gp::kIdR13);
+-static constexpr Gp r14 = Gp::make_r64(Gp::kIdR14);
+-static constexpr Gp r15 = Gp::make_r64(Gp::kIdR15);
+-
+-static constexpr Vec xmm0 = Vec::make_v128(0);
+-static constexpr Vec xmm1 = Vec::make_v128(1);
+-static constexpr Vec xmm2 = Vec::make_v128(2);
+-static constexpr Vec xmm3 = Vec::make_v128(3);
+-static constexpr Vec xmm4 = Vec::make_v128(4);
+-static constexpr Vec xmm5 = Vec::make_v128(5);
+-static constexpr Vec xmm6 = Vec::make_v128(6);
+-static constexpr Vec xmm7 = Vec::make_v128(7);
+-static constexpr Vec xmm8 = Vec::make_v128(8);
+-static constexpr Vec xmm9 = Vec::make_v128(9);
+-static constexpr Vec xmm10 = Vec::make_v128(10);
+-static constexpr Vec xmm11 = Vec::make_v128(11);
+-static constexpr Vec xmm12 = Vec::make_v128(12);
+-static constexpr Vec xmm13 = Vec::make_v128(13);
+-static constexpr Vec xmm14 = Vec::make_v128(14);
+-static constexpr Vec xmm15 = Vec::make_v128(15);
+-static constexpr Vec xmm16 = Vec::make_v128(16);
+-static constexpr Vec xmm17 = Vec::make_v128(17);
+-static constexpr Vec xmm18 = Vec::make_v128(18);
+-static constexpr Vec xmm19 = Vec::make_v128(19);
+-static constexpr Vec xmm20 = Vec::make_v128(20);
+-static constexpr Vec xmm21 = Vec::make_v128(21);
+-static constexpr Vec xmm22 = Vec::make_v128(22);
+-static constexpr Vec xmm23 = Vec::make_v128(23);
+-static constexpr Vec xmm24 = Vec::make_v128(24);
+-static constexpr Vec xmm25 = Vec::make_v128(25);
+-static constexpr Vec xmm26 = Vec::make_v128(26);
+-static constexpr Vec xmm27 = Vec::make_v128(27);
+-static constexpr Vec xmm28 = Vec::make_v128(28);
+-static constexpr Vec xmm29 = Vec::make_v128(29);
+-static constexpr Vec xmm30 = Vec::make_v128(30);
+-static constexpr Vec xmm31 = Vec::make_v128(31);
+-
+-static constexpr Vec ymm0 = Vec::make_v256(0);
+-static constexpr Vec ymm1 = Vec::make_v256(1);
+-static constexpr Vec ymm2 = Vec::make_v256(2);
+-static constexpr Vec ymm3 = Vec::make_v256(3);
+-static constexpr Vec ymm4 = Vec::make_v256(4);
+-static constexpr Vec ymm5 = Vec::make_v256(5);
+-static constexpr Vec ymm6 = Vec::make_v256(6);
+-static constexpr Vec ymm7 = Vec::make_v256(7);
+-static constexpr Vec ymm8 = Vec::make_v256(8);
+-static constexpr Vec ymm9 = Vec::make_v256(9);
+-static constexpr Vec ymm10 = Vec::make_v256(10);
+-static constexpr Vec ymm11 = Vec::make_v256(11);
+-static constexpr Vec ymm12 = Vec::make_v256(12);
+-static constexpr Vec ymm13 = Vec::make_v256(13);
+-static constexpr Vec ymm14 = Vec::make_v256(14);
+-static constexpr Vec ymm15 = Vec::make_v256(15);
+-static constexpr Vec ymm16 = Vec::make_v256(16);
+-static constexpr Vec ymm17 = Vec::make_v256(17);
+-static constexpr Vec ymm18 = Vec::make_v256(18);
+-static constexpr Vec ymm19 = Vec::make_v256(19);
+-static constexpr Vec ymm20 = Vec::make_v256(20);
+-static constexpr Vec ymm21 = Vec::make_v256(21);
+-static constexpr Vec ymm22 = Vec::make_v256(22);
+-static constexpr Vec ymm23 = Vec::make_v256(23);
+-static constexpr Vec ymm24 = Vec::make_v256(24);
+-static constexpr Vec ymm25 = Vec::make_v256(25);
+-static constexpr Vec ymm26 = Vec::make_v256(26);
+-static constexpr Vec ymm27 = Vec::make_v256(27);
+-static constexpr Vec ymm28 = Vec::make_v256(28);
+-static constexpr Vec ymm29 = Vec::make_v256(29);
+-static constexpr Vec ymm30 = Vec::make_v256(30);
+-static constexpr Vec ymm31 = Vec::make_v256(31);
+-
+-static constexpr Vec zmm0 = Vec::make_v512(0);
+-static constexpr Vec zmm1 = Vec::make_v512(1);
+-static constexpr Vec zmm2 = Vec::make_v512(2);
+-static constexpr Vec zmm3 = Vec::make_v512(3);
+-static constexpr Vec zmm4 = Vec::make_v512(4);
+-static constexpr Vec zmm5 = Vec::make_v512(5);
+-static constexpr Vec zmm6 = Vec::make_v512(6);
+-static constexpr Vec zmm7 = Vec::make_v512(7);
+-static constexpr Vec zmm8 = Vec::make_v512(8);
+-static constexpr Vec zmm9 = Vec::make_v512(9);
+-static constexpr Vec zmm10 = Vec::make_v512(10);
+-static constexpr Vec zmm11 = Vec::make_v512(11);
+-static constexpr Vec zmm12 = Vec::make_v512(12);
+-static constexpr Vec zmm13 = Vec::make_v512(13);
+-static constexpr Vec zmm14 = Vec::make_v512(14);
+-static constexpr Vec zmm15 = Vec::make_v512(15);
+-static constexpr Vec zmm16 = Vec::make_v512(16);
+-static constexpr Vec zmm17 = Vec::make_v512(17);
+-static constexpr Vec zmm18 = Vec::make_v512(18);
+-static constexpr Vec zmm19 = Vec::make_v512(19);
+-static constexpr Vec zmm20 = Vec::make_v512(20);
+-static constexpr Vec zmm21 = Vec::make_v512(21);
+-static constexpr Vec zmm22 = Vec::make_v512(22);
+-static constexpr Vec zmm23 = Vec::make_v512(23);
+-static constexpr Vec zmm24 = Vec::make_v512(24);
+-static constexpr Vec zmm25 = Vec::make_v512(25);
+-static constexpr Vec zmm26 = Vec::make_v512(26);
+-static constexpr Vec zmm27 = Vec::make_v512(27);
+-static constexpr Vec zmm28 = Vec::make_v512(28);
+-static constexpr Vec zmm29 = Vec::make_v512(29);
+-static constexpr Vec zmm30 = Vec::make_v512(30);
+-static constexpr Vec zmm31 = Vec::make_v512(31);
+-
+-static constexpr Mm mm0 = Mm(0);
+-static constexpr Mm mm1 = Mm(1);
+-static constexpr Mm mm2 = Mm(2);
+-static constexpr Mm mm3 = Mm(3);
+-static constexpr Mm mm4 = Mm(4);
+-static constexpr Mm mm5 = Mm(5);
+-static constexpr Mm mm6 = Mm(6);
+-static constexpr Mm mm7 = Mm(7);
+-
+-static constexpr KReg k0 = KReg(0);
+-static constexpr KReg k1 = KReg(1);
+-static constexpr KReg k2 = KReg(2);
+-static constexpr KReg k3 = KReg(3);
+-static constexpr KReg k4 = KReg(4);
+-static constexpr KReg k5 = KReg(5);
+-static constexpr KReg k6 = KReg(6);
+-static constexpr KReg k7 = KReg(7);
+-
+-static constexpr SReg no_seg = SReg(SReg::kIdNone);
+-static constexpr SReg es = SReg(SReg::kIdEs);
+-static constexpr SReg cs = SReg(SReg::kIdCs);
+-static constexpr SReg ss = SReg(SReg::kIdSs);
+-static constexpr SReg ds = SReg(SReg::kIdDs);
+-static constexpr SReg fs = SReg(SReg::kIdFs);
+-static constexpr SReg gs = SReg(SReg::kIdGs);
+-
+-static constexpr CReg cr0 = CReg(0);
+-static constexpr CReg cr1 = CReg(1);
+-static constexpr CReg cr2 = CReg(2);
+-static constexpr CReg cr3 = CReg(3);
+-static constexpr CReg cr4 = CReg(4);
+-static constexpr CReg cr5 = CReg(5);
+-static constexpr CReg cr6 = CReg(6);
+-static constexpr CReg cr7 = CReg(7);
+-static constexpr CReg cr8 = CReg(8);
+-static constexpr CReg cr9 = CReg(9);
+-static constexpr CReg cr10 = CReg(10);
+-static constexpr CReg cr11 = CReg(11);
+-static constexpr CReg cr12 = CReg(12);
+-static constexpr CReg cr13 = CReg(13);
+-static constexpr CReg cr14 = CReg(14);
+-static constexpr CReg cr15 = CReg(15);
+-
+-static constexpr DReg dr0 = DReg(0);
+-static constexpr DReg dr1 = DReg(1);
+-static constexpr DReg dr2 = DReg(2);
+-static constexpr DReg dr3 = DReg(3);
+-static constexpr DReg dr4 = DReg(4);
+-static constexpr DReg dr5 = DReg(5);
+-static constexpr DReg dr6 = DReg(6);
+-static constexpr DReg dr7 = DReg(7);
+-static constexpr DReg dr8 = DReg(8);
+-static constexpr DReg dr9 = DReg(9);
+-static constexpr DReg dr10 = DReg(10);
+-static constexpr DReg dr11 = DReg(11);
+-static constexpr DReg dr12 = DReg(12);
+-static constexpr DReg dr13 = DReg(13);
+-static constexpr DReg dr14 = DReg(14);
+-static constexpr DReg dr15 = DReg(15);
+-
+-static constexpr St st0 = St(0);
+-static constexpr St st1 = St(1);
+-static constexpr St st2 = St(2);
+-static constexpr St st3 = St(3);
+-static constexpr St st4 = St(4);
+-static constexpr St st5 = St(5);
+-static constexpr St st6 = St(6);
+-static constexpr St st7 = St(7);
+-
+-static constexpr Tmm tmm0 = Tmm(0);
+-static constexpr Tmm tmm1 = Tmm(1);
+-static constexpr Tmm tmm2 = Tmm(2);
+-static constexpr Tmm tmm3 = Tmm(3);
+-static constexpr Tmm tmm4 = Tmm(4);
+-static constexpr Tmm tmm5 = Tmm(5);
+-static constexpr Tmm tmm6 = Tmm(6);
+-static constexpr Tmm tmm7 = Tmm(7);
++inline constexpr Gp al = Gp::make_r8(Gp::kIdAx);
++inline constexpr Gp bl = Gp::make_r8(Gp::kIdBx);
++inline constexpr Gp cl = Gp::make_r8(Gp::kIdCx);
++inline constexpr Gp dl = Gp::make_r8(Gp::kIdDx);
++inline constexpr Gp spl = Gp::make_r8(Gp::kIdSp);
++inline constexpr Gp bpl = Gp::make_r8(Gp::kIdBp);
++inline constexpr Gp sil = Gp::make_r8(Gp::kIdSi);
++inline constexpr Gp dil = Gp::make_r8(Gp::kIdDi);
++inline constexpr Gp r8b = Gp::make_r8(Gp::kIdR8);
++inline constexpr Gp r9b = Gp::make_r8(Gp::kIdR9);
++inline constexpr Gp r10b = Gp::make_r8(Gp::kIdR10);
++inline constexpr Gp r11b = Gp::make_r8(Gp::kIdR11);
++inline constexpr Gp r12b = Gp::make_r8(Gp::kIdR12);
++inline constexpr Gp r13b = Gp::make_r8(Gp::kIdR13);
++inline constexpr Gp r14b = Gp::make_r8(Gp::kIdR14);
++inline constexpr Gp r15b = Gp::make_r8(Gp::kIdR15);
++
++inline constexpr Gp ah = Gp::make_r8_hi(Gp::kIdAx);
++inline constexpr Gp bh = Gp::make_r8_hi(Gp::kIdBx);
++inline constexpr Gp ch = Gp::make_r8_hi(Gp::kIdCx);
++inline constexpr Gp dh = Gp::make_r8_hi(Gp::kIdDx);
++
++inline constexpr Gp ax = Gp::make_r16(Gp::kIdAx);
++inline constexpr Gp bx = Gp::make_r16(Gp::kIdBx);
++inline constexpr Gp cx = Gp::make_r16(Gp::kIdCx);
++inline constexpr Gp dx = Gp::make_r16(Gp::kIdDx);
++inline constexpr Gp sp = Gp::make_r16(Gp::kIdSp);
++inline constexpr Gp bp = Gp::make_r16(Gp::kIdBp);
++inline constexpr Gp si = Gp::make_r16(Gp::kIdSi);
++inline constexpr Gp di = Gp::make_r16(Gp::kIdDi);
++inline constexpr Gp r8w = Gp::make_r16(Gp::kIdR8);
++inline constexpr Gp r9w = Gp::make_r16(Gp::kIdR9);
++inline constexpr Gp r10w = Gp::make_r16(Gp::kIdR10);
++inline constexpr Gp r11w = Gp::make_r16(Gp::kIdR11);
++inline constexpr Gp r12w = Gp::make_r16(Gp::kIdR12);
++inline constexpr Gp r13w = Gp::make_r16(Gp::kIdR13);
++inline constexpr Gp r14w = Gp::make_r16(Gp::kIdR14);
++inline constexpr Gp r15w = Gp::make_r16(Gp::kIdR15);
++
++inline constexpr Gp eax = Gp::make_r32(Gp::kIdAx);
++inline constexpr Gp ebx = Gp::make_r32(Gp::kIdBx);
++inline constexpr Gp ecx = Gp::make_r32(Gp::kIdCx);
++inline constexpr Gp edx = Gp::make_r32(Gp::kIdDx);
++inline constexpr Gp esp = Gp::make_r32(Gp::kIdSp);
++inline constexpr Gp ebp = Gp::make_r32(Gp::kIdBp);
++inline constexpr Gp esi = Gp::make_r32(Gp::kIdSi);
++inline constexpr Gp edi = Gp::make_r32(Gp::kIdDi);
++inline constexpr Gp r8d = Gp::make_r32(Gp::kIdR8);
++inline constexpr Gp r9d = Gp::make_r32(Gp::kIdR9);
++inline constexpr Gp r10d = Gp::make_r32(Gp::kIdR10);
++inline constexpr Gp r11d = Gp::make_r32(Gp::kIdR11);
++inline constexpr Gp r12d = Gp::make_r32(Gp::kIdR12);
++inline constexpr Gp r13d = Gp::make_r32(Gp::kIdR13);
++inline constexpr Gp r14d = Gp::make_r32(Gp::kIdR14);
++inline constexpr Gp r15d = Gp::make_r32(Gp::kIdR15);
++
++inline constexpr Gp rax = Gp::make_r64(Gp::kIdAx);
++inline constexpr Gp rbx = Gp::make_r64(Gp::kIdBx);
++inline constexpr Gp rcx = Gp::make_r64(Gp::kIdCx);
++inline constexpr Gp rdx = Gp::make_r64(Gp::kIdDx);
++inline constexpr Gp rsp = Gp::make_r64(Gp::kIdSp);
++inline constexpr Gp rbp = Gp::make_r64(Gp::kIdBp);
++inline constexpr Gp rsi = Gp::make_r64(Gp::kIdSi);
++inline constexpr Gp rdi = Gp::make_r64(Gp::kIdDi);
++inline constexpr Gp r8 = Gp::make_r64(Gp::kIdR8);
++inline constexpr Gp r9 = Gp::make_r64(Gp::kIdR9);
++inline constexpr Gp r10 = Gp::make_r64(Gp::kIdR10);
++inline constexpr Gp r11 = Gp::make_r64(Gp::kIdR11);
++inline constexpr Gp r12 = Gp::make_r64(Gp::kIdR12);
++inline constexpr Gp r13 = Gp::make_r64(Gp::kIdR13);
++inline constexpr Gp r14 = Gp::make_r64(Gp::kIdR14);
++inline constexpr Gp r15 = Gp::make_r64(Gp::kIdR15);
++
++inline constexpr Vec xmm0 = Vec::make_v128(0);
++inline constexpr Vec xmm1 = Vec::make_v128(1);
++inline constexpr Vec xmm2 = Vec::make_v128(2);
++inline constexpr Vec xmm3 = Vec::make_v128(3);
++inline constexpr Vec xmm4 = Vec::make_v128(4);
++inline constexpr Vec xmm5 = Vec::make_v128(5);
++inline constexpr Vec xmm6 = Vec::make_v128(6);
++inline constexpr Vec xmm7 = Vec::make_v128(7);
++inline constexpr Vec xmm8 = Vec::make_v128(8);
++inline constexpr Vec xmm9 = Vec::make_v128(9);
++inline constexpr Vec xmm10 = Vec::make_v128(10);
++inline constexpr Vec xmm11 = Vec::make_v128(11);
++inline constexpr Vec xmm12 = Vec::make_v128(12);
++inline constexpr Vec xmm13 = Vec::make_v128(13);
++inline constexpr Vec xmm14 = Vec::make_v128(14);
++inline constexpr Vec xmm15 = Vec::make_v128(15);
++inline constexpr Vec xmm16 = Vec::make_v128(16);
++inline constexpr Vec xmm17 = Vec::make_v128(17);
++inline constexpr Vec xmm18 = Vec::make_v128(18);
++inline constexpr Vec xmm19 = Vec::make_v128(19);
++inline constexpr Vec xmm20 = Vec::make_v128(20);
++inline constexpr Vec xmm21 = Vec::make_v128(21);
++inline constexpr Vec xmm22 = Vec::make_v128(22);
++inline constexpr Vec xmm23 = Vec::make_v128(23);
++inline constexpr Vec xmm24 = Vec::make_v128(24);
++inline constexpr Vec xmm25 = Vec::make_v128(25);
++inline constexpr Vec xmm26 = Vec::make_v128(26);
++inline constexpr Vec xmm27 = Vec::make_v128(27);
++inline constexpr Vec xmm28 = Vec::make_v128(28);
++inline constexpr Vec xmm29 = Vec::make_v128(29);
++inline constexpr Vec xmm30 = Vec::make_v128(30);
++inline constexpr Vec xmm31 = Vec::make_v128(31);
++
++inline constexpr Vec ymm0 = Vec::make_v256(0);
++inline constexpr Vec ymm1 = Vec::make_v256(1);
++inline constexpr Vec ymm2 = Vec::make_v256(2);
++inline constexpr Vec ymm3 = Vec::make_v256(3);
++inline constexpr Vec ymm4 = Vec::make_v256(4);
++inline constexpr Vec ymm5 = Vec::make_v256(5);
++inline constexpr Vec ymm6 = Vec::make_v256(6);
++inline constexpr Vec ymm7 = Vec::make_v256(7);
++inline constexpr Vec ymm8 = Vec::make_v256(8);
++inline constexpr Vec ymm9 = Vec::make_v256(9);
++inline constexpr Vec ymm10 = Vec::make_v256(10);
++inline constexpr Vec ymm11 = Vec::make_v256(11);
++inline constexpr Vec ymm12 = Vec::make_v256(12);
++inline constexpr Vec ymm13 = Vec::make_v256(13);
++inline constexpr Vec ymm14 = Vec::make_v256(14);
++inline constexpr Vec ymm15 = Vec::make_v256(15);
++inline constexpr Vec ymm16 = Vec::make_v256(16);
++inline constexpr Vec ymm17 = Vec::make_v256(17);
++inline constexpr Vec ymm18 = Vec::make_v256(18);
++inline constexpr Vec ymm19 = Vec::make_v256(19);
++inline constexpr Vec ymm20 = Vec::make_v256(20);
++inline constexpr Vec ymm21 = Vec::make_v256(21);
++inline constexpr Vec ymm22 = Vec::make_v256(22);
++inline constexpr Vec ymm23 = Vec::make_v256(23);
++inline constexpr Vec ymm24 = Vec::make_v256(24);
++inline constexpr Vec ymm25 = Vec::make_v256(25);
++inline constexpr Vec ymm26 = Vec::make_v256(26);
++inline constexpr Vec ymm27 = Vec::make_v256(27);
++inline constexpr Vec ymm28 = Vec::make_v256(28);
++inline constexpr Vec ymm29 = Vec::make_v256(29);
++inline constexpr Vec ymm30 = Vec::make_v256(30);
++inline constexpr Vec ymm31 = Vec::make_v256(31);
++
++inline constexpr Vec zmm0 = Vec::make_v512(0);
++inline constexpr Vec zmm1 = Vec::make_v512(1);
++inline constexpr Vec zmm2 = Vec::make_v512(2);
++inline constexpr Vec zmm3 = Vec::make_v512(3);
++inline constexpr Vec zmm4 = Vec::make_v512(4);
++inline constexpr Vec zmm5 = Vec::make_v512(5);
++inline constexpr Vec zmm6 = Vec::make_v512(6);
++inline constexpr Vec zmm7 = Vec::make_v512(7);
++inline constexpr Vec zmm8 = Vec::make_v512(8);
++inline constexpr Vec zmm9 = Vec::make_v512(9);
++inline constexpr Vec zmm10 = Vec::make_v512(10);
++inline constexpr Vec zmm11 = Vec::make_v512(11);
++inline constexpr Vec zmm12 = Vec::make_v512(12);
++inline constexpr Vec zmm13 = Vec::make_v512(13);
++inline constexpr Vec zmm14 = Vec::make_v512(14);
++inline constexpr Vec zmm15 = Vec::make_v512(15);
++inline constexpr Vec zmm16 = Vec::make_v512(16);
++inline constexpr Vec zmm17 = Vec::make_v512(17);
++inline constexpr Vec zmm18 = Vec::make_v512(18);
++inline constexpr Vec zmm19 = Vec::make_v512(19);
++inline constexpr Vec zmm20 = Vec::make_v512(20);
++inline constexpr Vec zmm21 = Vec::make_v512(21);
++inline constexpr Vec zmm22 = Vec::make_v512(22);
++inline constexpr Vec zmm23 = Vec::make_v512(23);
++inline constexpr Vec zmm24 = Vec::make_v512(24);
++inline constexpr Vec zmm25 = Vec::make_v512(25);
++inline constexpr Vec zmm26 = Vec::make_v512(26);
++inline constexpr Vec zmm27 = Vec::make_v512(27);
++inline constexpr Vec zmm28 = Vec::make_v512(28);
++inline constexpr Vec zmm29 = Vec::make_v512(29);
++inline constexpr Vec zmm30 = Vec::make_v512(30);
++inline constexpr Vec zmm31 = Vec::make_v512(31);
++
++inline constexpr Mm mm0 = Mm(0);
++inline constexpr Mm mm1 = Mm(1);
++inline constexpr Mm mm2 = Mm(2);
++inline constexpr Mm mm3 = Mm(3);
++inline constexpr Mm mm4 = Mm(4);
++inline constexpr Mm mm5 = Mm(5);
++inline constexpr Mm mm6 = Mm(6);
++inline constexpr Mm mm7 = Mm(7);
++
++inline constexpr KReg k0 = KReg(0);
++inline constexpr KReg k1 = KReg(1);
++inline constexpr KReg k2 = KReg(2);
++inline constexpr KReg k3 = KReg(3);
++inline constexpr KReg k4 = KReg(4);
++inline constexpr KReg k5 = KReg(5);
++inline constexpr KReg k6 = KReg(6);
++inline constexpr KReg k7 = KReg(7);
++
++inline constexpr SReg no_seg = SReg(SReg::kIdNone);
++inline constexpr SReg es = SReg(SReg::kIdEs);
++inline constexpr SReg cs = SReg(SReg::kIdCs);
++inline constexpr SReg ss = SReg(SReg::kIdSs);
++inline constexpr SReg ds = SReg(SReg::kIdDs);
++inline constexpr SReg fs = SReg(SReg::kIdFs);
++inline constexpr SReg gs = SReg(SReg::kIdGs);
++
++inline constexpr CReg cr0 = CReg(0);
++inline constexpr CReg cr1 = CReg(1);
++inline constexpr CReg cr2 = CReg(2);
++inline constexpr CReg cr3 = CReg(3);
++inline constexpr CReg cr4 = CReg(4);
++inline constexpr CReg cr5 = CReg(5);
++inline constexpr CReg cr6 = CReg(6);
++inline constexpr CReg cr7 = CReg(7);
++inline constexpr CReg cr8 = CReg(8);
++inline constexpr CReg cr9 = CReg(9);
++inline constexpr CReg cr10 = CReg(10);
++inline constexpr CReg cr11 = CReg(11);
++inline constexpr CReg cr12 = CReg(12);
++inline constexpr CReg cr13 = CReg(13);
++inline constexpr CReg cr14 = CReg(14);
++inline constexpr CReg cr15 = CReg(15);
++
++inline constexpr DReg dr0 = DReg(0);
++inline constexpr DReg dr1 = DReg(1);
++inline constexpr DReg dr2 = DReg(2);
++inline constexpr DReg dr3 = DReg(3);
++inline constexpr DReg dr4 = DReg(4);
++inline constexpr DReg dr5 = DReg(5);
++inline constexpr DReg dr6 = DReg(6);
++inline constexpr DReg dr7 = DReg(7);
++inline constexpr DReg dr8 = DReg(8);
++inline constexpr DReg dr9 = DReg(9);
++inline constexpr DReg dr10 = DReg(10);
++inline constexpr DReg dr11 = DReg(11);
++inline constexpr DReg dr12 = DReg(12);
++inline constexpr DReg dr13 = DReg(13);
++inline constexpr DReg dr14 = DReg(14);
++inline constexpr DReg dr15 = DReg(15);
++
++inline constexpr St st0 = St(0);
++inline constexpr St st1 = St(1);
++inline constexpr St st2 = St(2);
++inline constexpr St st3 = St(3);
++inline constexpr St st4 = St(4);
++inline constexpr St st5 = St(5);
++inline constexpr St st6 = St(6);
++inline constexpr St st7 = St(7);
++
++inline constexpr Tmm tmm0 = Tmm(0);
++inline constexpr Tmm tmm1 = Tmm(1);
++inline constexpr Tmm tmm2 = Tmm(2);
++inline constexpr Tmm tmm3 = Tmm(3);
++inline constexpr Tmm tmm4 = Tmm(4);
++inline constexpr Tmm tmm5 = Tmm(5);
++inline constexpr Tmm tmm6 = Tmm(6);
++inline constexpr Tmm tmm7 = Tmm(7);
+ 
+-static constexpr Rip rip = Rip(0);
++inline constexpr Rip rip = Rip(0);
+ 
+ #ifndef _DOXYGEN
+ } // {regs}
+@@ -871,178 +871,178 @@
+ 
+ //! Creates `[base.reg + offset]` memory operand.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Mem ptr(const Gp& base, int32_t offset = 0, uint32_t size = 0) noexcept {
++ASMJIT_INLINE_CONSTEXPR Mem ptr(const Gp& base, int32_t offset = 0, uint32_t size = 0) noexcept {
+   return Mem(base, offset, size);
+ }
+ 
+ //! Creates `[base.reg + (index << shift) + offset]` memory operand (scalar index).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Mem ptr(const Gp& base, const Gp& index, uint32_t shift = 0, int32_t offset = 0, uint32_t size = 0) noexcept {
++ASMJIT_INLINE_CONSTEXPR Mem ptr(const Gp& base, const Gp& index, uint32_t shift = 0, int32_t offset = 0, uint32_t size = 0) noexcept {
+   return Mem(base, index, shift, offset, size);
+ }
+ 
+ //! Creates `[base.reg + (index << shift) + offset]` memory operand (vector index).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Mem ptr(const Gp& base, const Vec& index, uint32_t shift = 0, int32_t offset = 0, uint32_t size = 0) noexcept {
++ASMJIT_INLINE_CONSTEXPR Mem ptr(const Gp& base, const Vec& index, uint32_t shift = 0, int32_t offset = 0, uint32_t size = 0) noexcept {
+   return Mem(base, index, shift, offset, size);
+ }
+ 
+ //! Creates `[base + offset]` memory operand.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Mem ptr(const Label& base, int32_t offset = 0, uint32_t size = 0) noexcept {
++ASMJIT_INLINE_CONSTEXPR Mem ptr(const Label& base, int32_t offset = 0, uint32_t size = 0) noexcept {
+   return Mem(base, offset, size);
+ }
+ 
+ //! Creates `[base + (index << shift) + offset]` memory operand.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Mem ptr(const Label& base, const Gp& index, uint32_t shift = 0, int32_t offset = 0, uint32_t size = 0) noexcept {
++ASMJIT_INLINE_CONSTEXPR Mem ptr(const Label& base, const Gp& index, uint32_t shift = 0, int32_t offset = 0, uint32_t size = 0) noexcept {
+   return Mem(base, index, shift, offset, size);
+ }
+ 
+ //! Creates `[base + (index << shift) + offset]` memory operand.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Mem ptr(const Label& base, const Vec& index, uint32_t shift = 0, int32_t offset = 0, uint32_t size = 0) noexcept {
++ASMJIT_INLINE_CONSTEXPR Mem ptr(const Label& base, const Vec& index, uint32_t shift = 0, int32_t offset = 0, uint32_t size = 0) noexcept {
+   return Mem(base, index, shift, offset, size);
+ }
+ 
+ //! Creates `[rip + offset]` memory operand.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Mem ptr(const Rip& rip_, int32_t offset = 0, uint32_t size = 0) noexcept {
++ASMJIT_INLINE_CONSTEXPR Mem ptr(const Rip& rip_, int32_t offset = 0, uint32_t size = 0) noexcept {
+   return Mem(rip_, offset, size);
+ }
+ 
+ //! Creates `[base]` absolute memory operand.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Mem ptr(uint64_t base, uint32_t size = 0) noexcept {
++ASMJIT_INLINE_CONSTEXPR Mem ptr(uint64_t base, uint32_t size = 0) noexcept {
+   return Mem(base, size);
+ }
+ 
+ //! Creates `[base + (index.reg << shift)]` absolute memory operand.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Mem ptr(uint64_t base, const Reg& index, uint32_t shift = 0, uint32_t size = 0) noexcept {
++ASMJIT_INLINE_CONSTEXPR Mem ptr(uint64_t base, const Reg& index, uint32_t shift = 0, uint32_t size = 0) noexcept {
+   return Mem(base, index, shift, size);
+ }
+ 
+ //! Creates `[base + (index.reg << shift)]` absolute memory operand.
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Mem ptr(uint64_t base, const Vec& index, uint32_t shift = 0, uint32_t size = 0) noexcept {
++ASMJIT_INLINE_CONSTEXPR Mem ptr(uint64_t base, const Vec& index, uint32_t shift = 0, uint32_t size = 0) noexcept {
+   return Mem(base, index, shift, size);
+ }
+ 
+ //! Creates `[base]` absolute memory operand (absolute).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Mem ptr_abs(uint64_t base, uint32_t size = 0) noexcept {
++ASMJIT_INLINE_CONSTEXPR Mem ptr_abs(uint64_t base, uint32_t size = 0) noexcept {
+   return Mem(base, size, OperandSignature::from_value<Mem::kSignatureMemAddrTypeMask>(Mem::AddrType::kAbs));
+ }
+ 
+ //! Creates `[base + (index.reg << shift)]` absolute memory operand (absolute).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Mem ptr_abs(uint64_t base, const Reg& index, uint32_t shift = 0, uint32_t size = 0) noexcept {
++ASMJIT_INLINE_CONSTEXPR Mem ptr_abs(uint64_t base, const Reg& index, uint32_t shift = 0, uint32_t size = 0) noexcept {
+   return Mem(base, index, shift, size, OperandSignature::from_value<Mem::kSignatureMemAddrTypeMask>(Mem::AddrType::kAbs));
+ }
+ 
+ //! Creates `[base + (index.reg << shift)]` absolute memory operand (absolute).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Mem ptr_abs(uint64_t base, const Vec& index, uint32_t shift = 0, uint32_t size = 0) noexcept {
++ASMJIT_INLINE_CONSTEXPR Mem ptr_abs(uint64_t base, const Vec& index, uint32_t shift = 0, uint32_t size = 0) noexcept {
+   return Mem(base, index, shift, size, OperandSignature::from_value<Mem::kSignatureMemAddrTypeMask>(Mem::AddrType::kAbs));
+ }
+ 
+ //! Creates `[base]` relative memory operand (relative).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Mem ptr_rel(uint64_t base, uint32_t size = 0) noexcept {
++ASMJIT_INLINE_CONSTEXPR Mem ptr_rel(uint64_t base, uint32_t size = 0) noexcept {
+   return Mem(base, size, OperandSignature::from_value<Mem::kSignatureMemAddrTypeMask>(Mem::AddrType::kRel));
+ }
+ 
+ //! Creates `[base + (index.reg << shift)]` relative memory operand (relative).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Mem ptr_rel(uint64_t base, const Reg& index, uint32_t shift = 0, uint32_t size = 0) noexcept {
++ASMJIT_INLINE_CONSTEXPR Mem ptr_rel(uint64_t base, const Reg& index, uint32_t shift = 0, uint32_t size = 0) noexcept {
+   return Mem(base, index, shift, size, OperandSignature::from_value<Mem::kSignatureMemAddrTypeMask>(Mem::AddrType::kRel));
+ }
+ 
+ //! Creates `[base + (index.reg << shift)]` relative memory operand (relative).
+ [[nodiscard]]
+-static ASMJIT_INLINE_CONSTEXPR Mem ptr_rel(uint64_t base, const Vec& index, uint32_t shift = 0, uint32_t size = 0) noexcept {
++ASMJIT_INLINE_CONSTEXPR Mem ptr_rel(uint64_t base, const Vec& index, uint32_t shift = 0, uint32_t size = 0) noexcept {
+   return Mem(base, index, shift, size, OperandSignature::from_value<Mem::kSignatureMemAddrTypeMask>(Mem::AddrType::kRel));
+ }
+ 
+ #define ASMJIT_MEM_PTR(func, size)                                                              \
+   [[nodiscard]]                                                                                 \
+-  static ASMJIT_INLINE_CONSTEXPR Mem func(                                                      \
++  ASMJIT_INLINE_CONSTEXPR       Mem func(                                                      \
+     const Gp& base, int32_t offset = 0) noexcept                                                \
+       { return Mem(base, offset, size); }                                                       \
+                                                                                                 \
+   [[nodiscard]]                                                                                 \
+-  static ASMJIT_INLINE_CONSTEXPR Mem func(                                                      \
++  ASMJIT_INLINE_CONSTEXPR       Mem func(                                                      \
+     const Gp& base, const Gp& index, uint32_t shift = 0, int32_t offset = 0) noexcept           \
+       { return Mem(base, index, shift, offset, size); }                                         \
+                                                                                                 \
+   [[nodiscard]]                                                                                 \
+-  static ASMJIT_INLINE_CONSTEXPR Mem func(                                                      \
++  ASMJIT_INLINE_CONSTEXPR       Mem func(                                                      \
+     const Gp& base, const Vec& index, uint32_t shift = 0, int32_t offset = 0) noexcept          \
+       { return Mem(base, index, shift, offset, size); }                                         \
+                                                                                                 \
+   [[nodiscard]]                                                                                 \
+-  static ASMJIT_INLINE_CONSTEXPR Mem func(                                                      \
++  ASMJIT_INLINE_CONSTEXPR       Mem func(                                                      \
+     const Label& base, int32_t offset = 0) noexcept                                             \
+       { return Mem(base, offset, size); }                                                       \
+                                                                                                 \
+   [[nodiscard]]                                                                                 \
+-  static ASMJIT_INLINE_CONSTEXPR Mem func(                                                      \
++  ASMJIT_INLINE_CONSTEXPR       Mem func(                                                      \
+     const Label& base, const Gp& index, uint32_t shift = 0, int32_t offset = 0) noexcept        \
+       { return Mem(base, index, shift, offset, size); }                                         \
+                                                                                                 \
+   [[nodiscard]]                                                                                 \
+-  static ASMJIT_INLINE_CONSTEXPR Mem func(                                                      \
++  ASMJIT_INLINE_CONSTEXPR       Mem func(                                                      \
+     const Rip& rip_, int32_t offset = 0) noexcept                                               \
+       { return Mem(rip_, offset, size); }                                                       \
+                                                                                                 \
+   [[nodiscard]]                                                                                 \
+-  static ASMJIT_INLINE_CONSTEXPR Mem func(                                                      \
++  ASMJIT_INLINE_CONSTEXPR       Mem func(                                                      \
+     uint64_t base) noexcept                                                                     \
+       { return Mem(base, size); }                                                               \
+                                                                                                 \
+   [[nodiscard]]                                                                                 \
+-  static ASMJIT_INLINE_CONSTEXPR Mem func(                                                      \
++  ASMJIT_INLINE_CONSTEXPR       Mem func(                                                      \
+     uint64_t base, const Gp& index, uint32_t shift = 0) noexcept                                \
+       { return Mem(base, index, shift, size); }                                                 \
+                                                                                                 \
+   [[nodiscard]]                                                                                 \
+-  static ASMJIT_INLINE_CONSTEXPR Mem func(                                                      \
++  ASMJIT_INLINE_CONSTEXPR       Mem func(                                                      \
+     uint64_t base, const Vec& index, uint32_t shift = 0) noexcept                               \
+       { return Mem(base, index, shift, size); }                                                 \
+                                                                                                 \
+   [[nodiscard]]                                                                                 \
+-  static ASMJIT_INLINE_CONSTEXPR Mem func##_abs(                                                \
++  ASMJIT_INLINE_CONSTEXPR       Mem func##_abs(                                                \
+     uint64_t base) noexcept                                                                     \
+       { return Mem(base, size,                                                                  \
+           OperandSignature::from_value<Mem::kSignatureMemAddrTypeMask>(Mem::AddrType::kAbs)); } \
+                                                                                                 \
+   [[nodiscard]]                                                                                 \
+-  static ASMJIT_INLINE_CONSTEXPR Mem func##_abs(                                                \
++  ASMJIT_INLINE_CONSTEXPR       Mem func##_abs(                                                \
+     uint64_t base, const Gp& index, uint32_t shift = 0) noexcept                                \
+       { return Mem(base, index, shift, size,                                                    \
+           OperandSignature::from_value<Mem::kSignatureMemAddrTypeMask>(Mem::AddrType::kAbs)); } \
+                                                                                                 \
+   [[nodiscard]]                                                                                 \
+-  static ASMJIT_INLINE_CONSTEXPR Mem func##_abs(                                                \
++  ASMJIT_INLINE_CONSTEXPR       Mem func##_abs(                                                \
+     uint64_t base, const Vec& index, uint32_t shift = 0) noexcept                               \
+       { return Mem(base, index, shift, size,                                                    \
+           OperandSignature::from_value<Mem::kSignatureMemAddrTypeMask>(Mem::AddrType::kAbs)); } \
+                                                                                                 \
+   [[nodiscard]]                                                                                 \
+-  static ASMJIT_INLINE_CONSTEXPR Mem func##_rel(                                                \
++  ASMJIT_INLINE_CONSTEXPR       Mem func##_rel(                                                \
+     uint64_t base) noexcept                                                                     \
+       { return Mem(base, size,                                                                  \
+           OperandSignature::from_value<Mem::kSignatureMemAddrTypeMask>(Mem::AddrType::kRel)); } \
+                                                                                                 \
+   [[nodiscard]]                                                                                 \
+-  static ASMJIT_INLINE_CONSTEXPR Mem func##_rel(                                                \
++  ASMJIT_INLINE_CONSTEXPR       Mem func##_rel(                                                \
+     uint64_t base, const Gp& index, uint32_t shift = 0) noexcept                                \
+       { return Mem(base, index, shift, size,                                                    \
+           OperandSignature::from_value<Mem::kSignatureMemAddrTypeMask>(Mem::AddrType::kRel)); } \
+                                                                                                 \
+   [[nodiscard]]                                                                                 \
+-  static ASMJIT_INLINE_CONSTEXPR Mem func##_rel(                                                \
++  ASMJIT_INLINE_CONSTEXPR       Mem func##_rel(                                                \
+     uint64_t base, const Vec& index, uint32_t shift = 0) noexcept                               \
+       { return Mem(base, index, shift, size,                                                    \
+           OperandSignature::from_value<Mem::kSignatureMemAddrTypeMask>(Mem::AddrType::kRel)); }

@@ -2634,3 +2634,14 @@ category              = "devtools"
 kind                  = "builtin"
 upstream              = "0.15.1"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "asmjit"
+title                 = "AsmJit"
+summary               = "Machine code generation at run time for x86, x86_64 and AArch64, with a register-allocating compiler"
+summary_zh            = "运行时生成 x86、x86_64 与 AArch64 机器码,含带寄存器分配的编译器"
+homepage              = "https://asmjit.com"
+category              = "system"
+kind                  = "builtin"
+upstream              = "2026.11.25"
+associate-maintainers = ["Sunrisepeak"]

@@ -1,0 +1,3 @@
+[template]
+description  = "Generate a function at run time with import mcpplibs.mwrap.asmjit"
+post_message = "Run `mcpp run`."
