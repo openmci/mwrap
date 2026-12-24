@@ -87,6 +87,7 @@ NOT_ON = {
     "hnswlib": {"windows-arm64": "cl.exe: C2664, the const of DISTFUNC's parameters is lost through the module"},
     "imgui": {"windows": _MTEST_GRAPH,
               "windows-arm64": "cl.exe: C1117, ImDrawData is defined twice when the module is imported"},
+    "inja": {"windows-arm64": "cl.exe: C2375, wcslen is redefined with another linkage in a unit that imports std and inja"},
     "llamacpp": {"windows-arm64": "its package passes -include, which cl.exe ignores"},
     "noise_c": {"windows-arm64": "cl.exe does not compile the GNU C (__attribute__) of its Goldilocks sources"},
     "openblas": {"windows-arm64": "compat.openblas takes upstream's prebuilt x64 library on Windows; there is no ARM64 one"},

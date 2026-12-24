@@ -19,6 +19,8 @@ std::println("{}", inja::render("Hello {{ name }}!", data));
 
 ## What to know
 
+- **Not built with `cl.exe` on ARM64** (C2375: `wcslen` redefined with another linkage in a unit that imports
+  `std` and the module).
 - **`inja::json` is `nlohmann::json`** of the release the `nlohmann.json` module builds: `import nlohmann.json;`
   beside this module gives its literals and free names, over the same types. A program that uses the module
   keeps it at 3.12.0.
