@@ -1,0 +1,24 @@
+// {{project.name}}: PostgreSQL through import mcpplibs.mwrap.libpqxx. The connection string is the first argument
+// (e.g. "host=localhost dbname=mydb"); without one the program shows the value conversions, which need no server.
+import std;
+import mcpplibs.mwrap.libpqxx;
+
+int main(int argc, char** argv) {
+    std::println("libpqxx {}: {} -> {}", pqxx::version, "[1,10)",
+                 pqxx::to_string(pqxx::from_string<pqxx::range<int>>("[1,10)")));
+    if (argc < 2) {
+        std::println("pass a connection string to run a query");
+        return 0;
+    }
+    try {
+        pqxx::connection connection(argv[1]);
+        pqxx::work transaction(connection);
+        const auto [sum] = transaction.exec("SELECT $1::int + $2::int", pqxx::params{2, 3}).one_row().as<int>();
+        std::println("2 + 3 = {}", sum);
+        transaction.commit();
+    } catch (const std::exception& error) {
+        std::println("failed: {}", error.what());
+        return 1;
+    }
+    return 0;
+}

@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 223 个库，23 个分类：内置 210 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 224 个库，23 个分类：内置 211 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -287,7 +287,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>数据库 · 13</summary>
+<summary>数据库 · 14</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -296,6 +296,7 @@ flowchart LR
 | LevelDB | `leveldb` | 高性能嵌入式有序键值存储引擎（含 C 与 C++ 接口，不含 snappy/crc32c） | [`import mcpplibs.mwrap.leveldb;`](modules/leveldb/src/leveldb.cppm) | [1.23](https://github.com/google/leveldb) |
 | libmaxminddb | `libmaxminddb` | MaxMind DB 文件读取库，即 GeoIP2 / GeoLite2 IP 数据库的格式 | [`import mcpplibs.mwrap.libmaxminddb;`](modules/libmaxminddb/src/libmaxminddb.cppm) | [1.14.1](https://github.com/maxmind/libmaxminddb) |
 | libpq | `libpq` | PostgreSQL 的 C 客户端库：连接、查询、流水线、COPY 与通知 | [`import mcpplibs.mwrap.libpq;`](modules/libpq/src/libpq.cppm) | [19.0](https://www.postgresql.org/docs/current/libpq.html) |
+| libpqxx | `libpqxx` | libpqxx：PostgreSQL 官方 C++ 客户端接口 | [`import mcpplibs.mwrap.libpqxx;`](modules/libpqxx/src/libpqxx.cppm) | [8.0.2](https://pqxx.org) |
 | LMDB | `lmdb` | Symas LMDB 轻量级高性能内存映射 B+ 树嵌入式键值数据库 | [`import mcpplibs.mwrap.lmdb;`](modules/lmdb/src/lmdb.cppm) | [1.0.2](https://github.com/LMDB/lmdb) |
 | MariaDB Connector/C | `mariadb_connector_c` | MariaDB 与 MySQL 服务器的 C 客户端库：查询、预处理语句、TLS、压缩 | [`import mcpplibs.mwrap.mariadb_connector_c;`](modules/mariadb_connector_c/src/mariadb_connector_c.cppm) | [3.4.11](https://mariadb.com/kb/en/mariadb-connector-c/) |
 | mongo-c-driver | `mongo_c_driver` | MongoDB C 驱动与 libbson：文档、客户端、连接池与变更流；TLS 作为子特性 | [`import mcpplibs.mwrap.mongo_c_driver;`](modules/mongo_c_driver/src/mongo_c_driver.cppm) | [2.6.1](https://www.mongodb.com/docs/languages/c/c-driver/current/) |

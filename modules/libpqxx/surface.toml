@@ -1,0 +1,33 @@
+# The export audit (tools/surface.py check libpqxx).
+# <pqxx/pqxx> and the public headers it leaves out; audit/pqxx/internal/config.h is the one
+# compat.libpqxx writes.
+headers  = ["libpqxx-8.0.2/include/pqxx/pqxx", "libpqxx-8.0.2/include/pqxx/composite", "libpqxx-8.0.2/include/pqxx/isolation", "libpqxx-8.0.2/include/pqxx/separated_list"]
+include  = ["libpqxx-8.0.2/include", "../../../modules/libpqxx/audit"]
+prefixes = ["PQXX_"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["pqxx"]
+exclude-namespaces = ["pqxx::internal"]
+extra    = ["pqxx::internal::enum_traits"]
+
+[skip]
+PQXX_ASSUME = "a compiler annotation or hint the headers put on their own declarations"
+PQXX_COLD = "a compiler annotation or hint the headers put on their own declarations"
+PQXX_HOT = "a compiler annotation or hint the headers put on their own declarations"
+PQXX_INLINE_ONLY = "a compiler annotation or hint the headers put on their own declarations"
+PQXX_LIBEXPORT = "a compiler annotation or hint the headers put on their own declarations"
+PQXX_NOINLINE = "a compiler annotation or hint the headers put on their own declarations"
+PQXX_PRIVATE = "a compiler annotation or hint the headers put on their own declarations"
+PQXX_PURE = "a compiler annotation or hint the headers put on their own declarations"
+PQXX_RESTRICT = "a compiler annotation or hint the headers put on their own declarations"
+PQXX_RETURNS_NONNULL = "a compiler annotation or hint the headers put on their own declarations"
+PQXX_SPECIALIZE_INT_TRAIT = "strconv's own shorthand for the integer specialisations, not an interface"
+PQXX_UNREACHABLE = "a compiler annotation or hint the headers put on their own declarations"
+PQXX_ZARG = "a compiler annotation or hint the headers put on their own declarations"
+"pqxx::extract_value" = "members of connection, row_ref and stream_from defined outside their classes, not namespace functions"
+"pqxx::from_query" = "a constexpr object of internal linkage, which cannot be exported; declared again in mcpplibs::mwrap::libpqxx"
+"pqxx::from_table" = "a constexpr object of internal linkage, which cannot be exported; declared again in mcpplibs::mwrap::libpqxx"
+"pqxx::oid_none" = "a constexpr object of internal linkage, which cannot be exported; declared again in mcpplibs::mwrap::libpqxx"
+"pqxx::operator>>" = "members of connection, row_ref and stream_from defined outside their classes, not namespace functions"
+"pqxx::quote" = "members of connection, row_ref and stream_from defined outside their classes, not namespace functions"
+"pqxx::quote_columns" = "members of connection, row_ref and stream_from defined outside their classes, not namespace functions"

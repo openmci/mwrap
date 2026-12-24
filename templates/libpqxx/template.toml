@@ -1,0 +1,3 @@
+[template]
+description  = "A query with parameters with import mcpplibs.mwrap.libpqxx"
+post_message = "Run `mcpp run -- \"host=localhost dbname=mydb\"`."

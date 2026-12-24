@@ -2678,3 +2678,14 @@ category              = "net"
 kind                  = "builtin"
 upstream              = "1.5.7"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "libpqxx"
+title                 = "libpqxx"
+summary               = "libpqxx, the official C++ client API of PostgreSQL"
+summary_zh            = "libpqxx：PostgreSQL 官方 C++ 客户端接口"
+homepage              = "https://pqxx.org"
+category              = "database"
+kind                  = "builtin"
+upstream              = "8.0.2"
+associate-maintainers = ["Sunrisepeak"]
