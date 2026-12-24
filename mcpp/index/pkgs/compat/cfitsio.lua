@@ -18,7 +18,12 @@ package = {
     xpm = {
         linux = {
             ["4.8.0"] = {
-                url    = { GLOBAL = "https://heasarc.gsfc.nasa.gov/FTP/software/fitsio/c/cfitsio-4.8.0.tar.gz" },
+                -- https://heasarc.gsfc.nasa.gov/FTP/software/fitsio/c/cfitsio-4.8.0.tar.gz, mirrored: CI's
+                -- Windows runners cannot reach that server.
+                url    = {
+                    GLOBAL = "https://github.com/xlings-res/cfitsio/releases/download/4.8.0/cfitsio-4.8.0.tar.gz",
+                    CN     = "https://gitcode.com/mcpp-res/cfitsio/releases/download/4.8.0/cfitsio-4.8.0.tar.gz",
+                },
                 sha256 = "eaf067d2df06a8d46da0041d2e57328b259c6de67d97dc4764081b013760cd73",
             },
         },
