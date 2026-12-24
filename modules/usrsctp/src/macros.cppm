@@ -462,6 +462,14 @@ inline constexpr auto value_SPP_PMTUD_ENABLE = (SPP_PMTUD_ENABLE);
 #undef PR_SCTP_RTX_ENABLED
 #undef PR_SCTP_TTL_ENABLED
 
+#ifdef _WIN32
+// The header defines these POSIX names as macros for Windows; the module declares them as constants.
+#undef MSG_EOR
+#undef SHUT_RD
+#undef SHUT_WR
+#undef SHUT_RDWR
+#endif
+
 export module mcpplibs.mwrap.usrsctp.macros;
 
 export namespace mcpplibs::mwrap::usrsctp::macros {
