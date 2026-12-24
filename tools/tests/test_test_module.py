@@ -64,8 +64,13 @@ class SeveralLibraries(unittest.TestCase):
     def test_clean_removes_what_a_library_built(self):
         built = self.root / "modules" / "one" / "tests" / "target"
         built.mkdir()
-        code, _ = self.main([PASSED], "one", "--clean")
-        self.assertEqual((code, built.exists()), (0, False))
+        cache = self.root / "mcpp-home" / "build-cache" / "v1" / "pkg"
+        standalone, compat = cache / "mcpplibs.mwrap" / "mcpplibs.mwrap.sdl3@1", cache / "compat" / "compat.sdl3@1"
+        standalone.mkdir(parents=True)
+        compat.mkdir(parents=True)
+        with mock.patch.dict(os.environ, {"MCPP_HOME": str(self.root / "mcpp-home")}):
+            code, _ = self.main([PASSED], "one", "--clean")
+        self.assertEqual((code, built.exists(), standalone.exists(), compat.exists()), (0, False, False, True))
 
 
 if __name__ == "__main__":

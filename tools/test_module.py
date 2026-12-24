@@ -5,8 +5,8 @@
     test_module.py --all
 
 Every library is tested, a failed one does not stop the rest, and the failed are listed at the end. CI runs several in one
-job (tools/ci_shards.py) with --clean (remove what a library built once it is tested; drop mcpp's build cache when the disk
-runs low) and --timeout MINUTES (the longest one command of a library may take); openkal.yml adds --tests-only (each
+job (tools/ci_shards.py) with --clean (remove what a library built once it is tested, and mcpp's cached modules of the
+standalone packages; drop mcpp's whole build cache when the disk runs low) and --timeout MINUTES (the longest one command of a library may take); openkal.yml adds --tests-only (each
 library's own test project: no nested project, template or feature resolve).
 
 A library's tests are their own mcpp project, modules/<lib>/tests, which depends on this
@@ -130,8 +130,12 @@ def clean(name: str) -> None:
         built += [directory / "target", directory / ".mcpp"]
     for path in built:
         shutil.rmtree(path, ignore_errors=True)
+    cache = Path(os.environ.get("MCPP_HOME") or Path.home() / ".mcpp") / "build-cache"
+    # mcpp caches the module of a standalone package (mcpplibs.mwrap.sdl3) with the paths of the headers it was built
+    # from, which lie in the project that built it first: clang cannot read that module once the project is cleaned.
+    for packages in cache.glob("*/pkg/mcpplibs.mwrap"):
+        shutil.rmtree(packages, ignore_errors=True)
     if shutil.disk_usage(ROOT).free < LOW_DISK:
-        cache = Path(os.environ.get("MCPP_HOME") or Path.home() / ".mcpp") / "build-cache"
         print(f"less than {LOW_DISK // 1024 ** 3} GB of disk free: removing {cache}", flush=True)
         shutil.rmtree(cache, ignore_errors=True)
 
