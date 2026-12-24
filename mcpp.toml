@@ -360,6 +360,7 @@ libzmq      = { sources = ["modules/libzmq/src/*.cppm"] }
 libzmq-libsodium = { implies = ["libzmq"], forward = ["compat.libzmq/libsodium"] }
 # compat.libsrtp encrypts with compat.openssl, as upstream's default build (ENABLE_OPENSSL): AES-GCM too.
 libdatachannel = { sources = ["modules/libdatachannel/src/*.cppm"], forward = ["compat.libsrtp/openssl"] }
+srt         = { sources = ["modules/srt/src/*.cppm"] }
 
 # One client API of paho in a build. A member is requested together with its gate (mcpp does not activate the gate
 # from a member), and replaces the default.
@@ -1066,6 +1067,9 @@ compat.libzmq = "4.3.5"
 [feature-deps.libdatachannel]
 compat.libdatachannel = "0.25.0"
 compat.libsrtp = "2.8.3"
+
+[feature-deps.srt]
+compat.srt = "1.5.7"
 
 # Beside every program that uses the collection: the wrapper's license and notice, and the
 # upstream records and documents of every built-in library (upstreams/<lib>/, kept under the

@@ -1,0 +1,366 @@
+// mcpplibs.mwrap.srt — SRT (Secure Reliable Transport) as a C++ module: the API of <srt/srt.h> and
+// <srt/logging_api.h>, with the upstream names.
+module;
+#include <cstdint>
+#include <srt/srt.h>
+#include <srt/logging_api.h>
+#include <srt/access_control.h>
+#include <srt/version.h>
+
+export module mcpplibs.mwrap.srt;
+
+export import mcpplibs.mwrap.srt.macros;
+
+export {
+// types
+using ::CBytePerfMon;
+using ::CodeMajor;
+using ::CodeMinor;
+using ::SRTSOCKET;
+using ::SRT_EPOLL_EVENT;
+using ::SRT_EPOLL_EVENT_STR;
+using ::SRT_EPOLL_FLAGS;
+using ::SRT_EPOLL_OPT;
+using ::SRT_EPOLL_T;
+using ::SRT_ERRNO;
+using ::SRT_GROUP_TYPE;
+using ::SRT_GroupMemberConfig_;
+using ::SRT_KM_STATE;
+using ::SRT_LOG_HANDLER_FN;
+using ::SRT_MEMBERSTATUS;
+using ::SRT_MSGCTRL;
+using ::SRT_MemberStatus;
+using ::SRT_MsgCtrl_;
+using ::SRT_REJECT_REASON;
+using ::SRT_SOCKGROUPCONFIG;
+using ::SRT_SOCKGROUPDATA;
+using ::SRT_SOCKOPT;
+using ::SRT_SOCKOPT_CONFIG;
+using ::SRT_SOCKSTATUS;
+using ::SRT_SocketGroupData_;
+using ::SRT_SocketOptionObject;
+using ::SRT_TRACEBSTATS;
+using ::SRT_TRANSTYPE;
+using ::SYSSOCKET;
+using ::UDPSOCKET;
+using ::srt_connect_callback_fn;
+using ::srt_listen_callback_fn;
+// enumerators
+using ::MJ_AGAIN;
+using ::MJ_CONNECTION;
+using ::MJ_FILESYSTEM;
+using ::MJ_NOTSUP;
+using ::MJ_PEERERROR;
+using ::MJ_SETUP;
+using ::MJ_SUCCESS;
+using ::MJ_SYSTEMRES;
+using ::MJ_UNKNOWN;
+using ::MN_BUSY;
+using ::MN_BUSYPORT;
+using ::MN_CLOSED;
+using ::MN_CONGESTION;
+using ::MN_CONNLOST;
+using ::MN_EEMPTY;
+using ::MN_EIDINVAL;
+using ::MN_INVAL;
+using ::MN_INVALBUFFERAPI;
+using ::MN_INVALMSGAPI;
+using ::MN_ISBOUND;
+using ::MN_ISCONNECTED;
+using ::MN_ISRENDEZVOUS;
+using ::MN_ISRENDUNBOUND;
+using ::MN_ISUNBOUND;
+using ::MN_MEMORY;
+using ::MN_NOCONN;
+using ::MN_NOLISTEN;
+using ::MN_NONE;
+using ::MN_NORES;
+using ::MN_OBJECT;
+using ::MN_RDAVAIL;
+using ::MN_READFAIL;
+using ::MN_REJECTED;
+using ::MN_SECURITY;
+using ::MN_SEEKGFAIL;
+using ::MN_SEEKPFAIL;
+using ::MN_SIDINVAL;
+using ::MN_THREAD;
+using ::MN_TIMEOUT;
+using ::MN_WRAVAIL;
+using ::MN_WRITEFAIL;
+using ::MN_XMTIMEOUT;
+using ::MN_XSIZE;
+using ::SRTO_BINDTODEVICE;
+using ::SRTO_CONGESTION;
+using ::SRTO_CONNTIMEO;
+using ::SRTO_DRIFTTRACER;
+using ::SRTO_ENFORCEDENCRYPTION;
+using ::SRTO_EVENT;
+using ::SRTO_E_SIZE;
+using ::SRTO_FC;
+using ::SRTO_GROUPCONNECT;
+using ::SRTO_GROUPMINSTABLETIMEO;
+using ::SRTO_GROUPTYPE;
+using ::SRTO_INPUTBW;
+using ::SRTO_IPTOS;
+using ::SRTO_IPTTL;
+using ::SRTO_IPV6ONLY;
+using ::SRTO_ISN;
+using ::SRTO_KMPREANNOUNCE;
+using ::SRTO_KMREFRESHRATE;
+using ::SRTO_KMSTATE;
+using ::SRTO_LATENCY;
+using ::SRTO_LINGER;
+using ::SRTO_LOSSMAXTTL;
+using ::SRTO_MAXBW;
+using ::SRTO_MESSAGEAPI;
+using ::SRTO_MININPUTBW;
+using ::SRTO_MINVERSION;
+using ::SRTO_MSS;
+using ::SRTO_NAKREPORT;
+using ::SRTO_OHEADBW;
+using ::SRTO_PACKETFILTER;
+using ::SRTO_PASSPHRASE;
+using ::SRTO_PAYLOADSIZE;
+using ::SRTO_PBKEYLEN;
+using ::SRTO_PEERIDLETIMEO;
+using ::SRTO_PEERLATENCY;
+using ::SRTO_PEERVERSION;
+using ::SRTO_RCVBUF;
+using ::SRTO_RCVDATA;
+using ::SRTO_RCVKMSTATE;
+using ::SRTO_RCVLATENCY;
+using ::SRTO_RCVSYN;
+using ::SRTO_RCVTIMEO;
+using ::SRTO_RENDEZVOUS;
+using ::SRTO_RETRANSMITALGO;
+using ::SRTO_REUSEADDR;
+using ::SRTO_SENDER;
+using ::SRTO_SNDBUF;
+using ::SRTO_SNDDATA;
+using ::SRTO_SNDDROPDELAY;
+using ::SRTO_SNDKMSTATE;
+using ::SRTO_SNDSYN;
+using ::SRTO_SNDTIMEO;
+using ::SRTO_STATE;
+using ::SRTO_STREAMID;
+using ::SRTO_TLPKTDROP;
+using ::SRTO_TRANSTYPE;
+using ::SRTO_TSBPDMODE;
+using ::SRTO_UDP_RCVBUF;
+using ::SRTO_UDP_SNDBUF;
+using ::SRTO_VERSION;
+using ::SRTS_BROKEN;
+using ::SRTS_CLOSED;
+using ::SRTS_CLOSING;
+using ::SRTS_CONNECTED;
+using ::SRTS_CONNECTING;
+using ::SRTS_INIT;
+using ::SRTS_LISTENING;
+using ::SRTS_NONEXIST;
+using ::SRTS_OPENED;
+using ::SRTT_FILE;
+using ::SRTT_INVALID;
+using ::SRTT_LIVE;
+using ::SRT_EASYNCFAIL;
+using ::SRT_EASYNCRCV;
+using ::SRT_EASYNCSND;
+using ::SRT_EBINDCONFLICT;
+using ::SRT_EBOUNDSOCK;
+using ::SRT_ECONGEST;
+using ::SRT_ECONNFAIL;
+using ::SRT_ECONNLOST;
+using ::SRT_ECONNREJ;
+using ::SRT_ECONNSETUP;
+using ::SRT_ECONNSOCK;
+using ::SRT_EDUPLISTEN;
+using ::SRT_EFILE;
+using ::SRT_EINVALBUFFERAPI;
+using ::SRT_EINVALMSGAPI;
+using ::SRT_EINVOP;
+using ::SRT_EINVPARAM;
+using ::SRT_EINVPOLLID;
+using ::SRT_EINVRDOFF;
+using ::SRT_EINVSOCK;
+using ::SRT_EINVWROFF;
+using ::SRT_ELARGEMSG;
+using ::SRT_ENOBUF;
+using ::SRT_ENOCONN;
+using ::SRT_ENOLISTEN;
+using ::SRT_ENOSERVER;
+using ::SRT_EPEERERR;
+using ::SRT_EPOLLEMPTY;
+using ::SRT_EPOLL_ACCEPT;
+using ::SRT_EPOLL_CONNECT;
+using ::SRT_EPOLL_ENABLE_EMPTY;
+using ::SRT_EPOLL_ENABLE_OUTPUTCHECK;
+using ::SRT_EPOLL_ERR;
+using ::SRT_EPOLL_ET;
+using ::SRT_EPOLL_IN;
+using ::SRT_EPOLL_OPT_NONE;
+using ::SRT_EPOLL_OUT;
+using ::SRT_EPOLL_UPDATE;
+using ::SRT_ERDPERM;
+using ::SRT_ERDVNOSERV;
+using ::SRT_ERDVUNBOUND;
+using ::SRT_ERESOURCE;
+using ::SRT_ESCLOSED;
+using ::SRT_ESECFAIL;
+using ::SRT_ESOCKFAIL;
+using ::SRT_ESYSOBJ;
+using ::SRT_ETHREAD;
+using ::SRT_ETIMEOUT;
+using ::SRT_EUNBOUNDSOCK;
+using ::SRT_EUNKNOWN;
+using ::SRT_EWRPERM;
+using ::SRT_GST_BROKEN;
+using ::SRT_GST_IDLE;
+using ::SRT_GST_PENDING;
+using ::SRT_GST_RUNNING;
+using ::SRT_GTYPE_BACKUP;
+using ::SRT_GTYPE_BROADCAST;
+using ::SRT_GTYPE_E_END;
+using ::SRT_GTYPE_UNDEFINED;
+using ::SRT_KM_S_BADCRYPTOMODE;
+using ::SRT_KM_S_BADSECRET;
+using ::SRT_KM_S_E_SIZE;
+using ::SRT_KM_S_NOSECRET;
+using ::SRT_KM_S_SECURED;
+using ::SRT_KM_S_SECURING;
+using ::SRT_KM_S_UNSECURED;
+using ::SRT_REJ_BACKLOG;
+using ::SRT_REJ_BADSECRET;
+using ::SRT_REJ_CLOSE;
+using ::SRT_REJ_CONGESTION;
+using ::SRT_REJ_E_SIZE;
+using ::SRT_REJ_FILTER;
+using ::SRT_REJ_GROUP;
+using ::SRT_REJ_IPE;
+using ::SRT_REJ_MESSAGEAPI;
+using ::SRT_REJ_PEER;
+using ::SRT_REJ_RDVCOOKIE;
+using ::SRT_REJ_RESOURCE;
+using ::SRT_REJ_ROGUE;
+using ::SRT_REJ_SYSTEM;
+using ::SRT_REJ_TIMEOUT;
+using ::SRT_REJ_UNKNOWN;
+using ::SRT_REJ_UNSECURE;
+using ::SRT_REJ_VERSION;
+using ::SRT_SUCCESS;
+// functions
+using ::operator|;
+using ::srt_accept;
+using ::srt_accept_bond;
+using ::srt_addlogfa;
+using ::srt_bind;
+using ::srt_bind_acquire;
+using ::srt_bistats;
+using ::srt_bstats;
+using ::srt_cleanup;
+using ::srt_clearlasterror;
+using ::srt_clock_type;
+using ::srt_close;
+using ::srt_config_add;
+using ::srt_connect;
+using ::srt_connect_bind;
+using ::srt_connect_callback;
+using ::srt_connect_debug;
+using ::srt_connect_group;
+using ::srt_connection_time;
+using ::srt_create_config;
+using ::srt_create_group;
+using ::srt_create_socket;
+using ::srt_delete_config;
+using ::srt_dellogfa;
+using ::srt_epoll_add_ssock;
+using ::srt_epoll_add_usock;
+using ::srt_epoll_clear_usocks;
+using ::srt_epoll_create;
+using ::srt_epoll_release;
+using ::srt_epoll_remove_ssock;
+using ::srt_epoll_remove_usock;
+using ::srt_epoll_set;
+using ::srt_epoll_update_ssock;
+using ::srt_epoll_update_usock;
+using ::srt_epoll_uwait;
+using ::srt_epoll_wait;
+using ::srt_getlasterror;
+using ::srt_getlasterror_str;
+using ::srt_getpeername;
+using ::srt_getrejectreason;
+using ::srt_getsndbuffer;
+using ::srt_getsockflag;
+using ::srt_getsockname;
+using ::srt_getsockopt;
+using ::srt_getsockstate;
+using ::srt_getversion;
+using ::srt_group_data;
+using ::srt_groupof;
+using ::srt_listen;
+using ::srt_listen_callback;
+using ::srt_msgctrl_init;
+using ::srt_prepare_endpoint;
+using ::srt_recv;
+using ::srt_recvfile;
+using ::srt_recvmsg;
+using ::srt_recvmsg2;
+using ::srt_rejectreason_str;
+using ::srt_rendezvous;
+using ::srt_resetlogfa;
+using ::srt_send;
+using ::srt_sendfile;
+using ::srt_sendmsg;
+using ::srt_sendmsg2;
+using ::srt_setlogflags;
+using ::srt_setloghandler;
+using ::srt_setloglevel;
+using ::srt_setrejectreason;
+using ::srt_setsockflag;
+using ::srt_setsockopt;
+using ::srt_socket;
+using ::srt_startup;
+using ::srt_strerror;
+using ::srt_time_now;
+// variables
+using ::srt_msgctrl_default;
+using ::srt_rejectreason_msg;
+}
+
+export namespace srt_logging {
+// types
+using ::srt_logging::LogFA;
+using ::srt_logging::Logger;
+}
+
+export namespace srt_logging::LogLevel {
+// types
+using ::srt_logging::LogLevel::type;
+// enumerators
+using ::srt_logging::LogLevel::debug;
+using ::srt_logging::LogLevel::error;
+using ::srt_logging::LogLevel::fatal;
+using ::srt_logging::LogLevel::note;
+using ::srt_logging::LogLevel::warning;
+}
+
+// The header declares these `static const`: internal linkage, which a module cannot export. They are declared again
+// here, with the values checked against the header's.
+export namespace mcpplibs::mwrap::srt {
+inline constexpr std::int32_t SRTGROUP_MASK = 1 << 30;
+inline constexpr SYSSOCKET SYSSOCKET_INVALID = static_cast<SYSSOCKET>(-1);
+inline constexpr int SRT_LIVE_DEF_PLSIZE = 1316;
+inline constexpr int SRT_LIVE_MAX_PLSIZE = 1456;
+inline constexpr int SRT_LIVE_DEF_LATENCY_MS = 120;
+inline constexpr SRTSOCKET SRT_INVALID_SOCK = -1;
+inline constexpr int SRT_ERROR = -1;
+inline constexpr std::int32_t SRT_SEQNO_NONE = -1;
+inline constexpr std::int32_t SRT_MSGNO_NONE = -1;
+inline constexpr std::int32_t SRT_MSGNO_CONTROL = 0;
+inline constexpr int SRT_MSGTTL_INF = -1;
+inline constexpr std::uint32_t SRT_GFLAG_SYNCONMSG = 1;
+static_assert(SRTGROUP_MASK == ::SRTGROUP_MASK && SRT_LIVE_DEF_PLSIZE == ::SRT_LIVE_DEF_PLSIZE &&
+              SRT_LIVE_MAX_PLSIZE == ::SRT_LIVE_MAX_PLSIZE && SRT_LIVE_DEF_LATENCY_MS == ::SRT_LIVE_DEF_LATENCY_MS &&
+              SRT_INVALID_SOCK == ::SRT_INVALID_SOCK && SRT_ERROR == ::SRT_ERROR &&
+              SRT_SEQNO_NONE == ::SRT_SEQNO_NONE && SRT_MSGNO_NONE == ::SRT_MSGNO_NONE &&
+              SRT_MSGNO_CONTROL == ::SRT_MSGNO_CONTROL && SRT_MSGTTL_INF == ::SRT_MSGTTL_INF &&
+              SRT_GFLAG_SYNCONMSG == ::SRT_GFLAG_SYNCONMSG);
+}  // namespace mcpplibs::mwrap::srt

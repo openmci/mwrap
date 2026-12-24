@@ -2667,3 +2667,14 @@ category              = "net"
 kind                  = "builtin"
 upstream              = "0.25.0"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "srt"
+title                 = "SRT"
+summary               = "SRT (Secure Reliable Transport): low-latency, encrypted streaming over UDP"
+summary_zh            = "SRT 安全可靠传输：基于 UDP 的低延迟加密流传输协议"
+homepage              = "https://www.srtalliance.org"
+category              = "net"
+kind                  = "builtin"
+upstream              = "1.5.7"
+associate-maintainers = ["Sunrisepeak"]

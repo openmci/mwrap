@@ -1,0 +1,3 @@
+[template]
+description  = "An encrypted message over loopback with import mcpplibs.mwrap.srt"
+post_message = "Run `mcpp run`."

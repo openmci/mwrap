@@ -1,0 +1,45 @@
+// {{project.name}}: SRT through import mcpplibs.mwrap.srt. A listener and a caller of one program meet on loopback with
+// an encrypted connection, and one message crosses it.
+#ifdef _WIN32
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#else
+#include <arpa/inet.h>
+#include <netinet/in.h>
+#include <sys/socket.h>
+#endif
+
+import std;
+import mcpplibs.mwrap.srt;
+
+namespace srt = mcpplibs::mwrap::srt;
+
+int main() {
+    srt_startup();
+    const SRTSOCKET listener = srt_create_socket();
+    const SRTSOCKET caller = srt_create_socket();
+    constexpr std::string_view passphrase = "a passphrase of ten or more";
+    for (SRTSOCKET socket : {listener, caller})
+        srt_setsockflag(socket, SRTO_PASSPHRASE, passphrase.data(), static_cast<int>(passphrase.size()));
+
+    sockaddr_in address{};
+    address.sin_family = AF_INET;
+    address.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    int size = sizeof address;
+    bool ok = srt_bind(listener, reinterpret_cast<sockaddr*>(&address), size) == 0 && srt_listen(listener, 1) == 0 &&
+              srt_getsockname(listener, reinterpret_cast<sockaddr*>(&address), &size) == 0 &&
+              srt_connect(caller, reinterpret_cast<sockaddr*>(&address), size) == 0;
+    if (ok) {
+        const SRTSOCKET accepted = srt_accept(listener, nullptr, nullptr);
+        std::array<char, 1500> buffer{};
+        ok = accepted != srt::SRT_INVALID_SOCK && srt_send(caller, "Hello over SRT", 14) == 14 &&
+             srt_recv(accepted, buffer.data(), static_cast<int>(buffer.size())) == 14;
+        if (ok) std::println("received: {}", std::string_view(buffer.data(), 14));
+        srt_close(accepted);
+    }
+    if (!ok) std::println("failed: {}", srt_getlasterror_str());
+    srt_close(caller);
+    srt_close(listener);
+    srt_cleanup();
+    return ok ? 0 : 1;
+}

@@ -1,0 +1,20 @@
+# The export audit (tools/surface.py check srt).
+# The installed headers <srt/srt.h>, <srt/logging_api.h> and <srt/access_control.h>; audit/version.h is
+# the one compat.srt writes from srtcore/version.h.in.
+headers  = ["srt-1.5.7/srtcore/srt.h", "srt-1.5.7/srtcore/logging_api.h", "srt-1.5.7/srtcore/access_control.h", "../../../modules/srt/audit/version.h"]
+include  = ["srt-1.5.7/srtcore", "../../../modules/srt/audit"]
+prefixes = ["srt_", "SRT", "CBytePerfMon", "Code", "MJ_", "MN_", "UDPSOCKET", "SYSSOCKET", "LOG_DEBUG_TRACE", "ENABLE_BONDING"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["", "srt_logging"]
+exclude-namespaces = []
+
+[skip]
+SRT_API = "an attribute or export annotation for declarations, not a value"
+SRT_ATR_DEPRECATED_PX = "an attribute or export annotation for declarations, not a value"
+SRT_ATR_NODISCARD = "an attribute or export annotation for declarations, not a value"
+SRT_ATR_UNUSED = "an attribute or export annotation for declarations, not a value"
+SRT_EMJ = "helpers for the values of the SRT_ERRNO enum, #undef'd right after it"
+SRT_EMN = "helpers for the values of the SRT_ERRNO enum, #undef'd right after it"
+SRT_MAKE_VERSION_VALUE = "another name of SRT_MAKE_VERSION, which is a function in .macros"
+"srt_logging::LOGFA_GENERAL" = "a const object of internal linkage, which cannot be exported; its value is macros::SRT_LOGFA_GENERAL"
