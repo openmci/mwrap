@@ -3019,3 +3019,14 @@ category              = "ui"
 kind                  = "builtin"
 upstream              = "1.1"
 associate-maintainers = ["Sunrisepeak"]
+
+[[library]]
+name                  = "imguizmo"
+title                 = "ImGuizmo"
+summary               = "3D transform gizmos for Dear ImGui, with sequencer, curve, gradient, node graph and vector editors"
+summary_zh            = "Dear ImGui 的 3D 变换手柄，附时间轴、曲线、渐变、节点图与矢量路径编辑器"
+homepage              = "https://github.com/CedricGuillemet/ImGuizmo"
+category              = "ui"
+kind                  = "builtin"
+upstream              = "1.10"
+associate-maintainers = ["Sunrisepeak"]

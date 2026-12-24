@@ -1,0 +1,133 @@
+Dear ImGui 1.92.8 swapped the thickness and flags arguments of AddRect, AddPolyline and PathStroke. ImGuizmo 1.10 still passes
+them in the old order in three of its sources: the flags it passes are invalid there (an assertion in ImGui), and a corner
+flag is read as a line thickness. These are upstream's own changes of after 1.10 (branch master), taken for those calls.
+
+diff --git a/src/GraphEditor.cpp b/src/GraphEditor.cpp
+--- a/src/GraphEditor.cpp
++++ b/src/GraphEditor.cpp
+@@ -276,7 +276,11 @@
+             float highLightFactor = factor * (highlightCons ? 2.0f : 1.f);
+             for (int pass = 0; pass < 2; pass++)
+             {
++#if IMGUI_VERSION_NUM < 19276
+                 drawList->AddPolyline(pts.data(), ptCount, pass ? col : 0xFF000000, false, (pass ? options.mLineThickness : (options.mLineThickness * 1.5f)) * highLightFactor);
++#else
++                drawList->AddPolyline(pts.data(), ptCount, pass ? col : 0xFF000000, (pass ? options.mLineThickness : (options.mLineThickness * 1.5f)) * highLightFactor);
++#endif
+             }
+         }
+     }
+@@ -627,12 +631,21 @@
+     const bool currentSelectedNode = node.mSelected;
+     const ImU32 node_bg_color = nodeHovered ? nodeTemplate.mBackgroundColorOver : nodeTemplate.mBackgroundColor;
+ 
++#if IMGUI_VERSION_NUM < 19276
+     drawList->AddRect(nodeRectangleMin,
+                       nodeRectangleMax,
+                       currentSelectedNode ? options.mSelectedNodeBorderColor : options.mNodeBorderColor,
+                       options.mRounding,
+-                      ImDrawFlags_RoundCornersAll,
++                      ImDrawFlags_None,
+                       currentSelectedNode ? options.mBorderSelectionThickness : options.mBorderThickness);
++#else
++    drawList->AddRect(nodeRectangleMin,
++                      nodeRectangleMax,
++                      currentSelectedNode ? options.mSelectedNodeBorderColor : options.mNodeBorderColor,
++                      options.mRounding,
++                      currentSelectedNode ? options.mBorderSelectionThickness : options.mBorderThickness,
++                      ImDrawFlags_None);
++#endif
+ 
+     ImVec2 imgPos = nodeRectangleMin + ImVec2(14, 25);
+     ImVec2 imgSize = nodeRectangleMax + ImVec2(-5, -5) - imgPos;
+@@ -757,7 +770,7 @@
+     const float ratioX = viewSize.x / nodesSize.x;
+     const float factor = ImMin(ImMin(ratioY, ratioX), 1.f);
+ 
+-    drawList->AddRectFilled(minScreen, maxScreen, IM_COL32(30, 30, 30, 200), 3, ImDrawFlags_RoundCornersAll);
++    drawList->AddRectFilled(minScreen, maxScreen, IM_COL32(30, 30, 30, 200), 3);
+ 
+     for (NodeIndex nodeIndex = 0; nodeIndex < nodeCount; nodeIndex++)
+     {
+@@ -773,18 +786,18 @@
+         rect.Max *= factor;
+         rect.Max += middleScreen;
+ 
+-        drawList->AddRectFilled(rect.Min, rect.Max, nodeTemplate.mBackgroundColor, 1, ImDrawFlags_RoundCornersAll);
++        drawList->AddRectFilled(rect.Min, rect.Max, nodeTemplate.mBackgroundColor, 1);
+         if (node.mSelected)
+         {
+-            drawList->AddRect(rect.Min, rect.Max, options.mSelectedNodeBorderColor, 1, ImDrawFlags_RoundCornersAll);
++            drawList->AddRect(rect.Min, rect.Max, options.mSelectedNodeBorderColor, 1);
+         }
+     }
+ 
+     // add view
+     ImVec2 viewMinScreen = (viewMin - middleWorld) * factor + middleScreen;
+     ImVec2 viewMaxScreen = (viewMax - middleWorld) * factor + middleScreen;
+-    drawList->AddRectFilled(viewMinScreen, viewMaxScreen, IM_COL32(255, 255, 255, 32), 1, ImDrawFlags_RoundCornersAll);
+-    drawList->AddRect(viewMinScreen, viewMaxScreen, IM_COL32(255, 255, 255, 128), 1, ImDrawFlags_RoundCornersAll);
++    drawList->AddRectFilled(viewMinScreen, viewMaxScreen, IM_COL32(255, 255, 255, 32), 1);
++    drawList->AddRect(viewMinScreen, viewMaxScreen, IM_COL32(255, 255, 255, 128), 1);
+     
+     ImGuiIO& io = ImGui::GetIO();
+     const bool mouseInMinimap = ImRect(minScreen, maxScreen).Contains(io.MousePos);
+@@ -878,7 +891,11 @@
+         // Focus rectangle
+         if (ImGui::IsWindowFocused())
+         {
++#if IMGUI_VERSION_NUM < 19276
+            drawList->AddRect(regionRect.Min, regionRect.Max, options.mFrameFocus, 1.f, 0, 2.f);
++#else
++           drawList->AddRect(regionRect.Min, regionRect.Max, options.mFrameFocus, 1.f, 2.f);
++#endif
+         }
+ 
+         drawList->ChannelsSetCurrent(1); // Background
+diff --git a/src/ImCurveEdit.cpp b/src/ImCurveEdit.cpp
+--- a/src/ImCurveEdit.cpp
++++ b/src/ImCurveEdit.cpp
+@@ -123,13 +123,21 @@
+          if (io.MouseDown[0])
+             ret = 2;
+       }
++#if IMGUI_VERSION_NUM < 19276
+       if (edited)
+          draw_list->AddPolyline(offsets, 4, 0xFFFFFFFF, true, 3.0f);
+       else if (ret)
+          draw_list->AddPolyline(offsets, 4, 0xFF80B0FF, true, 2.0f);
+       else
+          draw_list->AddPolyline(offsets, 4, 0xFF0080FF, true, 2.0f);
+-
++#else
++      if (edited)
++         draw_list->AddPolyline(offsets, 4, 0xFFFFFFFF,  3.0f);
++      else if (ret)
++         draw_list->AddPolyline(offsets, 4, 0xFF80B0FF, 2.0f);
++      else
++         draw_list->AddPolyline(offsets, 4, 0xFF0080FF, 2.0f);
++#endif
+       return ret;
+    }
+ 
+diff --git a/src/ImGradient.cpp b/src/ImGradient.cpp
+--- a/src/ImGradient.cpp
++++ b/src/ImGradient.cpp
+@@ -48,10 +48,17 @@
+ 
+       color.w = 1.f;
+       draw_list->AddRectFilled(p1, p2, ImColor(color));
++#if IMGUI_VERSION_NUM < 19276
+       if (editing)
+          draw_list->AddRect(p1, p2, 0xFFFFFFFF, 2.f, 15, 2.5f);
+       else
+          draw_list->AddRect(p1, p2, 0x80FFFFFF, 2.f, 15, 1.25f);
++#else
++      if (editing)
++         draw_list->AddRect(p1, p2, 0xFFFFFFFF, 2.f, 2.5f);
++      else
++         draw_list->AddRect(p1, p2, 0x80FFFFFF, 2.f, 1.25f);
++#endif
+ 
+       if (rc.Contains(io.MousePos))
+       {

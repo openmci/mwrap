@@ -1,0 +1,18 @@
+# The export audit (tools/surface.py check imguizmo).
+# Every header of src/, the include directory upstream's CMakeLists.txt installs. imgui.h and imgui_internal.h are
+# compat.imgui's (the `also` archive). ImDrawList, ImRect and ImVector are Dear ImGui's, which the delegates' virtual
+# functions name: exported so that an importer can override them.
+headers  = ["ImGuizmo-1.10/src/ImGuizmo.h", "ImGuizmo-1.10/src/ImSequencer.h", "ImGuizmo-1.10/src/ImCurveEdit.h", "ImGuizmo-1.10/src/ImGradient.h", "ImGuizmo-1.10/src/GraphEditor.h", "ImGuizmo-1.10/src/ImZoomSlider.h", "ImGuizmo-1.10/src/ImLightRig.h", "ImGuizmo-1.10/src/ImVectorEditor.h"]
+include  = ["ImGuizmo-1.10/src", "../ca0653454ed371b7a87e9b0bc29a5d15c9be7f7c0fbe778042fc48c71df1d3d8/imgui-1.92.8-docking"]
+prefixes = ["IMGUIZMO_"]
+lang     = "c++"
+std      = "c++23"
+namespaces         = ["ImGuizmo", "ImSequencer", "ImCurveEdit", "ImGradient", "GraphEditor", "ImZoomSlider", "ImLightRig", "ImVectorEditor"]
+exclude-namespaces = []
+defines  = ["IMGUI_DEFINE_MATH_OPERATORS"]
+preinclude = ["imgui.h", "imgui_internal.h"]
+extra    = ["ImDrawList", "ImRect", "ImVector"]
+also     = [{ source = "https://github.com/ocornut/imgui/archive/refs/tags/v1.92.8-docking.tar.gz", sha256 = "ca0653454ed371b7a87e9b0bc29a5d15c9be7f7c0fbe778042fc48c71df1d3d8" }]
+
+[skip]
+IMGUIZMO_NAMESPACE = "a build setting: the name of ImGuizmo's namespace"

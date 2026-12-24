@@ -157,7 +157,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-共 254 个库，23 个分类：内置 241 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
+共 255 个库，23 个分类：内置 242 个，独立仓库 13 个（复杂的封装，各自在独立仓库维护：feature 只转发依赖，版本随本版本的集合锁定）。模块名链接到其代码。
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -342,7 +342,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>图形界面与平台 · 14</summary>
+<summary>图形界面与平台 · 15</summary>
 
 | 库 | feature | 简介 | mwrap | 上游 |
 |---|---|---|---|---|
@@ -350,6 +350,7 @@ flowchart LR
 | Dear ImGui | `imgui` | 即时模式 GUI | [`import mcpplibs.mwrap.imgui;`](modules/imgui/src/imgui.cppm) | [1.92.8](https://github.com/ocornut/imgui) |
 | GLFW | `glfw` | 桌面程序的窗口、输入、显示器以及 OpenGL / Vulkan 上下文管理 | [`import mcpplibs.mwrap.glfw;`](modules/glfw/src/glfw.cppm) | [3.4](https://www.glfw.org) |
 | godot-cpp | `godot_cpp` | Godot GDExtension 的 C++ 绑定 | [`import mcpplibs.mwrap.godot_cpp;`](modules/godot_cpp/src/godot_cpp.cppm) | [10.0.0](https://github.com/godotengine/godot-cpp) |
+| ImGuizmo | `imguizmo` | Dear ImGui 的 3D 变换手柄，附时间轴、曲线、渐变、节点图与矢量路径编辑器 | [`import mcpplibs.mwrap.imguizmo;`](modules/imguizmo/src/imguizmo.cppm) | [1.10](https://github.com/CedricGuillemet/ImGuizmo) |
 | ImPlot | `implot` | Dear ImGui 的绘图扩展：折线、柱状、热力图、直方图、饼图，带坐标轴与图例 | [`import mcpplibs.mwrap.implot;`](modules/implot/src/implot.cppm) | [1.1](https://github.com/epezent/implot) |
 | indicators | `indicators` | 终端进度条与转圈动画：单条、块状、不定长、多条并行与动态增减 | [`import mcpplibs.mwrap.indicators;`](modules/indicators/src/indicators.cppm) | [2.3](https://github.com/p-ranav/indicators) |
 | libinput | `libinput` | Wayland 合成器使用的输入处理库：从 Linux evdev 设备得到指针、键盘、触摸板、触摸屏与数位板事件 | [`import mcpplibs.mwrap.libinput;`](modules/libinput/src/libinput.cppm) | [1.31.3](https://gitlab.freedesktop.org/libinput/libinput) |

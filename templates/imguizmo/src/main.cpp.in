@@ -1,0 +1,32 @@
+// {{project.name}}: ImGuizmo through import mcpplibs.mwrap.imguizmo. No window: a frame with a translation
+// gizmo is built in memory. Give the frame to a Dear ImGui backend to show it and to move the object.
+import std;
+import mcpplibs.mwrap.imguizmo;
+
+int main() {
+    ImGui::CreateContext();
+    ImGuiIO& io = ImGui::GetIO();
+    io.IniFilename = nullptr;
+    io.DisplaySize = ImVec2{800.0f, 600.0f};
+    unsigned char* pixels = nullptr;
+    int width = 0, height = 0;
+    io.Fonts->GetTexDataAsRGBA32(&pixels, &width, &height);
+
+    // Column-major: the camera five units back, a perspective of 45 degrees at 4:3, the object at (1, 0, 0).
+    const float view[16] = {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, -5, 1};
+    const float projection[16] = {1.81066f, 0, 0, 0, 0, 2.41421f, 0, 0, 0, 0, -1.002f, -1, 0, 0, -0.2002f, 0};
+    float model[16];
+    const float translation[3] = {1, 0, 0}, rotation[3] = {0, 0, 0}, scale[3] = {1, 1, 1};
+    ImGuizmo::RecomposeMatrixFromComponents(translation, rotation, scale, model);
+
+    ImGui::NewFrame();
+    ImGuizmo::BeginFrame();
+    ImGuizmo::SetRect(0, 0, io.DisplaySize.x, io.DisplaySize.y);
+    ImGuizmo::Manipulate(view, projection, ImGuizmo::TRANSLATE, ImGuizmo::WORLD, model);
+    ImGui::Render();
+
+    const int vertices = ImGui::GetDrawData()->TotalVtxCount;
+    std::println("the object is at x = {}, {} vertices to draw", model[12], vertices);
+    ImGui::DestroyContext();
+    return vertices > 0 ? 0 : 1;
+}

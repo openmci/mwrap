@@ -1,0 +1,3 @@
+[template]
+description  = "ImGuizmo with import mcpplibs.mwrap.imguizmo: place a gizmo in a headless Dear ImGui frame"
+post_message = "Run `mcpp run`."

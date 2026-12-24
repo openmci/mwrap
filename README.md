@@ -169,7 +169,7 @@ flowchart LR
 
 <!-- libraries:begin (tools/gen_readme.py writes this block from catalog.toml) -->
 
-254 libraries in 23 categories: 241 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
+255 libraries in 23 categories: 242 built in, 13 standalone (the complex ones, each kept in a repository of its own: the feature only forwards the dependency, at the release this version of the collection locks). A module links to its code.
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -354,7 +354,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>GUI and platform · 14</summary>
+<summary>GUI and platform · 15</summary>
 
 | Library | Feature | Description | mwrap | Upstream |
 |---|---|---|---|---|
@@ -362,6 +362,7 @@ flowchart LR
 | Dear ImGui | `imgui` | Immediate-mode GUI | [`import mcpplibs.mwrap.imgui;`](modules/imgui/src/imgui.cppm) | [1.92.8](https://github.com/ocornut/imgui) |
 | GLFW | `glfw` | Windows, input, monitors and OpenGL or Vulkan contexts for desktop programs | [`import mcpplibs.mwrap.glfw;`](modules/glfw/src/glfw.cppm) | [3.4](https://www.glfw.org) |
 | godot-cpp | `godot_cpp` | C++ bindings for Godot GDExtension | [`import mcpplibs.mwrap.godot_cpp;`](modules/godot_cpp/src/godot_cpp.cppm) | [10.0.0](https://github.com/godotengine/godot-cpp) |
+| ImGuizmo | `imguizmo` | 3D transform gizmos for Dear ImGui, with sequencer, curve, gradient, node graph and vector editors | [`import mcpplibs.mwrap.imguizmo;`](modules/imguizmo/src/imguizmo.cppm) | [1.10](https://github.com/CedricGuillemet/ImGuizmo) |
 | ImPlot | `implot` | Plots for Dear ImGui: lines, bars, heatmaps, histograms, pie charts, with axes and legends | [`import mcpplibs.mwrap.implot;`](modules/implot/src/implot.cppm) | [1.1](https://github.com/epezent/implot) |
 | indicators | `indicators` | progress bars and spinners for terminals: single, block, indeterminate, multi and dynamic | [`import mcpplibs.mwrap.indicators;`](modules/indicators/src/indicators.cppm) | [2.3](https://github.com/p-ranav/indicators) |
 | libinput | `libinput` | Input handling for Wayland compositors: pointers, keyboards, touchpads, touchscreens and tablets from Linux evdev devices | [`import mcpplibs.mwrap.libinput;`](modules/libinput/src/libinput.cppm) | [1.31.3](https://gitlab.freedesktop.org/libinput/libinput) |

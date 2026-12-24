@@ -1,0 +1,17 @@
+# Where modules/imguizmo comes from. tools/check_repo.py checks the documents below.
+name     = "ImGuizmo"
+version  = "1.10"
+license  = "MIT"
+source   = "https://github.com/CedricGuillemet/ImGuizmo/archive/refs/tags/1.10.tar.gz"
+sha256   = "a467155ee60a262430478a06c6534ab56fe62b053b896308581f5aa7057f5094"
+provider = "compat.imguizmo@1.10"
+
+[[document]]
+path   = "imguizmo/LICENSE"
+source = "https://github.com/CedricGuillemet/ImGuizmo/blob/1.10/LICENSE"
+sha256 = "b957968be18bbc4fde7705cfcbda10bea1a71614e62361ace0473bb97dd0b700"
+
+[[document]]
+path   = "imguizmo/README.md"
+source = "https://github.com/CedricGuillemet/ImGuizmo/blob/1.10/README.md"
+sha256 = "ac7ede995245207b820700489561bd4f224d006e00d8425dde1730ea7c246f2f"
