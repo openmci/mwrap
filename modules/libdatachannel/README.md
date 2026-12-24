@@ -31,6 +31,9 @@ auto channel = peer.createDataChannel("chat");
   export: they are `mcpplibs::mwrap::libdatachannel::H264_NAL_HEADER_SIZE` and `H265_NAL_HEADER_SIZE`.
 - `rtc::byte`, `rtc::string`, `rtc::optional` and the other names upstream takes from `std` are exported too.
 - Call `rtc::Cleanup()` (or `rtcCleanup()`) before the program ends if it should wait for the library's threads.
+  **Known issue, Windows x64 with LLVM:** in a program that imports the module, `rtc::Cleanup()` ends in heap
+  corruption in the library's cleanup thread; the same calls through the headers alone succeed, and so does ARM64 with
+  cl.exe. The call is optional: leave it out there, as the template does.
 
 Tests: [tests/](tests) (`python3 tools/test_module.py libdatachannel`), over loopback. Export audit:
 [surface.toml](surface.toml). Template: [templates/libdatachannel](../../templates/libdatachannel).

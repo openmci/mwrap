@@ -8,7 +8,7 @@ int main() {
     auto received = message.get_future();
     bool ok = false;
     {
-        // Everything that refers to the library ends with this block, before rtc::Cleanup().
+        // Everything that refers to the library ends with this block.
         std::shared_ptr<rtc::DataChannel> incoming;
         rtc::Configuration config;
         config.bindAddress = "127.0.0.1";
@@ -34,6 +34,7 @@ int main() {
         first.close();
         second.close();
     }
-    rtc::Cleanup().wait();
+    // rtc::Cleanup() would wait for the library's threads. It is optional, and left out: see "Known issue" in the
+    // module's README.
     return ok ? 0 : 1;
 }
